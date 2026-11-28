@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T17:37:38.227Z",
+  "updated": "2026-11-28T21:42:15.221Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -421,7 +421,7 @@
       "name": "Maggie Kay",
       "anonymous": false,
       "amount": 25,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
