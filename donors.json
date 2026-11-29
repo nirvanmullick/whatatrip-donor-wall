@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T02:41:31.024Z",
+  "updated": "2026-11-29T11:04:36.161Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -403,7 +403,7 @@
       "name": "valerie beltran",
       "anonymous": false,
       "amount": 50,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
@@ -412,7 +412,7 @@
       "name": "Kayla Soibelman",
       "anonymous": false,
       "amount": 111,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
@@ -781,7 +781,7 @@
       "name": "Sarena Snider",
       "anonymous": false,
       "amount": 4000,
-      "time": "3 months ago",
+      "time": "4 months ago",
       "matched": false
     },
     {
