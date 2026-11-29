@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T21:42:15.221Z",
+  "updated": "2026-11-29T02:41:31.024Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -69,7 +69,7 @@
       "name": "Theresa Daniello",
       "anonymous": false,
       "amount": 5000,
-      "time": "2 weeks ago",
+      "time": "3 weeks ago",
       "matched": true
     },
     {
