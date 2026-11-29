@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T11:04:36.161Z",
+  "updated": "2026-11-29T17:56:51.954Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Joko Wunderly",
       "anonymous": false,
       "amount": 5000,
-      "time": "3 days ago",
+      "time": "4 days ago",
       "matched": true
     },
     {
@@ -385,7 +385,7 @@
       "name": "Lyubomir-Michele Uzunov",
       "anonymous": false,
       "amount": 500,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
@@ -394,7 +394,7 @@
       "name": "Lauren Elizabeth Taus",
       "anonymous": false,
       "amount": 5000,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
