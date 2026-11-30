@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T01:28:47.667Z",
+  "updated": "2026-11-30T10:31:43.765Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -376,7 +376,7 @@
       "name": "Aubrey Marcus",
       "anonymous": false,
       "amount": 5000,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
