@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T22:41:44.087Z",
+  "updated": "2026-12-01T12:22:17.009Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -24,7 +24,7 @@
       "name": "Dr. Ioana Bina & James Ehrhart",
       "anonymous": false,
       "amount": 25000,
-      "time": "1 week ago",
+      "time": "2 weeks ago",
       "matched": false
     },
     {
@@ -269,7 +269,7 @@
       "name": "Jennifer Benetato",
       "anonymous": false,
       "amount": 108,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
