@@ -24,10 +24,30 @@
 // ============================================================================
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'fs';
 
-const SOURCES = ['gofundme', 'networkforgood', 'private', 'check', 'wire', 'stock', 'daf', 'paypal', 'venmo', 'zelle', 'cash', 'nft', 'art', 'other'];
+/* PUBLIC RULE (Nirvan, 2026-11-30): this repo and everything it builds are public. A gift shows only the
+   name/credit, amount, date and "via <sponsor or event>". Never how it was paid (check, stock, DAF, crypto,
+   wire...) and never private notes: keep those in NIRVANA. The build stops if a CSV breaks this. */
+const SOURCES = ['gofundme', 'networkforgood', 'private', 'nft', 'art', 'other'];
+const GIFT_TYPES = ['check', 'wire', 'stock', 'daf', 'paypal', 'venmo', 'zelle', 'cash', 'crypto', 'ach', 'card', 'ira', 'bitcoin'];
 const SOURCE_LABEL = { pledge: 'Pledge', gofundme: 'GoFundMe', networkforgood: 'Network for Good', nft: 'NFT sale', art: 'Art sale',
-  private: 'Private', check: 'Check', wire: 'Wire', stock: 'Stock', daf: 'DAF', paypal: 'PayPal', venmo: 'Venmo', zelle: 'Zelle', cash: 'Cash', other: 'Other' };
+  private: 'Private', other: 'Other' };
+// The only columns each public CSV may have. Anything else (like "notes") stops the build.
+const PUBLIC_COLS = {
+  'manual-gifts.csv': ['date', 'name', 'amount', 'anonymous', 'source', 'recent_feed', 'comment', 'via', 'link', 'video', 'match'],
+  'name-fixes.csv': ['name_on_pledge', 'show_as'],
+  'pledge-via.csv': ['pledge_id', 'via'],
+  'pledge-match.csv': ['pledge_id'],
+  'pledge-names.csv': ['pledge_id', 'show_as'],
+};
 const errors = [], warnings = [];
+function readPublic(file) {
+  const rows = parseCSV(readFileSync(file, 'utf8')), ok = PUBLIC_COLS[file] || [];
+  for (const r of rows) for (const [k, v] of Object.entries(r)) {
+    if (k === '_line' || ok.includes(k) || !String(v || '').trim()) continue;
+    errors.push(`${file} line ${r._line}: the "${k}" column is public on GitHub. Keep notes like this in NIRVANA, not here (allowed columns: ${ok.join(', ')}).`);
+  }
+  return rows;
+}
 
 /* ---------- CSV ---------- */
 function parseCSV(text) {
@@ -60,7 +80,7 @@ const no  = (v) => /^(n|no|false|0)$/i.test(String(v || '').trim());
 const gifts = [];
 if (!existsSync('manual-gifts.csv')) errors.push('manual-gifts.csv is missing');
 else {
-  const rows = parseCSV(readFileSync('manual-gifts.csv', 'utf8'));
+  const rows = readPublic('manual-gifts.csv');
   const seen = new Map();
   for (const r of rows) {
     const where = `manual-gifts.csv line ${r._line}`;
@@ -78,6 +98,7 @@ else {
     if (!anonymous && !r.name) { errors.push(`${where}: no name. Put the donor's name, or "yes" in the anonymous column.`); continue; }
     const source = (r.source || '').toLowerCase().replace(/[\s_-]/g, '');
     if (source === 'pledge') { errors.push(`${where}: Pledge gifts come in by themselves -- don't add them here (to fix how a Pledge name shows, use name-fixes.csv).`); continue; }
+    if (GIFT_TYPES.includes(source)) { errors.push(`${where}: "${r.source}" says how the gift was paid, which must not be public. Use private (add a via if you like) and keep the payment type in NIRVANA.`); continue; }
     if (!SOURCES.includes(source)) { errors.push(`${where}: the source "${r.source}" isn't one of: ${SOURCES.join(', ')}.`); continue; }
     if (r.recent_feed && !yes(r.recent_feed) && !no(r.recent_feed)) { errors.push(`${where}: recent_feed should be yes, no, or empty.`); continue; }
     const g = { ts, amount, source };
@@ -101,7 +122,7 @@ else {
 /* ---------- name-fixes.csv ---------- */
 const renames = {};
 if (existsSync('name-fixes.csv')) {
-  for (const r of parseCSV(readFileSync('name-fixes.csv', 'utf8'))) {
+  for (const r of readPublic('name-fixes.csv')) {
     const from = (r.name_on_pledge || '').trim(), to = (r.show_as || '').trim();
     if (!from || !to) { errors.push(`name-fixes.csv line ${r._line}: needs both name_on_pledge and show_as.`); continue; }
     const k = from.toLowerCase();
@@ -113,7 +134,7 @@ if (existsSync('name-fixes.csv')) {
 /* ---------- pledge-via.csv: a Pledge gift that really came from somewhere else ---------- */
 const pledgeVia = {};
 if (existsSync('pledge-via.csv')) {
-  for (const r of parseCSV(readFileSync('pledge-via.csv', 'utf8'))) {
+  for (const r of readPublic('pledge-via.csv')) {
     const id = String(r.pledge_id || '').trim(), via = String(r.via || '').trim().replace(/^via\s+/i, '');
     if (!/^\d+$/.test(id) || !via) { errors.push(`pledge-via.csv line ${r._line}: needs a pledge_id (a number) and via.`); continue; }
     pledgeVia[id] = via;
@@ -125,7 +146,7 @@ if (existsSync('pledge-via.csv')) {
    is listed here by its Pledge id so it counts toward the match. */
 const pledgeMatch = {};
 if (existsSync('pledge-match.csv')) {
-  for (const r of parseCSV(readFileSync('pledge-match.csv', 'utf8'))) {
+  for (const r of readPublic('pledge-match.csv')) {
     const id = String(r.pledge_id || '').trim();
     if (!/^\d+$/.test(id)) { errors.push(`pledge-match.csv line ${r._line}: needs a pledge_id (a number).`); continue; }
     pledgeMatch[id] = true;
@@ -137,7 +158,7 @@ if (existsSync('pledge-match.csv')) {
    and asked to be named. Keyed by Pledge's gift id, so only that one gift changes. */
 const pledgeNames = {};
 if (existsSync('pledge-names.csv')) {
-  for (const r of parseCSV(readFileSync('pledge-names.csv', 'utf8'))) {
+  for (const r of readPublic('pledge-names.csv')) {
     const id = String(r.pledge_id || '').trim(), to = String(r.show_as || '').trim().replace(/\s+/g, ' ');
     if (!/^\d+$/.test(id) || !to) { errors.push(`pledge-names.csv line ${r._line}: needs a pledge_id (a number) and show_as.`); continue; }
     pledgeNames[id] = to;

@@ -6,10 +6,12 @@ both read from it, so a donor added here shows up on both.
 | File | What it is | Who edits it |
 |---|---|---|
 | `master-donors.csv` | **The master list.** Every gift from every source, newest first, with names as the site shows them. Click it on GitHub to read or search it, or use the download button to open it in Excel or Google Sheets. | Nobody. It is rebuilt automatically. |
-| `manual-gifts.csv` | Every gift that did **not** come through Pledge: GoFundMe, Network for Good, checks, wires, private gifts. | **You**, by hand. |
+| `manual-gifts.csv` | Every gift that did **not** come through Pledge: GoFundMe, Network for Good, private gifts. | **You**, by hand. |
 | `name-fixes.csv` | How a Pledge donor's name should be shown, e.g. "Peter Kennedy" → "Peter & Brooke Kennedy". | **You**, by hand. |
 | `donors.json` | Every Pledge gift, read from Pledge every 15 minutes. | Nobody. `scrape.js` writes it. |
 | `manual.json`, `master-donors.json` | The two CSVs checked and converted for the website. | Nobody. `build-master.js` writes them. |
+
+> **Public rule (2026-11-30):** everything in this repo is public on GitHub. A gift shows only name/credit, amount, date and "via". No payment types, no private notes: those live in NIRVANA. `build-master.js` stops if a CSV breaks this.
 
 ## To add a donor who gave outside Pledge
 
@@ -25,14 +27,13 @@ both read from it, so a donor added here shows up on both.
    - **name**: as it should appear on the site.
    - **amount**: a number. `$` and commas are fine.
    - **anonymous**: `yes`, or leave it empty.
-   - **source**: one of `gofundme`, `networkforgood`, `private`, `check`, `wire`, `stock`, `daf`, `paypal`, `venmo`, `zelle`, `cash`, `nft`, `art`, `other`.
+   - **source**: one of `gofundme`, `networkforgood`, `private`, `nft`, `art`, `other`. Never how it was paid (check, stock, DAF, crypto...): this repo is public. Use `private`, and keep the payment type in NIRVANA.
    - **recent_feed**: leave it empty. Put `no` only for an old major gift that should be listed but kept out of Recent Donations.
    - **comment**: shown on the site as the donor's quote. Put it in "double quotes" if it has a comma.
    - **via** (optional): how the gift came in, in your own words. It shows on the wall as "via ...",
      for example `David Choe’s NFT “Fist Hugger” sold at Christie’s auction`. Leave it empty to show the source name.
    - **link** (optional): a web address that the "via" words link to.
    - **video** (optional): an embeddable video player address. It plays small under the person's history when their name is opened.
-   - **notes**: for us only. Never shown on the site.
    - **match** (optional): `yes` if this gift should count toward the matching challenge running on its date.
 3. Click **Commit changes**.
 
