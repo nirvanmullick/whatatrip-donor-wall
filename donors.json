@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T12:22:17.009Z",
+  "updated": "2026-12-02T07:00:36.494Z",
   "count": 100,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Joko Wunderly",
       "anonymous": false,
       "amount": 5000,
-      "time": "5 days ago",
+      "time": "6 days ago",
       "matched": true
     },
     {
@@ -51,7 +51,7 @@
       "name": "Zhana Vrangalova",
       "anonymous": false,
       "amount": 100,
-      "time": "2 weeks ago",
+      "time": "3 weeks ago",
       "matched": true
     },
     {
@@ -131,7 +131,7 @@
       "name": "Erin  Lawrence",
       "anonymous": false,
       "amount": 40,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -251,7 +251,7 @@
       "name": "Allison Dew",
       "anonymous": false,
       "amount": 5000,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
@@ -260,7 +260,7 @@
       "name": "Sandi kaufman",
       "anonymous": false,
       "amount": 100,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
