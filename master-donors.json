@@ -1,7 +1,33 @@
 {
- "updated": "2026-12-01T00:09:25.050Z",
- "count": 309,
+ "updated": "2026-12-03T21:59:48.508Z",
+ "count": 322,
  "gifts": [
+  {
+   "date": "2026-12-01T12:00:00",
+   "name": "Ethan Nadelmann",
+   "name_on_record": "Ethan Nadelmann",
+   "amount": 360,
+   "source": "private",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv)"
+  },
+  {
+   "date": "2026-11-28T12:00:00",
+   "name": "Dayna West",
+   "name_on_record": "Dayna West",
+   "amount": 5000,
+   "source": "private",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv)"
+  },
   {
    "date": "2026-11-25T20:51:14.314-08:00",
    "name": "Joko Wunderly",
@@ -27,6 +53,19 @@
    "via": "Creative Visions",
    "comment": "",
    "added_by": "automatic (Pledge)"
+  },
+  {
+   "date": "2026-11-18T12:00:00",
+   "name": "Ray & Mary Rivera",
+   "name_on_record": "Ray & Mary Rivera",
+   "amount": 5000,
+   "source": "private",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv)"
   },
   {
    "date": "2026-11-16T07:51:26.889-08:00",
@@ -146,19 +185,6 @@
    "added_by": "automatic (Pledge)"
   },
   {
-   "date": "2026-11-08T07:53:55.467-08:00",
-   "name": "Nathen Willard",
-   "name_on_record": "Nathen Willard",
-   "amount": 500,
-   "source": "pledge",
-   "anonymous": false,
-   "matched": true,
-   "pledge_id": 33861275,
-   "via": "",
-   "comment": "",
-   "added_by": "automatic (Pledge)"
-  },
-  {
    "date": "2026-11-08T12:00:00",
    "name": "Allen Hardison",
    "name_on_record": "Allen Hardison",
@@ -170,6 +196,19 @@
    "comment": "",
    "via": "Wonder Amazon boat trip auction",
    "added_by": "by hand (manual-gifts.csv)"
+  },
+  {
+   "date": "2026-11-08T07:53:55.467-08:00",
+   "name": "Nathen Willard",
+   "name_on_record": "Nathen Willard",
+   "amount": 500,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 33861275,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
   },
   {
    "date": "2026-11-02T11:31:28.645-08:00",
@@ -536,19 +575,6 @@
    "added_by": "automatic (Pledge)"
   },
   {
-   "date": "2026-10-15T10:54:41.744-07:00",
-   "name": "Aubrey Marcus",
-   "name_on_record": "Aubrey Marcus",
-   "amount": 5000,
-   "source": "pledge",
-   "anonymous": false,
-   "matched": true,
-   "pledge_id": 33533446,
-   "via": "",
-   "comment": "",
-   "added_by": "automatic (Pledge)"
-  },
-  {
    "date": "2026-10-15T12:00:00",
    "name": "Rae Richman & Tomas McCabe",
    "name_on_record": "Rae Richman & Tomas McCabe",
@@ -612,6 +638,19 @@
    "comment": "",
    "via": "",
    "added_by": "by hand (manual-gifts.csv)"
+  },
+  {
+   "date": "2026-10-15T10:54:41.744-07:00",
+   "name": "Aubrey Marcus",
+   "name_on_record": "Aubrey Marcus",
+   "amount": 5000,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 33533446,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
   },
   {
    "date": "2026-10-14T15:22:53.129-07:00",
@@ -1199,6 +1238,19 @@
    "added_by": "automatic (Pledge)"
   },
   {
+   "date": "2026-08-15T12:00:00",
+   "name": "Rachel Hamilton",
+   "name_on_record": "Rachel Hamilton",
+   "amount": 1105,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
    "date": "2026-08-14T07:39:20.777-07:00",
    "name": "Sarena Snider",
    "name_on_record": "Sarena Snider",
@@ -1485,6 +1537,19 @@
    "added_by": "by hand (manual-gifts.csv)"
   },
   {
+   "date": "2026-01-15T12:00:00",
+   "name": "Dana Neuman",
+   "name_on_record": "Dana Neuman",
+   "amount": 100,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
    "date": "2025-12-15T09:00:00",
    "name": "Rachel Hamilton",
    "name_on_record": "Rachel Hamilton",
@@ -1496,6 +1561,19 @@
    "comment": "",
    "via": "",
    "added_by": "by hand (manual-gifts.csv)"
+  },
+  {
+   "date": "2025-11-15T12:00:00",
+   "name": "Roman Gelperin",
+   "name_on_record": "Roman Gelperin",
+   "amount": 10,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
   },
   {
    "date": "2025-07-15T09:00:00",
@@ -1511,6 +1589,19 @@
    "added_by": "by hand (manual-gifts.csv)"
   },
   {
+   "date": "2025-02-18T12:00:00",
+   "name": "Douglas Strong",
+   "name_on_record": "Douglas Strong",
+   "amount": 24.25,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
    "date": "2024-11-16T10:18:00",
    "name": "Gabriel Frank",
    "name_on_record": "Gabriel Frank",
@@ -1522,6 +1613,19 @@
    "comment": "",
    "via": "",
    "added_by": "by hand (manual-gifts.csv)"
+  },
+  {
+   "date": "2024-10-15T12:00:00",
+   "name": "David Laidlaw",
+   "name_on_record": "David Laidlaw",
+   "amount": 25,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
   },
   {
    "date": "2024-09-30T12:00:00",
@@ -1550,6 +1654,19 @@
    "added_by": "by hand (manual-gifts.csv), not in Recent feed"
   },
   {
+   "date": "2024-08-15T12:00:00",
+   "name": "Pat Rush",
+   "name_on_record": "Pat Rush",
+   "amount": 100,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
    "date": "2024-07-29T15:54:00",
    "name": "Lincoln Stewart",
    "name_on_record": "Lincoln Stewart",
@@ -1561,6 +1678,32 @@
    "comment": "",
    "via": "",
    "added_by": "by hand (manual-gifts.csv)"
+  },
+  {
+   "date": "2024-06-17T12:00:00",
+   "name": "Trevor Hague",
+   "name_on_record": "Trevor Hague",
+   "amount": 100,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
+   "date": "2024-05-15T12:00:00",
+   "name": "Jennifer Sclafani",
+   "name_on_record": "Jennifer Sclafani",
+   "amount": 50,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
   },
   {
    "date": "2024-04-12T11:26:00",
@@ -1589,6 +1732,19 @@
    "added_by": "by hand (manual-gifts.csv), not in Recent feed"
   },
   {
+   "date": "2024-03-08T12:00:00",
+   "name": "Regine Basha",
+   "name_on_record": "Regine Basha",
+   "amount": 1000,
+   "source": "networkforgood",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
    "date": "2024-01-18T18:42:00",
    "name": "Eric Braun",
    "name_on_record": "Eric Braun",
@@ -1602,6 +1758,19 @@
    "added_by": "by hand (manual-gifts.csv)"
   },
   {
+   "date": "2023-12-02T12:08:00",
+   "name": "Dayna West",
+   "name_on_record": "Dayna West",
+   "amount": 5000,
+   "source": "private",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
    "date": "2023-09-30T12:00:00",
    "name": "Blake Mycoskie",
    "name_on_record": "Blake Mycoskie",
@@ -1612,6 +1781,19 @@
    "pledge_id": "",
    "comment": "",
    "via": "",
+   "added_by": "by hand (manual-gifts.csv), not in Recent feed"
+  },
+  {
+   "date": "2023-08-28T12:00:00",
+   "name": "Sarah & Steven Marshank",
+   "name_on_record": "Sarah & Steven Marshank",
+   "amount": 500,
+   "source": "private",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Creative Visions Foundation",
    "added_by": "by hand (manual-gifts.csv), not in Recent feed"
   },
   {
@@ -3933,19 +4115,6 @@
    "name": "Rae Richman & Tomas McCabe",
    "name_on_record": "Rae Richman & Tomas McCabe",
    "amount": 2500,
-   "source": "private",
-   "anonymous": false,
-   "matched": false,
-   "pledge_id": "",
-   "comment": "",
-   "via": "",
-   "added_by": "by hand (manual-gifts.csv)"
-  },
-  {
-   "date": "2018-12-02T12:08:00",
-   "name": "Dayna West",
-   "name_on_record": "Dayna West",
-   "amount": 5000,
    "source": "private",
    "anonymous": false,
    "matched": false,

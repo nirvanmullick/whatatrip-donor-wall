@@ -196,7 +196,7 @@ date,name,amount,anonymous,source,recent_feed,comment,via,link,video,match
 2018-12-05 12:11,Alex Enchin,500,,private,,,,,,
 2018-12-04 12:10,Laura Lochrane,1000,,private,,,,,,
 2018-12-03 12:09,Rae Richman & Tomas McCabe,2500,,private,,,,,,
-2018-12-02 12:08,Dayna West,5000,,private,,,,,,
+2023-12-02 12:08,Dayna West,5000,,private,no,,Creative Visions Foundation,,,
 2018-12-01 12:07,Dick Simon,5000,,private,,,,,,
 2018-06-18 12:05,Zem & James Joaquin,5000,,private,,,,,,
 2018-06-17 12:03,Louie Schwartzberg,5000,,private,,,,,,
@@ -208,3 +208,16 @@ date,name,amount,anonymous,source,recent_feed,comment,via,link,video,match
 2026-10-15,Jade Netanya Ullmann,4385,,private,,,,,,
 2026-10-15,Sunny Bates,5000,,private,,,,,,yes
 2026-10-15,Allie Hoffman,1000,,private,,,,,,yes
+2026-12-01,Ethan Nadelmann,360,,private,,,Creative Visions Foundation,,,yes
+2026-11-28,Dayna West,5000,,private,,,Creative Visions Foundation,,,yes
+2026-11-18,Ray & Mary Rivera,5000,,private,,,Creative Visions Foundation,,,yes
+2026-08-15,Rachel Hamilton,1105,,networkforgood,no,,Creative Visions Foundation,,,no
+2026-01-15,Dana Neuman,100,,networkforgood,no,,Creative Visions Foundation,,,
+2025-11-15,Roman Gelperin,10,,networkforgood,no,,Creative Visions Foundation,,,
+2025-02-18,Douglas Strong,24.25,,networkforgood,no,,Creative Visions Foundation,,,
+2024-10-15,David Laidlaw,25,,networkforgood,no,,Creative Visions Foundation,,,
+2024-08-15,Pat Rush,100,,networkforgood,no,,Creative Visions Foundation,,,
+2024-06-17,Trevor Hague,100,,networkforgood,no,,Creative Visions Foundation,,,
+2024-05-15,Jennifer Sclafani,50,,networkforgood,no,,Creative Visions Foundation,,,
+2024-03-08,Regine Basha,1000,,networkforgood,no,,Creative Visions Foundation,,,
+2023-08-28,Sarah & Steven Marshank,500,,private,no,,Creative Visions Foundation,,,

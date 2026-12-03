@@ -1,7 +1,31 @@
 {
- "updated": "2026-12-01T00:08:34.308Z",
- "count": 209,
+ "updated": "2026-12-03T21:59:48.497Z",
+ "count": 222,
  "gifts": [
+  {
+   "ts": "2026-12-01T12:00:00",
+   "amount": 360,
+   "source": "private",
+   "name": "Ethan Nadelmann",
+   "via": "Creative Visions Foundation",
+   "match": true
+  },
+  {
+   "ts": "2026-11-28T12:00:00",
+   "amount": 5000,
+   "source": "private",
+   "name": "Dayna West",
+   "via": "Creative Visions Foundation",
+   "match": true
+  },
+  {
+   "ts": "2026-11-18T12:00:00",
+   "amount": 5000,
+   "source": "private",
+   "name": "Ray & Mary Rivera",
+   "via": "Creative Visions Foundation",
+   "match": true
+  },
   {
    "ts": "2026-11-08T12:00:00",
    "amount": 500,
@@ -42,6 +66,14 @@
    "source": "private",
    "name": "Allie Hoffman",
    "match": true
+  },
+  {
+   "ts": "2026-08-15T12:00:00",
+   "amount": 1105,
+   "source": "networkforgood",
+   "name": "Rachel Hamilton",
+   "via": "Creative Visions Foundation",
+   "legacy": true
   },
   {
    "ts": "2026-08-08T09:00:00",
@@ -92,10 +124,26 @@
    "name": "Rachel Hamilton"
   },
   {
+   "ts": "2026-01-15T12:00:00",
+   "amount": 100,
+   "source": "networkforgood",
+   "name": "Dana Neuman",
+   "via": "Creative Visions Foundation",
+   "legacy": true
+  },
+  {
    "ts": "2025-12-15T09:00:00",
    "amount": 60000,
    "source": "private",
    "name": "Rachel Hamilton"
+  },
+  {
+   "ts": "2025-11-15T12:00:00",
+   "amount": 10,
+   "source": "networkforgood",
+   "name": "Roman Gelperin",
+   "via": "Creative Visions Foundation",
+   "legacy": true
   },
   {
    "ts": "2025-07-15T09:00:00",
@@ -104,10 +152,26 @@
    "name": "Rachel Hamilton"
   },
   {
+   "ts": "2025-02-18T12:00:00",
+   "amount": 24.25,
+   "source": "networkforgood",
+   "name": "Douglas Strong",
+   "via": "Creative Visions Foundation",
+   "legacy": true
+  },
+  {
    "ts": "2024-11-16T10:18:00",
    "amount": 60,
    "source": "gofundme",
    "name": "Gabriel Frank"
+  },
+  {
+   "ts": "2024-10-15T12:00:00",
+   "amount": 25,
+   "source": "networkforgood",
+   "name": "David Laidlaw",
+   "via": "Creative Visions Foundation",
+   "legacy": true
   },
   {
    "ts": "2024-09-30T12:00:00",
@@ -124,10 +188,34 @@
    "legacy": true
   },
   {
+   "ts": "2024-08-15T12:00:00",
+   "amount": 100,
+   "source": "networkforgood",
+   "name": "Pat Rush",
+   "via": "Creative Visions Foundation",
+   "legacy": true
+  },
+  {
    "ts": "2024-07-29T15:54:00",
    "amount": 50,
    "source": "gofundme",
    "name": "Lincoln Stewart"
+  },
+  {
+   "ts": "2024-06-17T12:00:00",
+   "amount": 100,
+   "source": "networkforgood",
+   "name": "Trevor Hague",
+   "via": "Creative Visions Foundation",
+   "legacy": true
+  },
+  {
+   "ts": "2024-05-15T12:00:00",
+   "amount": 50,
+   "source": "networkforgood",
+   "name": "Jennifer Sclafani",
+   "via": "Creative Visions Foundation",
+   "legacy": true
   },
   {
    "ts": "2024-04-12T11:26:00",
@@ -143,16 +231,40 @@
    "legacy": true
   },
   {
+   "ts": "2024-03-08T12:00:00",
+   "amount": 1000,
+   "source": "networkforgood",
+   "name": "Regine Basha",
+   "via": "Creative Visions Foundation",
+   "legacy": true
+  },
+  {
    "ts": "2024-01-18T18:42:00",
    "amount": 60,
    "source": "gofundme",
    "name": "Eric Braun"
   },
   {
+   "ts": "2023-12-02T12:08:00",
+   "amount": 5000,
+   "source": "private",
+   "name": "Dayna West",
+   "via": "Creative Visions Foundation",
+   "legacy": true
+  },
+  {
    "ts": "2023-09-30T12:00:00",
    "amount": 50000,
    "source": "private",
    "name": "Blake Mycoskie",
+   "legacy": true
+  },
+  {
+   "ts": "2023-08-28T12:00:00",
+   "amount": 500,
+   "source": "private",
+   "name": "Sarah & Steven Marshank",
+   "via": "Creative Visions Foundation",
    "legacy": true
   },
   {
@@ -1238,12 +1350,6 @@
    "amount": 2500,
    "source": "private",
    "name": "Rae Richman & Tomas McCabe"
-  },
-  {
-   "ts": "2018-12-02T12:08:00",
-   "amount": 5000,
-   "source": "private",
-   "name": "Dayna West"
   },
   {
    "ts": "2018-12-01T12:07:00",

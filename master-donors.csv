@@ -1,6 +1,9 @@
 date,name,amount,source,via,anonymous,matched_on_pledge,comment,name_on_record,pledge_id,added_by
+2026-12-01 12:00,Ethan Nadelmann,360,Private,Creative Visions Foundation,,,,Ethan Nadelmann,,by hand (manual-gifts.csv)
+2026-11-28 12:00,Dayna West,5000,Private,Creative Visions Foundation,,,,Dayna West,,by hand (manual-gifts.csv)
 2026-11-25 20:51,Joko Wunderly,5000,Pledge,,,yes,,Joko Wunderly,34349172,automatic (Pledge)
 2026-11-20 02:51,Dr. Ioana Bina & James Ehrhart,25000,Pledge,Creative Visions,,yes,,Dr. Ioana Bina & James Ehrhart,34169953,automatic (Pledge)
+2026-11-18 12:00,Ray & Mary Rivera,5000,Private,Creative Visions Foundation,,,,Ray & Mary Rivera,,by hand (manual-gifts.csv)
 2026-11-16 07:51,Chris Pinault,200,Pledge,,,yes,,Chris Pinault,34065061,automatic (Pledge)
 2026-11-15 09:30,Ashley Montgomery,1000,Pledge,,,yes,Thanks for this awesome + inspiring + important work - it was great to be part of the salon at Lightening Society too!,Ashley Montgomery,34037736,automatic (Pledge)
 2026-11-14 07:26,Zhana Vrangalova,100,Pledge,,,yes,,Zhana Vrangalova,33998958,automatic (Pledge)
@@ -10,8 +13,8 @@ date,name,amount,source,via,anonymous,matched_on_pledge,comment,name_on_record,p
 2026-11-10 17:41,Anonymous,250,Pledge,,yes,yes,,,33910726,automatic (Pledge)
 2026-11-09 08:40,Jamie Frankenberg,5,Pledge,,,yes,,Jamie Frankenberg,33883134,automatic (Pledge)
 2026-11-08 17:22,Don Wirtshafter,500,Pledge,,,yes,,Don Wirtshafter,33872479,automatic (Pledge)
-2026-11-08 07:53,Nathen Willard,500,Pledge,,,yes,,Nathen Willard,33861275,automatic (Pledge)
 2026-11-08 12:00,Allen Hardison,500,Other,Wonder Amazon boat trip auction,,,,Allen Hardison,,by hand (manual-gifts.csv)
+2026-11-08 07:53,Nathen Willard,500,Pledge,,,yes,,Nathen Willard,33861275,automatic (Pledge)
 2026-11-02 11:31,Andrew Bujalski,50,Pledge,,,yes,,Andrew Bujalski,33746693,automatic (Pledge)
 2026-11-01 12:14,Erin  Lawrence,40,Pledge,,,yes,,Erin  Lawrence,33732432,automatic (Pledge)
 2026-10-26 21:41,Carla Detchon,500,Pledge,,,yes,Let's make this happen--can't wait to see it!,Carla Detchon,33663150,automatic (Pledge)
@@ -40,12 +43,12 @@ date,name,amount,source,via,anonymous,matched_on_pledge,comment,name_on_record,p
 2026-10-15 18:49,Chris Kantrowitz,100,Pledge,,,yes,,Chris Kantrowitz,33536100,automatic (Pledge)
 2026-10-15 18:48,Adriaan Kolff,100,Pledge,,,yes,What an incredible story! Thank you!!,Adriaan Kolff,33536089,automatic (Pledge)
 2026-10-15 18:47,Anonymous,200,Pledge,,yes,yes,,,33536081,automatic (Pledge)
-2026-10-15 10:54,Aubrey Marcus,5000,Pledge,,,yes,,Aubrey Marcus,33533446,automatic (Pledge)
 2026-10-15 12:00,Rae Richman & Tomas McCabe,5000,Private,,,,,Rae Richman & Tomas McCabe,,by hand (manual-gifts.csv)
 2026-10-15 12:00,Eva Dillon,5028,Private,,,,,Eva Dillon,,by hand (manual-gifts.csv)
 2026-10-15 12:00,Jade Netanya Ullmann,4385,Private,,,,,Jade Netanya Ullmann,,by hand (manual-gifts.csv)
 2026-10-15 12:00,Sunny Bates,5000,Private,,,,,Sunny Bates,,by hand (manual-gifts.csv)
 2026-10-15 12:00,Allie Hoffman,1000,Private,,,,,Allie Hoffman,,by hand (manual-gifts.csv)
+2026-10-15 10:54,Aubrey Marcus,5000,Pledge,,,yes,,Aubrey Marcus,33533446,automatic (Pledge)
 2026-10-14 15:22,Lyubomir-Michele Uzunov,500,Pledge,,,yes,,Lyubomir-Michele Uzunov,33526998,automatic (Pledge)
 2026-10-14 14:58,Lauren Elizabeth Taus,5000,Pledge,,,yes,,Lauren Elizabeth Taus,33526907,automatic (Pledge)
 2026-10-14 11:56,valerie beltran,50,Pledge,,,yes,,valerie beltran,33525605,automatic (Pledge)
@@ -92,6 +95,7 @@ LL  / LauraLe(e) <3",LauraLe Wunsch,33518088,automatic (Pledge)
 2026-09-06 16:53,Hari Mohanan,10,Pledge,,,,,Hari Mohanan,33057883,automatic (Pledge)
 2026-08-21 13:57,Anonymous,5,Pledge,,yes,,,,32733056,automatic (Pledge)
 2026-08-20 14:02,Daniel & Kerry McMurtrie,10000,Pledge,,,,,Daniel McMurtrie,32715856,automatic (Pledge)
+2026-08-15 12:00,Rachel Hamilton,1105,Network for Good,Creative Visions Foundation,,,,Rachel Hamilton,,"by hand (manual-gifts.csv), not in Recent feed"
 2026-08-14 07:39,Sarena Snider,4000,Pledge,Another Light Foundation Grant,,,,Sarena Snider,32624321,automatic (Pledge)
 2026-08-08 09:00,Rachel Hamilton,30000,Private,,,,,Rachel Hamilton,,by hand (manual-gifts.csv)
 2026-08-07 18:25,Tiffany Rochelle,500,Pledge,,,yes,,Tiffany Rochelle,32586562,automatic (Pledge)
@@ -114,16 +118,26 @@ LL  / LauraLe(e) <3",LauraLe Wunsch,33518088,automatic (Pledge)
 2026-06-15 12:01,Bruce Rudolph,5000,Network for Good,,,,,Bruce Rudolph,,by hand (manual-gifts.csv)
 2026-06-15 12:00,Rosalie Tolson,5000,Network for Good,,,,,Rosalie Tolson,,by hand (manual-gifts.csv)
 2026-06-15 09:00,Rachel Hamilton,25000,Private,,,,,Rachel Hamilton,,by hand (manual-gifts.csv)
+2026-01-15 12:00,Dana Neuman,100,Network for Good,Creative Visions Foundation,,,,Dana Neuman,,"by hand (manual-gifts.csv), not in Recent feed"
 2025-12-15 09:00,Rachel Hamilton,60000,Private,,,,,Rachel Hamilton,,by hand (manual-gifts.csv)
+2025-11-15 12:00,Roman Gelperin,10,Network for Good,Creative Visions Foundation,,,,Roman Gelperin,,"by hand (manual-gifts.csv), not in Recent feed"
 2025-07-15 09:00,Rachel Hamilton,50000,Private,,,,,Rachel Hamilton,,by hand (manual-gifts.csv)
+2025-02-18 12:00,Douglas Strong,24.25,Network for Good,Creative Visions Foundation,,,,Douglas Strong,,"by hand (manual-gifts.csv), not in Recent feed"
 2024-11-16 10:18,Gabriel Frank,60,GoFundMe,,,,,Gabriel Frank,,by hand (manual-gifts.csv)
+2024-10-15 12:00,David Laidlaw,25,Network for Good,Creative Visions Foundation,,,,David Laidlaw,,"by hand (manual-gifts.csv), not in Recent feed"
 2024-09-30 12:00,Thor Halvorssen,25000,Private,,,,,Thor Halvorssen,,"by hand (manual-gifts.csv), not in Recent feed"
 2024-09-30 12:00,Lyn Lear,25000,Private,,,,,Lyn Lear,,"by hand (manual-gifts.csv), not in Recent feed"
+2024-08-15 12:00,Pat Rush,100,Network for Good,Creative Visions Foundation,,,,Pat Rush,,"by hand (manual-gifts.csv), not in Recent feed"
 2024-07-29 15:54,Lincoln Stewart,50,GoFundMe,,,,,Lincoln Stewart,,by hand (manual-gifts.csv)
+2024-06-17 12:00,Trevor Hague,100,Network for Good,Creative Visions Foundation,,,,Trevor Hague,,"by hand (manual-gifts.csv), not in Recent feed"
+2024-05-15 12:00,Jennifer Sclafani,50,Network for Good,Creative Visions Foundation,,,,Jennifer Sclafani,,"by hand (manual-gifts.csv), not in Recent feed"
 2024-04-12 11:26,Paul Lieberman,500,GoFundMe,,,,,Paul Lieberman,,by hand (manual-gifts.csv)
 2024-03-27 12:00,Roman Tsunder,4000,Private,,,,,Roman Tsunder,,"by hand (manual-gifts.csv), not in Recent feed"
+2024-03-08 12:00,Regine Basha,1000,Network for Good,Creative Visions Foundation,,,,Regine Basha,,"by hand (manual-gifts.csv), not in Recent feed"
 2024-01-18 18:42,Eric Braun,60,GoFundMe,,,,,Eric Braun,,by hand (manual-gifts.csv)
+2023-12-02 12:08,Dayna West,5000,Private,Creative Visions Foundation,,,,Dayna West,,"by hand (manual-gifts.csv), not in Recent feed"
 2023-09-30 12:00,Blake Mycoskie,50000,Private,,,,,Blake Mycoskie,,"by hand (manual-gifts.csv), not in Recent feed"
+2023-08-28 12:00,Sarah & Steven Marshank,500,Private,Creative Visions Foundation,,,,Sarah & Steven Marshank,,"by hand (manual-gifts.csv), not in Recent feed"
 2023-07-21 08:07,Paul Newman,5,GoFundMe,,,,,Paul Newman,,by hand (manual-gifts.csv)
 2023-07-20 14:57,Anonymous,10,GoFundMe,,yes,,,,,by hand (manual-gifts.csv)
 2023-07-19 22:12,Samir Shrestha,10,GoFundMe,,,,,Samir Shrestha,,by hand (manual-gifts.csv)
@@ -303,7 +317,6 @@ LL  / LauraLe(e) <3",LauraLe Wunsch,33518088,automatic (Pledge)
 2018-12-05 12:11,Alex Enchin,500,Private,,,,,Alex Enchin,,by hand (manual-gifts.csv)
 2018-12-04 12:10,Laura Lochrane,1000,Private,,,,,Laura Lochrane,,by hand (manual-gifts.csv)
 2018-12-03 12:09,Rae Richman & Tomas McCabe,2500,Private,,,,,Rae Richman & Tomas McCabe,,by hand (manual-gifts.csv)
-2018-12-02 12:08,Dayna West,5000,Private,,,,,Dayna West,,by hand (manual-gifts.csv)
 2018-12-01 12:07,Dick Simon,5000,Private,,,,,Dick Simon,,by hand (manual-gifts.csv)
 2018-06-18 12:05,Zem & James Joaquin,5000,Private,,,,,Zem & James Joaquin,,by hand (manual-gifts.csv)
 2018-06-17 12:03,Louie Schwartzberg,5000,Private,,,,,Louie Schwartzberg,,by hand (manual-gifts.csv)
