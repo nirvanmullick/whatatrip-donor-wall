@@ -42,6 +42,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-agustina-ferguson"
  },
  {
+  "slug": "aine-corrigan",
+  "name": "Aine Corrigan",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/aine-corrigan",
+  "goes_to": "https://whatatrip.com/donors#donor-aine-corrigan"
+ },
+ {
   "slug": "ajay-d",
   "name": "Ajay D",
   "kind": "donor",
@@ -791,6 +798,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-dan-fleitman-broder"
  },
  {
+  "slug": "dana-neuman",
+  "name": "Dana Neuman",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/dana-neuman",
+  "goes_to": "https://whatatrip.com/donors#donor-dana-neuman"
+ },
+ {
   "slug": "daniel-and-kerry-mcmurtrie",
   "name": "Daniel & Kerry McMurtrie",
   "kind": "donor",
@@ -817,6 +831,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/david-friedman",
   "goes_to": "https://whatatrip.com/donors#donor-david-friedman"
+ },
+ {
+  "slug": "david-laidlaw",
+  "name": "David Laidlaw",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/david-laidlaw",
+  "goes_to": "https://whatatrip.com/donors#donor-david-laidlaw"
  },
  {
   "slug": "david-roth",
@@ -875,6 +896,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-douglas-frey"
  },
  {
+  "slug": "douglas-strong",
+  "name": "Douglas Strong",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/douglas-strong",
+  "goes_to": "https://whatatrip.com/donors#donor-douglas-strong"
+ },
+ {
   "slug": "dr-ioana-bina-and-james-ehrhart",
   "name": "Dr. Ioana Bina & James Ehrhart",
   "kind": "donor",
@@ -929,6 +957,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/ethan-colburn",
   "goes_to": "https://whatatrip.com/donors#donor-ethan-colburn"
+ },
+ {
+  "slug": "ethan-nadelmann",
+  "name": "Ethan Nadelmann",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/ethan-nadelmann",
+  "goes_to": "https://whatatrip.com/donors#donor-ethan-nadelmann"
  },
  {
   "slug": "eva-dillon",
@@ -1125,6 +1160,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/jennifer-hale",
   "goes_to": "https://whatatrip.com/donors#donor-jennifer-hale"
+ },
+ {
+  "slug": "jennifer-sclafani",
+  "name": "Jennifer Sclafani",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/jennifer-sclafani",
+  "goes_to": "https://whatatrip.com/donors#donor-jennifer-sclafani"
  },
  {
   "slug": "john-quigley",
@@ -1659,6 +1701,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-parham-albadvi"
  },
  {
+  "slug": "pat-rush",
+  "name": "Pat Rush",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/pat-rush",
+  "goes_to": "https://whatatrip.com/donors#donor-pat-rush"
+ },
+ {
   "slug": "patrick-devitt",
   "name": "Patrick Devitt",
   "kind": "donor",
@@ -1771,6 +1820,20 @@
   "goes_to": "https://whatatrip.com/donors#donor-randy-sappington"
  },
  {
+  "slug": "ray-and-mary-rivera",
+  "name": "Ray & Mary Rivera",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/ray-and-mary-rivera",
+  "goes_to": "https://whatatrip.com/donors#donor-ray-and-mary-rivera"
+ },
+ {
+  "slug": "regine-basha",
+  "name": "Regine Basha",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/regine-basha",
+  "goes_to": "https://whatatrip.com/donors#donor-regine-basha"
+ },
+ {
   "slug": "richard-woodruff",
   "name": "Richard Woodruff",
   "kind": "donor",
@@ -1790,6 +1853,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/roman-campolo",
   "goes_to": "https://whatatrip.com/donors#donor-roman-campolo"
+ },
+ {
+  "slug": "roman-gelperin",
+  "name": "Roman Gelperin",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/roman-gelperin",
+  "goes_to": "https://whatatrip.com/donors#donor-roman-gelperin"
  },
  {
   "slug": "roman-tsunder",
@@ -1867,6 +1937,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/sara-herman",
   "goes_to": "https://whatatrip.com/donors#donor-sara-herman"
+ },
+ {
+  "slug": "sarah-and-steven-marshank",
+  "name": "Sarah & Steven Marshank",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/sarah-and-steven-marshank",
+  "goes_to": "https://whatatrip.com/donors#donor-sarah-and-steven-marshank"
  },
  {
   "slug": "sarah-berner",
@@ -2035,6 +2112,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/trevor-christiansen",
   "goes_to": "https://whatatrip.com/donors#donor-trevor-christiansen"
+ },
+ {
+  "slug": "trevor-hague",
+  "name": "Trevor Hague",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/trevor-hague",
+  "goes_to": "https://whatatrip.com/donors#donor-trevor-hague"
  },
  {
   "slug": "unnamed-community-credit",

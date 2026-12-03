@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-03T21:59:48.508Z",
- "count": 322,
+ "updated": "2026-12-03T22:00:17.209Z",
+ "count": 323,
  "gifts": [
+  {
+   "date": "2026-12-03T12:52:28.388-08:00",
+   "name": "Aine Corrigan",
+   "name_on_record": "Aine Corrigan",
+   "amount": 500,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 34619810,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
+  },
   {
    "date": "2026-12-01T12:00:00",
    "name": "Ethan Nadelmann",
@@ -185,19 +198,6 @@
    "added_by": "automatic (Pledge)"
   },
   {
-   "date": "2026-11-08T12:00:00",
-   "name": "Allen Hardison",
-   "name_on_record": "Allen Hardison",
-   "amount": 500,
-   "source": "other",
-   "anonymous": false,
-   "matched": false,
-   "pledge_id": "",
-   "comment": "",
-   "via": "Wonder Amazon boat trip auction",
-   "added_by": "by hand (manual-gifts.csv)"
-  },
-  {
    "date": "2026-11-08T07:53:55.467-08:00",
    "name": "Nathen Willard",
    "name_on_record": "Nathen Willard",
@@ -209,6 +209,19 @@
    "via": "",
    "comment": "",
    "added_by": "automatic (Pledge)"
+  },
+  {
+   "date": "2026-11-08T12:00:00",
+   "name": "Allen Hardison",
+   "name_on_record": "Allen Hardison",
+   "amount": 500,
+   "source": "other",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": "",
+   "comment": "",
+   "via": "Wonder Amazon boat trip auction",
+   "added_by": "by hand (manual-gifts.csv)"
   },
   {
    "date": "2026-11-02T11:31:28.645-08:00",
@@ -575,6 +588,19 @@
    "added_by": "automatic (Pledge)"
   },
   {
+   "date": "2026-10-15T10:54:41.744-07:00",
+   "name": "Aubrey Marcus",
+   "name_on_record": "Aubrey Marcus",
+   "amount": 5000,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 33533446,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
+  },
+  {
    "date": "2026-10-15T12:00:00",
    "name": "Rae Richman & Tomas McCabe",
    "name_on_record": "Rae Richman & Tomas McCabe",
@@ -638,19 +664,6 @@
    "comment": "",
    "via": "",
    "added_by": "by hand (manual-gifts.csv)"
-  },
-  {
-   "date": "2026-10-15T10:54:41.744-07:00",
-   "name": "Aubrey Marcus",
-   "name_on_record": "Aubrey Marcus",
-   "amount": 5000,
-   "source": "pledge",
-   "anonymous": false,
-   "matched": true,
-   "pledge_id": 33533446,
-   "via": "",
-   "comment": "",
-   "added_by": "automatic (Pledge)"
   },
   {
    "date": "2026-10-14T15:22:53.129-07:00",

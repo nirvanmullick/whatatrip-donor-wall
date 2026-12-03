@@ -1,14 +1,23 @@
 {
-  "updated": "2026-12-03T11:42:42.711Z",
-  "count": 100,
+  "updated": "2026-12-03T22:00:17.159Z",
+  "count": 101,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 145709,
-    "raised_with_matching": 245204,
+    "raised": 146209,
+    "raised_with_matching": 246204,
     "goal": 500000,
-    "donors": 100
+    "donors": 101
   },
   "donors": [
+    {
+      "id": 34619810,
+      "ts": "2026-12-03T12:52:28.388-08:00",
+      "name": "Aine Corrigan",
+      "anonymous": false,
+      "amount": 500,
+      "time": "1 hour ago",
+      "matched": true
+    },
     {
       "id": 34349172,
       "ts": "2026-11-25T20:51:14.314-08:00",
@@ -104,7 +113,7 @@
       "name": "Don Wirtshafter",
       "anonymous": false,
       "amount": 500,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
