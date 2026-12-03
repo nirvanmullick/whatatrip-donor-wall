@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:59:48.497Z",
+ "updated": "2026-12-03T22:17:09.554Z",
  "count": 222,
  "gifts": [
   {
@@ -1399,5 +1399,8 @@
  },
  "pledgeNames": {
   "34037736": "Ashley Montgomery"
+ },
+ "pledgeAmounts": {
+  "34169953": 25186.76
  }
 }

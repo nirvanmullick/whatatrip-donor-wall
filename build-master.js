@@ -38,6 +38,7 @@ const PUBLIC_COLS = {
   'pledge-via.csv': ['pledge_id', 'via'],
   'pledge-match.csv': ['pledge_id'],
   'pledge-names.csv': ['pledge_id', 'show_as'],
+  'pledge-amounts.csv': ['pledge_id', 'amount', 'note'],
 };
 const errors = [], warnings = [];
 function readPublic(file) {
@@ -165,6 +166,19 @@ if (existsSync('pledge-names.csv')) {
   }
 }
 
+/* ---------- pledge-amounts.csv: a Pledge gift whose real amount differs (2026-12-03) ----------
+   For an offline gift hand-entered on Pledge at a round figure when the fiscal sponsor's report shows
+   what actually arrived (e.g. stock sold for a bit more). Keyed by Pledge's gift id, so only that gift
+   changes. The note is for us only and never reaches the pages. */
+const pledgeAmounts = {};
+if (existsSync('pledge-amounts.csv')) {
+  for (const r of readPublic('pledge-amounts.csv')) {
+    const id = String(r.pledge_id || '').trim(), amt = Number(String(r.amount || '').replace(/[$,\s]/g, ''));
+    if (!/^\d+$/.test(id) || !(amt > 0)) { errors.push(`pledge-amounts.csv line ${r._line}: needs a pledge_id (a number) and an amount above zero.`); continue; }
+    pledgeAmounts[id] = amt;
+  }
+}
+
 /* ---------- report ---------- */
 function summary(md) { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n'); }
 if (errors.length) {
@@ -176,7 +190,7 @@ if (errors.length) {
 
 /* ---------- manual.json (what the pages load) ---------- */
 gifts.sort((a, b) => (a.ts < b.ts ? 1 : a.ts > b.ts ? -1 : 0));
-const manual = { updated: new Date().toISOString(), count: gifts.length, gifts, renames, pledgeVia, pledgeNames };
+const manual = { updated: new Date().toISOString(), count: gifts.length, gifts, renames, pledgeVia, pledgeNames, pledgeAmounts };
 const prevManual = existsSync('manual.json') ? readFileSync('manual.json', 'utf8') : '';
 const strip = (s) => { try { const o = JSON.parse(s); delete o.updated; return JSON.stringify(o); } catch (e) { return ''; } };
 if (strip(prevManual) !== strip(JSON.stringify(manual))) writeFileSync('manual.json', JSON.stringify(manual, null, 1) + '\n');
@@ -190,7 +204,7 @@ if (existsSync('donors.json')) {
 const shown = (n) => (n && renames[n.trim().toLowerCase()]) || n;
 const all = [
   ...pledge.map((d) => (pledgeNames[d.id] ? { ...d, anonymous: false, name: pledgeNames[d.id] } : d)).map((d) => ({ date: d.ts, name: d.anonymous ? '' : shown(d.name), name_on_record: d.anonymous ? '' : d.name,
-    amount: d.amount, source: 'pledge', anonymous: !!d.anonymous, matched: !!d.matched || !!pledgeMatch[d.id], pledge_id: d.id, via: pledgeVia[d.id] || '',
+    amount: pledgeAmounts[d.id] || d.amount, source: 'pledge', anonymous: !!d.anonymous, matched: !!d.matched || !!pledgeMatch[d.id], pledge_id: d.id, via: pledgeVia[d.id] || '',
     // a donor who typed their preferred name into Pledge's comment box: once renamed, that comment is just the name again
     comment: (d.comment && shown(d.name) && d.comment.trim().toLowerCase() === shown(d.name).toLowerCase()) ? '' : (d.comment || ''),
     added_by: 'automatic (Pledge)' })),
