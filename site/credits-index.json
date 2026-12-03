@@ -1827,6 +1827,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-ray-and-mary-rivera"
  },
  {
+  "slug": "ray-rivera-and-mary-dohrmann",
+  "name": "Ray Rivera & Mary Dohrmann",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/ray-rivera-and-mary-dohrmann",
+  "goes_to": "https://whatatrip.com/donors#donor-ray-rivera-and-mary-dohrmann"
+ },
+ {
   "slug": "regine-basha",
   "name": "Regine Basha",
   "kind": "donor",
