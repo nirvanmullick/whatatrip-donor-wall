@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-03T22:24:24.614Z",
- "count": 323,
+ "updated": "2026-12-04T17:22:40.129Z",
+ "count": 324,
  "gifts": [
+  {
+   "date": "2026-12-04T06:29:54.798-08:00",
+   "name": "Tom Aarts",
+   "name_on_record": "Tom Aarts",
+   "amount": 1000,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 34634659,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
+  },
   {
    "date": "2026-12-03T12:52:28.388-08:00",
    "name": "Aine Corrigan",

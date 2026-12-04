@@ -2114,6 +2114,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-tiffany-rochelle"
  },
  {
+  "slug": "tom-aarts",
+  "name": "Tom Aarts",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/tom-aarts",
+  "goes_to": "https://whatatrip.com/donors#donor-tom-aarts"
+ },
+ {
   "slug": "trevor-christiansen",
   "name": "Trevor Christiansen",
   "kind": "donor",

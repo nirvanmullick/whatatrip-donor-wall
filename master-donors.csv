@@ -1,4 +1,5 @@
 date,name,amount,source,via,anonymous,matched_on_pledge,comment,name_on_record,pledge_id,added_by
+2026-12-04 06:29,Tom Aarts,1000,Pledge,,,yes,,Tom Aarts,34634659,automatic (Pledge)
 2026-12-03 12:52,Aine Corrigan,500,Pledge,,,yes,,Aine Corrigan,34619810,automatic (Pledge)
 2026-12-01 12:00,Ethan Nadelmann,360,Private,Creative Visions Foundation,,,,Ethan Nadelmann,,by hand (manual-gifts.csv)
 2026-11-28 12:00,Dayna West,5000,Private,Creative Visions Foundation,,,,Dayna West,,by hand (manual-gifts.csv)

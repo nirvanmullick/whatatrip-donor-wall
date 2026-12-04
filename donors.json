@@ -1,21 +1,30 @@
 {
-  "updated": "2026-12-04T08:22:45.591Z",
-  "count": 101,
+  "updated": "2026-12-04T17:22:40.075Z",
+  "count": 102,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 146209,
-    "raised_with_matching": 246204,
+    "raised": 147209,
+    "raised_with_matching": 248204,
     "goal": 500000,
-    "donors": 101
+    "donors": 102
   },
   "donors": [
+    {
+      "id": 34634659,
+      "ts": "2026-12-04T06:29:54.798-08:00",
+      "name": "Tom Aarts",
+      "anonymous": false,
+      "amount": 1000,
+      "time": "3 hours ago",
+      "matched": true
+    },
     {
       "id": 34619810,
       "ts": "2026-12-03T12:52:28.388-08:00",
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "12 hours ago",
+      "time": "21 hours ago",
       "matched": true
     },
     {
