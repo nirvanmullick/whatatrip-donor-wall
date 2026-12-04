@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T22:00:17.159Z",
+  "updated": "2026-12-04T08:22:45.591Z",
   "count": 101,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "1 hour ago",
+      "time": "12 hours ago",
       "matched": true
     },
     {
@@ -42,7 +42,7 @@
       "name": "Chris Pinault",
       "anonymous": false,
       "amount": 200,
-      "time": "2 weeks ago",
+      "time": "3 weeks ago",
       "matched": true
     },
     {
@@ -104,7 +104,7 @@
       "name": "Jamie Frankenberg",
       "anonymous": false,
       "amount": 5,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
@@ -232,7 +232,7 @@
       "name": "thomas Houghton",
       "anonymous": false,
       "amount": 100,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "comment": "Lucky to join Gideon's hosting of Rick and Nirvan last night. Inspiring story of lifelong persistence guided human desire to help. Thank you.",
       "matched": false
     },
