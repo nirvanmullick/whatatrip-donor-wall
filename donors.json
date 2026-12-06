@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T13:18:05.082Z",
+  "updated": "2026-12-06T17:57:38.788Z",
   "count": 102,
   "source": "pledge-json-v2",
   "totals": {
@@ -33,7 +33,7 @@
       "name": "Joko Wunderly",
       "anonymous": false,
       "amount": 5000,
-      "time": "1 week ago",
+      "time": "2 weeks ago",
       "matched": true
     },
     {
