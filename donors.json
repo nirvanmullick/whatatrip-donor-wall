@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T04:03:08.045Z",
+  "updated": "2026-12-06T13:18:05.082Z",
   "count": 102,
   "source": "pledge-json-v2",
   "totals": {
@@ -24,7 +24,7 @@
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "2 days ago",
+      "time": "3 days ago",
       "matched": true
     },
     {
@@ -204,7 +204,7 @@
       "ts": "2026-10-21T08:23:25.282-07:00",
       "anonymous": true,
       "amount": 250,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
@@ -213,7 +213,7 @@
       "name": "Charlotte Ibarra",
       "anonymous": false,
       "amount": 50,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "comment": "Thrilled for you! I remember when all of this began!",
       "matched": true
     },
@@ -781,7 +781,7 @@
       "ts": "2026-08-21T13:57:27.587-07:00",
       "anonymous": true,
       "amount": 5,
-      "time": "3 months ago",
+      "time": "4 months ago",
       "matched": false
     },
     {
