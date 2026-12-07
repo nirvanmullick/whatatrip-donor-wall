@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T02:51:13.765Z",
+  "updated": "2026-12-07T12:23:10.721Z",
   "count": 102,
   "source": "pledge-json-v2",
   "totals": {
@@ -24,7 +24,7 @@
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "3 days ago",
+      "time": "4 days ago",
       "matched": true
     },
     {
@@ -78,7 +78,7 @@
       "name": "David Roth",
       "anonymous": false,
       "amount": 15000,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
