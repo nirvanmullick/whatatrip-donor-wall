@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T02:31:50.044Z",
+  "updated": "2026-12-08T13:39:18.832Z",
   "count": 102,
   "source": "pledge-json-v2",
   "totals": {
@@ -24,7 +24,7 @@
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "4 days ago",
+      "time": "5 days ago",
       "matched": true
     },
     {
@@ -196,7 +196,7 @@
       "name": "Ilana Mazlin",
       "anonymous": false,
       "amount": 250,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
