@@ -1,14 +1,23 @@
 {
-  "updated": "2026-12-08T13:39:18.832Z",
-  "count": 102,
+  "updated": "2026-12-08T21:26:30.805Z",
+  "count": 103,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 147209,
-    "raised_with_matching": 248204,
+    "raised": 152209,
+    "raised_with_matching": 258204,
     "goal": 500000,
-    "donors": 102
+    "donors": 103
   },
   "donors": [
+    {
+      "id": 34732045,
+      "ts": "2026-12-08T09:55:02.006-08:00",
+      "name": "Dana Ullerich",
+      "anonymous": false,
+      "amount": 5000,
+      "time": "4 hours ago",
+      "matched": true
+    },
     {
       "id": 34634659,
       "ts": "2026-12-04T06:29:54.798-08:00",

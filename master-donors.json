@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-04T17:22:40.129Z",
- "count": 324,
+ "updated": "2026-12-08T21:26:30.866Z",
+ "count": 325,
  "gifts": [
+  {
+   "date": "2026-12-08T09:55:02.006-08:00",
+   "name": "Dana Ullerich",
+   "name_on_record": "Dana Ullerich",
+   "amount": 5000,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 34732045,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
+  },
   {
    "date": "2026-12-04T06:29:54.798-08:00",
    "name": "Tom Aarts",

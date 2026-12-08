@@ -805,6 +805,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-dana-neuman"
  },
  {
+  "slug": "dana-ullerich",
+  "name": "Dana Ullerich",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/dana-ullerich",
+  "goes_to": "https://whatatrip.com/donors#donor-dana-ullerich"
+ },
+ {
   "slug": "daniel-and-kerry-mcmurtrie",
   "name": "Daniel & Kerry McMurtrie",
   "kind": "donor",
