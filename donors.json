@@ -1,21 +1,30 @@
 {
-  "updated": "2026-12-08T21:26:30.805Z",
-  "count": 103,
+  "updated": "2026-12-09T11:55:51.245Z",
+  "count": 104,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 152209,
-    "raised_with_matching": 258204,
+    "raised": 153209,
+    "raised_with_matching": 260204,
     "goal": 500000,
-    "donors": 103
+    "donors": 104
   },
   "donors": [
+    {
+      "id": 34738796,
+      "ts": "2026-12-08T17:18:35.607-08:00",
+      "name": "Thomas Aarts",
+      "anonymous": false,
+      "amount": 1000,
+      "time": "11 hours ago",
+      "matched": true
+    },
     {
       "id": 34732045,
       "ts": "2026-12-08T09:55:02.006-08:00",
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "4 hours ago",
+      "time": "18 hours ago",
       "matched": true
     },
     {
@@ -24,7 +33,7 @@
       "name": "Tom Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "4 days ago",
+      "time": "5 days ago",
       "matched": true
     },
     {
@@ -33,7 +42,7 @@
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "5 days ago",
+      "time": "6 days ago",
       "matched": true
     },
     {
@@ -78,7 +87,7 @@
       "name": "Zhana Vrangalova",
       "anonymous": false,
       "amount": 100,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
@@ -140,7 +149,7 @@
       "name": "Nathen Willard",
       "anonymous": false,
       "amount": 500,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -196,7 +205,7 @@
       "name": "Holly Whitaker",
       "anonymous": false,
       "amount": 50,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
