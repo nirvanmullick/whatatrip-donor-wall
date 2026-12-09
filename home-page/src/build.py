@@ -1679,7 +1679,7 @@ html.wath-pin #wath .cols.second>.mwside{top:calc(93px + var(--wath-hh,0px))}
 #wath .vrow .vgrip:active{cursor:grabbing}
 #wath .vrow.vdragging{opacity:.45}
 #wath .vrow.vdrop{box-shadow:0 -3px 0 #6152a0}
-:is(#wath,#wath-top) .upx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px;color:#3a3350;background:#f6f3fc;border:1px solid #d9d3ec;border-radius:12px;padding:10px 14px}
+@font-face{font-family:'WathAnton';src:url(https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@2b982339a0866fbf6ac235d1c67c5509b5a2af8a/fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}:is(#wath,#wath-top):not(.wdeco):not(.wdeco2):not(.wdeco3):not(.wdeco4):not(.wdeco5) .video .vt b{font-family:'WathAnton',Impact,'Arial Narrow',sans-serif!important;font-weight:400!important;font-size:12.6cqw!important;letter-spacing:.015em!important;line-height:1!important;text-transform:uppercase}html.wath-hmerge #wath:not(.wdeco):not(.wdeco2):not(.wdeco3):not(.wdeco4):not(.wdeco5) .hero .video .vt b{font-size:11.4cqw!important}:is(#wath,#wath-top) .upx{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px;color:#3a3350;background:#f6f3fc;border:1px solid #d9d3ec;border-radius:12px;padding:10px 14px}
 :is(#wath,#wath-top) .upx b{color:#6152a0}
 :is(#wath,#wath-top) .ups{position:relative;margin:6px 0 0;padding-left:34px}
 :is(#wath,#wath-top) .ups:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:#cfc8e6}
