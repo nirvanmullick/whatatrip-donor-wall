@@ -3,6 +3,7 @@ Last updated Nov 23, 2026 (checkout section added by the checkout session; the r
 Claude Code updates this file at the end of each session.
 
 ## Live builds
+- Dec 9: video title over the hero is now Anton (tall condensed caps, like the one sheet), default for everyone; old `?deco`..`?deco5` previews still work. Font in `fonts/anton-latin-400-normal.woff2` (OFL). Subtitle is still Cinzel Decorative with the ornament; asked Nirvan whether to match it to the one sheet's spaced sans caps.
 - whatatrip.com/home-dev (`VERSION-DEV`) serves `44a607f0ca7f6c47230341e84270fd87f322f53e` (Nov 22: honeycomb grid of supporters, roomier preview card, full-page profile).
 - /home-test (`VERSION`) still serves `210cca4cc14a26ee9f4797ff6c559141f88428e0`. Move it only when Nirvan says so.
 
