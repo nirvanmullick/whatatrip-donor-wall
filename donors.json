@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:55:51.245Z",
+  "updated": "2026-12-10T00:10:39.068Z",
   "count": 104,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Thomas Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "11 hours ago",
+      "time": "23 hours ago",
       "matched": true
     },
     {
@@ -24,7 +24,7 @@
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "18 hours ago",
+      "time": "1 day ago",
       "matched": true
     },
     {
@@ -140,7 +140,7 @@
       "name": "Don Wirtshafter",
       "anonymous": false,
       "amount": 500,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -196,7 +196,7 @@
       "name": "Ian Pai",
       "anonymous": false,
       "amount": 200,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
