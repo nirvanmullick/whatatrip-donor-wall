@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T02:42:41.494Z",
+  "updated": "2026-12-11T09:08:03.191Z",
   "count": 104,
   "source": "pledge-json-v2",
   "totals": {
@@ -24,7 +24,7 @@
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "2 days ago",
+      "time": "3 days ago",
       "matched": true
     },
     {
@@ -69,7 +69,7 @@
       "name": "Chris Pinault",
       "anonymous": false,
       "amount": 200,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
