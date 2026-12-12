@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T02:34:05.515Z",
+  "updated": "2026-12-12T17:25:50.698Z",
   "count": 104,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Thomas Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "3 days ago",
+      "time": "4 days ago",
       "matched": true
     },
     {
@@ -24,7 +24,7 @@
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "3 days ago",
+      "time": "4 days ago",
       "matched": true
     },
     {
