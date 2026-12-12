@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T09:08:03.191Z",
+  "updated": "2026-12-12T02:34:05.515Z",
   "count": 104,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Thomas Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "2 days ago",
+      "time": "3 days ago",
       "matched": true
     },
     {
@@ -33,7 +33,7 @@
       "name": "Tom Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "7 days ago",
+      "time": "1 week ago",
       "matched": true
     },
     {
@@ -105,7 +105,7 @@
       "name": "Theresa Daniello",
       "anonymous": false,
       "amount": 5000,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -114,7 +114,7 @@
       "name": "Alexa Albert",
       "anonymous": false,
       "amount": 5000,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -122,7 +122,7 @@
       "ts": "2026-11-10T17:41:30.520-08:00",
       "anonymous": true,
       "amount": 250,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -176,7 +176,7 @@
       "name": "Carla Detchon",
       "anonymous": false,
       "amount": 500,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "comment": "Let's make this happen--can't wait to see it!",
       "reply": "Thank you SO much for helping make it happen!",
       "matched": true
@@ -187,7 +187,7 @@
       "name": "Oriel Poole",
       "anonymous": false,
       "amount": 50,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
