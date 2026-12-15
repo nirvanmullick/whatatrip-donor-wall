@@ -108,8 +108,8 @@ css += '''
 #wat-imp .fmlg .fmimp b{color:#f1d28a}
 #wat-imp .fmd .fma{font-weight:700}
 #wat-imp .fmtrack{position:relative}
-#wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * 4 / 12);width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
-#wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * 4 / 12) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
+#wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * 4 / 10);width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
+#wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * 4 / 10) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
 #wat-imp .fmzones span{padding-right:8px}
 #wat-imp .fmzones .fmz2{padding:0 0 0 8px;border-left:2px solid #1b1526;color:#3a3245;font-weight:600}
 @media(max-width:600px){#wat-imp .fmlg{grid-template-columns:minmax(0,1fr);gap:8px}#wat-imp .fmlg div{grid-template-columns:12px auto minmax(0,1fr)}#wat-imp .fmlg span{grid-column:auto}}
@@ -313,7 +313,9 @@ js = r'''<script>
   (function () {
     var fm = root.querySelector('.fm'); if (!fm) return;
     var COSTS = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
-    var STEPS = [500000, 550000, 1000000, 2000000, 3400000, 4000000, 5000000, 7500000, 10000000, 12000000, 15000000, 20000000, 30000000];
+    /* the slider stops where the impact pool is full (every donated dollar plus 25%) */
+    var CAPE = Math.round(COSTS + PAYBACK + IMPACT_CAP / SPLIT[2]);
+    var STEPS = [500000, 550000, 1000000, 2000000, 3400000, 4000000, 5000000, 6000000, 8000000, 10000000, CAPE];
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
     var ks = [].slice.call(root.querySelectorAll('.fmk')), segs = [].slice.call(root.querySelectorAll('.fmbar i'));
@@ -341,10 +343,10 @@ js = r'''<script>
       q('r2').textContent = money(sp[2]);
       var m = '';
       if (st.done) {
-        if (cur <= COSTS) m = 'Costs paid. The filmmakers get $0 after 12+ years.';
+        if (cur <= COSTS) m = 'Costs paid. The filmmakers get $0 after 13+ years.';
         else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'Break-even. Every dollar from here pays it forward.';
         else if (P <= 0) m = money(pb) + ' back to the filmmakers so far. ' + money(COSTS + PAYBACK - cur) + ' to break even.';
-        else if (sp[2] >= IMPACT_CAP - 1) m = 'Donors\u2019 gifts paid forward, plus 25%. The rest funds future films.';
+        else if (sp[2] >= IMPACT_CAP - 1) m = 'Huge success: ' + money(IMPACT_CAP) + ' for the impact campaign, and the filmmakers paid for 13+ years of work.';
         else m = money(sp[2]) + ' pays it forward to the impact campaign.';
       }
       q('msg').textContent = m;
@@ -371,14 +373,15 @@ js = r'''<script>
         if (!end) raf = requestAnimationFrame(step);
       })(T0);
     }
+    var tk = root.querySelector('.fmticks span:last-child'); if (tk) tk.textContent = money(CAPE);
     var pop = q('pop'), popT = 0;
     function cheer(v) {
-      var t = v >= 30000000 ? 'Blockbuster dreams! We love it.'
+      var t = v >= CAPE ? 'Huge success! We did it.'
         : v >= 10000000 ? 'Whoa, dreaming big! Let\u2019s hope you\u2019re right.'
-        : v >= 7500000 ? 'Now we\u2019re talking!'
+        : v >= 6000000 ? 'Now we\u2019re talking!'
         : v >= 4000000 ? 'Profit! Additional impact begins.'
         : v >= 3400000 ? 'We did it! A small miracle.'
-        : v >= 1000000 ? 'Paying back 12 years of work.'
+        : v >= 1000000 ? 'Paying back 13+ years of work.'
         : 'Most films don\u2019t profit. Thanks to donors, it can still be free.';
       pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
     }
