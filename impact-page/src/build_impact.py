@@ -342,7 +342,7 @@ js = r'''<script>
       var m = '';
       if (st.done) {
         if (cur <= COSTS) m = 'At ' + money(cur) + ', the money pays sales, marketing and distribution' + (cur >= COSTS ? ' in full' : '') + '. The filmmakers have earned nothing after 12+ years of work.';
-        else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'We did it: the film earned back what it cost to make. A small miracle. Every dollar from here pays impact forward.';
+        else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'Break-even: every cost and deferred fee is paid back. Every dollar from here pays impact forward.';
         else if (P <= 0) m = money(pb) + ' starts repaying the filmmakers’ deferred pay and sweat equity for 12+ years of work. ' + money(COSTS + PAYBACK - cur) + ' more before any profit.';
         else if (sp[2] >= IMPACT_CAP - 1) m = 'Every philanthropic gift is paid forward, plus 25%: ' + money(IMPACT_CAP) + ' to the impact campaign. Beyond that, profit goes to the filmmakers and creative team, so they can make more films with more impact.';
         else m = 'Everyone is paid back and ' + money(P) + ' is profit. ' + money(sp[2]) + ' goes to the impact campaign, paying forward the gifts that made the film possible.';
