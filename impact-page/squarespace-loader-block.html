@@ -1,0 +1,66 @@
+<!-- WHAT A TRIP - /impact page LOADER v1 (12/15/2026).
+     Paste this ENTIRE small block into ONE Code Block on /impact (replacing everything else on that page's body).
+     The real code lives on GitHub: nirvanmullick/whatatrip-donor-wall -> impact-page/impact-block.html -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<div id="wat-impact-mount" class="wat-ld-wait"><div class="watld"><div class="watld-card"><div class="watld-cap" aria-live="polite">Loading&hellip;</div></div></div></div>
+<style>
+  #wat-impact-mount.wat-ld-wait { min-height: 1400px; }
+  #wat-impact-mount .watld { font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif; color: #1b1526; }
+  #wat-impact-mount .watld-card { max-width: 860px; margin: 80px auto; text-align: center; }
+  #wat-impact-mount .watld-h { font-size: 24px; font-weight: 700; margin: 0 0 12px; }
+  #wat-impact-mount .watld-cap { font-size: 15px; font-weight: 600; color: #6152a0; }
+</style>
+<script>
+/* Loader v3 (11/13/2026; the code-loading part is as in v2). VERSION names the commit to load; jsDelivr serves that exact commit from a fast CDN and
+   browsers keep it. NEW: the last version this browser loaded is remembered, and its code is asked for straight away
+   (it comes out of the browser's own cache), while VERSION is checked alongside -- so a returning visitor is not kept
+   waiting on two round trips. A newer version, if VERSION answers within 0.6s, is used instead. */
+(function () {
+  var REPO = 'nirvanmullick/whatatrip-donor-wall', DIR = 'impact-page/', FILE = DIR + 'impact-block.html', KEY = 'wat-ver:' + DIR;
+  var mount = document.getElementById('wat-impact-mount'); if (!mount || mount.__watStarted) return;
+  mount.__watStarted = 1; mount.classList.add('wat-ld-wait');
+  var caps = ["Loading\u2026"], ci = 0, capEl = mount.querySelector('.watld-cap');
+  var capT = setInterval(function () { if (!capEl || !document.body.contains(capEl)) { clearInterval(capT); return; }
+    ci = (ci + 1) % caps.length; capEl.style.opacity = '0'; setTimeout(function () { capEl.textContent = caps[ci]; capEl.style.opacity = '1'; }, 230); }, 1700);
+  function get(u, opt) { return fetch(u, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  function ok(v) { return /^[0-9a-f]{7,40}$/.test(v || ''); }
+  function file(v) { return get('https://cdn.jsdelivr.net/gh/' + REPO + '@' + v + '/' + FILE).catch(function () { return get('https://raw.githubusercontent.com/' + REPO + '/' + v + '/' + FILE); }); }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var known = null; try { known = localStorage.getItem(KEY); } catch (e) {}
+  if (!ok(known)) known = null;
+  var ver = get('https://raw.githubusercontent.com/' + REPO + '/main/' + DIR + 'VERSION', { cache: 'no-store' }).then(function (v) { v = (v || '').trim(); if (!ok(v)) throw new Error('version'); return v; });
+  var fresh = function () { return ver.then(function (v) { save(v); return file(v); }).catch(function () { return get('https://raw.githubusercontent.com/' + REPO + '/main/' + FILE, { cache: 'no-store' }); }); };
+  var html;
+  if (known) {
+    var mine = file(known);
+    html = Promise.race([ver.catch(function () { return null; }), new Promise(function (res) { setTimeout(function () { res(null); }, 600); })])
+      .then(function (v) { if (v && v !== known) { save(v); return file(v).catch(function () { return mine; }); } return mine; })
+      .catch(fresh);
+    ver.then(save, function () {});
+  } else html = fresh();
+  function inject(s) {
+    clearInterval(capT);
+    var tpl = document.createElement('template'); tpl.innerHTML = s;
+    var scripts = [].slice.call(tpl.content.querySelectorAll('script'));
+    var marks = scripts.map(function (sc) { var c = document.createComment('wat'); sc.parentNode.replaceChild(c, sc); return c; });
+    mount.innerHTML = ''; mount.className = ''; mount.appendChild(tpl.content);
+    var i = 0;
+    (function next() {
+      if (i >= scripts.length) return;
+      var old = scripts[i], m = marks[i]; i++;
+      var n = document.createElement('script');
+      [].forEach.call(old.attributes, function (a) { n.setAttribute(a.name, a.value); });
+      n.text = old.text; m.parentNode.replaceChild(n, m);
+      setTimeout(next, 0);
+    })();
+  }
+  var after = function (fn) { fn(); };
+  after(function () {
+    html.then(inject, function () {
+      clearInterval(capT); mount.className = '';
+      mount.innerHTML = '<div class="watld"><div class="watld-card"><div class="watld-h">Impact</div><div class="watld-cap" style="animation:none">This page could not load. Please refresh.</div></div></div>';
+    });
+  });
+})();
+</script>

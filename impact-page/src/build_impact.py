@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build whatatrip-donor-wall/impact-page/impact-block.html from the design mockup (Main.dc.html).
+Usage: build_impact.py MOCKUP OUT IMG_SHA"""
+import re, sys
+
+src, out, sha = sys.argv[1], sys.argv[2], sys.argv[3]
+s = open(src, encoding='utf-8').read()
+IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@%s/impact-page/img/' % sha
+BLOBS = {
+    '/_blob/1f4aaa7f198aa9c7a5f19ccc6c2b22cd': IMG + 'impact-hero-desert.jpg',
+    '/_blob/ed73362c81913dec307a1b3c617ba72f': IMG + 'impact-rick-face.jpg',
+    '/_blob/5983b27dafe378e30983894be22abca6': IMG + 'impact-arcturus.jpg',
+    '/_blob/a734f2f47de4c8b6e28e4d1d91b97a74': IMG + 'truthnotdare-logo.webp',
+}
+
+# ---- CSS: scope every rule to #wat-imp
+css = s[s.index('<style>') + 7:s.index('</style>')]
+fonts = re.search(r'<link href="https://fonts.googleapis.com[^>]+>', s).group(0)
+
+def scope_sel(sel):
+    out = []
+    for part in sel.split(','):
+        p = part.strip()
+        if p in ('body', 'html'):
+            continue
+        out.append('#wat-imp' if p == ':root' else '#wat-imp ' + p)
+    return ','.join(out)
+
+def scope(block):
+    res, i = [], 0
+    while i < len(block):
+        j = block.find('{', i)
+        if j < 0:
+            break
+        head = block[i:j].strip()
+        if head.startswith('@media') or head.startswith('@supports'):
+            depth, k = 1, j + 1
+            while depth:
+                depth += {'{': 1, '}': -1}.get(block[k], 0); k += 1
+            res.append(head + '{' + scope(block[j + 1:k - 1]) + '}')
+            i = k
+        elif head.startswith('@keyframes'):
+            depth, k = 1, j + 1
+            while depth:
+                depth += {'{': 1, '}': -1}.get(block[k], 0); k += 1
+            res.append(block[i:k].strip())
+            i = k
+        else:
+            k = block.index('}', j)
+            sel = scope_sel(head)
+            if sel:
+                res.append(sel + '{' + block[j + 1:k] + '}')
+            i = k + 1
+    return '\n'.join(res)
+
+css = scope(css)
+css += '''
+#wat-imp{position:relative;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+#wat-imp *,#wat-imp *::before,#wat-imp *::after{box-sizing:border-box}
+#wat-imp img{max-width:100%}
+#wat-imp section[id]{scroll-margin-top:70px}
+#wat-imp h1,#wat-imp h2,#wat-imp h3{letter-spacing:.01em}
+'''
+
+# ---- markup
+a = s.index("<div style=\"font-family:'Source Sans 3'")
+b = s.index('</x-dc>')
+body = s[a:b].rstrip()
+body = re.sub(r'<!-- SITE NAV -->.*?</header>\s*', '', body, flags=re.S)
+body = re.sub(r'<footer style="background:#120e1a.*?</footer>\s*', '', body, flags=re.S)
+for k, v in BLOBS.items():
+    body = body.replace(k, v)
+    css = css.replace(k, v)
+# real links
+body = body.replace('<a href="#top" style="font-weight:700;color:#6152a0">See the full budget', '<a href="/budget" style="font-weight:700;color:#6152a0">See the full budget')
+body = body.replace('<a href="#top" style="display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff;background:rgba(18,14,26,.85);border:1px solid #3a3150;border-radius:12px;padding:24px;border-top:4px solid #f1d28a">',
+                    '<a href="/donate" style="display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff;background:rgba(18,14,26,.85);border:1px solid #3a3150;border-radius:12px;padding:24px;border-top:4px solid #f1d28a">')
+body = body.replace('<a href="#top" style="color:#fff">Start your own fundraiser</a>', '<a href="/donate" style="color:#fff">Start your own fundraiser</a>')
+body = body.replace('<a href="#top" style="color:#fff">Host a fundraiser event</a>', '<a href="/contact" style="color:#fff">Host a fundraiser event</a>')
+body = body.replace('<a href="#top" style="color:#fff">Make a matching challenge</a>', '<a href="/matching" style="color:#fff">Make a matching challenge</a>')
+body = body.replace('<section id="top" class="hero">', '<section id="impact-top" class="hero">')
+# live raised bar
+body = body.replace('<div style="width:21%;background:#6152a0', '<div data-imp="raised" style="width:21%;background:#6152a0')
+body = body.replace('<div style="width:22%;background:#9a8fd0', '<div data-imp="rough" style="width:22%;background:#9a8fd0')
+body = body.replace('<div style="width:57%;background:#d9d3ec', '<div data-imp="final" style="width:57%;background:#d9d3ec')
+body = re.sub(r'<p style="margin:6px 0 0;font-size:14px;color:#4a4160">About \$342K raised \(sample figure\).*?</p>',
+              '<p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">$700K for the rough cut &#183; $915K for the final cut.</p>', body)
+assert 'sample figure' not in body and '#top"' not in body, 'leftover placeholder'
+assert '/_blob/' not in body + css
+
+js = r'''<script>
+(function () {
+  var root = document.getElementById('wat-imp'); if (!root) return;
+  /* full width inside the Squarespace content column */
+  function bleed() {
+    root.style.marginLeft = '0px'; root.style.width = 'auto';
+    var w = document.documentElement.clientWidth, l = root.getBoundingClientRect().left;
+    root.style.width = w + 'px'; root.style.marginLeft = (-l) + 'px';
+  }
+  bleed(); window.addEventListener('resize', bleed); setTimeout(bleed, 400);
+  /* /impact#model or #campaign: the block arrives after the page, so jump once it is here */
+  if (location.hash && /^#[\w-]+$/.test(location.hash)) {
+    var t = document.querySelector(location.hash);
+    if (t && root.contains(t)) setTimeout(function () { t.scrollIntoView(); }, 60);
+  }
+  /* live philanthropy total: the same sum as /budget (base + Pledge gifts + the matching pool) */
+  var PROXY = 'https://script.google.com/macros/s/AKfycby307o55LbT03mbFsh5_bqyxWB9zpLrxXFlDQ0ggTlPn_mV9QaBk3t4DmAqQk9WxRCt/exec';
+  var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 915000;
+  function k(n) { return '$' + Math.round(n / 1000).toLocaleString('en-US') + 'K'; }
+  function show(p) {
+    if (typeof p !== 'number' || !isFinite(p) || p < 0) return;
+    var raised = BASE + p + Math.max(0, Math.min(BASE + p - POOL.startRaised, POOL.cap));
+    var all = ROUGH + FINAL, r = Math.min(raised, all);
+    var q = function (sel) { return root.querySelector('[data-imp="' + sel + '"]'); };
+    var roughLeft = Math.max(0, ROUGH - r), finalLeft = all - Math.max(r, ROUGH);
+    if (q('raised')) q('raised').style.width = (r / all * 100).toFixed(1) + '%';
+    if (q('rough')) { q('rough').style.width = (roughLeft / all * 100).toFixed(1) + '%'; q('rough').style.display = roughLeft ? 'flex' : 'none'; }
+    if (q('final')) q('final').style.width = (finalLeft / all * 100).toFixed(1) + '%';
+    if (q('note')) q('note').innerHTML = k(raised) + ' raised so far &#183; ' + (roughLeft ? k(roughLeft) + ' to finish the $700K rough cut &#183; ' : 'Rough cut funded &#183; ') + '$915K for the final cut.';
+  }
+  try { var c = JSON.parse(localStorage.getItem('wat-c:pledge') || 'null'); if (c && typeof c.v === 'number') show(c.v); } catch (e) {}
+  fetch(PROXY + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (d) { if (d && typeof d.raised === 'number') show(d.raised); }).catch(function () {});
+})();
+</script>'''
+
+html = ('<!-- WHAT A TRIP - /impact page (T.R.U.T.H. Not D.A.R.E. campaign + impact model).\n'
+        '     Generated from the design mockup by build_impact.py. Loaded by impact-page/squarespace-loader-block.html.\n'
+        '     Direct links: /impact#campaign, /impact#model, /impact#give -->\n'
+        + fonts + '\n<style>\n' + css + '\n</style>\n<div id="wat-imp">\n' + body + '\n</div>\n' + js + '\n')
+open(out, 'w', encoding='utf-8').write(html)
+print('wrote', out, len(html))
