@@ -89,7 +89,7 @@ css += '''
 #wat-imp .fmlb span{font-size:13px;line-height:1.25;color:#d9d3ea}
 #wat-imp .fmlb em{font-style:normal;font-size:12px;color:#a9a1c4}
 #wat-imp .fmbd{display:flex;align-items:center;justify-content:center;min-width:0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.5)}
-#wat-imp .fs0 .fmbd{background:#8796ca;border-radius:0 0 4px 4px;box-shadow:none}#wat-imp .fs1 .fmbd{background:#33697f}#wat-imp .fs2 .fmbd{background:#9c8fd6}#wat-imp .fs3 .fmbd{background:#6b6478;border-radius:4px 4px 0 0}
+#wat-imp .fs0 .fmbd{background:#8796ca}#wat-imp .fs1 .fmbd{background:#33697f}#wat-imp .fs2 .fmbd{background:#9c8fd6;border-radius:4px 4px 0 0}#wat-imp .fs3 .fmbd{background:#6b6478;border-radius:0 0 4px 4px;box-shadow:none}
 #wat-imp .fmbd b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wat-imp .fmimp .fmlb span{color:#f1d28a}
 #wat-imp .fmrun .fmbd{background-image:linear-gradient(0deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,0) 70%);background-size:100% 220%;animation:fmshine 5.5s ease-in-out infinite}
@@ -110,8 +110,8 @@ css += '''
 #wat-imp .fmdk i{display:inline-block;width:9px;height:9px;border-radius:2px}
 #wat-imp .fmdk b{font-variant-numeric:tabular-nums}
 #wat-imp .fm2 .fmf{left:auto;right:0;background:linear-gradient(270deg,#d9d1ee,#c3b8e6)}
-#wat-imp .fm1{margin:0 30% 0 0}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,400px)}
-#wat-imp .fmk1{--kx:calc(70% - 30px)}#wat-imp .fmk2{--kx:calc(12% + 30px)}#wat-imp .fmk3{--kx:calc(100% - 70px)}
+#wat-imp .fm1{margin:0 30% 0 0}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm35{margin:0 0 0 16%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,400px)}
+#wat-imp .fmk1{--kx:calc(70% - 30px)}#wat-imp .fmk2{--kx:calc(12% + 30px)}#wat-imp .fmk25{--kx:calc(93% - 30px)}#wat-imp .fmk3{--kx:calc(100% - 70px)}
 #wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
 #wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
@@ -122,8 +122,8 @@ css += '''
 #wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
-#wat-imp .fm1{margin:0 12% 0 0}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
-#wat-imp .fmk1{--kx:calc(88% - 26px)}#wat-imp .fmk2{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(100% - 60px)}
+#wat-imp .fm1{margin:0 12% 0 0}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm35{margin:0 0 0 10%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
+#wat-imp .fmk1{--kx:calc(88% - 26px)}#wat-imp .fmk2{--kx:calc(8% + 26px)}#wat-imp .fmk25{--kx:calc(96% - 26px)}#wat-imp .fmk3{--kx:calc(100% - 60px)}
 #wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
 #wat-imp .fmdw{position:relative}
 #wat-imp .fmlive{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
@@ -353,11 +353,13 @@ js = r'''<script>
      every dollar above $3.4M is profit. DIST and ONGOING (shares of every dollar) stay at 0 unless he asks. */
   (function () {
     var fm = root.querySelector('.fm'); if (!fm) return;
-    var DIST = 0, ONGOING = 0, LAUNCH = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
-    function costs(e) { return Math.min(e, e * (DIST + ONGOING) + LAUNCH); }
-    var BE = Math.round((PAYBACK + LAUNCH) / (1 - DIST - ONGOING));               /* earnings where everyone is paid back */
-    var PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN));                                               /* profit that fills the impact pool */
-    var CAPE = Math.round((PAYBACK + LAUNCH + PMAX) / (1 - DIST - ONGOING));      /* the slider stops here */
+    /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
+       INVEST is a PLACEHOLDER (cash Nirvan and his sister put in) until he confirms; DEFER is the rest of the $2.9M payback. */
+    var COSTS = 500000, INVEST = 300000, DEFER = 2600000, IMPACT_CAP = 2018750, DONATED = 1615000, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
+    var SIZES = [COSTS, INVEST, DEFER];
+    var BE = COSTS + INVEST + DEFER;                                                /* break-even: everyone paid back */
+    var PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN));                               /* profit that fills the impact pool */
+    var CAPE = Math.round(BE + PMAX);                                               /* the slider stops here */
     /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
     var STEPS = [], v;
     for (v = 0; v < BE; v += 50000) STEPS.push(v);
@@ -367,6 +369,7 @@ js = r'''<script>
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
+    var prow = root.querySelector('.fm4');
     var ks = [].slice.call(root.querySelectorAll('.fmk')), kf = ks.map(function (k) { return k.querySelector('i'); });
     var bands = [].slice.call(root.querySelectorAll('.fmrw'));
     var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
@@ -377,40 +380,42 @@ js = r'''<script>
        the impact share stops once it is full and the rest goes 50:26 */
     function split(P) { var adm = P * ADMIN, net = P - adm, imp = Math.min(net * SPLIT[2], IMPACT_CAP), rest = net - imp;
       return [rest * SPLIT[0] / (SPLIT[0] + SPLIT[1]), rest * SPLIT[1] / (SPLIT[0] + SPLIT[1]), imp, adm]; }
-    function parts(e) { var c = costs(e), pb = Math.min(Math.max(e - c, 0), PAYBACK); return { c: c, pb: pb, P: Math.max(e - c - pb, 0) }; }
+    /* how much of the money m has reached each bucket, then profit */
+    function pour(m) { var out = [], left = m; SIZES.forEach(function (z) { var f = Math.min(Math.max(left, 0), z); out.push(f); left -= z; }); out.push(Math.max(left, 0)); return out; }
     var beIdx = STEPS.indexOf(BE);
     card.style.setProperty('--be', beIdx / (STEPS.length - 1));
     sl.max = STEPS.length - 1; sl.value = nearest(8000000);
     q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
     var E = STEPS[+sl.value], raf = 0;
-    /* st: e = earnings being shown, f1 = first level fill, flow = money that has passed level 1, pipe = [0..1] x3 */
+    /* st: e = earnings, f1 = first bucket fill, a0 = its amount, flow = money that has poured down, pipe = [0..1] x4 */
     function render(st) {
-      var e = st.e, x = parts(e), flow = st.flow;
-      var c = Math.min(flow, x.c), pb = Math.min(Math.max(flow - x.c, 0), x.pb), P = Math.max(flow - x.c - x.pb, 0);
+      var e = st.e, flow = st.flow, b = pour(flow), P = b[3];
       fills[0].style.width = (st.f1 * 100) + '%';
-      fills[1].style.width = (x.c > 0 ? c / x.c * 100 : 0) + '%';
-      fills[2].style.width = (pb / PAYBACK * 100) + '%';
+      for (var i = 0; i < 3; i++) fills[i + 1].style.width = (b[i] / SIZES[i] * 100) + '%';
       ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
       var sp = split(P);
       /* every band is readable at $0 and grows with its share as profit rises (column reaches full height at the cap) */
       var GROW = innerWidth <= 600 ? 200 : 260;
       bands.forEach(function (g, j) { g.style.minHeight = (40 + sp[j] / PMAX * GROW) + 'px'; });
-      q('a0').textContent = money(st.a0); q('a1').textContent = money(c); q('a2').textContent = money(pb);
+      q('a0').textContent = money(st.a0); q('a1').textContent = money(b[0]); q('a2').textContent = money(b[1]); q('a2b').textContent = money(b[2]);
       /* one running number: a loss (what is still unpaid) that shrinks and flips to profit past break-even */
-      var net = flow - (e * (DIST + ONGOING) + LAUNCH) - PAYBACK, a3 = q('a3');
-      a3.textContent = net < -1 ? '\u2212' + money(-net) + ' loss' : money(P) + ' profit';
-      a3.classList.toggle('loss', net < -1); rows[3].classList.toggle('fmloss', net < -1);
+      var net = flow - BE, a3 = q('a3');
+      a3.textContent = net < -1 ? '−' + money(-net) + ' loss' : money(P) + ' profit';
+      a3.classList.toggle('loss', net < -1); prow.classList.toggle('fmloss', net < -1);
       if (document.activeElement !== dial) dial.value = money(e);
       q('live').textContent = money(st.dial);
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]); q('r3').textContent = money(sp[3]);
       /* the readout follows the money as it comes in */
       var m = st.flow <= 0 ? (st.done && e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
-        : sp[2] >= IMPACT_CAP - 500 ? 'Unbelievable! Every donated dollar paid forward ($' + (1615000).toLocaleString('en-US') + '), plus $' + (IMPACT_CAP - 1615000).toLocaleString('en-US') + ' more for impact.'
         : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
-        : 'We\u2019re earning, and a share funds more impact: ' + money(sp[2]) + '.';
+        /* once there is profit, report how much of what donors gave has been paid forward */
+        : sp[2] >= IMPACT_CAP - 500 ? 'We did it! Every dollar of the $1,615,000 donated to fund our film has been paid forward to our impact campaign, plus another $403,750: a 25% return toward impact, not to mention the impact of the finished film itself. Thank you to everybody who believed in this project and helped make it possible.'
+        : sp[2] >= DONATED ? 'Every dollar of the $1,615,000 donated to fund our film has now been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
+        : sp[2] >= DONATED / 2 ? money(sp[2]) + ' of the $1,615,000 donated to fund our film has been paid forward to our impact campaign. ' + Math.round(sp[2] / DONATED * 100) + '% of the way there.'
+        : 'Profit! ' + money(sp[2]) + ' of the $1,615,000 donated to fund our film has now been paid forward to our impact campaign.';
       q('msg').textContent = m;
     }
-    function fullSt(e) { var x = parts(e); return { e: e, f1: 1, a0: e, dial: e, flow: e, done: 1, pipe: [1, x.pb > 0 ? 1 : 0, x.P > 0 ? 1 : 0] }; }
+    function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
     function glide(to) { /* slider: move smoothly from what is showing to the new amount, without replaying */
       cancelAnimationFrame(raf);
@@ -424,22 +429,20 @@ js = r'''<script>
     function play() {
       cancelAnimationFrame(raf);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shownE = E; render(fullSt(E)); return; }
-      /* zigzag: level 1 fills left to right, pours down its right-hand pipe into level 2 (right to left),
-         down the left-hand pipe into level 3 (left to right), then down the right into profit */
-      var x = parts(E), B1 = x.c, B2 = x.c + x.pb;
-      /* the counter is the money that has flowed: it reads the costs when level 2 is full, break-even
-         when level 3 is full, then climbs into profit and eases out to land on the target as the column finishes */
-      var io = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
-      var ph = [
-        { d: 1000, e: io, f: function (u, s) { s.f1 = u; s.a0 = E * u; } },
-        { d: 300, e: io, f: function (u, s) { s.pipe[0] = u; } },
-        { d: 1400, e: io, f: function (u, s) { s.flow = B1 * u; } }
-      ];
-      if (x.pb > 0) { ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[1] = u; } }); ph.push({ d: 1500, e: io, f: function (u, s) { s.flow = B1 + (B2 - B1) * u; } }); }
-      if (x.P > 0) { ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[2] = u; } }); ph.push({ d: 2200, e: out, f: function (u, s) { s.flow = B2 + (E - B2) * u; } }); }
+      /* the earnings bucket fills first; then the money pours down one bucket at a time. The counter is the
+         money that has poured down, and eases out to land on the target as the last bucket finishes */
+      var b = pour(E), io = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
+      var ph = [{ d: 1000, e: io, f: function (u, s) { s.f1 = u * E / CAPE; s.a0 = E * u; } }], from = 0;
+      var DUR = [1100, 700, 1500, 2200];
+      b.forEach(function (amt, j) {
+        if (amt <= 0) return;
+        var a = from, z = amt, last = j === 3; from += amt;
+        ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[j] = u; } });
+        ph.push({ d: DUR[j], e: last ? out : io, f: function (u, s) { s.flow = a + z * u; } });
+      });
       var T0 = performance.now();
       (function step(now) {
-        var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0] }, end = true;
+        var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0, 0] }, end = true;
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
         st.dial = st.flow;
         st.done = end; render(st); shownE = E;
