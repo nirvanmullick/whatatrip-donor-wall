@@ -65,6 +65,19 @@
 #wat-imp section[id],#wat-imp #numbers{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
 #wat-imp .gift2{flex:none;overflow:visible}
 @media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
+#wat-imp .fmr{background:#ece7f7;border-radius:8px;color:#1b1526}
+#wat-imp .fmr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:44px;border-radius:8px}
+#wat-imp .fmr summary::-webkit-details-marker{display:none}
+#wat-imp .fmr summary:focus-visible{outline:2px solid #6152a0;outline-offset:2px}
+#wat-imp .fmc{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s;opacity:.7}
+#wat-imp .fmr[open] .fmc{transform:rotate(-135deg) translate(-2px,-2px)}
+#wat-imp .fmr p{margin:0;padding:0 14px 12px;font-size:15px;line-height:1.5;color:#4a4160}
+#wat-imp .fmd{background:#1b1526;color:#fff}
+#wat-imp .fmd b{color:#f1d28a}
+#wat-imp .fmd p{color:#d9d3ea}
+#wat-imp .fm1{margin:0 45% 0 0}#wat-imp .fm2{margin:0 28% 0 5%}#wat-imp .fm3{margin:0 10% 0 10%}#wat-imp .fm4{margin:0 0 0 15%}
+@media(max-width:820px){#wat-imp .fm1{margin:0 12% 0 0}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm4{margin:0 0 0 12%}}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmc{transition:none}}
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
 #wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
@@ -144,8 +157,7 @@
 <div style="background:#161212;border-top:4px solid #e5311f;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Free screenings</h3><p style="margin:8px 0 0;color:#a99d98">Bringing What a Trip to underserved communities, at no cost.</p></div>
 </div>
 <div class="w" style="margin-top:64px">
-<h3 class="ttl" style="font-size:36px;margin:0 0 6px">How the campaign is funded</h3>
-<p style="margin:0 0 20px;color:#a99d98;max-width:640px">Two ways: the film&#39;s profits fund part of it, and we raise money for the campaign directly.</p>
+<h3 class="ttl" style="font-size:36px;margin:0 0 20px">How the campaign is funded</h3>
 <div class="g2" style="gap:16px">
 <a href="#model" style="display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#fff;background:#161212;border:1px solid #2c2423;border-top:4px solid #a46ef2;border-radius:4px;padding:20px 24px">
 <span><span style="display:block;font-weight:600;font-size:19px">Through the film</span><span style="color:#a99d98">Donor gifts to What a Trip can return up to 1.25&#215; to the campaign. See the impact model.</span></span>
@@ -171,7 +183,7 @@
 <div class="g4">
 <div style="background:#fff;border-radius:12px;padding:22px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" style="display:block;margin-bottom:8px"><g stroke="#1b1526" stroke-opacity=".2" stroke-width="1.2"><rect x="11" y="26" width="42" height="32" rx="2" fill="#f1d28a"/><rect x="8" y="19" width="48" height="10" rx="2" fill="#f8e6b8"/></g><rect x="29" y="19" width="6" height="10" fill="#3f3470"/><g fill="#3f3470"><path d="M32 19 C24 6 14 9 18 16 C20 20 27 20 32 19Z"/><path d="M32 19 C40 6 50 9 46 16 C44 20 37 20 32 19Z"/></g><ellipse cx="25" cy="39" rx="2.4" ry="3.2" fill="#1b1526"/><ellipse cx="39" cy="39" rx="2.4" ry="3.2" fill="#1b1526"/><circle cx="20" cy="45" r="2.6" fill="#d99a4e" opacity=".45"/><circle cx="44" cy="45" r="2.6" fill="#d99a4e" opacity=".45"/><path d="M28 45 Q32 50 36 45" fill="none" stroke="#1b1526" stroke-width="2" stroke-linecap="round"/></svg><h3 class="ttl" style="margin:0 0 8px;font-size:24px;line-height:1.15;color:#6152a0">1. Donors fund the film</h3><p style="margin:0;font-size:16px;color:#4a4160">Tax-deductible gifts join sweat equity and producer investment to finish What a Trip.</p></div>
 <div style="background:#fff;border-radius:12px;padding:22px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" style="display:block;margin-bottom:8px"><g stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><path d="M32 32 L32 6 A26 26 0 0 1 32 58 Z" fill="#8796ca"/><path d="M32 32 L32 58 A26 26 0 0 1 6.05 30.37 Z" fill="#33697f"/><path d="M32 32 L6.05 30.37 A26 26 0 0 1 32 6 Z" fill="#6152a0"/></g><circle cx="32" cy="32" r="9" fill="#fff"/></svg><h3 class="ttl" style="margin:0 0 8px;font-size:24px;line-height:1.15;color:#6152a0">2. Gifts become impact equity</h3><p style="margin:0;font-size:16px;color:#4a4160">The share of the budget raised from donors becomes the Donor Impact Pool.</p></div>
-<div style="background:#fff;border-radius:12px;padding:22px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" style="display:block;margin-bottom:8px"><circle cx="32" cy="33" r="21" fill="#f1d28a" stroke="#d2ad5e" stroke-width="3"/><circle cx="32" cy="33" r="15" fill="none" stroke="#d2ad5e" stroke-width="1.5"/><text x="32" y="41" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#6152a0">$</text></svg><h3 class="ttl" style="margin:0 0 8px;font-size:24px;line-height:1.15;color:#6152a0">3. If the film profits, profits are shared</h3><p style="margin:0;font-size:16px;color:#4a4160">Revenue from distribution, streaming, screenings and educational sales. After costs and paybacks, profit splits 50/50.</p></div>
+<div style="background:#fff;border-radius:12px;padding:22px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" style="display:block;margin-bottom:8px"><circle cx="32" cy="33" r="21" fill="#f1d28a" stroke="#d2ad5e" stroke-width="3"/><circle cx="32" cy="33" r="15" fill="none" stroke="#d2ad5e" stroke-width="1.5"/><text x="32" y="41" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#6152a0">$</text></svg><h3 class="ttl" style="margin:0 0 8px;font-size:24px;line-height:1.15;color:#6152a0">3. If the film profits, profits are shared</h3><p style="margin:0;font-size:16px;color:#4a4160">After costs and paybacks, profit splits 50/50.</p></div>
 <div style="background:#1b1526;color:#fff;border-radius:12px;padding:22px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" style="display:block;margin-bottom:8px"><g stroke="#f1d28a" stroke-width="2" stroke-linecap="round"><path d="M6 8v5M3.5 10.5h5"/><path d="M59 26v4M57 28h4"/></g><g transform="translate(-2 2) scale(.8)"><g stroke="#1b1526" stroke-opacity=".2" stroke-width="1.2"><rect x="11" y="26" width="42" height="32" rx="2" fill="#f1d28a"/><rect x="8" y="19" width="48" height="10" rx="2" fill="#f8e6b8"/></g><rect x="29" y="19" width="6" height="10" fill="#3f3470"/><g fill="#3f3470"><path d="M32 19 C24 6 14 9 18 16 C20 20 27 20 32 19Z"/><path d="M32 19 C40 6 50 9 46 16 C44 20 37 20 32 19Z"/></g><ellipse cx="25" cy="39" rx="2.4" ry="3.2" fill="#1b1526"/><ellipse cx="39" cy="39" rx="2.4" ry="3.2" fill="#1b1526"/><circle cx="20" cy="45" r="2.6" fill="#d99a4e" opacity=".45"/><circle cx="44" cy="45" r="2.6" fill="#d99a4e" opacity=".45"/><path d="M28 45 Q32 50 36 45" fill="none" stroke="#1b1526" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(25 24) scale(.62)"><g stroke="#1b1526" stroke-opacity=".25" stroke-width="1.2"><rect x="15" y="29" width="34" height="27" rx="2" fill="#3f3470"/><rect x="12" y="22" width="40" height="9" rx="2" fill="#544594"/></g><rect x="29.5" y="22" width="5" height="9" fill="#f1d28a"/><g fill="#3a2f6b" stroke="#f1d28a" stroke-width="2.2"><path d="M32 22 C25 11 17 13 20 19 C22 22 27 23 32 22Z"/><path d="M32 22 C39 11 47 13 44 19 C42 22 37 23 32 22Z"/></g><path d="M23.5 38.8 Q26 41.3 28.5 38.8 M35.5 38.8 Q38 41.3 40.5 38.8" fill="none" stroke="#e4ddf7" stroke-width="1.8" stroke-linecap="round"/><circle cx="21" cy="45" r="2.3" fill="#e9a0c4" opacity=".4"/><circle cx="43" cy="45" r="2.3" fill="#e9a0c4" opacity=".4"/><path d="M29 45 Q32 48.5 35 45" fill="none" stroke="#e4ddf7" stroke-width="1.8" stroke-linecap="round"/></g></svg><h3 class="ttl" style="margin:0 0 8px;font-size:24px;line-height:1.15;color:#f1d28a">4. Profits fund the impact campaign</h3><p style="margin:0;font-size:16px;color:#d9d3ea">The pool&#39;s share, up to 1.25&#215; the donations, goes to T.R.U.T.H. Not D.A.R.E.</p></div>
 </div>
 <p style="margin:18px 0 0;font-weight:600;color:#6152a0">A bigger campaign builds a bigger audience, and the cycle repeats.</p>
@@ -196,16 +208,6 @@
 <p style="margin:0 0 16px"><b style="color:#33697f">Filmmaker equity, deferred payments and sweat equity.</b> The directors and producers have worked 12 years without pay.</p>
 <a href="/budget" style="font-weight:700;color:#6152a0">See the full budget &#8594;</a>
 </div>
-<div style="background:#fff;border-radius:14px;padding:32px">
-<h3 class="ttl" style="font-size:40px">Follow the money</h3>
-<div style="margin-top:20px;display:grid;gap:8px;font-size:16px">
-<div style="background:#ece7f7;border-radius:8px;padding:10px 14px"><b>The film earns.</b> Sales, streaming, broadcast, screenings.</div>
-<div style="background:#ece7f7;border-radius:8px;padding:10px 14px;margin-left:5%"><b>Costs off the top.</b> Marketing, sales, distribution.</div>
-<div style="background:#ece7f7;border-radius:8px;padding:10px 14px;margin-left:10%"><b>Pay back.</b> Investors and deferred pay.</div>
-<div style="background:#1b1526;color:#fff;border-radius:8px;padding:10px 14px;margin-left:15%"><b style="color:#f1d28a">Profit.</b> Split 50/50, creative team and financiers.</div>
-</div>
-<p style="margin:20px 0 0;font-size:15px;color:#4a4160">Where each profit dollar goes is shown below.</p>
-</div>
 </div>
 
 <!-- PROFIT PIE -->
@@ -225,7 +227,7 @@
 </div>
 <div>
 <h3 class="ttl" style="font-size:40px">Film equity profit split</h3>
-<p style="margin:10px 0 20px">We&#39;re following a standard film model: half of any profit goes to the creative team, half to the people who financed the film. The difference is that the philanthropy that helps fund the film gets impact equity, and its share funds T.R.U.T.H. Not D.A.R.E.</p>
+<p style="margin:10px 0 20px">A standard film split: half to the creative team, half to those who financed the film. Philanthropy&#39;s share funds T.R.U.T.H. Not D.A.R.E.</p>
 <div style="display:grid;gap:12px">
 <div class="pkey" data-i="0" tabindex="0" style="--k:#8796ca"><span class="pkc"></span><span><b>Creative team</b><br><span style="color:#4a4160;font-size:15px">Half of all profit, as on any film.</span></span><b style="white-space:nowrap">50%</b></div>
 <div style="border-top:1px solid #e3ddf0;padding-top:10px;font-weight:700">The financiers&#39; 50%, split by who funded the budget</div>
@@ -244,6 +246,19 @@
 </div>
 </div>
 
+<!-- FOLLOW THE MONEY -->
+<div class="w" style="margin-top:24px">
+<div style="background:#fff;border-radius:14px;padding:32px">
+<h3 class="ttl" style="font-size:40px">Follow the money</h3>
+<div class="fm" style="margin-top:20px;display:grid;gap:8px;font-size:16px">
+<details class="fmr fm1"><summary><span><b>The film earns.</b> Sales, streaming, broadcast, screenings.</span><span class="fmc" aria-hidden="true"></span></summary><p>Money comes in from everywhere the film is shown: festival and theatrical screenings, streaming and TV deals, international sales, educational licenses and community screenings.</p></details>
+<details class="fmr fm2"><summary><span><b>Costs off the top.</b> Marketing, sales, distribution.</span><span class="fmc" aria-hidden="true"></span></summary><p>Distributors and sales agents take their fees first, and marketing, delivery and distribution costs are covered.</p></details>
+<details class="fmr fm3"><summary><span><b>Pay back investors and deferred pay.</b></span><span class="fmc" aria-hidden="true"></span></summary><p>Investors get their money back, then the cast and crew who put off their fees are paid. Donations are gifts, so they aren&#39;t paid back here. They earn impact equity instead.</p></details>
+<details class="fmr fm4 fmd"><summary><span><b>Profit funds impact.</b> Split 50/50, creative team and financiers.</span><span class="fmc" aria-hidden="true"></span></summary><p>What&#39;s left is profit. Half goes to the creative team and half to the financiers. The donors&#39; share of the financiers&#39; half funds T.R.U.T.H. Not D.A.R.E., up to 1.25&#215; the donations.</p></details>
+</div>
+</div>
+</div>
+
 <!-- RESULT -->
 <div class="w" style="margin-top:40px">
 <div style="background:#1b1526;color:#fff;border-radius:16px;padding:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;align-items:center">
@@ -252,7 +267,6 @@
 <div class="ttl big" style="font-size:96px;color:#f1d28a">$2,018,750</div>
 <p style="margin:12px 0 0;color:#fff;font-weight:600">If the film makes a profit, the donor pool could send up to this much to T.R.U.T.H. Not D.A.R.E.: all $1.615M that donors give, plus up to 25% more ($404K). It comes from the donors&#39; share of the film&#39;s profits, so it depends on how the film does.</p>
 <p style="margin:12px 0 0;color:#d9d3ea">You&#39;re not only funding a film that will be impactful. If it profits, your gift comes back as a second round of impact: every dollar donated, plus up to 25% more, for a harm-reduction campaign that could reach hundreds of millions of people around the world.</p>
-<p style="margin:12px 0 0;color:#d9d3ea">These funds will help us create more content, organize screenings and build curriculum to support educators in the T.R.U.T.H. Not D.A.R.E. program.</p>
 <p style="margin:16px 0 0;padding-left:14px;border-left:3px solid #f1d28a;color:#fff">Most films don&#39;t earn a profit, so these are hopeful projections, not promises. But if the film does well, we want it to do good too. We built this model with Rick Doblin so that success pays it forward. Our team has worked on this film for over 12 years without pay, and it wouldn&#39;t exist without our <a href="/donors" style="color:#f1d28a;font-weight:700"><span data-imp="donors">311</span> generous donors</a>, with donations ranging from <a href="/donors#level-5" style="color:#f1d28a;font-weight:700">$5</a> to <a href="/donors#donor-rachel-hamilton" data-imp="toplink" style="color:#f1d28a;font-weight:700"><span data-imp="top">$216,105</span></a>.</p>
 </div>
 <div style="display:grid;gap:18px;font-size:15px;font-weight:700">
@@ -268,8 +282,6 @@
 <summary style="font-weight:700;cursor:pointer;font-size:18px">The full model, in detail</summary>
 <ul style="margin:14px 0 4px;padding-left:20px;color:#4a4160">
 <li>The Donor Impact Pool comes from the philanthropy raised in the $1.6M film-finishing round.</li>
-<li>Net profit splits 50% to the creative team and 50% to financiers. The pool sits on the financiers&#39; side.</li>
-<li>At about 47% of the budget, the pool earns about 24% of net profit, after costs are repaid.</li>
 <li>Impact equity is capped at a 25% return on the amount donated. Donors receive no personal financial return.</li>
 </ul>
 </details>
