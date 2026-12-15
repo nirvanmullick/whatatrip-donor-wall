@@ -61,19 +61,53 @@ css += '''
 #wat-imp section[id],#wat-imp #numbers{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
 #wat-imp .gift2{flex:none;overflow:visible}
 @media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
-#wat-imp .fmr{background:#ece7f7;border-radius:8px;color:#1b1526}
-#wat-imp .fmr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:44px;border-radius:8px}
-#wat-imp .fmr summary::-webkit-details-marker{display:none}
-#wat-imp .fmr summary:focus-visible{outline:2px solid #6152a0;outline-offset:2px}
-#wat-imp .fmc{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s;opacity:.7}
-#wat-imp .fmr[open] .fmc{transform:rotate(-135deg) translate(-2px,-2px)}
-#wat-imp .fmr p{margin:0;padding:0 14px 12px;font-size:15px;line-height:1.5;color:#4a4160}
-#wat-imp .fmd{background:#1b1526;color:#fff}
+#wat-imp .fmw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:40px;margin-top:24px;align-items:start}
+#wat-imp .fm{display:grid;cursor:pointer;border-radius:10px}
+#wat-imp .fm:focus-visible{outline:2px solid #6152a0;outline-offset:6px}
+#wat-imp .fmr{position:relative;overflow:hidden;background:#f3f0fa;border:1px solid #d9d3ec;border-radius:8px;color:#1b1526;font-size:16px}
+#wat-imp .fmf{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#d9d1ee,#c3b8e6)}
+#wat-imp .fmt{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;min-height:48px}
+#wat-imp .fmt span{min-width:0}
+#wat-imp .fma{flex:none;font-variant-numeric:tabular-nums;color:#3a3245}
+#wat-imp .fmd{background:#1b1526;border-color:#1b1526;color:#fff}
 #wat-imp .fmd b{color:#f1d28a}
-#wat-imp .fmd p{color:#d9d3ea}
-#wat-imp .fm1{margin:0 45% 0 0}#wat-imp .fm2{margin:0 28% 0 5%}#wat-imp .fm3{margin:0 10% 0 10%}#wat-imp .fm4{margin:0 0 0 15%}
-@media(max-width:820px){#wat-imp .fm1{margin:0 12% 0 0}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm4{margin:0 0 0 12%}}
-@media(prefers-reduced-motion:reduce){#wat-imp .fmc{transition:none}}
+#wat-imp .fmd .fma{color:#fff}
+#wat-imp .fmbar{display:flex;height:16px;margin:0 14px 14px;border-radius:4px;background:#3a3245;overflow:hidden}
+#wat-imp .fmbar i{display:block;width:0;height:100%}
+#wat-imp .fmbar .fs0{background:#8796ca}#wat-imp .fmbar .fs1{background:#33697f}#wat-imp .fmbar .fs2{background:#9c8fd6}
+#wat-imp .fmk{position:relative;height:26px}
+#wat-imp .fmk::before{content:"";position:absolute;top:2px;bottom:8px;left:var(--kx);width:3px;margin-left:-1.5px;background:#d9d3ec;border-radius:2px;transition:background .3s}
+#wat-imp .fmk::after{content:"";position:absolute;bottom:2px;left:var(--kx);margin-left:-6px;border:6px solid transparent;border-top:7px solid #d9d3ec;border-bottom:0;transition:border-color .3s}
+#wat-imp .fmk.on::before{background:repeating-linear-gradient(180deg,#6152a0 0 5px,#b9addf 5px 10px);background-size:3px 20px;animation:fmflow .6s linear infinite}
+#wat-imp .fmk.on::after{border-top-color:#6152a0}
+@keyframes fmflow{to{background-position:0 20px}}
+#wat-imp .fm1{margin:0 30% 0 0}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm4{margin:0 0 0 18%}
+#wat-imp .fmk1{--kx:calc(6% + 28px)}#wat-imp .fmk2{--kx:calc(12% + 28px)}#wat-imp .fmk3{--kx:calc(18% + 28px)}
+#wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
+#wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
+#wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
+#wat-imp .fmticks{display:flex;justify-content:space-between;font-size:13px;color:#5b6478;margin-top:-6px}
+#wat-imp .fmplay{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#6152a0;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+#wat-imp .fmplay:hover{background:#544594}
+#wat-imp .fmplay:focus-visible{outline:2px solid #1b1526;outline-offset:3px}
+#wat-imp .fmres{display:grid;gap:8px;margin-top:6px}
+#wat-imp .fmres div{display:flex;align-items:center;gap:10px;font-size:15px}
+#wat-imp .fmres i{flex:none;width:12px;height:12px;border-radius:3px}
+#wat-imp .fmres span{flex:1;min-width:0;line-height:1.2}
+#wat-imp .fmres small{display:block;font-size:12px;color:#5b6478}
+#wat-imp .fmres b{font-variant-numeric:tabular-nums;text-align:right}
+#wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
+#wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
+@media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
+#wat-imp .fm1{margin:0 12% 0 0}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm4{margin:0 0 0 12%}
+#wat-imp .fmk1{--kx:calc(4% + 24px)}#wat-imp .fmk2{--kx:calc(8% + 24px)}#wat-imp .fmk3{--kx:calc(12% + 24px)}
+#wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
+#wat-imp .fmdw{position:relative}
+#wat-imp .fmpop{position:relative;display:inline-block;max-width:100%;margin:0 0 12px;padding:8px 14px;border-radius:12px;background:#6152a0;color:#fff;font-size:15px;font-weight:600;line-height:1.3;opacity:0;transform:translateY(6px) scale(.96);transform-origin:left bottom;transition:opacity .25s,transform .25s;pointer-events:none}
+#wat-imp .fmdw{min-height:calc(64px + 62px)}
+#wat-imp .fmpop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#6152a0}
+#wat-imp .fmpop.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmk.on::before{animation:none}}
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
 #wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
@@ -86,8 +120,8 @@ css += '''
 @media(max-width:600px){#wat-imp .seg a{padding:0 14px;font-size:14px}#wat-imp .seg .lf{display:none}#wat-imp .seg .ls{display:inline}}
 @media(max-width:380px){#wat-imp .seg a{padding:0 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#wat-imp .seg .ind{transition:none}}
-#wat-imp .pies .psl{transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .25s,filter .25s;cursor:pointer}#wat-imp .pies .psl.on{filter:drop-shadow(0 6px 14px rgba(27,21,38,.28)) brightness(1.06)}#wat-imp .pie>span{transition:opacity .25s;border-radius:8px;pointer-events:none}#wat-imp .pie>span:focus-visible{outline:2px solid #1b1526;outline-offset:4px}
-#wat-imp .piepop{width:min(460px,100%);margin:0 auto;border-radius:12px;padding:0 18px;font-size:15px;line-height:1.45;text-align:left;max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,max-height .35s,padding .3s,margin .3s}#wat-imp .piepop.on{max-height:260px;opacity:1;transform:none;padding:14px 18px;margin-top:14px;box-shadow:0 10px 26px rgba(27,21,38,.18)}#wat-imp .piepop b{display:block;margin-bottom:4px;font-size:16px}#wat-imp .piepop span{display:block;opacity:.92}#wat-imp .pkey{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 14px 12px 0;border-radius:10px;background:#f6f3fc;cursor:pointer;transition:background .2s,opacity .2s,box-shadow .2s;outline:none}#wat-imp .pkey .pkc{align-self:stretch;width:6px;border-radius:0 4px 4px 0;background:var(--k)}#wat-imp .pkey.on{background:#ece7f7;box-shadow:inset 0 0 0 2px var(--k)}#wat-imp .pkey.dim{opacity:.55}#wat-imp .pkey:focus-visible{box-shadow:inset 0 0 0 2px #1b1526}#wat-imp .pconn{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .2s}#wat-imp .pconn.on{opacity:1}#wat-imp .pconn path{fill:none;stroke-width:2;stroke-dasharray:5 4}@media(prefers-reduced-motion:reduce){#wat-imp .pies .psl,#wat-imp .piepop{transition:none}}
+#wat-imp .pies .psl{transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .25s,filter .25s;cursor:pointer}#wat-imp .pies .psl.on{filter:drop-shadow(0 6px 14px rgba(27,21,38,.28)) brightness(1.06)}#wat-imp .pie>span{transition:opacity .25s,transform .35s cubic-bezier(.3,.7,.3,1);border-radius:8px;pointer-events:none}#wat-imp .pie>span:focus-visible{outline:2px solid #1b1526;outline-offset:4px}
+#wat-imp .pkey{display:grid;grid-template-columns:6px minmax(0,1fr) auto;column-gap:14px;row-gap:0;align-items:start;padding:12px 14px 12px 0;border-radius:10px;background:#f6f3fc;cursor:pointer;transition:background .2s,opacity .2s,box-shadow .2s;outline:none}#wat-imp .pkey .pkc{align-self:stretch;width:6px;border-radius:0 4px 4px 0;background:var(--k)}#wat-imp .pkey.on{background:var(--k);color:var(--ink,#fff);box-shadow:0 8px 22px rgba(27,21,38,.16)}#wat-imp .pkey.on *{color:inherit!important}#wat-imp .pkey.on .pkc{background:rgba(255,255,255,.55)}#wat-imp .pkey .pkc{grid-row:1/3}#wat-imp .pkx{grid-column:2/4;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.3,.7,.3,1),opacity .3s;opacity:0}#wat-imp .pkx>span{overflow:hidden;font-size:15px;line-height:1.45}#wat-imp .pkey.on .pkx{grid-template-rows:1fr;opacity:1}#wat-imp .pkey.on .pkx>span{padding-top:8px}#wat-imp .pkey.dim{opacity:.55}#wat-imp .pkey:focus-visible{box-shadow:inset 0 0 0 2px #1b1526}#wat-imp .pconn{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .2s}#wat-imp .pconn.on{opacity:1}#wat-imp .pconn path{fill:none;stroke-width:2;stroke-dasharray:5 4}@media(prefers-reduced-motion:reduce){#wat-imp .pies .psl,#wat-imp .pie>span,#wat-imp .pkx{transition:none}}
 @media(max-width:600px){#wat-imp .pie .pb{display:none!important}#wat-imp .pie>span .ttl{font-size:30px!important}#wat-imp .pie>span>span:nth-child(2){font-size:12px!important}#wat-imp .pie>span{width:100px!important}}
 #header{position:fixed!important;top:0;left:0;right:0;z-index:1000;background:#1b1526!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3{letter-spacing:.01em}
@@ -186,12 +220,13 @@ js = r'''<script>
     var slices = [].slice.call(pie.querySelectorAll('.psl'));
     var labs = [].slice.call(pie.querySelectorAll(':scope > span'));
     var keys = [].slice.call(card.querySelectorAll('.pkey'));
-    var pop = root.querySelector('.piepop');
     var NS = 'http://www.w3.org/2000/svg';
     var conn = document.createElementNS(NS, 'svg'); conn.setAttribute('class', 'pconn'); conn.setAttribute('aria-hidden', 'true');
     var line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
     dot.setAttribute('r', '5'); conn.appendChild(line); conn.appendChild(dot); card.appendChild(conn);
-    var act = -1, popT = null, POP_DELAY = 650;
+    var act = -1, drawT = 0;
+    keys.forEach(function (k, j) { if (SL[j]) k.style.setProperty('--ink', SL[j].ink); });
+    labs.forEach(function (l) { l.dataset.t0 = l.style.transform || 'translate(-50%,-50%)'; });
     var mid = function (i) { return (SL[i].a + SL[i].b) / 2 * Math.PI / 180; };
     var draw = function (i) {
       conn.classList.remove('on');
@@ -207,28 +242,23 @@ js = r'''<script>
       conn.setAttribute('viewBox', '0 0 ' + cr.width + ' ' + cr.height);
       conn.classList.add('on');
     };
-    var openPop = function (i) {
-      pop.style.background = SL[i].c; pop.style.color = SL[i].ink;
-      pop.innerHTML = '<b>' + SL[i].t + '</b><span>' + SL[i].d + '</span>';
-      pop.classList.add('on');
-    };
-    var pshow = function (i, now, noPop) {
-      clearTimeout(popT);
-      if (i !== act) {
-        act = i;
-        slices.forEach(function (sl, j) {
-          var on = i === j, k = mid(j);
-          sl.style.opacity = (i < 0 || on) ? '1' : '.38';
-          sl.style.transform = on ? 'translate(' + (Math.sin(k) * 12).toFixed(1) + 'px,' + (-Math.cos(k) * 12).toFixed(1) + 'px)' : '';
-          sl.classList.toggle('on', on);
-        });
-        labs.forEach(function (l, j) { l.style.opacity = (i < 0 || i === j) ? '1' : '.4'; });
-        keys.forEach(function (k, j) { k.classList.toggle('on', i === j); k.classList.toggle('dim', i >= 0 && i !== j); });
-        pop.classList.remove('on');
-      }
-      draw(i);
-      if (i < 0 || noPop) return;
-      if (now) openPop(i); else popT = setTimeout(function () { if (act === i) openPop(i); }, POP_DELAY);
+    var pshow = function (i) {
+      if (i === act) return;
+      act = i;
+      slices.forEach(function (sl, j) {
+        var on = i === j, k = mid(j), dx = Math.sin(k) * 12, dy = -Math.cos(k) * 12;
+        sl.style.opacity = (i < 0 || on) ? '1' : '.38';
+        sl.style.transform = on ? 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)' : '';
+        sl.classList.toggle('on', on);
+        /* the % label rides out with its slice and grows a little */
+        var l = labs[j]; if (l) { var f = pie.getBoundingClientRect().width / 480;
+          l.style.transform = l.dataset.t0 + (on ? ' translate(' + (dx * f * 1.6).toFixed(1) + 'px,' + (dy * f * 1.6).toFixed(1) + 'px) scale(1.12)' : '');
+          l.style.opacity = (i < 0 || on) ? '1' : '.4'; }
+      });
+      keys.forEach(function (k, j) { k.classList.toggle('on', i === j); k.classList.toggle('dim', i >= 0 && i !== j); k.setAttribute('aria-expanded', i === j ? 'true' : 'false'); });
+      /* keys open and close with a transition: keep the line on its key while they move */
+      cancelAnimationFrame(drawT); var t0 = performance.now();
+      (function tick(now) { draw(act); if (now - t0 < 450) drawT = requestAnimationFrame(tick); })(t0);
     };
     var hit = function (e) {
       var r = pie.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.sqrt(dx * dx + dy * dy);
@@ -249,7 +279,7 @@ js = r'''<script>
       k.addEventListener('click', function () { pshow(i === act ? -1 : i, true); });
     });
     labs.forEach(function (l, i) {
-      l.tabIndex = 0; l.setAttribute('role', 'button'); l.setAttribute('aria-describedby', 'wat-piepop');
+      l.tabIndex = 0; l.setAttribute('role', 'button');
       l.addEventListener('focus', function () { if (l.matches(':focus-visible')) pshow(i, true); });
       l.addEventListener('blur', function () { if (act === i) pshow(-1); });
     });
@@ -272,6 +302,77 @@ js = r'''<script>
   fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) { dsum(d); try { localStorage.setItem('wat-c:dsum', JSON.stringify(d)); } catch (e) {} }).catch(function () {});
+  /* Follow the money: pick projected earnings, press play, and the money cascades down the levels.
+     SAMPLE NUMBERS (placeholders until Nirvan confirms): */
+  (function () {
+    var fm = root.querySelector('.fm'); if (!fm) return;
+    var COSTS = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
+    var STEPS = [500000, 550000, 1000000, 2000000, 3400000, 4000000, 5000000, 7500000, 10000000, 12000000, 15000000, 20000000, 30000000];
+    var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
+    var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
+    var ks = [].slice.call(root.querySelectorAll('.fmk')), segs = [].slice.call(root.querySelectorAll('.fmbar i'));
+    var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay');
+    function money(n) { n = Math.max(0, n);
+      if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
+      if (n >= 1e3) return '$' + Math.round(n / 1e3).toLocaleString('en-US') + 'K'; return '$' + Math.round(n); }
+    function split(P) { /* the impact pool takes 24% of profit until it reaches its cap; after that its share goes to the others */
+      var imp = Math.min(P * SPLIT[2], IMPACT_CAP), rest = P - imp;
+      return [rest * SPLIT[0] / (SPLIT[0] + SPLIT[1]), rest * SPLIT[1] / (SPLIT[0] + SPLIT[1]), imp]; }
+    var E = STEPS[+sl.value], raf = 0;
+    function render(cur, f1) { /* cur: money that has flowed in so far; f1: how full the first level is */
+      var c = Math.min(cur, COSTS), pb = Math.min(Math.max(cur - COSTS, 0), PAYBACK), P = Math.max(cur - COSTS - PAYBACK, 0), Pf = Math.max(E - COSTS - PAYBACK, 0);
+      fills[0].style.width = (f1 * 100) + '%';
+      fills[1].style.width = (c / COSTS * 100) + '%';
+      fills[2].style.width = (pb / PAYBACK * 100) + '%';
+      ks[0].classList.toggle('on', f1 >= 1 && cur > 0);
+      ks[1].classList.toggle('on', cur >= COSTS);
+      ks[2].classList.toggle('on', cur > COSTS + PAYBACK);
+      var sp = split(P), tot = Pf > 0 ? Pf : 1;
+      segs[0].style.width = (sp[0] / tot * 100) + '%'; segs[1].style.width = (sp[1] / tot * 100) + '%'; segs[2].style.width = (sp[2] / tot * 100) + '%';
+      q('a0').textContent = money(cur); q('a1').textContent = money(c); q('a2').textContent = money(pb); q('a3').textContent = money(P);
+      q('dial').textContent = money(cur);
+      q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]);
+      q('r2').textContent = money(sp[2]) + (cur > 0 ? ' · ' + Math.round(sp[2] / cur * 100) + '%' : '');
+      var m = '';
+      if (cur >= E) {
+        if (cur <= COSTS) m = 'At ' + money(cur) + ', the money pays sales, marketing and distribution' + (cur >= COSTS ? ' in full' : '') + '. The filmmakers have earned nothing after 12+ years of work.';
+        else if (P <= 0) m = money(pb) + ' starts repaying the filmmakers’ deferred pay and sweat equity for 12+ years of work. ' + money(COSTS + PAYBACK - cur) + ' more before any profit.';
+        else if (sp[2] >= IMPACT_CAP - 1) m = 'The impact pool is full at ' + money(IMPACT_CAP) + ': every donated dollar plus 25%. Everything above that goes to the creative team and filmmakers.';
+        else m = 'Everyone is paid back and ' + money(P) + ' is profit. The impact campaign gets ' + money(sp[2]) + ', ' + Math.round(sp[2] / cur * 100) + '% of everything the film earns.';
+      }
+      q('msg').textContent = m;
+    }
+    function play() {
+      cancelAnimationFrame(raf);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(E, 1); return; }
+      var T0 = performance.now(), D1 = 700, D2 = 4200;
+      (function step(now) {
+        var t = now - T0, f1 = Math.min(1, t / D1), u = Math.min(1, Math.max(0, (t - D1) / D2));
+        var ease = u < 1 ? 1 - Math.pow(1 - u, 2.2) : 1;
+        render(E * ease, f1);
+        if (u < 1) raf = requestAnimationFrame(step);
+      })(T0);
+    }
+    var pop = q('pop'), popT = 0;
+    function cheer(v) {
+      var t = v >= 30000000 ? 'Blockbuster dreams! We love the optimism.'
+        : v >= 10000000 ? 'Whoa, you’re dreaming big! Thank you. Let’s hope you’re right!'
+        : v >= 7500000 ? 'Now we’re talking!'
+        : v >= 4000000 ? 'A profit! This is where impact starts.'
+        : v >= 3400000 ? 'Break-even: everyone is paid back.'
+        : v >= 1000000 ? 'Getting there. Paying back years of work.'
+        : 'A tough outcome, but every bit helps.';
+      pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
+    }
+    sl.addEventListener('input', function () { cancelAnimationFrame(raf); E = STEPS[+sl.value]; render(E, 1); cheer(E); });
+    sl.addEventListener('change', play);
+    btn.addEventListener('click', play);
+    fm.addEventListener('click', play);
+    fm.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+    render(E, 1);
+    /* play once on its own the first time it scrolls into view */
+    if ('IntersectionObserver' in window) { var once = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { once.disconnect(); play(); } }, { threshold: 0.5 }); once.observe(fm); }
+  })();
   /* the T.R.U.T.H. Not D.A.R.E. buttons shimmer; pause them while they are off screen so scrolling stays smooth */
   if ('IntersectionObserver' in window) {
     var tb = root.querySelectorAll('.tndbtn');
