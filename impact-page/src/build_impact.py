@@ -72,8 +72,9 @@ css += '''
 #wat-imp .fmd{background:#1b1526;border-color:#1b1526;color:#fff}
 #wat-imp .fmd b{color:#f1d28a}
 #wat-imp .fmd .fma{color:#fff}
-#wat-imp .fmbar{display:flex;height:28px;margin:0 14px 12px;border-radius:4px;background:#3a3245;overflow:hidden}
-#wat-imp .fmbar i{display:block;width:0;height:100%}
+#wat-imp .fmstk{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:end;padding:4px 14px 16px}
+#wat-imp .fmbar{display:flex;flex-direction:column-reverse;height:var(--fmh,220px);border-radius:4px;background:#3a3245;overflow:hidden}
+#wat-imp .fmbar i{display:block;width:100%;height:0;flex:none}
 #wat-imp .fmbar .fs0{background:#8796ca}#wat-imp .fmbar .fs1{background:#33697f}#wat-imp .fmbar .fs2{background:#9c8fd6}
 #wat-imp .fmk{position:relative;height:30px;margin:-1px 0;z-index:1}
 #wat-imp .fmk::before{content:"";position:absolute;top:0;height:20px;left:var(--kx);width:12px;margin-left:-6px;background:#f3f0fa;border:1px solid #d9d3ec;border-top:0;border-bottom:0;opacity:0;transition:opacity .2s}
@@ -86,10 +87,22 @@ css += '''
 #wat-imp .fmrun .fmf::after{opacity:1;animation:fmwave 2.6s linear infinite}
 #wat-imp .fmrun .fm2 .fmf::after{animation-direction:reverse}
 #wat-imp .fmrun .fmk i::after{animation:fmdrip .7s linear infinite}
-#wat-imp .fmrun .fmbar i{background-image:linear-gradient(90deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;animation:fmshine 3s linear infinite}
+#wat-imp .fmrun .fmbar i{background-image:linear-gradient(0deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 70%);background-size:100% 220%;animation:fmshine 3s linear infinite}
+#wat-imp .fmdr{position:absolute;top:0;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#a497d8;opacity:0;pointer-events:none}
+#wat-imp .fmk .fmdr{left:var(--kx)}
+#wat-imp .fmk .fmdr:nth-of-type(2){margin-left:-6px}#wat-imp .fmk .fmdr:nth-of-type(3){margin-left:0}
+#wat-imp .fmrun .fmk.full .fmdr{animation:fmfall 1.1s cubic-bezier(.5,0,1,1) infinite}
+#wat-imp .fmrun .fmdr:nth-of-type(2){animation-delay:.37s!important}#wat-imp .fmrun .fmdr:nth-of-type(3){animation-delay:.73s!important}
+@keyframes fmfall{0%{transform:translateY(-4px);opacity:0}20%{opacity:.9}100%{transform:translateY(26px);opacity:0}}
+#wat-imp .fmbar{position:relative}
+#wat-imp .fmbar .fmdr{background:#d9d1ee;width:5px;height:8px}
+#wat-imp .fmbar .fmdr:nth-of-type(1){left:25%}#wat-imp .fmbar .fmdr:nth-of-type(2){left:52%}#wat-imp .fmbar .fmdr:nth-of-type(3){left:78%}
+#wat-imp .fmrun .fmhas .fmbar .fmdr{animation:fmpour 1.3s cubic-bezier(.5,0,1,1) infinite}
+@keyframes fmpour{0%{transform:translateY(-8px);opacity:0}15%{opacity:.85}90%{opacity:.85}100%{transform:translateY(calc(var(--fmh,220px) * var(--fk,1) - 8px));opacity:0}}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmdr{animation:none!important}}
 @keyframes fmwave{to{transform:translateX(230%)}}
 @keyframes fmdrip{to{transform:translateY(12px)}}
-@keyframes fmshine{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes fmshine{from{background-position:0 -120%}to{background-position:0 120%}}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmf::after,#wat-imp .fmrun .fmk i::after,#wat-imp .fmrun .fmbar i{animation:none}}
 #wat-imp .fmdol{margin-top:4px}
 #wat-imp .fmdl{font-size:13px;font-weight:700;color:#5b6478;margin-bottom:6px}
@@ -130,7 +143,7 @@ css += '''
 #wat-imp .fmdw{min-height:calc(64px + 88px)}
 #wat-imp .fmpop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#6152a0}
 #wat-imp .fmpop.on{opacity:1;transform:none}
-#wat-imp .fmlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 14px 16px}
+#wat-imp .fmlg{display:flex;flex-direction:column-reverse;gap:14px;min-width:0}
 #wat-imp .fmlg div{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:8px;align-items:center;align-content:start;min-width:0}
 #wat-imp .fmlg i{width:12px;height:12px;border-radius:3px}
 #wat-imp .fmlg b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
@@ -142,7 +155,7 @@ css += '''
 #wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * var(--be,.4)) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
 #wat-imp .fmzones span{padding-right:8px}
 #wat-imp .fmzones .fmz2{padding:0 0 0 8px;border-left:2px solid #1b1526;color:#3a3245;font-weight:600}
-@media(max-width:600px){#wat-imp .fmlg{grid-template-columns:minmax(0,1fr);gap:8px}#wat-imp .fmlg div{grid-template-columns:12px auto minmax(0,1fr)}#wat-imp .fmlg span{grid-column:auto}}
+@media(max-width:600px){#wat-imp .fmstk{grid-template-columns:64px minmax(0,1fr);gap:12px;--fmh:190px}#wat-imp .fmlg{gap:10px}}
 
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
@@ -359,7 +372,7 @@ js = r'''<script>
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
     var ks = [].slice.call(root.querySelectorAll('.fmk')), kf = ks.map(function (k) { return k.querySelector('i'); });
-    var segs = [].slice.call(root.querySelectorAll('.fmbar i')), dsegs = [].slice.call(root.querySelectorAll('.fmdb i'));
+    var bar = root.querySelector('.fmbar'), segs = [].slice.call(root.querySelectorAll('.fmbar i')), dsegs = [].slice.call(root.querySelectorAll('.fmdb i'));
     var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
     function money(n) { n = Math.max(0, n);
       if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
@@ -381,7 +394,8 @@ js = r'''<script>
       fills[2].style.width = (pb / PAYBACK * 100) + '%';
       ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
       var sp = split(P);
-      segs.forEach(function (g, j) { g.style.width = (sp[j] / PMAX * 100) + '%'; });
+      segs.forEach(function (g, j) { g.style.height = (sp[j] / PMAX * 100) + '%'; });
+      bar.style.setProperty('--fk', Math.max(0.08, 1 - P / PMAX)); rows[3].classList.toggle('fmhas', P > 1);
       q('a0').textContent = money(st.a0); q('a1').textContent = money(c); q('a2').textContent = money(pb);
       /* one running number: a loss (what is still unpaid) that shrinks and flips to profit past break-even */
       var net = flow - (e * (DIST + ONGOING) + LAUNCH) - PAYBACK, a3 = q('a3');
