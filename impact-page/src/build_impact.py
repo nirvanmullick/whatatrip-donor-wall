@@ -120,9 +120,9 @@ js = r'''<script>
     var all = ROUGH + FINAL, r = Math.min(raised, all);
     var q = function (sel) { return root.querySelector('[data-imp="' + sel + '"]'); };
     var roughLeft = Math.max(0, ROUGH - r), finalLeft = all - Math.max(r, ROUGH);
-    if (q('raised')) q('raised').style.width = (r / all * 100).toFixed(1) + '%';
-    if (q('rough')) { q('rough').style.width = (roughLeft / all * 100).toFixed(1) + '%'; q('rough').style.display = roughLeft ? 'flex' : 'none'; }
-    if (q('final')) q('final').style.width = (finalLeft / all * 100).toFixed(1) + '%';
+    if (q('raised')) { q('raised').style.width = (r / all * 100).toFixed(1) + '%'; q('raised').textContent = k(raised); q('raised').title = k(raised) + ' raised'; }
+    if (q('rough')) { q('rough').style.width = (roughLeft / all * 100).toFixed(1) + '%'; q('rough').style.display = roughLeft ? 'flex' : 'none'; q('rough').textContent = k(roughLeft); q('rough').title = k(roughLeft) + ' to finish the rough cut'; }
+    if (q('final')) { q('final').style.width = (finalLeft / all * 100).toFixed(1) + '%'; q('final').textContent = k(finalLeft); }
     if (q('note')) q('note').innerHTML = k(raised) + ' raised so far &#183; ' + (roughLeft ? k(roughLeft) + ' to finish the $700K rough cut &#183; ' : 'Rough cut funded &#183; ') + '$915K for the final cut.';
   }
   try { var c = JSON.parse(localStorage.getItem('wat-c:pledge') || 'null'); if (c && typeof c.v === 'number') show(c.v); } catch (e) {}
