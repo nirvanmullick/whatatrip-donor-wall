@@ -260,15 +260,32 @@ js = r'''<script>
   }
   /* the note's donor figures come from the donor wall itself (impact-page/donor-summary.json,
      refreshed by the scrape workflow each time the donor list updates) so they always match /donors */
-  fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
+  function dsum(d) {
       var n = root.querySelector('[data-imp="donors"]'), t = root.querySelector('[data-imp="top"]'), l = root.querySelector('[data-imp="toplink"]');
       if (n && d && d.donors > 0) n.textContent = Number(d.donors).toLocaleString('en-US');
       var td = d && d.top_donor;
       if (t && td && td.given > 0) t.textContent = '$' + Math.round(td.given).toLocaleString('en-US');
       if (l && td && /^[a-z0-9-]+$/.test(td.slug || '')) { l.href = '/donors#donor-' + td.slug; l.title = td.name; }
-    }).catch(function () {});
+  }
+  /* show the last figures this browser saw straight away, then refresh them quietly */
+  try { var dc = JSON.parse(localStorage.getItem('wat-c:dsum') || 'null'); if (dc) dsum(dc); } catch (e) {}
+  fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { dsum(d); try { localStorage.setItem('wat-c:dsum', JSON.stringify(d)); } catch (e) {} }).catch(function () {});
+  /* speed: fetch and decode every picture on the page right away, so nothing is still arriving as you scroll */
+  (function () {
+    var urls = [];
+    [].forEach.call(root.querySelectorAll('img'), function (im) { im.loading = 'eager'; im.decoding = 'async'; if (im.src) urls.push(im.src); });
+    [].forEach.call(root.querySelectorAll('[style*="url("]'), function (el) {
+      var m = /url\((['"]?)([^'")]+)\1\)/.exec(el.getAttribute('style') || ''); if (m) urls.push(m[2]); });
+    window.__watImgs = urls.map(function (u) { var i = new Image(); i.decoding = 'async'; i.src = u; if (i.decode) i.decode().catch(function () {}); return i; });
+  })();
+  /* the T.R.U.T.H. Not D.A.R.E. buttons shimmer; pause them while they are off screen so scrolling stays smooth */
+  if ('IntersectionObserver' in window) {
+    var tb = root.querySelectorAll('.tndbtn');
+    if (tb.length) { var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; }); });
+      [].forEach.call(tb, function (b) { tio.observe(b); }); }
+  }
   /* live philanthropy total: the same sum as /budget (base + Pledge gifts + the matching pool) */
   var PROXY = 'https://script.google.com/macros/s/AKfycby307o55LbT03mbFsh5_bqyxWB9zpLrxXFlDQ0ggTlPn_mV9QaBk3t4DmAqQk9WxRCt/exec';
   var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 915000;
