@@ -79,10 +79,35 @@
 #wat-imp .fmbar{display:flex;height:28px;margin:0 14px 12px;border-radius:4px;background:#3a3245;overflow:hidden}
 #wat-imp .fmbar i{display:block;width:0;height:100%}
 #wat-imp .fmbar .fs0{background:#8796ca}#wat-imp .fmbar .fs1{background:#33697f}#wat-imp .fmbar .fs2{background:#9c8fd6}
-#wat-imp .fmk{position:relative;height:28px;margin:-1px 0;z-index:1}
-#wat-imp .fmk::before{content:"";position:absolute;top:0;bottom:0;left:var(--kx);width:12px;margin-left:-6px;background:#f3f0fa;border:1px solid #d9d3ec;border-top:0;border-bottom:0;opacity:0;transition:opacity .2s}
-#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:10px;margin-left:-5px;height:0;background:linear-gradient(180deg,#c3b8e6,#b0a3df)}
-#wat-imp .fmk.show::before{opacity:1}
+#wat-imp .fmk{position:relative;height:30px;margin:-1px 0;z-index:1}
+#wat-imp .fmk::before{content:"";position:absolute;top:0;height:20px;left:var(--kx);width:12px;margin-left:-6px;background:#f3f0fa;border:1px solid #d9d3ec;border-top:0;border-bottom:0;opacity:0;transition:opacity .2s}
+#wat-imp .fmk::after{content:"";position:absolute;top:19px;left:var(--kx);margin-left:-11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:11px solid #d9d3ec;opacity:0;transition:opacity .2s,border-top-color .2s}
+#wat-imp .fmk.show::before,#wat-imp .fmk.show::after{opacity:1}
+#wat-imp .fmk.full::after{border-top-color:#a497d8}
+#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:10px;margin-left:-5px;height:0;overflow:hidden;background:#b8acdf}
+#wat-imp .fmk i::after{content:"";position:absolute;left:0;right:0;top:-24px;height:48px;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.55) 6px 12px)}
+#wat-imp .fmf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));transform:translateX(-100%);opacity:0}
+#wat-imp .fmrun .fmf::after{opacity:1;animation:fmwave 2.6s linear infinite}
+#wat-imp .fmrun .fm2 .fmf::after{animation-direction:reverse}
+#wat-imp .fmrun .fmk i::after{animation:fmdrip .7s linear infinite}
+#wat-imp .fmrun .fmbar i{background-image:linear-gradient(90deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;animation:fmshine 3s linear infinite}
+@keyframes fmwave{to{transform:translateX(230%)}}
+@keyframes fmdrip{to{transform:translateY(12px)}}
+@keyframes fmshine{from{background-position:120% 0}to{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmf::after,#wat-imp .fmrun .fmk i::after,#wat-imp .fmrun .fmbar i{animation:none}}
+#wat-imp .fmdol{margin-top:4px}
+#wat-imp .fmdl{font-size:13px;font-weight:700;color:#5b6478;margin-bottom:6px}
+#wat-imp .fmdb{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#f3f0fa}
+#wat-imp .fmdb i{display:block;height:100%;width:0;transition:width .5s cubic-bezier(.3,.7,.3,1)}
+#wat-imp .fmdb i:nth-child(1),#wat-imp .fmdk span:nth-child(1) i{background:#d9d3ec}
+#wat-imp .fmdb i:nth-child(2),#wat-imp .fmdk span:nth-child(2) i{background:#c3b8e6}
+#wat-imp .fmdb i:nth-child(3),#wat-imp .fmdk span:nth-child(3) i{background:#a99fd0}
+#wat-imp .fmdb i:nth-child(4),#wat-imp .fmdk span:nth-child(4) i{background:#6b6478}
+#wat-imp .fmdb i:nth-child(5),#wat-imp .fmdk span:nth-child(5) i{background:#1b1526}
+#wat-imp .fmdk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:#4a4160}
+#wat-imp .fmdk span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#wat-imp .fmdk i{display:inline-block;width:9px;height:9px;border-radius:2px}
+#wat-imp .fmdk b{font-variant-numeric:tabular-nums}
 #wat-imp .fm2 .fmf{left:auto;right:0;background:linear-gradient(270deg,#d9d1ee,#c3b8e6)}
 #wat-imp .fm1{margin:0 30% 0 0}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm4{margin:0 0 0 18%}
 #wat-imp .fmk1{--kx:calc(70% - 30px)}#wat-imp .fmk2{--kx:calc(12% + 30px)}#wat-imp .fmk3{--kx:calc(93% - 30px)}
@@ -100,8 +125,13 @@
 #wat-imp .fmk1{--kx:calc(88% - 26px)}#wat-imp .fmk2{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(96% - 26px)}
 #wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
 #wat-imp .fmdw{position:relative}
+#wat-imp .fmif{display:block;font-size:14px;color:#5b6478;margin:2px 0 4px}
+#wat-imp input.fmdial{display:block;width:100%;min-width:0;box-sizing:border-box;padding:0 0 2px;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;color:#6152a0;cursor:text;transition:border-color .2s}
+#wat-imp input.fmdial:hover{border-bottom-color:#6152a0}
+#wat-imp input.fmdial:focus{outline:2px solid #6152a0;outline-offset:3px;border-bottom-color:transparent}
+#wat-imp .fmd .fma.loss{color:#d9d1ee;opacity:1}
 #wat-imp .fmpop{position:relative;display:inline-block;max-width:100%;margin:0 0 12px;padding:8px 14px;border-radius:12px;background:#6152a0;color:#fff;font-size:15px;font-weight:600;line-height:1.3;opacity:0;transform:translateY(6px) scale(.96);transform-origin:left bottom;transition:opacity .25s,transform .25s;pointer-events:none}
-#wat-imp .fmdw{min-height:calc(64px + 62px)}
+#wat-imp .fmdw{min-height:calc(64px + 88px)}
 #wat-imp .fmpop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#6152a0}
 #wat-imp .fmpop.on{opacity:1;transform:none}
 #wat-imp .fmlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 14px 16px}
@@ -112,8 +142,8 @@
 #wat-imp .fmlg .fmimp b{color:#f1d28a}
 #wat-imp .fmd .fma{font-weight:700}
 #wat-imp .fmtrack{position:relative}
-#wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * 4 / 10);width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
-#wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * 4 / 10) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
+#wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * var(--be,.4));width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
+#wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * var(--be,.4)) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
 #wat-imp .fmzones span{padding-right:8px}
 #wat-imp .fmzones .fmz2{padding:0 0 0 8px;border-left:2px solid #1b1526;color:#3a3245;font-weight:600}
 @media(max-width:600px){#wat-imp .fmlg{grid-template-columns:minmax(0,1fr);gap:8px}#wat-imp .fmlg div{grid-template-columns:12px auto minmax(0,1fr)}#wat-imp .fmlg span{grid-column:auto}}
@@ -292,7 +322,7 @@
 <div class="fm" role="button" tabindex="0" aria-label="Play the money cascade">
 <div class="fmr fm1"><div class="fmf"></div><div class="fmt"><span><b>The film earns.</b> Sales, streaming, screenings.</span><b class="fma" data-fm="a0">$0</b></div></div>
 <div class="fmk fmk1" aria-hidden="true"><i></i></div>
-<div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top.</b> Marketing, sales, distribution.</span><b class="fma" data-fm="a1">$0</b></div></div>
+<div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top.</b> Distribution fees, ongoing costs (est.), launch marketing.</span><b class="fma" data-fm="a1">$0</b></div></div>
 <div class="fmk fmk2" aria-hidden="true"><i></i></div>
 <div class="fmr fm3"><div class="fmf"></div><div class="fmt"><span><b>Pay back investors and deferred pay.</b></span><b class="fma" data-fm="a2">$0</b></div></div>
 <div class="fmk fmk3" aria-hidden="true"><i></i></div>
@@ -300,13 +330,14 @@
 </div>
 <div class="fmside">
 <div style="font-weight:700;font-size:15px;color:#5b6478">Projected film earnings</div>
-<div class="fmdw"><div class="fmpop" data-fm="pop" aria-live="polite"></div><div class="ttl fmdial" data-fm="dial">$4M</div></div>
-<div class="fmtrack"><input class="fmsl" type="range" min="0" max="10" step="1" value="5" aria-label="Projected film earnings"><span class="fmbe" aria-hidden="true"></span></div>
-<div class="fmzones"><span>Paying off costs</span><span class="fmz2">Profit starts at $3.4M</span></div>
-<div class="fmticks"><span>$500K</span><span>$11.81M</span></div>
+<div class="fmdw"><div class="fmpop" data-fm="pop" aria-live="polite"></div><label class="fmif" for="fmdial">If the film earns</label><input id="fmdial" class="ttl fmdial" data-fm="dial" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$8M" title="Type an amount"></div>
+<div class="fmtrack"><input class="fmsl" type="range" min="0" max="1" step="1" value="0" aria-label="Projected film earnings"><span class="fmbe" aria-hidden="true"></span></div>
+<div class="fmzones"><span>Paying off costs</span><span class="fmz2" data-fm="be">Profit starts at break-even</span></div>
+<div class="fmticks"><span>$500K</span><span data-fm="max">$19M</span></div>
 <button type="button" class="fmplay">&#9654; Play</button>
 <p class="fmmsg" data-fm="msg" aria-live="polite"></p>
-<p class="fmnote">Projections, not promises. Ad and distribution budgets are still being set.</p>
+<div class="fmdol"><div class="fmdl">Where each dollar goes</div><div class="fmdb"><i></i><i></i><i></i><i></i><i></i></div><div class="fmdk"><span><i></i>Distribution fees <b data-fm="d0">30%</b></span><span><i></i>Ongoing costs (est.) <b data-fm="d1">10%</b></span><span><i></i>Launch marketing <b data-fm="d2"></b></span><span><i></i>Paying people back <b data-fm="d3"></b></span><span><i></i>Profit <b data-fm="d4"></b></span></div></div>
+<p class="fmnote">Projected example. Real costs (accounting, legal, marketing) are still being set.</p>
 </div>
 </div>
 </div>
@@ -522,91 +553,139 @@
   fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) { dsum(d); try { localStorage.setItem('wat-c:dsum', JSON.stringify(d)); } catch (e) {} }).catch(function () {});
-  /* Follow the money: pick projected earnings, press play, and the money cascades down the levels.
-     SAMPLE NUMBERS (placeholders until Nirvan confirms): */
+  /* Follow the money: pick projected earnings and watch the money cascade down the levels.
+     SAMPLE NUMBERS (placeholders until Nirvan confirms):
+     costs off the top = distribution and sales fees (30% of every dollar) + ongoing costs such as accounting,
+     legal, admin and marketing (an estimated 10% of every dollar) + one-time launch marketing (flat). */
   (function () {
     var fm = root.querySelector('.fm'); if (!fm) return;
-    var COSTS = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
-    /* the slider stops where the impact pool is full (every donated dollar plus 25%) */
-    var CAPE = Math.round(COSTS + PAYBACK + IMPACT_CAP / SPLIT[2]);
-    var STEPS = [500000, 550000, 1000000, 2000000, 3400000, 4000000, 5000000, 6000000, 8000000, 10000000, CAPE];
+    var DIST = 0.30, ONGOING = 0.10, LAUNCH = 300000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
+    function costs(e) { return Math.min(e, e * (DIST + ONGOING) + LAUNCH); }
+    var BE = Math.round((PAYBACK + LAUNCH) / (1 - DIST - ONGOING));               /* earnings where everyone is paid back */
+    var PMAX = IMPACT_CAP / SPLIT[2];                                               /* profit that fills the impact pool */
+    var CAPE = Math.round((PAYBACK + LAUNCH + PMAX) / (1 - DIST - ONGOING));      /* the slider stops here */
+    /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
+    var STEPS = [], v;
+    for (v = 500000; v < BE; v += 50000) STEPS.push(v);
+    STEPS.push(BE);
+    for (v = Math.ceil(BE / 100000) * 100000; v < CAPE; v += 100000) if (v > BE) STEPS.push(v);
+    STEPS.push(CAPE);
+    function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
-    var ks = [].slice.call(root.querySelectorAll('.fmk')), segs = [].slice.call(root.querySelectorAll('.fmbar i'));
-    var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay');
+    var ks = [].slice.call(root.querySelectorAll('.fmk')), kf = ks.map(function (k) { return k.querySelector('i'); });
+    var segs = [].slice.call(root.querySelectorAll('.fmbar i')), dsegs = [].slice.call(root.querySelectorAll('.fmdb i'));
+    var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
     function money(n) { n = Math.max(0, n);
       if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
       if (n >= 1e3) return '$' + Math.round(n / 1e3).toLocaleString('en-US') + 'K'; return '$' + Math.round(n); }
-    function split(P) { /* the impact pool takes 24% of profit until it reaches its cap; after that its share goes to the others */
-      var imp = Math.min(P * SPLIT[2], IMPACT_CAP), rest = P - imp;
+    function split(P) { var imp = Math.min(P * SPLIT[2], IMPACT_CAP), rest = P - imp;
       return [rest * SPLIT[0] / (SPLIT[0] + SPLIT[1]), rest * SPLIT[1] / (SPLIT[0] + SPLIT[1]), imp]; }
+    function parts(e) { var c = costs(e), pb = Math.min(Math.max(e - c, 0), PAYBACK); return { c: c, pb: pb, P: Math.max(e - c - pb, 0) }; }
+    var beIdx = STEPS.indexOf(BE);
+    card.style.setProperty('--be', beIdx / (STEPS.length - 1));
+    sl.max = STEPS.length - 1; sl.value = nearest(8000000);
+    q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
     var E = STEPS[+sl.value], raf = 0;
-    var kf = ks.map(function (k) { return k.querySelector('i'); });
-    /* st: f1 = how full the first level is, a0 = what it shows, pipe = [0..1] x3, cur = money that has flowed past it */
+    /* st: e = earnings being shown, f1 = first level fill, flow = money that has passed level 1, pipe = [0..1] x3 */
     function render(st) {
-      var cur = st.cur, c = Math.min(cur, COSTS), pb = Math.min(Math.max(cur - COSTS, 0), PAYBACK), P = Math.max(cur - COSTS - PAYBACK, 0), Pf = Math.max(E - COSTS - PAYBACK, 0);
+      var e = st.e, x = parts(e), flow = st.flow;
+      var c = Math.min(flow, x.c), pb = Math.min(Math.max(flow - x.c, 0), x.pb), P = Math.max(flow - x.c - x.pb, 0);
       fills[0].style.width = (st.f1 * 100) + '%';
-      fills[1].style.width = (c / COSTS * 100) + '%';
+      fills[1].style.width = (x.c > 0 ? c / x.c * 100 : 0) + '%';
       fills[2].style.width = (pb / PAYBACK * 100) + '%';
-      ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); kf[j].style.height = (st.pipe[j] * 100) + '%'; });
-      var sp = split(P), tot = Pf > 0 ? Pf : 1;
-      segs[0].style.width = (sp[0] / tot * 100) + '%'; segs[1].style.width = (sp[1] / tot * 100) + '%'; segs[2].style.width = (sp[2] / tot * 100) + '%';
-      q('a0').textContent = money(st.a0); q('a1').textContent = money(c); q('a2').textContent = money(pb); q('a3').textContent = money(P) + ' profit';
-      q('dial').textContent = money(st.a0);
-      q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]);
-      q('r2').textContent = money(sp[2]);
+      ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
+      var sp = split(P);
+      segs.forEach(function (g, j) { g.style.width = (sp[j] / PMAX * 100) + '%'; });
+      q('a0').textContent = money(st.a0); q('a1').textContent = money(c); q('a2').textContent = money(pb);
+      /* one running number: a loss (what is still unpaid) that shrinks and flips to profit past break-even */
+      var net = flow - (e * (DIST + ONGOING) + LAUNCH) - PAYBACK, a3 = q('a3');
+      a3.textContent = net < -1 ? '\u2212' + money(-net) + ' loss' : money(P) + ' profit';
+      a3.classList.toggle('loss', net < -1); rows[3].classList.toggle('fmloss', net < -1);
+      if (document.activeElement !== dial) dial.value = money(st.dial);
+      q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]);
       var m = '';
       if (st.done) {
-        if (cur <= COSTS) m = 'Costs paid. The filmmakers get $0 after 13+ years.';
-        else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'Break-even. Every dollar from here pays it forward.';
-        else if (P <= 0) m = money(pb) + ' back to the filmmakers so far. ' + money(COSTS + PAYBACK - cur) + ' to break even.';
+        var near = e >= BE - 1;
+        if (x.pb <= 0) m = 'Costs paid. The filmmakers get $0 after 13+ years.';
+        else if (x.P <= 1 && near) m = 'No profits yet, but everybody got paid back.';
+        else if (x.P <= 1) m = money(x.pb) + ' back to the filmmakers so far. ' + money(BE - e) + ' more to break even.';
         else if (sp[2] >= IMPACT_CAP - 1) m = 'Huge success: ' + money(IMPACT_CAP) + ' for the impact campaign, and the filmmakers paid for 13+ years of work.';
         else m = money(sp[2]) + ' pays it forward to the impact campaign.';
       }
       q('msg').textContent = m;
+      /* where each dollar goes, as shares of what the film earns */
+      var d = [e * DIST, e * ONGOING, Math.max(x.c - e * (DIST + ONGOING), 0), x.pb, x.P], tot = e || 1;
+      dsegs.forEach(function (g, j) { g.style.width = (d[j] / tot * 100) + '%'; });
+      ['d0', 'd1', 'd2', 'd3', 'd4'].forEach(function (k, j) { q(k).textContent = Math.round(d[j] / tot * 100) + '%'; });
     }
-    function full() { render({ f1: 1, a0: E, cur: E, done: 1, pipe: [1, E > COSTS ? 1 : 0, E > COSTS + PAYBACK ? 1 : 0] }); }
+    function fullSt(e) { var x = parts(e); return { e: e, f1: 1, a0: e, dial: e, flow: e, done: 1, pipe: [1, x.pb > 0 ? 1 : 0, x.P > 0 ? 1 : 0] }; }
+    var shownE = E, dial = q('dial');
+    function glide(to) { /* slider: move smoothly from what is showing to the new amount, without replaying */
+      cancelAnimationFrame(raf);
+      var from = shownE, T0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+      (function step(now) {
+        var u = D ? Math.min(1, (now - T0) / D) : 1, k = 1 - Math.pow(1 - u, 3), e = from + (to - from) * k;
+        shownE = e; render(fullSt(u >= 1 ? to : e));
+        if (u < 1) raf = requestAnimationFrame(step); else shownE = to;
+      })(T0);
+    }
     function play() {
       cancelAnimationFrame(raf);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { full(); return; }
-      /* zigzag: level 1 fills left to right, pours down its right-hand pipe into level 2, which fills right to left,
-         pours down its left-hand pipe into level 3 (left to right), then down the right into profit */
-      var B1 = COSTS, B2 = COSTS + PAYBACK;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shownE = E; render(fullSt(E)); return; }
+      /* zigzag: level 1 fills left to right, pours down its right-hand pipe into level 2 (right to left),
+         down the left-hand pipe into level 3 (left to right), then down the right into profit */
+      var x = parts(E), B1 = x.c, B2 = x.c + x.pb;
       var ph = [
-        { d: 700, f: function (u, s) { s.f1 = u; s.a0 = E * u; } },
+        { d: 700, f: function (u, s) { s.f1 = u; s.a0 = E * u; s.dial = E * u; } },
         { d: 350, f: function (u, s) { s.pipe[0] = u; } },
-        { d: 900, f: function (u, s) { s.cur = Math.min(E, B1) * u; } }
+        { d: 900, f: function (u, s) { s.flow = B1 * u; } }
       ];
-      if (E > B1) { ph.push({ d: 350, f: function (u, s) { s.pipe[1] = u; } }); ph.push({ d: 1400, f: function (u, s) { s.cur = B1 + (Math.min(E, B2) - B1) * u; } }); }
-      if (E > B2) { ph.push({ d: 350, f: function (u, s) { s.pipe[2] = u; } }); ph.push({ d: 1500, f: function (u, s) { s.cur = B2 + (E - B2) * u; } }); }
+      if (x.pb > 0) { ph.push({ d: 350, f: function (u, s) { s.pipe[1] = u; } }); ph.push({ d: 1400, f: function (u, s) { s.flow = B1 + (B2 - B1) * u; } }); }
+      if (x.P > 0) { ph.push({ d: 350, f: function (u, s) { s.pipe[2] = u; } }); ph.push({ d: 1500, f: function (u, s) { s.flow = B2 + (E - B2) * u; } }); }
       var T0 = performance.now();
       (function step(now) {
-        var t = now - T0, st = { f1: 0, a0: 0, cur: 0, pipe: [0, 0, 0] }, end = true;
+        var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0] }, end = true;
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(i === 0 || i % 2 === 1 ? u : 1 - Math.pow(1 - u, 1.6), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
-        st.done = end; render(st);
+        st.done = end; render(st); shownE = E;
         if (!end) raf = requestAnimationFrame(step);
       })(T0);
     }
-    var tk = root.querySelector('.fmticks span:last-child'); if (tk) tk.textContent = money(CAPE);
     var pop = q('pop'), popT = 0;
     function cheer(v) {
       var t = v >= CAPE ? 'Huge success! We did it.'
-        : v >= 10000000 ? 'Whoa, dreaming big! Let\u2019s hope you\u2019re right.'
-        : v >= 6000000 ? 'Now we\u2019re talking!'
-        : v >= 4000000 ? 'Profit! Additional impact begins.'
-        : v >= 3400000 ? 'We did it! A small miracle.'
+        : v >= 12500000 ? 'Whoa, dreaming big! Let’s hope you’re right.'
+        : v >= 8000000 ? 'Now we’re talking!'
+        : v > BE ? 'Profit! Additional impact begins.'
+        : v >= BE - 1 ? 'We did it! A small miracle.'
         : v >= 1000000 ? 'Paying back 13+ years of work.'
-        : 'Most films don\u2019t profit. Thanks to donors, it can still be free.';
-      pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
+        : 'Most films don’t profit. Thanks to donors, it can still be free.';
+      if (t === lastCheer && pop.classList.contains('on')) { clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200); return; }
+      lastCheer = t; pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
     }
-    sl.addEventListener('input', function () { cancelAnimationFrame(raf); E = STEPS[+sl.value]; full(); cheer(E); });
-    sl.addEventListener('change', play);
+    var lastCheer = '';
+    function setE(v, fromSlider) { if (Math.abs(v - BE) < 25000) v = BE; var old = E; E = Math.min(CAPE, Math.max(STEPS[0], v)); if (!fromSlider) sl.value = nearest(E); if (E === old && shownE === E) return; glide(E); cheer(E); }
+    sl.addEventListener('input', function () { setE(STEPS[+sl.value], true); });
+    /* the big number is also a box you can type in: "8m", "750k", "$2,500,000" or just "6" (millions) */
+    function parse(t) {
+      t = String(t).toLowerCase().replace(/[$,\s]/g, ''); var m = t.match(/^(\d*\.?\d+)(m|mil|million|k|thousand)?$/); if (!m) return NaN;
+      var n = parseFloat(m[1]), u = m[2] || ''; return u[0] === 'm' ? n * 1e6 : (u === 'k' || u === 'thousand') ? n * 1e3 : n < 1000 ? n * 1e6 : n; }
+    function commit() { var n = parse(dial.value); if (isNaN(n)) { dial.value = money(E); return; } setE(Math.round(n / 1000) * 1000); dial.value = money(E); }
+    dial.addEventListener('focus', function () { dial.select(); });
+    dial.addEventListener('change', commit);
+    dial.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commit(); dial.select(); }
+      else if (e.key === 'Escape') { dial.value = money(E); dial.blur(); } });
+    dial.addEventListener('blur', function () { dial.value = money(E); });
     btn.addEventListener('click', play);
     fm.addEventListener('click', play);
     fm.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
-    full();
-    /* play once on its own the first time it scrolls into view */
-    if ('IntersectionObserver' in window) { var once = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { once.disconnect(); play(); } }, { threshold: 0.5 }); once.observe(fm); }
+    render(fullSt(E));
+    /* the flowing shimmer only runs while the tool is on screen; it plays once on its own the first time */
+    if ('IntersectionObserver' in window) {
+      var first = true;
+      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; card.classList.toggle('fmrun', on); if (on && first && es[0].intersectionRatio >= 0.35) { first = false; play(); } }, { threshold: [0, 0.35] }).observe(card);
+    }
   })();
   /* the T.R.U.T.H. Not D.A.R.E. buttons shimmer; pause them while they are off screen so scrolling stays smooth */
   if ('IntersectionObserver' in window) {
