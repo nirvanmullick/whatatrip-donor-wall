@@ -431,7 +431,9 @@
   var seg = root.querySelector('.seg'), ind = seg && seg.querySelector('.ind');
   if (seg && ind) {
     var links = [].slice.call(seg.querySelectorAll('a[data-s]')), cur = null;
+    var lock = null, lockT = 0;
     var mark = function () {
+      if (lock) { clearTimeout(lockT); lockT = setTimeout(function () { lock = null; mark.f = true; mark(); }, 180); return; }
       var line = (document.getElementById('header') ? document.getElementById('header').offsetHeight : 0) + 61 + 80, on = null;
       links.forEach(function (a) { var s = root.querySelector('#' + a.getAttribute('data-s')); if (s && s.getBoundingClientRect().top <= line) on = a; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = links[links.length - 1];
@@ -440,6 +442,12 @@
       if (!on) { ind.style.opacity = '0'; return; }
       ind.style.opacity = '1'; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
     };
+    var put = function (on) {
+      cur = on; links.forEach(function (a) { a.classList.toggle('on', a === on); if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      ind.style.opacity = '1'; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    };
+    /* a click slides the highlight straight to its item; it ignores the sections scrolled past on the way */
+    links.forEach(function (a) { a.addEventListener('click', function () { lock = a; put(a); clearTimeout(lockT); lockT = setTimeout(function () { lock = null; mark.f = true; mark(); }, 1200); }); });
     window.addEventListener('scroll', mark, { passive: true });
     window.addEventListener('resize', function () { mark.f = true; mark(); });
     setTimeout(function () { mark.f = true; mark(); }, 450); mark.f = true; mark();
