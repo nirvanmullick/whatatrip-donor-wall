@@ -60,7 +60,7 @@ css += '''
 #wat-imp img{max-width:100%}
 #wat-imp section[id],#wat-imp #numbers{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
 #wat-imp .gift2{flex:none;overflow:visible}
-@media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
+@media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
 #wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
@@ -73,8 +73,8 @@ css += '''
 @media(max-width:600px){#wat-imp .seg a{padding:0 14px;font-size:14px}#wat-imp .seg .lf{display:none}#wat-imp .seg .ls{display:inline}}
 @media(max-width:380px){#wat-imp .seg a{padding:0 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#wat-imp .seg .ind{transition:none}}
-#wat-imp .pie{transition:background .2s}#wat-imp .pie>span{transition:opacity .2s;border-radius:8px}#wat-imp .pie>span:focus-visible{outline:2px solid #1b1526;outline-offset:4px}
-#wat-imp .piepop{position:absolute;z-index:20;width:300px;max-width:calc(100vw - 16px);background:#fff;color:#1b1526;border:1px solid #d9d3ec;border-radius:10px;box-shadow:0 10px 30px rgba(27,21,38,.22);padding:14px 16px;font-size:15px;line-height:1.45;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s}#wat-imp .piepop.on{opacity:1;visibility:visible}#wat-imp .piepop b{display:block;margin-bottom:4px;font-size:15px}#wat-imp .piepop span{display:block;color:#4a4160}
+#wat-imp .pies .psl{transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .25s,filter .25s;cursor:pointer}#wat-imp .pies .psl.on{filter:drop-shadow(0 6px 14px rgba(27,21,38,.28)) brightness(1.06)}#wat-imp .pie>span{transition:opacity .25s;border-radius:8px;pointer-events:none}#wat-imp .pie>span:focus-visible{outline:2px solid #1b1526;outline-offset:4px}
+#wat-imp .piepop{width:min(460px,100%);margin:0 auto;border-radius:12px;padding:0 18px;font-size:15px;line-height:1.45;text-align:left;max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,max-height .35s,padding .3s,margin .3s}#wat-imp .piepop.on{max-height:260px;opacity:1;transform:none;padding:14px 18px;margin-top:14px;box-shadow:0 10px 26px rgba(27,21,38,.18)}#wat-imp .piepop b{display:block;margin-bottom:4px;font-size:16px}#wat-imp .piepop span{display:block;opacity:.92}#wat-imp .pkey{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 14px 12px 0;border-radius:10px;background:#f6f3fc;cursor:pointer;transition:background .2s,opacity .2s,box-shadow .2s;outline:none}#wat-imp .pkey .pkc{align-self:stretch;width:6px;border-radius:0 4px 4px 0;background:var(--k)}#wat-imp .pkey.on{background:#ece7f7;box-shadow:inset 0 0 0 2px var(--k)}#wat-imp .pkey.dim{opacity:.55}#wat-imp .pkey:focus-visible{box-shadow:inset 0 0 0 2px #1b1526}#wat-imp .pconn{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .2s}#wat-imp .pconn.on{opacity:1}#wat-imp .pconn path{fill:none;stroke-width:2;stroke-dasharray:5 4}@media(prefers-reduced-motion:reduce){#wat-imp .pies .psl,#wat-imp .piepop{transition:none}}
 @media(max-width:600px){#wat-imp .pie .pb{display:none!important}#wat-imp .pie>span .ttl{font-size:30px!important}#wat-imp .pie>span>span:nth-child(2){font-size:12px!important}#wat-imp .pie>span{width:100px!important}}
 #header{position:fixed!important;top:0;left:0;right:0;z-index:1000;background:#1b1526!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3{letter-spacing:.01em}
@@ -145,55 +145,108 @@ js = r'''<script>
     var t = document.querySelector(location.hash);
     if (t && root.contains(t)) setTimeout(function () { t.scrollIntoView(); }, 60);
   }
-  /* pie: hover (or tap) a slice to highlight it and explain it */
-  var pie = root.querySelector('.pie');
-  if (pie) {
+  /* the gift: hover anywhere on its card and the big gift holds the little one out; it opens its
+     eyes, smiles, blinks, closes them again; leave and it is pulled back in. Phones have no
+     hover, so there it happens when the card scrolls into view. */
+  var gift = root.querySelector('svg.gift');
+  if (gift) {
+    var gbox = gift.closest('a') || gift.parentElement;
+    var gon = function (v) { gift.classList.toggle('go', v); };
+    if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+      gbox.addEventListener('mouseenter', function () { gon(true); });
+      gbox.addEventListener('mouseleave', function () { gon(false); });
+      gbox.addEventListener('focusin', function () { gon(true); });
+      gbox.addEventListener('focusout', function () { gon(false); });
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { gon(e.intersectionRatio > 0.6); }); }, { threshold: [0, 0.6, 1] }).observe(gbox);
+    }
+  }
+  /* pie: hover a slice or its key to light both up; a line joins the key to its slice, and after
+     a short pause an explanation in the slice's own colour opens under the pie (never over it) */
+  var pie = root.querySelector('.pie'), card = root.querySelector('.piecard');
+  if (pie && card) {
     var SL = [
-      { a: 0, b: 50, c: '#8796ca', f: '#c9d0e7', t: 'Creative team · 50%', d: 'Traditionally, 50% of a film’s equity goes to the creative side: the director, producers and creative team.' },
-      { a: 50, b: 76, c: '#33697f', f: '#a3bbc5', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 12 years as their investment in the film. (53% of the budget.)' },
-      { a: 76, b: 100, c: '#6152a0', f: '#b8b1d5', t: 'Philanthropic donor equity pool · 24%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (47% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
+      { a: 0, b: 180, c: '#8796ca', ink: '#1b1526', t: 'Creative team · 50%', d: 'Traditionally, 50% of a film’s equity goes to the creative side: the director, producers and creative team.' },
+      { a: 180, b: 273.6, c: '#33697f', ink: '#fff', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 12 years as their investment in the film. (53% of the budget.)' },
+      { a: 273.6, b: 360, c: '#6152a0', ink: '#fff', t: 'Philanthropic donor equity pool · 24%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (47% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
     ];
+    var slices = [].slice.call(pie.querySelectorAll('.psl'));
     var labs = [].slice.call(pie.querySelectorAll(':scope > span'));
-    var pop = document.createElement('div'); pop.className = 'piepop'; pop.setAttribute('role', 'tooltip'); pop.id = 'wat-piepop'; pie.appendChild(pop);
-    var act = -1;
-    var paint = function (i) {
-      pie.style.background = 'conic-gradient(' + SL.map(function (x, j) { return ((i < 0 || i === j) ? x.c : x.f) + ' ' + x.a + '% ' + x.b + '%'; }).join(',') + ')';
-      labs.forEach(function (l, j) { l.style.opacity = (i < 0 || i === j) ? '1' : '.45'; });
+    var keys = [].slice.call(card.querySelectorAll('.pkey'));
+    var pop = root.querySelector('.piepop');
+    var NS = 'http://www.w3.org/2000/svg';
+    var conn = document.createElementNS(NS, 'svg'); conn.setAttribute('class', 'pconn'); conn.setAttribute('aria-hidden', 'true');
+    var line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('r', '5'); conn.appendChild(line); conn.appendChild(dot); card.appendChild(conn);
+    var act = -1, popT = null, POP_DELAY = 650;
+    var mid = function (i) { return (SL[i].a + SL[i].b) / 2 * Math.PI / 180; };
+    var draw = function (i) {
+      conn.classList.remove('on');
+      if (i < 0 || !keys[i] || window.innerWidth < 821) return;
+      var cr = card.getBoundingClientRect(), kr = keys[i].getBoundingClientRect(), pr = pie.getBoundingClientRect();
+      var l = labs[i] ? labs[i].querySelector('.ttl') || labs[i] : null, lr = l ? l.getBoundingClientRect() : pr;
+      var x0 = kr.left - cr.left - 6, y0 = kr.top - cr.top + 14;
+      var ax = lr.right - cr.left + 6, ay = lr.top - cr.top + lr.height / 2;
+      var bend = pr.right - cr.left + 24;
+      line.setAttribute('d', 'M' + x0 + ' ' + y0 + ' L' + bend + ' ' + y0 + ' L' + ax + ' ' + ay);
+      line.setAttribute('stroke', SL[i].c === '#8796ca' ? '#5b6fae' : SL[i].c);
+      dot.setAttribute('cx', ax); dot.setAttribute('cy', ay); dot.setAttribute('fill', SL[i].c === '#8796ca' ? '#5b6fae' : SL[i].c);
+      conn.setAttribute('viewBox', '0 0 ' + cr.width + ' ' + cr.height);
+      conn.classList.add('on');
     };
-    var place = function (x, y) {
-      var r = pie.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth;
-      if (x == null) { pop.style.left = Math.max(8 - r.left, Math.min((r.width - w) / 2, vw - 8 - r.left - w)) + 'px'; pop.style.top = (r.height + 10) + 'px'; return; }
-      var lx = x - r.left + 18, ly = y - r.top + 18;
-      if (r.left + lx + w > vw - 8) lx = x - r.left - w - 18;
-      lx = Math.max(8 - r.left, lx);
-      pop.style.left = lx + 'px'; pop.style.top = ly + 'px';
-    };
-    var pshow = function (i, x, y) {
-      if (i !== act) { act = i; paint(i); }
-      if (i < 0) { pop.classList.remove('on'); return; }
+    var openPop = function (i) {
+      pop.style.background = SL[i].c; pop.style.color = SL[i].ink;
       pop.innerHTML = '<b>' + SL[i].t + '</b><span>' + SL[i].d + '</span>';
-      pop.classList.add('on'); place(x, y);
+      pop.classList.add('on');
+    };
+    var pshow = function (i, now, noPop) {
+      clearTimeout(popT);
+      if (i !== act) {
+        act = i;
+        slices.forEach(function (sl, j) {
+          var on = i === j, k = mid(j);
+          sl.style.opacity = (i < 0 || on) ? '1' : '.38';
+          sl.style.transform = on ? 'translate(' + (Math.sin(k) * 12).toFixed(1) + 'px,' + (-Math.cos(k) * 12).toFixed(1) + 'px)' : '';
+          sl.classList.toggle('on', on);
+        });
+        labs.forEach(function (l, j) { l.style.opacity = (i < 0 || i === j) ? '1' : '.4'; });
+        keys.forEach(function (k, j) { k.classList.toggle('on', i === j); k.classList.toggle('dim', i >= 0 && i !== j); });
+        pop.classList.remove('on');
+      }
+      draw(i);
+      if (i < 0 || noPop) return;
+      if (now) openPop(i); else popT = setTimeout(function () { if (act === i) openPop(i); }, POP_DELAY);
     };
     var hit = function (e) {
       var r = pie.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.sqrt(dx * dx + dy * dy);
-      if (d > r.width / 2 || d < r.width * 0.18) return -1;
-      var p = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360 / 3.6;
-      for (var i = 0; i < SL.length; i++) if (p >= SL[i].a && p < SL[i].b) return i;
+      if (d > r.width / 2 + 12 || d < r.width * 0.18) return -1;
+      var deg = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+      for (var i = 0; i < SL.length; i++) if (deg >= SL[i].a && deg < SL[i].b) return i;
       return -1;
     };
-    pie.addEventListener('mousemove', function (e) { if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; var i = hit(e); pshow(i, e.clientX, e.clientY); });
+    var mouse = function (e) { return !(e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) && e.pointerType !== 'touch'; };
+    pie.addEventListener('mousemove', function (e) { if (!mouse(e)) return; var i = hit(e); if (i !== act) pshow(i); });
     pie.addEventListener('mouseleave', function () { pshow(-1); });
-    pie.addEventListener('click', function (e) { var i = hit(e); if (i === act && i >= 0 && e.pointerType !== 'mouse') i = -1; pshow(i, e.pointerType === 'mouse' ? e.clientX : null, e.pointerType === 'mouse' ? e.clientY : null); });
+    pie.addEventListener('click', function (e) { if (e.pointerType === 'mouse') return; var i = hit(e); pshow(i === act ? -1 : i, true); });
+    keys.forEach(function (k, i) {
+      k.addEventListener('mouseenter', function () { pshow(i, false, true); });
+      k.addEventListener('mouseleave', function () { pshow(-1); });
+      k.addEventListener('focus', function () { pshow(i, true); });
+      k.addEventListener('blur', function () { if (act === i) pshow(-1); });
+      k.addEventListener('click', function () { pshow(i === act ? -1 : i, true); });
+    });
     labs.forEach(function (l, i) {
       l.tabIndex = 0; l.setAttribute('role', 'button'); l.setAttribute('aria-describedby', 'wat-piepop');
-      l.addEventListener('focus', function () { if (l.matches(':focus-visible')) pshow(i); }); l.addEventListener('blur', function () { if (act === i) pshow(-1); });
+      l.addEventListener('focus', function () { if (l.matches(':focus-visible')) pshow(i, true); });
+      l.addEventListener('blur', function () { if (act === i) pshow(-1); });
     });
+    window.addEventListener('resize', function () { draw(act); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && act >= 0) pshow(-1); });
-    document.addEventListener('click', function (e) { if (act >= 0 && !pie.contains(e.target)) pshow(-1); });
+    document.addEventListener('click', function (e) { if (act >= 0 && !pie.contains(e.target) && !keys.some(function (k) { return k.contains(e.target); })) pshow(-1); });
     pie.style.cursor = 'pointer';
   }
   /* the note's donor figures come from the donor wall itself (impact-page/donor-summary.json,
-     refreshed every 15 minutes by the scrape workflow) so they always match /donors */
+     refreshed by the scrape workflow each time the donor list updates) so they always match /donors */
   fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) {
