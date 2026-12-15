@@ -73,18 +73,18 @@ css += '''
 #wat-imp .fmd b{color:#f1d28a}
 #wat-imp .fmd .fma{color:#fff}
 #wat-imp .fmk{position:relative;height:30px;margin:-1px 0;z-index:1}
-#wat-imp .fmk::before{content:"";position:absolute;top:0;height:20px;left:var(--kx);width:12px;margin-left:-6px;background:#f3f0fa;border:1px solid #d9d3ec;border-top:0;border-bottom:0;opacity:0;transition:opacity .2s}
-#wat-imp .fmk::after{content:"";position:absolute;top:19px;left:var(--kx);margin-left:-11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:11px solid #d9d3ec;opacity:0;transition:opacity .2s,border-top-color .2s}
-#wat-imp .fmk.show::before,#wat-imp .fmk.show::after{opacity:1}
-#wat-imp .fmk.full::after{border-top-color:#a497d8}
-#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:10px;margin-left:-5px;height:0;overflow:hidden;background:#b8acdf}
-#wat-imp .fmk i::after{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0))}
+#wat-imp .fmk::before{content:"";position:absolute;top:0;bottom:0;left:var(--kx);width:16px;margin-left:-8px;background:#ebe8f0;border:1px solid #d9d3ec;border-top:0;border-bottom:0;transition:background .3s}
+#wat-imp .fmk.show::before{background:#f3f0fa}
+#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:linear-gradient(180deg,#c3b8e6,#b8acdf)}
+#wat-imp .fmk::after{content:"";position:absolute;z-index:1;top:8px;left:var(--kx);width:7px;height:7px;margin-left:-4.5px;border-right:2px solid #b9b4c4;border-bottom:2px solid #b9b4c4;transform:rotate(45deg);transition:border-color .3s}
+#wat-imp .fmk.flow::after{border-color:#fff}
+#wat-imp .fmk1:not(.open) i{display:none}#wat-imp .fmk1:not(.open)::before{background:#ebe8f0}#wat-imp .fmk1:not(.open)::after{border-color:#b9b4c4}
+#wat-imp .fmk.flow::after{animation:fmpulse 1s ease-in-out infinite}
 #wat-imp .fmf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0));transform:translateX(-100%);opacity:0}
 #wat-imp .fmrun .fmf::after{opacity:1;animation:fmwave 5.5s ease-in-out infinite}
 #wat-imp .fmrun .fm3 .fmf::after{animation-direction:reverse}
-#wat-imp .fmrun .fmk.full i::after{animation:fmdrip 2.8s ease-in-out infinite}
 #wat-imp .fmstk{display:flex;flex-direction:column-reverse;padding:4px 14px 16px}
-#wat-imp .fmrw{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:stretch;min-height:40px;transition:min-height .45s cubic-bezier(.3,.7,.3,1)}
+#wat-imp .fmrw{display:grid;grid-template-columns:minmax(0,1fr) 112px 26px;column-gap:12px;align-items:stretch;min-height:40px;transition:min-height .45s cubic-bezier(.3,.7,.3,1)}
 #wat-imp .fmlb{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;min-width:0;padding:4px 0}
 #wat-imp .fmlb span{font-size:13px;line-height:1.25;color:#d9d3ea}
 #wat-imp .fmlb em{font-style:normal;font-size:12px;color:#a9a1c4}
@@ -92,13 +92,24 @@ css += '''
 #wat-imp .fs0 .fmbd{background:#8796ca}#wat-imp .fs1 .fmbd{background:#33697f}#wat-imp .fs2 .fmbd{background:#9c8fd6;border-radius:4px 4px 0 0}#wat-imp .fs3 .fmbd{background:#6b6478;border-radius:0 0 4px 4px;box-shadow:none}
 #wat-imp .fmbd b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wat-imp .fmimp .fmlb span{color:#f1d28a}
+#wat-imp .fm4 > .fmt{padding-right:46px}
+#wat-imp .fmpp{position:absolute;top:0;right:14px;bottom:33px;width:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+#wat-imp .fmpp i{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(180deg,#c3b8e6,#a497d8);transition:height .7s cubic-bezier(.4,0,.2,1)}
+#wat-imp .fmpp.on i{height:100%}
+#wat-imp .fmst{position:relative;align-self:center;height:12px;margin:0 6px 0 -12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:0;border-right:0;overflow:hidden}
+#wat-imp .fmst::after{content:"";position:absolute;top:0;bottom:0;right:0;width:0;background:#b8acdf;transition:width .35s ease-out}
+#wat-imp .fmst.on::after{width:100%}
+#wat-imp .fs2 .fmst::after{transition-delay:.15s}#wat-imp .fs1 .fmst::after{transition-delay:.3s}#wat-imp .fs0 .fmst::after{transition-delay:.45s}#wat-imp .fs3 .fmst::after{transition-delay:.6s}
+#wat-imp .fmpp.flow i{background-image:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#c3b8e6,#a497d8);background-size:100% 240%,100% 100%;animation:fmpipe 1.4s linear infinite}
+@keyframes fmpipe{from{background-position:0 100%,0 0}to{background-position:0 -140%,0 0}}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmpp.flow i{animation:none}}
 #wat-imp .fs3 .fmlb{padding:0}
 #wat-imp .fmrun .fmbd{background-image:linear-gradient(0deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,0) 70%);background-size:100% 220%;animation:fmshine 5.5s ease-in-out infinite}
-@media(max-width:600px){#wat-imp .fmrw{grid-template-columns:minmax(0,1fr) 92px}}
+@media(max-width:600px){#wat-imp .fmrw{grid-template-columns:minmax(0,1fr) 92px 26px}}
 @keyframes fmwave{to{transform:translateX(230%)}}
-@keyframes fmdrip{to{transform:translateY(40px)}}
+@keyframes fmpulse{50%{opacity:.35;transform:translateY(3px) rotate(45deg)}}
 @keyframes fmshine{from{background-position:0 120%}to{background-position:0 -120%}}
-@media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmf::after,#wat-imp .fmrun .fmk i::after,#wat-imp .fmrun .fmbd{animation:none}}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmf::after,#wat-imp .fmk.flow::after,#wat-imp .fmrun .fmbd{animation:none}}
 #wat-imp .fmdol{margin-top:4px}
 #wat-imp .fmdl{font-size:13px;font-weight:700;color:#5b6478;margin-bottom:6px}
 #wat-imp .fmdb{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#f3f0fa}
@@ -112,7 +123,7 @@ css += '''
 #wat-imp .fmdk b{font-variant-numeric:tabular-nums}
 #wat-imp .fm3 .fmf{left:auto;right:0;background:linear-gradient(270deg,#d9d1ee,#c3b8e6)}
 #wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:64px}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm35{margin:0 0 0 6%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,400px)}
-#wat-imp .fmk2{--kx:calc(82% - 30px)}#wat-imp .fmk25{--kx:calc(12% + 30px)}#wat-imp .fmk3{--kx:calc(100% - 70px)}
+#wat-imp .fmk2{--kx:calc(82% - 30px)}#wat-imp .fmk25{--kx:calc(12% + 30px)}#wat-imp .fmk3{--kx:calc(100% - 23px)}
 #wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
 #wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
@@ -124,7 +135,7 @@ css += '''
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
 #wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:52px}#wat-imp .fmtk{width:104px;height:104px}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm35{margin:0 0 0 4%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
-#wat-imp .fmk2{--kx:calc(92% - 26px)}#wat-imp .fmk25{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(100% - 60px)}
+#wat-imp .fmk2{--kx:calc(92% - 26px)}#wat-imp .fmk25{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(100% - 23px)}
 #wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
 #wat-imp .fmdw{position:relative}
 #wat-imp .fmlive{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
@@ -138,11 +149,15 @@ css += '''
 #wat-imp .fmr.fmtank{display:flex;align-items:flex-end;justify-content:flex-start;gap:16px;background:none;border:0;border-radius:0;overflow:visible}
 #wat-imp .fmtl{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding-bottom:6px}
 #wat-imp .fmtl b{font-size:17px;color:#1b1526}
-#wat-imp .fmtl span{font-size:13px;line-height:1.35;color:#5b6478}
+#wat-imp .fmtl span{font-size:15px;line-height:1.35;color:#3a3245}
 #wat-imp .fmtk{position:relative;flex:none;width:128px;height:128px;border:1px solid #cfc8e6;border-radius:6px;background:#f6f3fc;overflow:hidden}
 #wat-imp .fmtk .fmf{top:auto;right:0;bottom:0;width:auto;height:0;background:linear-gradient(0deg,#c3b8e6,#d9d1ee)}
 #wat-imp .fmtk .fmf::after{display:none}
-#wat-imp .fmtk .fma{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;font-size:19px;color:#1b1526}
+#wat-imp .fmtk .fma{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:19px;line-height:1.15;color:#1b1526;text-align:center}
+#wat-imp .fmtk .fma small{font-size:12px;font-weight:600;color:#3a3245}
+#wat-imp .fmin{width:3.7em;min-width:0;box-sizing:border-box;padding:0 2px;margin:0;border:0;border-bottom:1px dashed #6152a0;border-radius:0;background:transparent;font:inherit;font-weight:700;color:#6152a0;font-variant-numeric:tabular-nums}
+#wat-imp .fmin:hover{background:rgba(255,255,255,.5)}
+#wat-imp .fmin:focus{outline:2px solid #6152a0;outline-offset:2px}
 #wat-imp .fmif{display:block;font-size:14px;color:#5b6478;margin:2px 0 4px}
 #wat-imp input.fmdial{display:block;width:100%;min-width:0;box-sizing:border-box;padding:0 0 2px;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;color:#6152a0;cursor:text;transition:border-color .2s}
 #wat-imp input.fmdial:hover{border-bottom-color:#6152a0}
@@ -368,8 +383,8 @@ js = r'''<script>
     var fm = root.querySelector('.fm'); if (!fm) return;
     /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
        Donations are never paid back, so break-even = costs + $1.8M payback ($2.3M), not the $3.4M budget.
-       INVEST is a PLACEHOLDER (cash Nirvan and his sister put in) until he confirms; DEFER is the rest of the $1.8M. */
-    var COSTS = 500000, INVEST = 300000, DEFER = 1500000, IMPACT_CAP = 2018750, DONATED = 1615000, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
+       INVEST = filmmaker cash invested ($450K, Nirvan); DEFER = the rest of the $1.8M. */
+    var COSTS = 500000, INVEST = 450000, DEFER = 1350000, IMPACT_CAP = 2018750, DONATED = 1615000, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
     var PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN));                               /* profit that fills the impact pool */
     var SIZES, BE, CAPE, STEPS;                                                     /* set by model(): the marketing budget is adjustable */
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
@@ -377,7 +392,7 @@ js = r'''<script>
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
     var prow = root.querySelector('.fm4');
     var ks = [].slice.call(root.querySelectorAll('.fmk')), kf = ks.map(function (k) { return k.querySelector('i'); });
-    var bands = [].slice.call(root.querySelectorAll('.fmrw'));
+    var bands = [].slice.call(root.querySelectorAll('.fmrw')), pp = root.querySelector('.fmpp'), ppi = pp.querySelector('i');
     var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
     function money(n) { n = Math.max(0, n);
       if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
@@ -408,12 +423,14 @@ js = r'''<script>
       var e = st.e, flow = st.flow, b = pour(flow), P = b[3];
       fills[0].style.height = (st.f1 * 100) + '%';
       for (var i = 0; i < 3; i++) fills[i + 1].style.width = (SIZES[i] ? b[i] / SIZES[i] * 100 : 100) + '%';
-      ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
+      var dr = st.done ? 1 : (st.dr || 0), dj = function (j) { return Math.min(1, Math.max(0, (dr - j * 0.12) / 0.52)); };
+      ks.forEach(function (k, j) { var d = dj(j), f = Math.max(0, st.pipe[j] - d); k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('flow', f > 0); kf[j].style.top = (d * 30) + 'px'; kf[j].style.height = (f * 30) + 'px'; });
       var sp = split(P);
       /* the column grows with profit; each band takes its true share of it (admin 5% stays a thin slice), never below a readable minimum */
       var TMAX = innerWidth <= 600 ? 480 : 600, T = 152 + (TMAX - 152) * Math.min(1, P / PMAX), tot = sp[0] + sp[1] + sp[2] + sp[3];
       var SH = [0.475, 0.247, 0.228, 0.05];
-      bands.forEach(function (g) { var n = +g.className.match(/fs(\d)/)[1], share = tot > 0 ? sp[n] / tot : SH[n]; g.style.minHeight = Math.max(n === 3 ? 32 : 40, T * share) + 'px'; });
+      var dp = dj(4), live = P > 0 && dp < 1; pp.classList.toggle('on', live); pp.classList.toggle('flow', live); ppi.style.top = (dp * 100) + '%';
+      bands.forEach(function (g) { var n = +g.className.match(/fs(\d)/)[1]; g.querySelector('.fmst').classList.toggle('on', sp[n] > 0 && dp < 1); var share = tot > 0 ? sp[n] / tot : SH[n]; g.style.minHeight = Math.max(n === 3 ? 32 : 40, T * share) + 'px'; });
       q('a0').textContent = money(st.a0); q('a1').textContent = money(b[0]); q('a2').textContent = money(b[1]); q('a2b').textContent = money(b[2]);
       /* one running number: a loss (what is still unpaid) that shrinks and flips to profit past break-even */
       var net = flow - BE, a3 = q('a3');
@@ -435,7 +452,7 @@ js = r'''<script>
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
     function glide(to) { /* slider: move smoothly from what is showing to the new amount, without replaying */
-      cancelAnimationFrame(raf); clearTimeout(refillT);
+      cancelAnimationFrame(raf); clearTimeout(refillT); valve(false);
       var from = shownE, T0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
       (function step(now) {
         var u = D ? Math.min(1, (now - T0) / D) : 1, k = 1 - Math.pow(1 - u, 3), e = from + (to - from) * k;
@@ -445,6 +462,7 @@ js = r'''<script>
     }
     var refillT = 0;
     function refill() { /* after a play, the earnings tank quietly fills back up, ready to replay */
+      valve(false);
       var T0 = performance.now();
       (function step(now) {
         var u = Math.min(1, (now - T0) / 700), k = 1 - Math.pow(1 - u, 3), st = fullSt(E);
@@ -452,13 +470,14 @@ js = r'''<script>
         if (u < 1) raf = requestAnimationFrame(step);
       })(T0);
     }
+    function valve(o) { ks[0].classList.toggle('open', o); }
     function play() {
-      cancelAnimationFrame(raf); clearTimeout(refillT);
+      cancelAnimationFrame(raf); clearTimeout(refillT); valve(true);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shownE = E; render(fullSt(E)); return; }
       /* the earnings bucket fills first; then the money pours down one bucket at a time. The counter is the
          money that has poured down, and eases out to land on the target as the last bucket finishes */
       var b = pour(E), io = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
-      var ph = [{ d: 1000, e: io, f: function (u, s) { s.f1 = u * E / CAPE; s.a0 = E * u; } }], from = 0;
+      var ph = [{ d: 350, e: io, f: function () {} }], from = 0; /* the tank starts full and only drains */
       var DUR = [1100, 700, 1500, 2200];
       b.forEach(function (amt, j) {
         if (amt <= 0) return;
@@ -466,9 +485,10 @@ js = r'''<script>
         ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[j] = u; } });
         ph.push({ d: DUR[j], e: last ? out : io, f: function (u, s) { s.flow = a + z * u; } });
       });
+      ph.push({ d: 800, e: io, f: function (u, s) { s.dr = u; } }); /* then every channel empties, top to bottom: it has all gone down */
       var T0 = performance.now();
       (function step(now) {
-        var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0, 0] }, end = true;
+        var t = now - T0, st = { e: E, f1: E / CAPE, a0: E, dial: 0, flow: 0, pipe: [0, 0, 0, 0] }, end = true;
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
         st.dial = st.flow;
         if (st.flow > 0) { st.f1 = (E - st.flow) / CAPE; st.a0 = E - st.flow; } /* the earnings tank drains as the money pours down */
@@ -518,8 +538,8 @@ js = r'''<script>
       mk.addEventListener('focus', function () { mk.select(); });
     }
     btn.addEventListener('click', play);
-    fm.addEventListener('click', play);
-    fm.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+    fm.addEventListener('click', function (e) { if (!e.target.closest('input')) play(); });
+    fm.addEventListener('keydown', function (e) { if (e.target.closest('input')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
     render(fullSt(E));
     /* the flowing shimmer only runs while the tool is on screen; it plays once on its own the first time */
     if ('IntersectionObserver' in window) {
