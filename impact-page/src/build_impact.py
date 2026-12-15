@@ -76,7 +76,7 @@ css += '''
 #wat-imp .fmstk .fmbar{order:2}
 #wat-imp .fmbar i{position:relative;display:flex!important;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;overflow:hidden}
 #wat-imp .fmbar .fs1,#wat-imp .fmbar .fs2{box-shadow:inset 0 -1px 0 rgba(255,255,255,.55)}
-#wat-imp .fmbar .fs0::after{content:"50%"}#wat-imp .fmbar .fs1::after{content:"26%"}#wat-imp .fmbar .fs2::after{content:"24%"}
+#wat-imp .fmbar .fs0::after{content:"50%"}#wat-imp .fmbar .fs3::after{content:"5%"}#wat-imp .fmbar .fs3{background:#6b6478;box-shadow:inset 0 -1px 0 rgba(255,255,255,.55)}#wat-imp .fmbar .fs1::after{content:"26%"}#wat-imp .fmbar .fs2::after{content:"24%"}
 #wat-imp .fmbar i.sm::after{content:none}
 #wat-imp .fmbar{display:flex;flex-direction:column-reverse;height:var(--fmh,220px);border-radius:4px;background:#3a3245;overflow:hidden}
 #wat-imp .fmbar i{display:block;width:100%;height:0;flex:none}
@@ -364,10 +364,10 @@ js = r'''<script>
      every dollar above $3.4M is profit. DIST and ONGOING (shares of every dollar) stay at 0 unless he asks. */
   (function () {
     var fm = root.querySelector('.fm'); if (!fm) return;
-    var DIST = 0, ONGOING = 0, LAUNCH = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
+    var DIST = 0, ONGOING = 0, LAUNCH = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
     function costs(e) { return Math.min(e, e * (DIST + ONGOING) + LAUNCH); }
     var BE = Math.round((PAYBACK + LAUNCH) / (1 - DIST - ONGOING));               /* earnings where everyone is paid back */
-    var PMAX = IMPACT_CAP / SPLIT[2];                                               /* profit that fills the impact pool */
+    var PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN));                                               /* profit that fills the impact pool */
     var CAPE = Math.round((PAYBACK + LAUNCH + PMAX) / (1 - DIST - ONGOING));      /* the slider stops here */
     /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
     var STEPS = [], v;
@@ -384,8 +384,10 @@ js = r'''<script>
     function money(n) { n = Math.max(0, n);
       if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
       if (n >= 1e3) return '$' + Math.round(n / 1e3).toLocaleString('en-US') + 'K'; return '$' + Math.round(n); }
-    function split(P) { var imp = Math.min(P * SPLIT[2], IMPACT_CAP), rest = P - imp;
-      return [rest * SPLIT[0] / (SPLIT[0] + SPLIT[1]), rest * SPLIT[1] / (SPLIT[0] + SPLIT[1]), imp]; }
+    /* profit (Nirvan, Dec 15): 5% off the top for ongoing admin and fees, then the rest splits 50/26/24;
+       the impact share stops once it is full and the rest goes 50:26 */
+    function split(P) { var adm = P * ADMIN, net = P - adm, imp = Math.min(net * SPLIT[2], IMPACT_CAP), rest = net - imp;
+      return [rest * SPLIT[0] / (SPLIT[0] + SPLIT[1]), rest * SPLIT[1] / (SPLIT[0] + SPLIT[1]), imp, adm]; }
     function parts(e) { var c = costs(e), pb = Math.min(Math.max(e - c, 0), PAYBACK); return { c: c, pb: pb, P: Math.max(e - c - pb, 0) }; }
     var beIdx = STEPS.indexOf(BE);
     card.style.setProperty('--be', beIdx / (STEPS.length - 1));
@@ -410,7 +412,7 @@ js = r'''<script>
       a3.classList.toggle('loss', net < -1); rows[3].classList.toggle('fmloss', net < -1);
       if (document.activeElement !== dial) dial.value = money(e);
       q('live').textContent = money(st.dial);
-      q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]);
+      q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]); q('r3').textContent = money(sp[3]);
       /* the readout follows the money as it comes in */
       var m = st.flow <= 0 ? '' : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
         : sp[2] >= IMPACT_CAP - 500 ? 'Unbelievable! Every donated dollar paid forward ($' + (1615000).toLocaleString('en-US') + '), plus $' + (IMPACT_CAP - 1615000).toLocaleString('en-US') + ' more for impact.'
@@ -439,6 +441,7 @@ js = r'''<script>
          when level 3 is full, then climbs into profit and eases out to land on the target as the column finishes */
       var io = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
       var ph = [
+        { d: 1000, e: io, f: function (u, s) { s.f1 = u; s.a0 = E * u; } },
         { d: 300, e: io, f: function (u, s) { s.pipe[0] = u; } },
         { d: 1400, e: io, f: function (u, s) { s.flow = B1 * u; } }
       ];
@@ -448,7 +451,7 @@ js = r'''<script>
       (function step(now) {
         var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0] }, end = true;
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
-        st.f1 = E ? st.flow / E : 0; st.a0 = st.flow; st.dial = st.flow;
+        st.dial = st.flow;
         st.done = end; render(st); shownE = E;
         if (end) btn.innerHTML = '&#8635; Replay';
         if (!end) raf = requestAnimationFrame(step);
