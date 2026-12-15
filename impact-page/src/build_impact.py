@@ -371,7 +371,7 @@ js = r'''<script>
     var CAPE = Math.round((PAYBACK + LAUNCH + PMAX) / (1 - DIST - ONGOING));      /* the slider stops here */
     /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
     var STEPS = [], v;
-    for (v = 500000; v < BE; v += 50000) STEPS.push(v);
+    for (v = 0; v < BE; v += 50000) STEPS.push(v);
     STEPS.push(BE);
     for (v = Math.ceil(BE / 100000) * 100000; v < CAPE; v += 100000) if (v > BE) STEPS.push(v);
     STEPS.push(CAPE);
@@ -414,7 +414,7 @@ js = r'''<script>
       q('live').textContent = money(st.dial);
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]); q('r3').textContent = money(sp[3]);
       /* the readout follows the money as it comes in */
-      var m = st.flow <= 0 ? '' : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
+      var m = st.flow <= 0 ? (st.done && e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
         : sp[2] >= IMPACT_CAP - 500 ? 'Unbelievable! Every donated dollar paid forward ($' + (1615000).toLocaleString('en-US') + '), plus $' + (IMPACT_CAP - 1615000).toLocaleString('en-US') + ' more for impact.'
         : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
         : 'We\u2019re earning, and a share funds more impact: ' + money(sp[2]) + '.';
