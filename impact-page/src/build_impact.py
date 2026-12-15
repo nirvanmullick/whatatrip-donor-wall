@@ -342,9 +342,10 @@ js = r'''<script>
       var m = '';
       if (st.done) {
         if (cur <= COSTS) m = 'At ' + money(cur) + ', the money pays sales, marketing and distribution' + (cur >= COSTS ? ' in full' : '') + '. The filmmakers have earned nothing after 12+ years of work.';
+        else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'We did it: the film earned back what it cost to make. A small miracle. Every dollar from here pays impact forward.';
         else if (P <= 0) m = money(pb) + ' starts repaying the filmmakers’ deferred pay and sweat equity for 12+ years of work. ' + money(COSTS + PAYBACK - cur) + ' more before any profit.';
-        else if (sp[2] >= IMPACT_CAP - 1) m = 'The impact pool is full at ' + money(IMPACT_CAP) + ': every donated dollar plus 25%. Everything above that goes to the creative team and filmmakers.';
-        else m = 'Everyone is paid back and ' + money(P) + ' is profit. The impact campaign gets ' + money(sp[2]) + ', ' + Math.round(sp[2] / cur * 100) + '% of everything the film earns.';
+        else if (sp[2] >= IMPACT_CAP - 1) m = 'Every philanthropic gift is paid forward, plus 25%: ' + money(IMPACT_CAP) + ' to the impact campaign. Beyond that, profit goes to the filmmakers and creative team, so they can make more films with more impact.';
+        else m = 'Everyone is paid back and ' + money(P) + ' is profit. ' + money(sp[2]) + ' goes to the impact campaign, paying forward the gifts that made the film possible.';
       }
       q('msg').textContent = m;
     }
@@ -375,8 +376,8 @@ js = r'''<script>
       var t = v >= 30000000 ? 'Blockbuster dreams! We love the optimism.'
         : v >= 10000000 ? 'Whoa, you’re dreaming big! Thank you. Let’s hope you’re right!'
         : v >= 7500000 ? 'Now we’re talking!'
-        : v >= 4000000 ? 'A profit! This is where impact starts.'
-        : v >= 3400000 ? 'Break-even: everyone is paid back.'
+        : v >= 4000000 ? 'A profit! This is where additional impact begins.'
+        : v >= 3400000 ? 'We did it! The film earned back what it cost to make. A small miracle.'
         : v >= 1000000 ? 'Getting there. Paying back years of work.'
         : 'A tough outcome, but every bit helps.';
       pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
