@@ -137,6 +137,14 @@
 #wat-imp .fmplay:focus-visible{outline:2px solid #1b1526;outline-offset:3px}
 #wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
+#wat-imp .fmvars{margin:4px 0 16px;padding:16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
+#wat-imp .fmvh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 0 8px;font-size:15px;font-weight:700;color:#1b1526}
+#wat-imp .fmvh span{font-size:12px;font-weight:400;color:#5b6478}
+#wat-imp .fmvr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;border-top:1px solid #ece7f7;font-size:14px;color:#3a3245}
+#wat-imp .fmvr:first-of-type{border-top:0}
+#wat-imp .fmvr label{min-width:0}
+#wat-imp .fmvr .fmin{flex:none;width:6.4em;text-align:right}
+#wat-imp .fmvs{margin:8px 0 0;font-size:12px;color:#5b6478}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
 #wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:52px}#wat-imp .fmtk{width:104px;height:104px}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm35{margin:0 0 0 4%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
 #wat-imp .fmk2{--kx:calc(92% - 26px)}#wat-imp .fmk25{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(100% - 23px)}
@@ -352,11 +360,11 @@
 <div class="fm" role="button" tabindex="0" aria-label="Play the money cascade">
 <div class="fmr fm1 fmtank"><div class="fmtk"><div class="fmf"></div><b class="fma"><span data-fm="a0">$0</span><small>projected film earnings</small></b></div><div class="fmtl"><span>Projected earnings from sales, streaming, rentals, screenings, etc.</span></div></div>
 <div class="fmk fmk1" aria-hidden="true"><i></i></div>
-<div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top:</b> <input id="fmmkt" class="fmin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$500K" title="Type an amount" aria-label="Costs off the top"> for marketing, sales, distribution.</span><b class="fma" data-fm="a1">$0</b></div></div>
+<div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top:</b> <input id="fmmkt" class="fmin" data-var="costs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$750K" title="Type an amount" aria-label="Costs off the top"> for marketing, sales, distribution.</span><b class="fma" data-fm="a1">$0</b></div></div>
 <div class="fmk fmk2" aria-hidden="true"><i></i></div>
-<div class="fmr fm3"><div class="fmf"></div><div class="fmt"><span><b>Pay back investors:</b> $450K of filmmaker cash invested.</span><b class="fma" data-fm="a2">$0</b></div></div>
+<div class="fmr fm3"><div class="fmf"></div><div class="fmt"><span><b>Pay back investors:</b> <span data-fm="vinv">$450K</span> of filmmaker cash invested.</span><b class="fma" data-fm="a2">$0</b></div></div>
 <div class="fmk fmk25" aria-hidden="true"><i></i></div>
-<div class="fmr fm35"><div class="fmf"></div><div class="fmt"><span><b>Deferred pay and sweat equity:</b> $1.35M over 12 years.</span><b class="fma" data-fm="a2b">$0</b></div></div>
+<div class="fmr fm35"><div class="fmf"></div><div class="fmt"><span><b>Deferred pay and sweat equity:</b> <span data-fm="vdef">$1.35M</span> over 12 years.</span><b class="fma" data-fm="a2b">$0</b></div></div>
 <div class="fmk fmk3" aria-hidden="true"><i></i></div>
 <div class="fmr fm4 fmd"><div class="fmt"><span><b>Profits.</b></span><span class="fma" data-fm="a3">$0 profit</span></div><div class="fmpp" aria-hidden="true"><i></i></div><div class="fmstk"><div class="fmrw fs3"><div class="fmlb"><span>Ongoing admin and fees</span><em>5% off the top</em></div><div class="fmbd"><b data-fm="r3">$0</b></div><i class="fmst"></i></div><div class="fmrw fs0"><div class="fmlb"><span>Creative team split</span><em>50%</em></div><div class="fmbd"><b data-fm="r0">$0</b></div><i class="fmst"></i></div><div class="fmrw fs1"><div class="fmlb"><span>Filmmaker equity split</span><em>26%</em></div><div class="fmbd"><b data-fm="r1">$0</b></div><i class="fmst"></i></div><div class="fmrw fs2 fmimp"><div class="fmlb"><span>T.R.U.T.H. Not D.A.R.E. impact campaign</span><em>24%</em></div><div class="fmbd"><b data-fm="r2">$0</b></div><i class="fmst"></i></div></div></div>
 </div>
@@ -369,6 +377,14 @@
 <div class="fmlive"><button type="button" class="fmplay">&#9654; Play</button><div class="fmlv"><span>Paid out so far</span><b data-fm="live" aria-live="off">$0</b></div></div>
 <p class="fmmsg" data-fm="msg" aria-live="polite"></p>
 
+<div class="fmvars"><div class="fmvh">Film budget variables<span>Type a new number to see the model change</span></div>
+<div class="fmvr"><label for="fmv1">Marketing and distribution budget</label><input id="fmv1" class="fmin" data-var="costs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$750K"></div>
+<div class="fmvr"><label for="fmv2">Filmmaker cash invested</label><input id="fmv2" class="fmin" data-var="invest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$450K"></div>
+<div class="fmvr"><label for="fmv3">Deferred pay and sweat equity</label><input id="fmv3" class="fmin" data-var="defer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$1.35M"></div>
+<div class="fmvr"><label for="fmv4">Philanthropy raised (donor gifts)</label><input id="fmv4" class="fmin" data-var="donated" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$1,615,000"></div>
+<div class="fmvr"><label for="fmv5">Admin and fees, off the top of profit</label><input id="fmv5" class="fmin" data-var="admin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5%"></div>
+<div class="fmvr"><label for="fmv6">Impact return on donor gifts</label><input id="fmv6" class="fmin" data-var="ret" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25%"></div>
+<p class="fmvs">Profit split after admin: 50% creative team, 26% filmmaker equity, 24% impact.</p></div>
 <p class="fmnote">Projected example. Real costs (accounting, legal, marketing) are still being set.</p>
 </div>
 </div>
@@ -595,8 +611,8 @@
     /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
        Donations are never paid back, so break-even = costs + $1.8M payback ($2.3M), not the $3.4M budget.
        INVEST = filmmaker cash invested ($450K, Nirvan); DEFER = the rest of the $1.8M. */
-    var COSTS = 500000, INVEST = 450000, DEFER = 1350000, IMPACT_CAP = 2018750, DONATED = 1615000, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
-    var PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN));                               /* profit that fills the impact pool */
+    var COSTS = 750000, INVEST = 450000, DEFER = 1350000, DONATED = 1615000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
+    var IMPACT_CAP, PMAX;                               /* profit that fills the impact pool */
     var SIZES, BE, CAPE, STEPS;                                                     /* set by model(): the marketing budget is adjustable */
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
@@ -605,6 +621,7 @@
     var ks = [].slice.call(root.querySelectorAll('.fmk')), kf = ks.map(function (k) { return k.querySelector('i'); });
     var bands = [].slice.call(root.querySelectorAll('.fmrw')), pp = root.querySelector('.fmpp'), ppi = pp.querySelector('i');
     var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
+    function moneyFull(n) { return '$' + Math.round(Math.max(0, n)).toLocaleString('en-US'); }
     function money(n) { n = Math.max(0, n);
       if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
       if (n >= 1e3) return '$' + Math.round(n / 1e3).toLocaleString('en-US') + 'K'; return '$' + Math.round(n); }
@@ -615,8 +632,9 @@
     /* how much of the money m has reached each bucket, then profit */
     function pour(m) { var out = [], left = m; SIZES.forEach(function (z) { var f = Math.min(Math.max(left, 0), z); out.push(f); left -= z; }); out.push(Math.max(left, 0)); return out; }
     /* the marketing and distribution budget sets break-even (budget + $1.8M payback) and the slider's end */
-    function model(costs) {
-      COSTS = costs; SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX);
+    function model() {
+      IMPACT_CAP = DONATED * (1 + RET); PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN)) || 1;
+      SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX);
       /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
       STEPS = []; var v;
       for (v = 0; v < BE; v += 50000) STEPS.push(v);
@@ -627,7 +645,7 @@
       sl.max = STEPS.length - 1;
       q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
     }
-    model(COSTS); sl.value = nearest(8000000);
+    model(); sl.value = nearest(8000000);
     var E = STEPS[+sl.value], raf = 0;
     /* st: e = earnings, f1 = first bucket fill, a0 = its amount, flow = money that has poured down, pipe = [0..1] x4 */
     function render(st) {
@@ -654,10 +672,10 @@
       var m = st.flow <= 0 ? (st.done && e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
         : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
         /* once there is profit, report how much of what donors gave has been paid forward */
-        : sp[2] >= IMPACT_CAP - 500 ? 'We did it! Every dollar of the $1,615,000 donated to fund our film has been paid forward to our impact campaign, plus another $403,750: a 25% return toward impact, not to mention the impact of the finished film itself. Thank you to everybody who believed in this project and helped make it possible.'
-        : sp[2] >= DONATED ? 'Every dollar of the $1,615,000 donated to fund our film has now been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
-        : sp[2] >= DONATED / 2 ? money(sp[2]) + ' of the $1,615,000 donated to fund our film has been paid forward to our impact campaign. ' + Math.round(sp[2] / DONATED * 100) + '% of the way there.'
-        : 'Profit! ' + money(sp[2]) + ' of the $1,615,000 donated to fund our film has now been paid forward to our impact campaign.';
+        : sp[2] >= IMPACT_CAP - 500 ? 'We did it! Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign, plus another ' + moneyFull(IMPACT_CAP - DONATED) + ': a ' + Math.round(RET * 100) + '% return toward impact, not to mention the impact of the finished film itself. Thank you to everybody who believed in this project and helped make it possible.'
+        : sp[2] >= DONATED ? 'Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
+        : sp[2] >= DONATED / 2 ? money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign. ' + Math.round(sp[2] / DONATED * 100) + '% of the way there.'
+        : 'Profit! ' + money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign.';
       q('msg').textContent = m;
     }
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
@@ -734,20 +752,37 @@
       if (e.key === 'Enter') { e.preventDefault(); commit(); dial.select(); }
       else if (e.key === 'Escape') { dial.value = money(E); dial.blur(); } });
     dial.addEventListener('blur', function () { dial.value = money(E); });
-    var mk = root.querySelector('#fmmkt');
-    if (mk) {
-      var mkCommit = function () {
-        var t = String(mk.value).toLowerCase().replace(/[$,\s]/g, ''), m = t.match(/^(\d*\.?\d+)(m|mil|million|k|thousand)?$/);
-        if (m) { var n = parseFloat(m[1]), u = m[2] || '';
-          n = u[0] === 'm' ? n * 1e6 : (u === 'k' || u === 'thousand') ? n * 1e3 : n < 10 ? n * 1e6 : n < 1000 ? n * 1e3 : n; /* "500" means $500K */
-          n = Math.min(5000000, Math.max(0, Math.round(n / 10000) * 10000));
-          if (n !== COSTS) { model(n); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); shownE = E; render(fullSt(E)); } }
-        mk.value = money(COSTS);
-      };
-      mk.addEventListener('change', mkCommit);
-      mk.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mkCommit(); mk.select(); } else if (e.key === 'Escape') { mk.value = money(COSTS); mk.blur(); } });
-      mk.addEventListener('focus', function () { mk.select(); });
+    /* film budget variables: every one is editable and recomputes the whole model at once */
+    var VARS = {
+      costs: { get: function () { return COSTS; }, set: function (n) { COSTS = n; }, max: 5e6, step: 1e4 },
+      invest: { get: function () { return INVEST; }, set: function (n) { INVEST = n; }, max: 5e6, step: 1e4 },
+      defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, max: 1e7, step: 1e4 },
+      donated: { get: function () { return DONATED; }, set: function (n) { DONATED = n; }, max: 1e7, step: 1e3, full: 1 },
+      admin: { get: function () { return ADMIN; }, set: function (n) { ADMIN = n; }, pct: 1, max: 0.3 },
+      ret: { get: function () { return RET; }, set: function (n) { RET = n; }, pct: 1, max: 1 }
+    };
+    function fmtVar(k, v) { var d = VARS[k]; return d.pct ? Math.round(v * 1000) / 10 + '%' : d.full ? moneyFull(v) : money(v); }
+    function parseVar(k, raw) {
+      var d = VARS[k], t = String(raw).toLowerCase().replace(/[$,%\s]/g, ''), m = t.match(/^(\d*\.?\d+)(m|mil|million|k|thousand)?$/); if (!m) return NaN;
+      var n = parseFloat(m[1]), u = m[2] || '';
+      if (d.pct) return Math.min(d.max, Math.max(0, n / 100));
+      n = u[0] === 'm' ? n * 1e6 : (u === 'k' || u === 'thousand') ? n * 1e3 : n < 10 ? n * 1e6 : n < 1000 ? n * 1e3 : n; /* "750" means $750K, "1.35" means $1.35M */
+      return Math.min(d.max, Math.max(0, Math.round(n / d.step) * d.step));
     }
+    var vins = [].slice.call(root.querySelectorAll('input[data-var]'));
+    function syncVars() { vins.forEach(function (i) { if (document.activeElement !== i) i.value = fmtVar(i.dataset.var, VARS[i.dataset.var].get()); });
+      q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
+    vins.forEach(function (inp) {
+      var k = inp.dataset.var, go = function () {
+        var n = parseVar(k, inp.value);
+        if (!isNaN(n) && n !== VARS[k].get()) { VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); shownE = E; render(fullSt(E)); }
+        inp.value = fmtVar(k, VARS[k].get()); syncVars();
+      };
+      inp.addEventListener('change', go);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); inp.select(); } else if (e.key === 'Escape') { inp.value = fmtVar(k, VARS[k].get()); inp.blur(); } });
+      inp.addEventListener('focus', function () { inp.select(); });
+    });
+    syncVars();
     btn.addEventListener('click', play);
     fm.addEventListener('click', function (e) { if (!e.target.closest('input')) play(); });
     fm.addEventListener('keydown', function (e) { if (e.target.closest('input')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });

@@ -214,11 +214,11 @@ a{color:inherit}
 <div class="fm" role="button" tabindex="0" aria-label="Play the money cascade">
 <div class="fmr fm1 fmtank"><div class="fmtk"><div class="fmf"></div><b class="fma"><span data-fm="a0">$0</span><small>projected film earnings</small></b></div><div class="fmtl"><span>Projected earnings from sales, streaming, rentals, screenings, etc.</span></div></div>
 <div class="fmk fmk1" aria-hidden="true"><i></i></div>
-<div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top:</b> <input id="fmmkt" class="fmin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$500K" title="Type an amount" aria-label="Costs off the top"> for marketing, sales, distribution.</span><b class="fma" data-fm="a1">$0</b></div></div>
+<div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top:</b> <input id="fmmkt" class="fmin" data-var="costs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$750K" title="Type an amount" aria-label="Costs off the top"> for marketing, sales, distribution.</span><b class="fma" data-fm="a1">$0</b></div></div>
 <div class="fmk fmk2" aria-hidden="true"><i></i></div>
-<div class="fmr fm3"><div class="fmf"></div><div class="fmt"><span><b>Pay back investors:</b> $450K of filmmaker cash invested.</span><b class="fma" data-fm="a2">$0</b></div></div>
+<div class="fmr fm3"><div class="fmf"></div><div class="fmt"><span><b>Pay back investors:</b> <span data-fm="vinv">$450K</span> of filmmaker cash invested.</span><b class="fma" data-fm="a2">$0</b></div></div>
 <div class="fmk fmk25" aria-hidden="true"><i></i></div>
-<div class="fmr fm35"><div class="fmf"></div><div class="fmt"><span><b>Deferred pay and sweat equity:</b> $1.35M over 12 years.</span><b class="fma" data-fm="a2b">$0</b></div></div>
+<div class="fmr fm35"><div class="fmf"></div><div class="fmt"><span><b>Deferred pay and sweat equity:</b> <span data-fm="vdef">$1.35M</span> over 12 years.</span><b class="fma" data-fm="a2b">$0</b></div></div>
 <div class="fmk fmk3" aria-hidden="true"><i></i></div>
 <div class="fmr fm4 fmd"><div class="fmt"><span><b>Profits.</b></span><span class="fma" data-fm="a3">$0 profit</span></div><div class="fmpp" aria-hidden="true"><i></i></div><div class="fmstk"><div class="fmrw fs3"><div class="fmlb"><span>Ongoing admin and fees</span><em>5% off the top</em></div><div class="fmbd"><b data-fm="r3">$0</b></div><i class="fmst"></i></div><div class="fmrw fs0"><div class="fmlb"><span>Creative team split</span><em>50%</em></div><div class="fmbd"><b data-fm="r0">$0</b></div><i class="fmst"></i></div><div class="fmrw fs1"><div class="fmlb"><span>Filmmaker equity split</span><em>26%</em></div><div class="fmbd"><b data-fm="r1">$0</b></div><i class="fmst"></i></div><div class="fmrw fs2 fmimp"><div class="fmlb"><span>T.R.U.T.H. Not D.A.R.E. impact campaign</span><em>24%</em></div><div class="fmbd"><b data-fm="r2">$0</b></div><i class="fmst"></i></div></div></div>
 </div>
@@ -231,6 +231,14 @@ a{color:inherit}
 <div class="fmlive"><button type="button" class="fmplay">&#9654; Play</button><div class="fmlv"><span>Paid out so far</span><b data-fm="live" aria-live="off">$0</b></div></div>
 <p class="fmmsg" data-fm="msg" aria-live="polite"></p>
 
+<div class="fmvars"><div class="fmvh">Film budget variables<span>Type a new number to see the model change</span></div>
+<div class="fmvr"><label for="fmv1">Marketing and distribution budget</label><input id="fmv1" class="fmin" data-var="costs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$750K"></div>
+<div class="fmvr"><label for="fmv2">Filmmaker cash invested</label><input id="fmv2" class="fmin" data-var="invest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$450K"></div>
+<div class="fmvr"><label for="fmv3">Deferred pay and sweat equity</label><input id="fmv3" class="fmin" data-var="defer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$1.35M"></div>
+<div class="fmvr"><label for="fmv4">Philanthropy raised (donor gifts)</label><input id="fmv4" class="fmin" data-var="donated" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$1,615,000"></div>
+<div class="fmvr"><label for="fmv5">Admin and fees, off the top of profit</label><input id="fmv5" class="fmin" data-var="admin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5%"></div>
+<div class="fmvr"><label for="fmv6">Impact return on donor gifts</label><input id="fmv6" class="fmin" data-var="ret" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25%"></div>
+<p class="fmvs">Profit split after admin: 50% creative team, 26% filmmaker equity, 24% impact.</p></div>
 <p class="fmnote">Projected example. Real costs (accounting, legal, marketing) are still being set.</p>
 </div>
 </div>
