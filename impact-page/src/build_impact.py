@@ -62,6 +62,15 @@ css += '''
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
 #wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
+#wat-imp .seg{position:relative;display:flex;align-items:stretch;background:#2a2238;border:1px solid #3a3245;border-radius:999px;padding:4px;max-width:100%;min-width:0}
+#wat-imp .seg a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;color:#cfc8e6;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none;transition:color .3s}
+#wat-imp .seg a:hover,#wat-imp .seg a.on{color:#fff}
+#wat-imp .seg a:focus-visible{outline:2px solid #f1d28a;outline-offset:2px}
+#wat-imp .seg .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#6152a0;opacity:0;transition:transform .4s cubic-bezier(.3,.7,.3,1),width .4s cubic-bezier(.3,.7,.3,1),opacity .3s}
+#wat-imp .seg .ls{display:none}
+@media(max-width:600px){#wat-imp .seg a{padding:0 14px;font-size:14px}#wat-imp .seg .lf{display:none}#wat-imp .seg .ls{display:inline}}
+@media(max-width:380px){#wat-imp .seg a{padding:0 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#wat-imp .seg .ind{transition:none}}
 #header{position:fixed!important;top:0;left:0;right:0;z-index:1000;background:#1b1526!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3{letter-spacing:.01em}
 '''
@@ -105,6 +114,23 @@ js = r'''<script>
   /* the site menu stays pinned on this page; the Campaign / Model switch pins just under it */
   function hh() { var h = document.getElementById('header'); if (h) document.documentElement.style.setProperty('--wat-hh', h.offsetHeight + 'px'); }
   hh(); window.addEventListener('resize', hh); setTimeout(hh, 400);
+  /* submenu: a highlight slides to the section you are in */
+  var seg = root.querySelector('.seg'), ind = seg && seg.querySelector('.ind');
+  if (seg && ind) {
+    var links = [].slice.call(seg.querySelectorAll('a[data-s]')), cur = null;
+    var mark = function () {
+      var line = (document.getElementById('header') ? document.getElementById('header').offsetHeight : 0) + 61 + 80, on = null;
+      links.forEach(function (a) { var s = root.querySelector('#' + a.getAttribute('data-s')); if (s && s.getBoundingClientRect().top <= line) on = a; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = links[links.length - 1];
+      if (on === cur && !mark.f) return; cur = on; mark.f = false;
+      links.forEach(function (a) { a.classList.toggle('on', a === on); if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (!on) { ind.style.opacity = '0'; return; }
+      ind.style.opacity = '1'; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', function () { mark.f = true; mark(); });
+    setTimeout(function () { mark.f = true; mark(); }, 450); mark.f = true; mark();
+  }
   /* /impact#model or #campaign: the block arrives after the page, so jump once it is here */
   if (location.hash && /^#[\w-]+$/.test(location.hash)) {
     var t = document.querySelector(location.hash);
