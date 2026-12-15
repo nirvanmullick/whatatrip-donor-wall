@@ -72,7 +72,7 @@ css += '''
 #wat-imp .fmd{background:#1b1526;border-color:#1b1526;color:#fff}
 #wat-imp .fmd b{color:#f1d28a}
 #wat-imp .fmd .fma{color:#fff}
-#wat-imp .fmbar{display:flex;height:16px;margin:0 14px 14px;border-radius:4px;background:#3a3245;overflow:hidden}
+#wat-imp .fmbar{display:flex;height:28px;margin:0 14px 12px;border-radius:4px;background:#3a3245;overflow:hidden}
 #wat-imp .fmbar i{display:block;width:0;height:100%}
 #wat-imp .fmbar .fs0{background:#8796ca}#wat-imp .fmbar .fs1{background:#33697f}#wat-imp .fmbar .fs2{background:#9c8fd6}
 #wat-imp .fmk{position:relative;height:26px}
@@ -90,12 +90,6 @@ css += '''
 #wat-imp .fmplay{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#6152a0;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
 #wat-imp .fmplay:hover{background:#544594}
 #wat-imp .fmplay:focus-visible{outline:2px solid #1b1526;outline-offset:3px}
-#wat-imp .fmres{display:grid;gap:8px;margin-top:6px}
-#wat-imp .fmres div{display:flex;align-items:center;gap:10px;font-size:15px}
-#wat-imp .fmres i{flex:none;width:12px;height:12px;border-radius:3px}
-#wat-imp .fmres span{flex:1;min-width:0;line-height:1.2}
-#wat-imp .fmres small{display:block;font-size:12px;color:#5b6478}
-#wat-imp .fmres b{font-variant-numeric:tabular-nums;text-align:right}
 #wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
@@ -107,6 +101,19 @@ css += '''
 #wat-imp .fmdw{min-height:calc(64px + 62px)}
 #wat-imp .fmpop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#6152a0}
 #wat-imp .fmpop.on{opacity:1;transform:none}
+#wat-imp .fmlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 14px 16px}
+#wat-imp .fmlg div{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:8px;align-items:center;align-content:start;min-width:0}
+#wat-imp .fmlg i{width:12px;height:12px;border-radius:3px}
+#wat-imp .fmlg b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+#wat-imp .fmlg span{grid-column:2;font-size:13px;line-height:1.3;color:#d9d3ea}
+#wat-imp .fmlg .fmimp b{color:#f1d28a}
+#wat-imp .fmd .fma{font-weight:700}
+#wat-imp .fmtrack{position:relative}
+#wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * 4 / 12);width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
+#wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * 4 / 12) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
+#wat-imp .fmzones span{padding-right:8px}
+#wat-imp .fmzones .fmz2{padding:0 0 0 8px;border-left:2px solid #1b1526;color:#3a3245;font-weight:600}
+@media(max-width:600px){#wat-imp .fmlg{grid-template-columns:minmax(0,1fr);gap:8px}#wat-imp .fmlg div{grid-template-columns:12px auto minmax(0,1fr)}#wat-imp .fmlg span{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmk.on::before{animation:none}}
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
@@ -329,10 +336,10 @@ js = r'''<script>
       ks[2].classList.toggle('on', cur > COSTS + PAYBACK);
       var sp = split(P), tot = Pf > 0 ? Pf : 1;
       segs[0].style.width = (sp[0] / tot * 100) + '%'; segs[1].style.width = (sp[1] / tot * 100) + '%'; segs[2].style.width = (sp[2] / tot * 100) + '%';
-      q('a0').textContent = money(cur); q('a1').textContent = money(c); q('a2').textContent = money(pb); q('a3').textContent = money(P);
+      q('a0').textContent = money(cur); q('a1').textContent = money(c); q('a2').textContent = money(pb); q('a3').textContent = money(P) + ' profit';
       q('dial').textContent = money(cur);
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]);
-      q('r2').textContent = money(sp[2]) + (cur > 0 ? ' · ' + Math.round(sp[2] / cur * 100) + '%' : '');
+      q('r2').textContent = money(sp[2]);
       var m = '';
       if (cur >= E) {
         if (cur <= COSTS) m = 'At ' + money(cur) + ', the money pays sales, marketing and distribution' + (cur >= COSTS ? ' in full' : '') + '. The filmmakers have earned nothing after 12+ years of work.';
