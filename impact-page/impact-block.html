@@ -134,6 +134,10 @@
 #wat-imp .fmlv{display:flex;flex-direction:column;min-width:0}
 #wat-imp .fmlv span{font-size:13px;color:#5b6478}
 #wat-imp .fmlv b{font-size:28px;line-height:1.1;color:#1b1526;font-variant-numeric:tabular-nums}
+#wat-imp .fmmk{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:#5b6478}
+#wat-imp .fmmk input{width:96px;min-width:0;box-sizing:border-box;padding:2px 0;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:#6152a0;font-variant-numeric:tabular-nums}
+#wat-imp .fmmk input:hover{border-bottom-color:#6152a0}
+#wat-imp .fmmk input:focus{outline:2px solid #6152a0;outline-offset:3px}
 #wat-imp .fmif{display:block;font-size:14px;color:#5b6478;margin:2px 0 4px}
 #wat-imp input.fmdial{display:block;width:100%;min-width:0;box-sizing:border-box;padding:0 0 2px;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;color:#6152a0;cursor:text;transition:border-color .2s}
 #wat-imp input.fmdial:hover{border-bottom-color:#6152a0}
@@ -311,7 +315,7 @@
 <div data-imp="final" style="width:57%;background:#d9d3ec;color:#1b1526;display:flex;align-items:center;padding-left:8px;white-space:nowrap">Final cut, still to raise</div>
 </div>
 <p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">$700K for the rough cut &#183; $915K for the final cut.</p>
-<p style="margin:16px 0 0;font-size:15px;color:#4a4160;background:#f6f3fc;border-radius:8px;padding:12px 14px"><b>Example:</b> on $100,000 of profit, $50K goes to the creative team, $26K to filmmaker equity and $24K through philanthropy to T.R.U.T.H. Not D.A.R.E.</p>
+<p style="margin:16px 0 0;font-size:15px;color:#4a4160;background:#f6f3fc;border-radius:8px;padding:12px 14px"><b>Example:</b> on $100,000 of profit, $5K covers ongoing admin and fees, then $47.5K goes to the creative team, $24.7K to filmmaker equity and $22.8K through philanthropy to T.R.U.T.H. Not D.A.R.E.</p>
 </div>
 </div>
 </div>
@@ -340,6 +344,7 @@
 <div class="fmticks"><span>$0</span><span data-fm="max">$19M</span></div>
 <div class="fmlive"><button type="button" class="fmplay">&#9654; Play</button><div class="fmlv"><span>Paid out so far</span><b data-fm="live" aria-live="off">$0</b></div></div>
 <p class="fmmsg" data-fm="msg" aria-live="polite"></p>
+<div class="fmmk"><label for="fmmkt">Marketing and distribution budget</label><input id="fmmkt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="$500K" title="Type an amount"></div>
 <p class="fmnote">Projected example. Real costs (accounting, legal, marketing) are still being set.</p>
 </div>
 </div>
@@ -570,18 +575,11 @@
   (function () {
     var fm = root.querySelector('.fm'); if (!fm) return;
     /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
-       INVEST is a PLACEHOLDER (cash Nirvan and his sister put in) until he confirms; DEFER is the rest of the $2.9M payback. */
-    var COSTS = 500000, INVEST = 300000, DEFER = 2600000, IMPACT_CAP = 2018750, DONATED = 1615000, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
-    var SIZES = [COSTS, INVEST, DEFER];
-    var BE = COSTS + INVEST + DEFER;                                                /* break-even: everyone paid back */
+       Donations are never paid back, so break-even = costs + $1.8M payback ($2.3M), not the $3.4M budget.
+       INVEST is a PLACEHOLDER (cash Nirvan and his sister put in) until he confirms; DEFER is the rest of the $1.8M. */
+    var COSTS = 500000, INVEST = 300000, DEFER = 1500000, IMPACT_CAP = 2018750, DONATED = 1615000, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
     var PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN));                               /* profit that fills the impact pool */
-    var CAPE = Math.round(BE + PMAX);                                               /* the slider stops here */
-    /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
-    var STEPS = [], v;
-    for (v = 0; v < BE; v += 50000) STEPS.push(v);
-    STEPS.push(BE);
-    for (v = Math.ceil(BE / 100000) * 100000; v < CAPE; v += 100000) if (v > BE) STEPS.push(v);
-    STEPS.push(CAPE);
+    var SIZES, BE, CAPE, STEPS;                                                     /* set by model(): the marketing budget is adjustable */
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
@@ -598,16 +596,26 @@
       return [rest * SPLIT[0] / (SPLIT[0] + SPLIT[1]), rest * SPLIT[1] / (SPLIT[0] + SPLIT[1]), imp, adm]; }
     /* how much of the money m has reached each bucket, then profit */
     function pour(m) { var out = [], left = m; SIZES.forEach(function (z) { var f = Math.min(Math.max(left, 0), z); out.push(f); left -= z; }); out.push(Math.max(left, 0)); return out; }
-    var beIdx = STEPS.indexOf(BE);
-    card.style.setProperty('--be', beIdx / (STEPS.length - 1));
-    sl.max = STEPS.length - 1; sl.value = nearest(8000000);
-    q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
+    /* the marketing and distribution budget sets break-even (budget + $1.8M payback) and the slider's end */
+    function model(costs) {
+      COSTS = costs; SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX);
+      /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
+      STEPS = []; var v;
+      for (v = 0; v < BE; v += 50000) STEPS.push(v);
+      STEPS.push(BE);
+      for (v = Math.ceil(BE / 100000) * 100000; v < CAPE; v += 100000) if (v > BE) STEPS.push(v);
+      STEPS.push(CAPE);
+      card.style.setProperty('--be', STEPS.indexOf(BE) / (STEPS.length - 1));
+      sl.max = STEPS.length - 1;
+      q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
+    }
+    model(COSTS); sl.value = nearest(8000000);
     var E = STEPS[+sl.value], raf = 0;
     /* st: e = earnings, f1 = first bucket fill, a0 = its amount, flow = money that has poured down, pipe = [0..1] x4 */
     function render(st) {
       var e = st.e, flow = st.flow, b = pour(flow), P = b[3];
       fills[0].style.width = (st.f1 * 100) + '%';
-      for (var i = 0; i < 3; i++) fills[i + 1].style.width = (b[i] / SIZES[i] * 100) + '%';
+      for (var i = 0; i < 3; i++) fills[i + 1].style.width = (SIZES[i] ? b[i] / SIZES[i] * 100 : 100) + '%';
       ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
       var sp = split(P);
       /* every band is readable at $0 and grows with its share as profit rises (column reaches full height at the cap) */
@@ -669,8 +677,8 @@
     var pop = q('pop'), popT = 0;
     function cheer(v) {
       var t = v >= CAPE ? 'Huge success! We did it.'
-        : v >= 12500000 ? 'Whoa, dreaming big! Let’s hope you’re right.'
-        : v >= 8000000 ? 'Now we’re talking!'
+        : v >= 9000000 ? 'Whoa, dreaming big! Let’s hope you’re right.'
+        : v >= 6000000 ? 'Now we’re talking!'
         : v > BE ? 'Profit! Additional impact begins.'
         : v >= BE - 1 ? 'We did it! A small miracle.'
         : v >= 1000000 ? 'Paying back 13+ years of work.'
@@ -692,6 +700,20 @@
       if (e.key === 'Enter') { e.preventDefault(); commit(); dial.select(); }
       else if (e.key === 'Escape') { dial.value = money(E); dial.blur(); } });
     dial.addEventListener('blur', function () { dial.value = money(E); });
+    var mk = root.querySelector('#fmmkt');
+    if (mk) {
+      var mkCommit = function () {
+        var t = String(mk.value).toLowerCase().replace(/[$,\s]/g, ''), m = t.match(/^(\d*\.?\d+)(m|mil|million|k|thousand)?$/);
+        if (m) { var n = parseFloat(m[1]), u = m[2] || '';
+          n = u[0] === 'm' ? n * 1e6 : (u === 'k' || u === 'thousand') ? n * 1e3 : n < 10 ? n * 1e6 : n < 1000 ? n * 1e3 : n; /* "500" means $500K */
+          n = Math.min(5000000, Math.max(0, Math.round(n / 10000) * 10000));
+          if (n !== COSTS) { model(n); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); shownE = E; render(fullSt(E)); } }
+        mk.value = money(COSTS);
+      };
+      mk.addEventListener('change', mkCommit);
+      mk.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mkCommit(); mk.select(); } else if (e.key === 'Escape') { mk.value = money(COSTS); mk.blur(); } });
+      mk.addEventListener('focus', function () { mk.select(); });
+    }
     btn.addEventListener('click', play);
     fm.addEventListener('click', play);
     fm.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
