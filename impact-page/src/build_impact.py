@@ -82,27 +82,20 @@ css += '''
 #wat-imp .fmk.show::before,#wat-imp .fmk.show::after{opacity:1}
 #wat-imp .fmk.full::after{border-top-color:#a497d8}
 #wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:10px;margin-left:-5px;height:0;overflow:hidden;background:#b8acdf}
-#wat-imp .fmk i::after{content:"";position:absolute;left:0;right:0;top:-24px;height:48px;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.55) 6px 12px)}
-#wat-imp .fmf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));transform:translateX(-100%);opacity:0}
-#wat-imp .fmrun .fmf::after{opacity:1;animation:fmwave 2.6s linear infinite}
+#wat-imp .fmk i::after{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0))}
+#wat-imp .fmf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0));transform:translateX(-100%);opacity:0}
+#wat-imp .fmrun .fmf::after{opacity:1;animation:fmwave 5.5s ease-in-out infinite}
 #wat-imp .fmrun .fm2 .fmf::after{animation-direction:reverse}
-#wat-imp .fmrun .fmk i::after{animation:fmdrip .7s linear infinite}
-#wat-imp .fmrun .fmbar i{background-image:linear-gradient(0deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 70%);background-size:100% 220%;animation:fmshine 3s linear infinite}
-#wat-imp .fmdr{position:absolute;top:0;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#a497d8;opacity:0;pointer-events:none}
-#wat-imp .fmk .fmdr{left:var(--kx)}
-#wat-imp .fmk .fmdr:nth-of-type(2){margin-left:-6px}#wat-imp .fmk .fmdr:nth-of-type(3){margin-left:0}
-#wat-imp .fmrun .fmk.full .fmdr{animation:fmfall 1.1s cubic-bezier(.5,0,1,1) infinite}
-#wat-imp .fmrun .fmdr:nth-of-type(2){animation-delay:.37s!important}#wat-imp .fmrun .fmdr:nth-of-type(3){animation-delay:.73s!important}
-@keyframes fmfall{0%{transform:translateY(-4px);opacity:0}20%{opacity:.9}100%{transform:translateY(26px);opacity:0}}
+#wat-imp .fmrun .fmk.full i::after{animation:fmdrip 2.8s ease-in-out infinite}
+#wat-imp .fmrun .fmbar i{background-image:linear-gradient(0deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 70%);background-size:100% 220%;animation:fmshine 5.5s ease-in-out infinite}
 #wat-imp .fmbar{position:relative}
-#wat-imp .fmbar .fmdr{background:#d9d1ee;width:5px;height:8px}
-#wat-imp .fmbar .fmdr:nth-of-type(1){left:25%}#wat-imp .fmbar .fmdr:nth-of-type(2){left:52%}#wat-imp .fmbar .fmdr:nth-of-type(3){left:78%}
-#wat-imp .fmrun .fmhas .fmbar .fmdr{animation:fmpour 1.3s cubic-bezier(.5,0,1,1) infinite}
-@keyframes fmpour{0%{transform:translateY(-8px);opacity:0}15%{opacity:.85}90%{opacity:.85}100%{transform:translateY(calc(var(--fmh,220px) * var(--fk,1) - 8px));opacity:0}}
-@media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmdr{animation:none!important}}
+#wat-imp .fmbar::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--fmh,220px) * var(--fk,1));background:linear-gradient(180deg,rgba(164,151,216,0) 0%,rgba(164,151,216,.14) 50%,rgba(164,151,216,0) 100%);background-size:100% 200%;opacity:0;transition:height .45s,opacity .4s}
+#wat-imp .fmrun .fmhas .fmbar::before{opacity:1;animation:fmbeam 5s ease-in-out infinite}
+@keyframes fmbeam{from{background-position:0 100%}to{background-position:0 -100%}}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmhas .fmbar::before{animation:none}}
 @keyframes fmwave{to{transform:translateX(230%)}}
-@keyframes fmdrip{to{transform:translateY(12px)}}
-@keyframes fmshine{from{background-position:0 -120%}to{background-position:0 120%}}
+@keyframes fmdrip{to{transform:translateY(40px)}}
+@keyframes fmshine{from{background-position:0 120%}to{background-position:0 -120%}}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmrun .fmf::after,#wat-imp .fmrun .fmk i::after,#wat-imp .fmrun .fmbar i{animation:none}}
 #wat-imp .fmdol{margin-top:4px}
 #wat-imp .fmdl{font-size:13px;font-weight:700;color:#5b6478;margin-bottom:6px}
