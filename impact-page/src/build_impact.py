@@ -92,6 +92,7 @@ css += '''
 #wat-imp .fs0 .fmbd{background:#8796ca}#wat-imp .fs1 .fmbd{background:#33697f}#wat-imp .fs2 .fmbd{background:#9c8fd6;border-radius:4px 4px 0 0}#wat-imp .fs3 .fmbd{background:#6b6478;border-radius:0 0 4px 4px;box-shadow:none}
 #wat-imp .fmbd b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wat-imp .fmimp .fmlb span{color:#f1d28a}
+#wat-imp .fs3 .fmlb{padding:0}
 #wat-imp .fmrun .fmbd{background-image:linear-gradient(0deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,0) 70%);background-size:100% 220%;animation:fmshine 5.5s ease-in-out infinite}
 @media(max-width:600px){#wat-imp .fmrw{grid-template-columns:minmax(0,1fr) 92px}}
 @keyframes fmwave{to{transform:translateX(230%)}}
@@ -409,9 +410,10 @@ js = r'''<script>
       for (var i = 0; i < 3; i++) fills[i + 1].style.width = (SIZES[i] ? b[i] / SIZES[i] * 100 : 100) + '%';
       ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
       var sp = split(P);
-      /* every band is readable at $0 and grows with its share as profit rises (column reaches full height at the cap) */
-      var GROW = innerWidth <= 600 ? 200 : 260;
-      bands.forEach(function (g, j) { g.style.minHeight = (40 + sp[j] / PMAX * GROW) + 'px'; });
+      /* the column grows with profit; each band takes its true share of it (admin 5% stays a thin slice), never below a readable minimum */
+      var TMAX = innerWidth <= 600 ? 480 : 600, T = 152 + (TMAX - 152) * Math.min(1, P / PMAX), tot = sp[0] + sp[1] + sp[2] + sp[3];
+      var SH = [0.475, 0.247, 0.228, 0.05];
+      bands.forEach(function (g) { var n = +g.className.match(/fs(\d)/)[1], share = tot > 0 ? sp[n] / tot : SH[n]; g.style.minHeight = Math.max(n === 3 ? 32 : 40, T * share) + 'px'; });
       q('a0').textContent = money(st.a0); q('a1').textContent = money(b[0]); q('a2').textContent = money(b[1]); q('a2b').textContent = money(b[2]);
       /* one running number: a loss (what is still unpaid) that shrinks and flips to profit past break-even */
       var net = flow - BE, a3 = q('a3');

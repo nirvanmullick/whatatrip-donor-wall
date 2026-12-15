@@ -1,4 +1,4 @@
-<!-- WHAT A TRIP - /impact page LOADER v1 (12/15/2026).
+<!-- WHAT A TRIP - /impact page LOADER v2 (12/15/2026): always waits for VERSION (up to 4s) so a new release shows on the first load.
      Paste this ENTIRE small block into ONE Code Block on /impact (replacing everything else on that page's body).
      The real code lives on GitHub: nirvanmullick/whatatrip-donor-wall -> impact-page/impact-block.html -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -34,7 +34,7 @@
   var html;
   if (known) {
     var mine = file(known);
-    html = Promise.race([ver.catch(function () { return null; }), new Promise(function (res) { setTimeout(function () { res(null); }, 600); })])
+    html = Promise.race([ver.catch(function () { return null; }), new Promise(function (res) { setTimeout(function () { res(null); }, 4000); })])
       .then(function (v) { if (v && v !== known) { save(v); return file(v).catch(function () { return mine; }); } return mine; })
       .catch(fresh);
     ver.then(save, function () {});
