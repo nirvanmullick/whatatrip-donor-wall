@@ -1,21 +1,30 @@
 {
-  "updated": "2026-12-14T10:16:54.632Z",
-  "count": 104,
+  "updated": "2026-12-15T06:46:57.860Z",
+  "count": 105,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 153209,
-    "raised_with_matching": 260204,
+    "raised": 155709,
+    "raised_with_matching": 265204,
     "goal": 500000,
-    "donors": 104
+    "donors": 105
   },
   "donors": [
+    {
+      "id": 34846348,
+      "ts": "2026-12-14T12:15:11.816-08:00",
+      "name": "Marsha Rosenbaum",
+      "anonymous": false,
+      "amount": 2500,
+      "time": "11 hours ago",
+      "matched": true
+    },
     {
       "id": 34738796,
       "ts": "2026-12-08T17:18:35.607-08:00",
       "name": "Thomas Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "5 days ago",
+      "time": "6 days ago",
       "matched": true
     },
     {
@@ -24,7 +33,7 @@
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "6 days ago",
+      "time": "7 days ago",
       "matched": true
     },
     {
@@ -33,7 +42,7 @@
       "name": "Tom Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "1 week ago",
+      "time": "2 weeks ago",
       "matched": true
     },
     {
@@ -60,7 +69,7 @@
       "name": "Dr. Ioana Bina & James Ehrhart",
       "anonymous": false,
       "amount": 25000,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": false
     },
     {
@@ -87,7 +96,7 @@
       "name": "Zhana Vrangalova",
       "anonymous": false,
       "amount": 100,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
@@ -927,7 +936,7 @@
       "name": "Peter Kennedy",
       "anonymous": false,
       "amount": 10000,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": true
     },
     {
@@ -936,7 +945,7 @@
       "name": "Charles Johnston",
       "anonymous": false,
       "amount": 100,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": true
     }
   ]

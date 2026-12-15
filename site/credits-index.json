@@ -1505,6 +1505,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-maggie-kay"
  },
  {
+  "slug": "marsha-rosenbaum",
+  "name": "Marsha Rosenbaum",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/marsha-rosenbaum",
+  "goes_to": "https://whatatrip.com/donors#donor-marsha-rosenbaum"
+ },
+ {
   "slug": "mary-dohrmann",
   "name": "Mary Dohrmann",
   "kind": "donor",
