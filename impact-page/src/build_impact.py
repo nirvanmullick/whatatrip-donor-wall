@@ -450,6 +450,7 @@ js = r'''<script>
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
         st.f1 = E ? st.flow / E : 0; st.a0 = st.flow; st.dial = st.flow;
         st.done = end; render(st); shownE = E;
+        if (end) btn.innerHTML = '&#8635; Replay';
         if (!end) raf = requestAnimationFrame(step);
       })(T0);
     }
