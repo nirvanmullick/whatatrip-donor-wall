@@ -127,6 +127,10 @@ css += '''
 #wat-imp .fmk1{--kx:calc(88% - 26px)}#wat-imp .fmk2{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(96% - 26px)}
 #wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
 #wat-imp .fmdw{position:relative}
+#wat-imp .fmlive{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+#wat-imp .fmlv{display:flex;flex-direction:column;min-width:0}
+#wat-imp .fmlv span{font-size:13px;color:#5b6478}
+#wat-imp .fmlv b{font-size:28px;line-height:1.1;color:#1b1526;font-variant-numeric:tabular-nums}
 #wat-imp .fmif{display:block;font-size:14px;color:#5b6478;margin:2px 0 4px}
 #wat-imp input.fmdial{display:block;width:100%;min-width:0;box-sizing:border-box;padding:0 0 2px;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;color:#6152a0;cursor:text;transition:border-color .2s}
 #wat-imp input.fmdial:hover{border-bottom-color:#6152a0}
@@ -402,17 +406,14 @@ js = r'''<script>
       var net = flow - (e * (DIST + ONGOING) + LAUNCH) - PAYBACK, a3 = q('a3');
       a3.textContent = net < -1 ? '\u2212' + money(-net) + ' loss' : money(P) + ' profit';
       a3.classList.toggle('loss', net < -1); rows[3].classList.toggle('fmloss', net < -1);
-      if (document.activeElement !== dial) dial.value = money(st.dial);
+      if (document.activeElement !== dial) dial.value = money(e);
+      q('live').textContent = money(st.dial);
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]);
-      var m = '';
-      if (st.done) {
-        var near = e >= BE - 1;
-        if (x.pb <= 0) m = 'Costs paid. The filmmakers get $0 after 13+ years.';
-        else if (x.P <= 1 && near) m = 'No profits yet, but everybody got paid back.';
-        else if (x.P <= 1) m = money(x.pb) + ' back to the filmmakers so far. ' + money(BE - e) + ' more to break even.';
-        else if (sp[2] >= IMPACT_CAP - 1) m = 'Huge success: ' + money(IMPACT_CAP) + ' for the impact campaign, and the filmmakers paid for 13+ years of work.';
-        else m = money(sp[2]) + ' pays it forward to the impact campaign.';
-      }
+      /* the readout follows the money as it comes in */
+      var m = st.flow <= 0 ? '' : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
+        : sp[2] >= IMPACT_CAP - 500 ? 'Unbelievable! Every donated dollar paid forward ($' + (1615000).toLocaleString('en-US') + '), plus $' + (IMPACT_CAP - 1615000).toLocaleString('en-US') + ' more for impact.'
+        : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
+        : 'We\u2019re earning, and a share funds more impact: ' + money(sp[2]) + '.';
       q('msg').textContent = m;
       /* where each dollar goes, as shares of what the film earns */
       var d = [e * DIST, e * ONGOING, Math.max(x.c - e * (DIST + ONGOING), 0), x.pb, x.P], tot = e || 1;
