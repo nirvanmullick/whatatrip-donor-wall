@@ -58,7 +58,11 @@ css += '''
 #wat-imp{position:relative;box-sizing:border-box;-webkit-font-smoothing:antialiased}
 #wat-imp *,#wat-imp *::before,#wat-imp *::after{box-sizing:border-box}
 #wat-imp img{max-width:100%}
-#wat-imp section[id]{scroll-margin-top:70px}
+#wat-imp section[id]{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
+#wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
+#wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
+#wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
+#header{position:fixed!important;top:0;left:0;right:0;z-index:1000;background:#1b1526!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3{letter-spacing:.01em}
 '''
 
@@ -98,6 +102,9 @@ js = r'''<script>
     root.style.width = w + 'px'; root.style.marginLeft = (-l) + 'px';
   }
   bleed(); window.addEventListener('resize', bleed); setTimeout(bleed, 400);
+  /* the site menu stays pinned on this page; the Campaign / Model switch pins just under it */
+  function hh() { var h = document.getElementById('header'); if (h) document.documentElement.style.setProperty('--wat-hh', h.offsetHeight + 'px'); }
+  hh(); window.addEventListener('resize', hh); setTimeout(hh, 400);
   /* /impact#model or #campaign: the block arrives after the page, so jump once it is here */
   if (location.hash && /^#[\w-]+$/.test(location.hash)) {
     var t = document.querySelector(location.hash);

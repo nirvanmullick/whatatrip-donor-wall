@@ -32,7 +32,11 @@
 #wat-imp .big{font-size:56px!important}
 #wat-imp .mid{font-size:40px!important}
 #wat-imp .sb a span{display:none}
-#wat-imp .sb a[href="#give"]{display:none!important}
+#wat-imp .sb .w{gap:6px!important}
+#wat-imp .sb a{padding-left:10px!important;padding-right:10px!important;font-size:13px!important}
+#wat-imp .sb a.mw{padding:0!important}
+#wat-imp .sb .mwl{display:none!important}
+#wat-imp .sb .mws{display:inline!important}
 #wat-imp .tndcta{margin-top:32px!important}
 #wat-imp .one{white-space:normal}
 #wat-imp .g2>a{grid-template-rows:auto auto auto auto!important}
@@ -44,10 +48,17 @@
 #wat-imp .pie3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;row-gap:16px!important}
 #wat-imp .pie3 .pie{grid-column:1/-1;justify-self:center;order:-1}
 #wat-imp .pie3>div:first-child{text-align:left!important}}
+@media(max-width:380px){#wat-imp .sb a{font-size:12px!important;padding-left:8px!important;padding-right:8px!important}
+#wat-imp .sb .w{gap:4px!important}
+#wat-imp .tag{font-size:13px!important}}
 #wat-imp{position:relative;box-sizing:border-box;-webkit-font-smoothing:antialiased}
 #wat-imp *,#wat-imp *::before,#wat-imp *::after{box-sizing:border-box}
 #wat-imp img{max-width:100%}
-#wat-imp section[id]{scroll-margin-top:70px}
+#wat-imp section[id]{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
+#wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
+#wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
+#wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
+#header{position:fixed!important;top:0;left:0;right:0;z-index:1000;background:#1b1526!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3{letter-spacing:.01em}
 
 </style>
@@ -60,11 +71,11 @@
 <div class="w" style="position:relative;padding-top:88px;padding-bottom:56px;color:#fff">
 <p style="margin:0 0 12px;font-weight:700;color:#f1d28a;font-size:18px">Impact</p>
 <h1 class="ttl big" style="font-size:96px;max-width:900px;text-shadow:0 2px 24px rgba(0,0,0,.35)">This film doesn&#39;t end when the credits roll</h1>
-<p style="margin:20px 0 40px;font-size:21px;max-width:680px;color:#efeaf9">Finishing the film is just the beginning. The real impact starts at launch. Learn about our impact campaign and our regenerative impact model.</p>
+<p style="margin:20px 0 40px;font-size:21px;max-width:680px;color:#efeaf9">Finishing our film is just the beginning. The real impact starts at launch. Learn about our impact campaign, T.R.U.T.H. Not D.A.R.E., and our regenerative impact model to support it.</p>
 <div class="g2">
 <a href="#campaign" style="display:grid;grid-template-rows:auto 206px minmax(36px,auto) auto;justify-items:center;align-items:center;text-align:center;gap:10px;text-decoration:none;color:#fff;border-radius:14px;padding:28px 28px 26px;background:#0b0909;border:1px solid #1d2430">
 <span style="color:#6cb8ff;font-size:16px;font-weight:700">Our impact campaign</span>
-<span style="position:relative;display:block;height:206px;aspect-ratio:1200/844;max-width:100%"><img src="https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@1d4f5727013f51b454d88e37a3b530347879387e/impact-page/img/truthnotdare-logo.webp" alt="T.R.U.T.H. Not D.A.R.E." style="display:block;width:100%;height:100%;object-fit:contain"><span style="position:absolute;left:58%;top:83%;white-space:nowrap;color:#c9c2bf;font-size:15px;font-weight:500;line-height:1.25;text-align:left">Honest drug education<br>for young people</span></span>
+<span style="position:relative;display:block;height:206px;aspect-ratio:1200/844;max-width:100%"><img src="https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@1d4f5727013f51b454d88e37a3b530347879387e/impact-page/img/truthnotdare-logo.webp" alt="T.R.U.T.H. Not D.A.R.E." style="display:block;width:100%;height:100%;object-fit:contain"><span class="tag" style="position:absolute;left:58%;top:83%;white-space:nowrap;color:#c9c2bf;font-size:15px;font-weight:500;line-height:1.25;text-align:left">Honest drug education<br>for young people</span></span>
 <span></span>
 <span style="font-weight:700;color:#fff;border-bottom:2px solid #2f9bff">Read about the campaign &#8595;</span>
 </a>
@@ -83,7 +94,7 @@
 <div class="w" style="display:flex;align-items:center;gap:8px;height:60px">
 <a href="#campaign" style="text-decoration:none;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;background:#0b0909;border:1px solid #2f9bff;font-size:15px;white-space:nowrap">T.R.U.T.H. Not D.A.R.E.<span> &#183; campaign</span></a>
 <a href="#model" style="text-decoration:none;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;background:#6152a0;font-size:15px;white-space:nowrap">Impact model<span> &#183; how it works</span></a>
-<a href="#give" style="margin-left:auto;text-decoration:none;color:#f1d28a;font-weight:700;font-size:15px;white-space:nowrap">Donate &#8594;</a>
+<a href="#give" class="mw" style="margin-left:auto;text-decoration:none;color:#f1d28a;font-weight:700;font-size:15px;white-space:nowrap"><b class="mwl" style="font-weight:700">More ways to help &#8595;</b><b class="mws" style="font-weight:700;display:none">Ways to help</b></a>
 </div>
 </div>
 
@@ -280,6 +291,9 @@
     root.style.width = w + 'px'; root.style.marginLeft = (-l) + 'px';
   }
   bleed(); window.addEventListener('resize', bleed); setTimeout(bleed, 400);
+  /* the site menu stays pinned on this page; the Campaign / Model switch pins just under it */
+  function hh() { var h = document.getElementById('header'); if (h) document.documentElement.style.setProperty('--wat-hh', h.offsetHeight + 'px'); }
+  hh(); window.addEventListener('resize', hh); setTimeout(hh, 400);
   /* /impact#model or #campaign: the block arrives after the page, so jump once it is here */
   if (location.hash && /^#[\w-]+$/.test(location.hash)) {
     var t = document.querySelector(location.hash);
