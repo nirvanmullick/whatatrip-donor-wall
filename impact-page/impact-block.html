@@ -85,7 +85,7 @@
 #wat-imp .fmk i::after{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0))}
 #wat-imp .fmf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2),rgba(255,255,255,0));transform:translateX(-100%);opacity:0}
 #wat-imp .fmrun .fmf::after{opacity:1;animation:fmwave 5.5s ease-in-out infinite}
-#wat-imp .fmrun .fm2 .fmf::after{animation-direction:reverse}
+#wat-imp .fmrun .fm3 .fmf::after{animation-direction:reverse}
 #wat-imp .fmrun .fmk.full i::after{animation:fmdrip 2.8s ease-in-out infinite}
 #wat-imp .fmstk{display:flex;flex-direction:column-reverse;padding:4px 14px 16px}
 #wat-imp .fmrw{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:stretch;min-height:40px;transition:min-height .45s cubic-bezier(.3,.7,.3,1)}
@@ -113,9 +113,9 @@
 #wat-imp .fmdk span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 #wat-imp .fmdk i{display:inline-block;width:9px;height:9px;border-radius:2px}
 #wat-imp .fmdk b{font-variant-numeric:tabular-nums}
-#wat-imp .fm2 .fmf{left:auto;right:0;background:linear-gradient(270deg,#d9d1ee,#c3b8e6)}
-#wat-imp .fm1{margin:0 30% 0 0}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm35{margin:0 0 0 16%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,400px)}
-#wat-imp .fmk1{--kx:calc(70% - 30px)}#wat-imp .fmk2{--kx:calc(12% + 30px)}#wat-imp .fmk25{--kx:calc(93% - 30px)}#wat-imp .fmk3{--kx:calc(100% - 70px)}
+#wat-imp .fm3 .fmf{left:auto;right:0;background:linear-gradient(270deg,#d9d1ee,#c3b8e6)}
+#wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:64px}#wat-imp .fm2{margin:0 18% 0 6%}#wat-imp .fm3{margin:0 7% 0 12%}#wat-imp .fm35{margin:0 0 0 6%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,400px)}
+#wat-imp .fmk2{--kx:calc(82% - 30px)}#wat-imp .fmk25{--kx:calc(12% + 30px)}#wat-imp .fmk3{--kx:calc(100% - 70px)}
 #wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
 #wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
@@ -126,8 +126,8 @@
 #wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
-#wat-imp .fm1{margin:0 12% 0 0}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm35{margin:0 0 0 10%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
-#wat-imp .fmk1{--kx:calc(88% - 26px)}#wat-imp .fmk2{--kx:calc(8% + 26px)}#wat-imp .fmk25{--kx:calc(96% - 26px)}#wat-imp .fmk3{--kx:calc(100% - 60px)}
+#wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:52px}#wat-imp .fmtk{width:104px;height:104px}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm35{margin:0 0 0 4%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
+#wat-imp .fmk2{--kx:calc(92% - 26px)}#wat-imp .fmk25{--kx:calc(8% + 26px)}#wat-imp .fmk3{--kx:calc(100% - 60px)}
 #wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
 #wat-imp .fmdw{position:relative}
 #wat-imp .fmlive{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
@@ -138,6 +138,14 @@
 #wat-imp .fmmk input{width:96px;min-width:0;box-sizing:border-box;padding:2px 0;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmmk input:hover{border-bottom-color:#6152a0}
 #wat-imp .fmmk input:focus{outline:2px solid #6152a0;outline-offset:3px}
+#wat-imp .fmr.fmtank{display:flex;align-items:flex-end;justify-content:flex-start;gap:16px;background:none;border:0;border-radius:0;overflow:visible}
+#wat-imp .fmtl{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding-bottom:6px}
+#wat-imp .fmtl b{font-size:17px;color:#1b1526}
+#wat-imp .fmtl span{font-size:13px;line-height:1.35;color:#5b6478}
+#wat-imp .fmtk{position:relative;flex:none;width:128px;height:128px;border:1px solid #cfc8e6;border-radius:6px;background:#f6f3fc;overflow:hidden}
+#wat-imp .fmtk .fmf{top:auto;right:0;bottom:0;width:auto;height:0;background:linear-gradient(0deg,#c3b8e6,#d9d1ee)}
+#wat-imp .fmtk .fmf::after{display:none}
+#wat-imp .fmtk .fma{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;font-size:19px;color:#1b1526}
 #wat-imp .fmif{display:block;font-size:14px;color:#5b6478;margin:2px 0 4px}
 #wat-imp input.fmdial{display:block;width:100%;min-width:0;box-sizing:border-box;padding:0 0 2px;margin:0;border:0;border-bottom:1px dashed #cfc8e6;border-radius:0;background:transparent;color:#6152a0;cursor:text;transition:border-color .2s}
 #wat-imp input.fmdial:hover{border-bottom-color:#6152a0}
@@ -326,7 +334,7 @@
 <h3 class="ttl" style="font-size:40px">Follow the money</h3>
 <div class="fmw">
 <div class="fm" role="button" tabindex="0" aria-label="Play the money cascade">
-<div class="fmr fm1"><div class="fmf"></div><div class="fmt"><span><b>The film earns.</b> Sales, streaming, screenings.</span><b class="fma" data-fm="a0">$0</b></div></div>
+<div class="fmr fm1 fmtank"><div class="fmtk"><div class="fmf"></div><b class="fma" data-fm="a0">$0</b></div><div class="fmtl"><b>Film earnings</b><span>from sales, streaming, rentals, screenings, etc.</span></div></div>
 <div class="fmk fmk1" aria-hidden="true"><i></i></div>
 <div class="fmr fm2"><div class="fmf"></div><div class="fmt"><span><b>Costs off the top.</b> Marketing, sales, distribution.</span><b class="fma" data-fm="a1">$0</b></div></div>
 <div class="fmk fmk2" aria-hidden="true"><i></i></div>
@@ -614,7 +622,7 @@
     /* st: e = earnings, f1 = first bucket fill, a0 = its amount, flow = money that has poured down, pipe = [0..1] x4 */
     function render(st) {
       var e = st.e, flow = st.flow, b = pour(flow), P = b[3];
-      fills[0].style.width = (st.f1 * 100) + '%';
+      fills[0].style.height = (st.f1 * 100) + '%';
       for (var i = 0; i < 3; i++) fills[i + 1].style.width = (SIZES[i] ? b[i] / SIZES[i] * 100 : 100) + '%';
       ks.forEach(function (k, j) { k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('full', st.pipe[j] >= 1); kf[j].style.height = (st.pipe[j] * 20) + 'px'; });
       var sp = split(P);
@@ -642,7 +650,7 @@
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
     function glide(to) { /* slider: move smoothly from what is showing to the new amount, without replaying */
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf); clearTimeout(refillT);
       var from = shownE, T0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
       (function step(now) {
         var u = D ? Math.min(1, (now - T0) / D) : 1, k = 1 - Math.pow(1 - u, 3), e = from + (to - from) * k;
@@ -650,8 +658,17 @@
         if (u < 1) raf = requestAnimationFrame(step); else shownE = to;
       })(T0);
     }
+    var refillT = 0;
+    function refill() { /* after a play, the earnings tank quietly fills back up, ready to replay */
+      var T0 = performance.now();
+      (function step(now) {
+        var u = Math.min(1, (now - T0) / 700), k = 1 - Math.pow(1 - u, 3), st = fullSt(E);
+        st.f1 = k * E / CAPE; st.a0 = k * E; render(st);
+        if (u < 1) raf = requestAnimationFrame(step);
+      })(T0);
+    }
     function play() {
-      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf); clearTimeout(refillT);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shownE = E; render(fullSt(E)); return; }
       /* the earnings bucket fills first; then the money pours down one bucket at a time. The counter is the
          money that has poured down, and eases out to land on the target as the last bucket finishes */
@@ -669,8 +686,9 @@
         var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0, 0] }, end = true;
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
         st.dial = st.flow;
+        if (st.flow > 0) { st.f1 = (E - st.flow) / CAPE; st.a0 = E - st.flow; } /* the earnings tank drains as the money pours down */
         st.done = end; render(st); shownE = E;
-        if (end) btn.innerHTML = '&#8635; Replay';
+        if (end) { btn.innerHTML = '&#8635; Replay'; refillT = setTimeout(refill, 1600); }
         if (!end) raf = requestAnimationFrame(step);
       })(T0);
     }
