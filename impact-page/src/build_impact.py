@@ -162,7 +162,7 @@ js = r'''<script>
       lx = Math.max(8 - r.left, lx);
       pop.style.left = lx + 'px'; pop.style.top = ly + 'px';
     };
-    var show = function (i, x, y) {
+    var pshow = function (i, x, y) {
       if (i !== act) { act = i; paint(i); }
       if (i < 0) { pop.classList.remove('on'); return; }
       pop.innerHTML = '<b>' + SL[i].t + '</b><span>' + SL[i].d + '</span>';
@@ -175,15 +175,15 @@ js = r'''<script>
       for (var i = 0; i < SL.length; i++) if (p >= SL[i].a && p < SL[i].b) return i;
       return -1;
     };
-    pie.addEventListener('mousemove', function (e) { if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; var i = hit(e); show(i, e.clientX, e.clientY); });
-    pie.addEventListener('mouseleave', function () { show(-1); });
-    pie.addEventListener('click', function (e) { var i = hit(e); if (i === act && i >= 0 && e.pointerType !== 'mouse') i = -1; show(i, e.pointerType === 'mouse' ? e.clientX : null, e.pointerType === 'mouse' ? e.clientY : null); });
+    pie.addEventListener('mousemove', function (e) { if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; var i = hit(e); pshow(i, e.clientX, e.clientY); });
+    pie.addEventListener('mouseleave', function () { pshow(-1); });
+    pie.addEventListener('click', function (e) { var i = hit(e); if (i === act && i >= 0 && e.pointerType !== 'mouse') i = -1; pshow(i, e.pointerType === 'mouse' ? e.clientX : null, e.pointerType === 'mouse' ? e.clientY : null); });
     labs.forEach(function (l, i) {
       l.tabIndex = 0; l.setAttribute('role', 'button'); l.setAttribute('aria-describedby', 'wat-piepop');
-      l.addEventListener('focus', function () { if (l.matches(':focus-visible')) show(i); }); l.addEventListener('blur', function () { if (act === i) show(-1); });
+      l.addEventListener('focus', function () { if (l.matches(':focus-visible')) pshow(i); }); l.addEventListener('blur', function () { if (act === i) pshow(-1); });
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && act >= 0) show(-1); });
-    document.addEventListener('click', function (e) { if (act >= 0 && !pie.contains(e.target)) show(-1); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && act >= 0) pshow(-1); });
+    document.addEventListener('click', function (e) { if (act >= 0 && !pie.contains(e.target)) pshow(-1); });
     pie.style.cursor = 'pointer';
   }
   /* live philanthropy total: the same sum as /budget (base + Pledge gifts + the matching pool) */
