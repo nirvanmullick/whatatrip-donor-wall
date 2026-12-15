@@ -106,11 +106,9 @@ css += '''
 #wat-imp .fmdl{font-size:13px;font-weight:700;color:#5b6478;margin-bottom:6px}
 #wat-imp .fmdb{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#f3f0fa}
 #wat-imp .fmdb i{display:block;height:100%;width:0;transition:width .5s cubic-bezier(.3,.7,.3,1)}
-#wat-imp .fmdb i:nth-child(1),#wat-imp .fmdk span:nth-child(1) i{background:#d9d3ec}
-#wat-imp .fmdb i:nth-child(2),#wat-imp .fmdk span:nth-child(2) i{background:#c3b8e6}
-#wat-imp .fmdb i:nth-child(3),#wat-imp .fmdk span:nth-child(3) i{background:#a99fd0}
-#wat-imp .fmdb i:nth-child(4),#wat-imp .fmdk span:nth-child(4) i{background:#6b6478}
-#wat-imp .fmdb i:nth-child(5),#wat-imp .fmdk span:nth-child(5) i{background:#1b1526}
+#wat-imp .fmdb i:nth-child(1),#wat-imp .fmdk span:nth-child(1) i{background:#c3b8e6}
+#wat-imp .fmdb i:nth-child(2),#wat-imp .fmdk span:nth-child(2) i{background:#6b6478}
+#wat-imp .fmdb i:nth-child(3),#wat-imp .fmdk span:nth-child(3) i{background:#1b1526}
 #wat-imp .fmdk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:#4a4160}
 #wat-imp .fmdk span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 #wat-imp .fmdk i{display:inline-block;width:9px;height:9px;border-radius:2px}
@@ -362,12 +360,11 @@ js = r'''<script>
     .then(function (r) { return r.json(); })
     .then(function (d) { dsum(d); try { localStorage.setItem('wat-c:dsum', JSON.stringify(d)); } catch (e) {} }).catch(function () {});
   /* Follow the money: pick projected earnings and watch the money cascade down the levels.
-     SAMPLE NUMBERS (placeholders until Nirvan confirms):
-     costs off the top = distribution and sales fees (30% of every dollar) + ongoing costs such as accounting,
-     legal, admin and marketing (an estimated 10% of every dollar) + one-time launch marketing (flat). */
+     Simple fixed model (Nirvan, Dec 15): $500K costs off the top + $2.9M payback = $3.4M break-even;
+     every dollar above $3.4M is profit. DIST and ONGOING (shares of every dollar) stay at 0 unless he asks. */
   (function () {
     var fm = root.querySelector('.fm'); if (!fm) return;
-    var DIST = 0.30, ONGOING = 0.10, LAUNCH = 300000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
+    var DIST = 0, ONGOING = 0, LAUNCH = 500000, PAYBACK = 2900000, IMPACT_CAP = 2018750, SPLIT = [0.50, 0.26, 0.24];
     function costs(e) { return Math.min(e, e * (DIST + ONGOING) + LAUNCH); }
     var BE = Math.round((PAYBACK + LAUNCH) / (1 - DIST - ONGOING));               /* earnings where everyone is paid back */
     var PMAX = IMPACT_CAP / SPLIT[2];                                               /* profit that fills the impact pool */
@@ -382,7 +379,7 @@ js = r'''<script>
     var q = function (k) { return root.querySelector('[data-fm="' + k + '"]'); };
     var rows = [].slice.call(root.querySelectorAll('.fmr')), fills = rows.map(function (r) { return r.querySelector('.fmf'); });
     var ks = [].slice.call(root.querySelectorAll('.fmk')), kf = ks.map(function (k) { return k.querySelector('i'); });
-    var bar = root.querySelector('.fmbar'), segs = [].slice.call(root.querySelectorAll('.fmbar i')), dsegs = [].slice.call(root.querySelectorAll('.fmdb i'));
+    var bar = root.querySelector('.fmbar'), segs = [].slice.call(root.querySelectorAll('.fmbar i'));
     var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
     function money(n) { n = Math.max(0, n);
       if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
@@ -420,10 +417,6 @@ js = r'''<script>
         : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
         : 'We\u2019re earning, and a share funds more impact: ' + money(sp[2]) + '.';
       q('msg').textContent = m;
-      /* where each dollar goes, as shares of what the film earns */
-      var d = [e * DIST, e * ONGOING, Math.max(x.c - e * (DIST + ONGOING), 0), x.pb, x.P], tot = e || 1;
-      dsegs.forEach(function (g, j) { g.style.width = (d[j] / tot * 100) + '%'; });
-      ['d0', 'd1', 'd2', 'd3', 'd4'].forEach(function (k, j) { q(k).textContent = Math.round(d[j] / tot * 100) + '%'; });
     }
     function fullSt(e) { var x = parts(e); return { e: e, f1: 1, a0: e, dial: e, flow: e, done: 1, pipe: [1, x.pb > 0 ? 1 : 0, x.P > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
