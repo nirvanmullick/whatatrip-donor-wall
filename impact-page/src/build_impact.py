@@ -58,7 +58,9 @@ css += '''
 #wat-imp{position:relative;box-sizing:border-box;-webkit-font-smoothing:antialiased}
 #wat-imp *,#wat-imp *::before,#wat-imp *::after{box-sizing:border-box}
 #wat-imp img{max-width:100%}
-#wat-imp section[id]{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
+#wat-imp section[id],#wat-imp #numbers{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
+#wat-imp .gift2{flex:none;overflow:visible}
+@media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
 #wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
@@ -113,7 +115,11 @@ js = r'''<script>
     var w = document.documentElement.clientWidth, l = root.getBoundingClientRect().left;
     root.style.width = w + 'px'; root.style.marginLeft = (-l) + 'px';
   }
-  bleed(); window.addEventListener('resize', bleed); setTimeout(bleed, 400);
+  /* phones fire resize while scrolling (the address bar slides in and out): only re-fit when the width really changes,
+     otherwise the whole page re-lays out mid-scroll and the images seem to reload */
+  var lastW = 0;
+  var refit = function () { var w = document.documentElement.clientWidth; if (w === lastW) return; lastW = w; bleed(); };
+  refit(); window.addEventListener('resize', refit); setTimeout(function () { lastW = 0; refit(); }, 400);
   /* the site menu stays pinned on this page; the Campaign / Model switch pins just under it */
   function hh() { var h = document.getElementById('header'); if (h) document.documentElement.style.setProperty('--wat-hh', h.offsetHeight + 'px'); }
   hh(); window.addEventListener('resize', hh); setTimeout(hh, 400);
@@ -144,8 +150,8 @@ js = r'''<script>
   if (pie) {
     var SL = [
       { a: 0, b: 50, c: '#8796ca', f: '#c9d0e7', t: 'Creative team · 50%', d: 'Traditionally, 50% of a film’s equity goes to the creative side: the director, producers and creative team.' },
-      { a: 50, b: 77, c: '#33697f', f: '#a3bbc5', t: 'Filmmaker sweat equity pool · 27%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 12 years as their investment in the film. (54% of the budget.)' },
-      { a: 77, b: 100, c: '#6152a0', f: '#b8b1d5', t: 'Philanthropic donor equity pool · 23%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (46% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
+      { a: 50, b: 76, c: '#33697f', f: '#a3bbc5', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 12 years as their investment in the film. (53% of the budget.)' },
+      { a: 76, b: 100, c: '#6152a0', f: '#b8b1d5', t: 'Philanthropic donor equity pool · 24%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (47% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
     ];
     var labs = [].slice.call(pie.querySelectorAll(':scope > span'));
     var pop = document.createElement('div'); pop.className = 'piepop'; pop.setAttribute('role', 'tooltip'); pop.id = 'wat-piepop'; pie.appendChild(pop);
