@@ -134,7 +134,7 @@ js = r'''<script>
   var refit = function () { var w = document.documentElement.clientWidth; if (w === lastW) return; lastW = w; bleed(); };
   refit(); window.addEventListener('resize', refit); setTimeout(function () { lastW = 0; refit(); }, 400);
   /* the site menu stays pinned on this page; the Campaign / Model switch pins just under it */
-  function hh() { var h = document.getElementById('header'); if (h) document.documentElement.style.setProperty('--wat-hh', h.offsetHeight + 'px'); }
+  var lastH = -1; function hh() { var h = document.getElementById('header'); if (h && h.offsetHeight !== lastH) { lastH = h.offsetHeight; document.documentElement.style.setProperty('--wat-hh', lastH + 'px'); } }
   hh(); window.addEventListener('resize', hh); setTimeout(hh, 400);
   /* submenu: a highlight slides to the section you are in */
   var seg = root.querySelector('.seg'), ind = seg && seg.querySelector('.ind');
@@ -272,14 +272,6 @@ js = r'''<script>
   fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) { dsum(d); try { localStorage.setItem('wat-c:dsum', JSON.stringify(d)); } catch (e) {} }).catch(function () {});
-  /* speed: fetch and decode every picture on the page right away, so nothing is still arriving as you scroll */
-  (function () {
-    var urls = [];
-    [].forEach.call(root.querySelectorAll('img'), function (im) { im.loading = 'eager'; im.decoding = 'async'; if (im.src) urls.push(im.src); });
-    [].forEach.call(root.querySelectorAll('[style*="url("]'), function (el) {
-      var m = /url\((['"]?)([^'")]+)\1\)/.exec(el.getAttribute('style') || ''); if (m) urls.push(m[2]); });
-    window.__watImgs = urls.map(function (u) { var i = new Image(); i.decoding = 'async'; i.src = u; if (i.decode) i.decode().catch(function () {}); return i; });
-  })();
   /* the T.R.U.T.H. Not D.A.R.E. buttons shimmer; pause them while they are off screen so scrolling stays smooth */
   if ('IntersectionObserver' in window) {
     var tb = root.querySelectorAll('.tndbtn');
