@@ -341,11 +341,11 @@ js = r'''<script>
       q('r2').textContent = money(sp[2]);
       var m = '';
       if (st.done) {
-        if (cur <= COSTS) m = 'At ' + money(cur) + ', the money pays sales, marketing and distribution' + (cur >= COSTS ? ' in full' : '') + '. The filmmakers have earned nothing after 12+ years of work.';
-        else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'Break-even: every cost and deferred fee is paid back. Every dollar from here pays impact forward.';
-        else if (P <= 0) m = money(pb) + ' starts repaying the filmmakers’ deferred pay and sweat equity for 12+ years of work. ' + money(COSTS + PAYBACK - cur) + ' more before any profit.';
-        else if (sp[2] >= IMPACT_CAP - 1) m = 'Every philanthropic gift is paid forward, plus 25%: ' + money(IMPACT_CAP) + ' to the impact campaign. Beyond that, profit goes to the filmmakers and creative team, so they can make more films with more impact.';
-        else m = 'Everyone is paid back and ' + money(P) + ' is profit. ' + money(sp[2]) + ' goes to the impact campaign, paying forward the gifts that made the film possible.';
+        if (cur <= COSTS) m = 'Costs paid. The filmmakers get $0 after 12+ years.';
+        else if (P <= 0 && cur >= COSTS + PAYBACK) m = 'Break-even. Every dollar from here pays it forward.';
+        else if (P <= 0) m = money(pb) + ' back to the filmmakers so far. ' + money(COSTS + PAYBACK - cur) + ' to break even.';
+        else if (sp[2] >= IMPACT_CAP - 1) m = 'Donors\u2019 gifts paid forward, plus 25%. The rest funds future films.';
+        else m = money(sp[2]) + ' pays it forward to the impact campaign.';
       }
       q('msg').textContent = m;
     }
@@ -373,13 +373,13 @@ js = r'''<script>
     }
     var pop = q('pop'), popT = 0;
     function cheer(v) {
-      var t = v >= 30000000 ? 'Blockbuster dreams! We love the optimism.'
-        : v >= 10000000 ? 'Whoa, you’re dreaming big! Thank you. Let’s hope you’re right!'
-        : v >= 7500000 ? 'Now we’re talking!'
-        : v >= 4000000 ? 'A profit! This is where additional impact begins.'
-        : v >= 3400000 ? 'We did it! The film earned back what it cost to make. A small miracle.'
-        : v >= 1000000 ? 'Getting there. Paying back years of work.'
-        : 'A tough outcome, but every bit helps.';
+      var t = v >= 30000000 ? 'Blockbuster dreams! We love it.'
+        : v >= 10000000 ? 'Whoa, dreaming big! Let\u2019s hope you\u2019re right.'
+        : v >= 7500000 ? 'Now we\u2019re talking!'
+        : v >= 4000000 ? 'Profit! Additional impact begins.'
+        : v >= 3400000 ? 'We did it! A small miracle.'
+        : v >= 1000000 ? 'Paying back 12 years of work.'
+        : 'Most films don\u2019t profit. Thanks to donors, it can still be free.';
       pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
     }
     sl.addEventListener('input', function () { cancelAnimationFrame(raf); E = STEPS[+sl.value]; full(); cheer(E); });
