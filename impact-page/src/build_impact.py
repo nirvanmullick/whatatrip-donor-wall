@@ -436,17 +436,20 @@ js = r'''<script>
       /* zigzag: level 1 fills left to right, pours down its right-hand pipe into level 2 (right to left),
          down the left-hand pipe into level 3 (left to right), then down the right into profit */
       var x = parts(E), B1 = x.c, B2 = x.c + x.pb;
+      /* the counter is the money that has flowed: it reads the costs when level 2 is full, break-even
+         when level 3 is full, then climbs into profit and eases out to land on the target as the column finishes */
+      var io = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
       var ph = [
-        { d: 700, f: function (u, s) { s.f1 = u; s.a0 = E * u; s.dial = E * u; } },
-        { d: 350, f: function (u, s) { s.pipe[0] = u; } },
-        { d: 900, f: function (u, s) { s.flow = B1 * u; } }
+        { d: 300, e: io, f: function (u, s) { s.pipe[0] = u; } },
+        { d: 1400, e: io, f: function (u, s) { s.flow = B1 * u; } }
       ];
-      if (x.pb > 0) { ph.push({ d: 350, f: function (u, s) { s.pipe[1] = u; } }); ph.push({ d: 1400, f: function (u, s) { s.flow = B1 + (B2 - B1) * u; } }); }
-      if (x.P > 0) { ph.push({ d: 350, f: function (u, s) { s.pipe[2] = u; } }); ph.push({ d: 1500, f: function (u, s) { s.flow = B2 + (E - B2) * u; } }); }
+      if (x.pb > 0) { ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[1] = u; } }); ph.push({ d: 1500, e: io, f: function (u, s) { s.flow = B1 + (B2 - B1) * u; } }); }
+      if (x.P > 0) { ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[2] = u; } }); ph.push({ d: 2200, e: out, f: function (u, s) { s.flow = B2 + (E - B2) * u; } }); }
       var T0 = performance.now();
       (function step(now) {
         var t = now - T0, st = { e: E, f1: 0, a0: 0, dial: 0, flow: 0, pipe: [0, 0, 0] }, end = true;
-        for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(i === 0 || i % 2 === 1 ? u : 1 - Math.pow(1 - u, 1.6), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
+        for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
+        st.f1 = E ? st.flow / E : 0; st.a0 = st.flow; st.dial = st.flow;
         st.done = end; render(st); shownE = E;
         if (!end) raf = requestAnimationFrame(step);
       })(T0);
