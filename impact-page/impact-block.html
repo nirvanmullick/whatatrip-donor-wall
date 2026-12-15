@@ -245,7 +245,7 @@
 <p style="margin:12px 0 0;color:#fff;font-weight:600">If the film makes a profit, the donor pool could send up to this much to T.R.U.T.H. Not D.A.R.E.: all $1.615M that donors give, plus up to 25% more ($404K). It comes from the donors&#39; share of the film&#39;s profits, so it depends on how the film does.</p>
 <p style="margin:12px 0 0;color:#d9d3ea">You&#39;re not only funding a film that will be impactful. If it profits, your gift comes back as a second round of impact: every dollar donated, plus up to 25% more, for a harm-reduction campaign that could reach hundreds of millions of people around the world.</p>
 <p style="margin:12px 0 0;color:#d9d3ea">These funds will help us create more content, organize screenings and build curriculum to support educators in the T.R.U.T.H. Not D.A.R.E. program.</p>
-<p style="margin:16px 0 0;padding-left:14px;border-left:3px solid #f1d28a;color:#fff">Most films don&#39;t earn a profit, so these are hopeful projections, not promises. But if the film does well, we want it to do good too. We built this model with Rick Doblin so that success pays it forward. Our team has worked on this film for over 12 years without pay, and it wouldn&#39;t exist without <a href="/donors" style="color:#f1d28a;font-weight:700">more than 300 generous donors</a>.</p>
+<p style="margin:16px 0 0;padding-left:14px;border-left:3px solid #f1d28a;color:#fff">Most films don&#39;t earn a profit, so these are hopeful projections, not promises. But if the film does well, we want it to do good too. We built this model with Rick Doblin so that success pays it forward. Our team has worked on this film for over 12 years without pay, and it wouldn&#39;t exist without our <a href="/donors" style="color:#f1d28a;font-weight:700"><span data-imp="donors">311</span> generous donors</a>, with donations ranging from <a href="/donors#level-5" style="color:#f1d28a;font-weight:700">$5</a> to <a href="/donors#donor-rachel-hamilton" data-imp="toplink" style="color:#f1d28a;font-weight:700"><span data-imp="top">$216,105</span></a>.</p>
 </div>
 <div style="display:grid;gap:18px;font-size:15px;font-weight:700">
 <div><div style="margin-bottom:6px;color:#d9d3ea;font-weight:600">Donors give</div>
@@ -386,6 +386,17 @@
     document.addEventListener('click', function (e) { if (act >= 0 && !pie.contains(e.target)) pshow(-1); });
     pie.style.cursor = 'pointer';
   }
+  /* the note's donor figures come from the donor wall itself (impact-page/donor-summary.json,
+     refreshed every 15 minutes by the scrape workflow) so they always match /donors */
+  fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var n = root.querySelector('[data-imp="donors"]'), t = root.querySelector('[data-imp="top"]'), l = root.querySelector('[data-imp="toplink"]');
+      if (n && d && d.donors > 0) n.textContent = Number(d.donors).toLocaleString('en-US');
+      var td = d && d.top_donor;
+      if (t && td && td.given > 0) t.textContent = '$' + Math.round(td.given).toLocaleString('en-US');
+      if (l && td && /^[a-z0-9-]+$/.test(td.slug || '')) { l.href = '/donors#donor-' + td.slug; l.title = td.name; }
+    }).catch(function () {});
   /* live philanthropy total: the same sum as /budget (base + Pledge gifts + the matching pool) */
   var PROXY = 'https://script.google.com/macros/s/AKfycby307o55LbT03mbFsh5_bqyxWB9zpLrxXFlDQ0ggTlPn_mV9QaBk3t4DmAqQk9WxRCt/exec';
   var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 915000;

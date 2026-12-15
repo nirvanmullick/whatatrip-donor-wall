@@ -68,12 +68,21 @@ jobs:
           npm install --no-save --no-package-lock @resvg/resvg-js@2.6.2 > /dev/null
           node build-credits.js
 
+      # Dec 15, 2026: the donor count and top donor that whatatrip.com/impact shows, read off the
+      # live donor wall so they always match it (impact-page/donor-summary.json).
+      - name: Read the donor wall totals for the impact page
+        id: summary
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock puppeteer-core@23 > /dev/null
+          node donor-summary.js
+
       - name: Commit what changed
         id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in donors.json manual.json master-donors.csv master-donors.json site; do [ -e "$f" ] && git add "$f"; done
+          for f in donors.json manual.json master-donors.csv master-donors.json impact-page/donor-summary.json site; do [ -e "$f" ] && git add "$f"; done
           if git diff --staged --quiet -- site; then echo "site_changed=" >> "$GITHUB_OUTPUT"; else echo "site_changed=1" >> "$GITHUB_OUTPUT"; fi
           git diff --staged --quiet || git commit -m "Update donor lists [skip ci]"
           git pull --rebase --autostash || true

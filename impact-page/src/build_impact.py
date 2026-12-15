@@ -192,6 +192,17 @@ js = r'''<script>
     document.addEventListener('click', function (e) { if (act >= 0 && !pie.contains(e.target)) pshow(-1); });
     pie.style.cursor = 'pointer';
   }
+  /* the note's donor figures come from the donor wall itself (impact-page/donor-summary.json,
+     refreshed every 15 minutes by the scrape workflow) so they always match /donors */
+  fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/impact-page/donor-summary.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var n = root.querySelector('[data-imp="donors"]'), t = root.querySelector('[data-imp="top"]'), l = root.querySelector('[data-imp="toplink"]');
+      if (n && d && d.donors > 0) n.textContent = Number(d.donors).toLocaleString('en-US');
+      var td = d && d.top_donor;
+      if (t && td && td.given > 0) t.textContent = '$' + Math.round(td.given).toLocaleString('en-US');
+      if (l && td && /^[a-z0-9-]+$/.test(td.slug || '')) { l.href = '/donors#donor-' + td.slug; l.title = td.name; }
+    }).catch(function () {});
   /* live philanthropy total: the same sum as /budget (base + Pledge gifts + the matching pool) */
   var PROXY = 'https://script.google.com/macros/s/AKfycby307o55LbT03mbFsh5_bqyxWB9zpLrxXFlDQ0ggTlPn_mV9QaBk3t4DmAqQk9WxRCt/exec';
   var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 915000;

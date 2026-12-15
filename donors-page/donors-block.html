@@ -30378,3 +30378,56 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 </script>
 
 
+<!-- DEEP LINKS (added Dec 15, 2026 from the impact-page thread, NOT from the wall source on Nirvan's Mac:
+     copy this script into the wall source before the next rebuild, or it will be lost).
+     whatatrip.com/donors#level-5          scrolls to the $5+ level and lights it up
+     whatatrip.com/donors#donor-<name-slug> scrolls to that person's card, opens it and lights it up
+     Used by the note on whatatrip.com/impact ("donations ranging from $5 to $216,105"). -->
+<style>
+  @keyframes watDlGlow { 0%, 60% { box-shadow: 0 0 0 4px #6152a0, 0 0 0 10px rgba(97,82,160,.25); } 100% { box-shadow: 0 0 0 0 rgba(97,82,160,0); } }
+  .wat-dl-hit { animation: watDlGlow 3.2s ease-out 1; border-radius: 12px; }
+  @media (prefers-reduced-motion: reduce) { .wat-dl-hit { animation: none; box-shadow: 0 0 0 3px #6152a0; } }
+</style>
+<script>
+(function () {
+  var tries = 0, timer = null;
+  function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function light(el, pos) {
+    if (!el) return false;
+    el.classList.remove('wat-dl-hit'); void el.offsetWidth; el.classList.add('wat-dl-hit');
+    if (pos === 'start') window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+    else el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    setTimeout(function () { el.classList.remove('wat-dl-hit'); }, 3400);
+    return true;
+  }
+  function findLevel(amount) {
+    var S = window.DW_LEVEL_STATS || {}, best = null;
+    [].forEach.call(document.querySelectorAll('.dw-tier[data-tier]'), function (t) {
+      var st = S[t.getAttribute('data-tier')];
+      if (!st) return;
+      var lab = parseInt(String(st.label || '').replace(/[^0-9]/g, ''), 10) * (/k\+?$/i.test(st.label) ? 1000 : /m\+?$/i.test(st.label) ? 1e6 : 1);
+      if (lab === amount) best = t;
+    });
+    return best;
+  }
+  function findDonor(s) {
+    var el = document.getElementById(s + '-h0');
+    if (!el) [].some.call(document.querySelectorAll('.dw-name'), function (n) { if (slug(n.textContent) === s) { el = n; return true; } });
+    if (!el) return null;
+    var card = el.closest('.dw-card') || el;
+    if (window.dwToggleCard && card.classList.contains('dw-card') && !card.classList.contains('is-open')) { try { window.dwToggleCard(card); } catch (x) {} }
+    return card;
+  }
+  function go() {
+    var h = decodeURIComponent(location.hash || ''), m, done = true;
+    if ((m = /^#level-(\d+)(k)?$/i.exec(h))) done = light(findLevel(parseInt(m[1], 10) * (m[2] ? 1000 : 1)), 'start');
+    else if ((m = /^#donor-([a-z0-9-]+)$/i.exec(h))) done = light(findDonor(m[1].toLowerCase()));
+    else return;
+    /* the wall builds itself after the page loads: keep looking for a while */
+    if (!done && tries++ < 40) { clearTimeout(timer); timer = setTimeout(go, 500); }
+  }
+  function start() { tries = 0; setTimeout(go, 600); }
+  window.addEventListener('hashchange', start);
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
