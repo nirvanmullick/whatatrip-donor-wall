@@ -485,8 +485,9 @@ js = r'''<script>
     var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Marketing costs', 'Investors', 'Deferred pay'];
     function bh(v) { return Math.max(MINH, v * PXM); }
     function gtube(d, a, f) { var o = '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="12" stroke-linejoin="round"/>';
-      if (f - a > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="12" stroke-linejoin="round" stroke-dasharray="0 ' + a.toFixed(4) + ' ' + (f - a).toFixed(4) + ' 2"/>';
+      if (f - a > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0 ' + a.toFixed(4) + ' ' + (f - a).toFixed(4) + ' 2"/>';
       return o; }
+    function mixc(a, b, k) { var p = function (h, i) { return parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16); }, r = '#'; for (var i = 0; i < 3; i++) r += ('0' + Math.round(p(a, i) * (1 - k) + p(b, i) * k).toString(16)).slice(-2); return r; }
     function rc(x, y, w, h, c, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + c + '"' + (extra || '') + '/>'; }
     function tx(x, y, s, size, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (size * FK).toFixed(1) + '"' + (extra || '') + '>' + s + '</text>'; }
     /* a small rounded fillet filling the corner where a pipe meets a wall: corner (x,y), pipe side sx, wall side sy */
@@ -517,7 +518,7 @@ js = r'''<script>
       if (!svg) return;
       var ph = innerWidth <= 600, NK = ph ? 1.3 / 1.6 : 1; FK = ph ? 1.6 : 1; MINH = ph ? 44 : 30; CW = ph ? 420 : 330; /* bigger words on phones */
       var seal = !!st.seal, b = pour(seal ? st.e || 0 : st.flow), /* slider: chambers show their projected fill and paid amounts (Nirvan); profit stays in the bands' own projection */ P = seal ? 0 : b[3], sp = split(P), mx = split(PMAX), dr = seal ? 0 : st.dr || 0, run = !st.done, pipe = seal ? [0, 0, 0, 0] : st.pipe; /* sealed: only the earnings tank holds money until Play */
-      var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now(), S = run && st.sim ? st.sim : null; if (S) { b = S.b; P = b[3]; sp = split(P); pipe = S.ph; }
+      var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now(), S = run && st.sim ? st.sim : null; if (S) { b = S.b; P = b[3]; sp = S.bp; pipe = S.ph; }
       var CWD = ph ? 130 : 112, CMIN = ph ? 88 : 66, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
       for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 6; /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
       var tw = Math.round(160 + 50 * Math.sqrt(TK)), th = Math.round(ph ? 150 + 30 * Math.sqrt(TK) : 118 + 62 * Math.sqrt(TK)); T = { x: T.x + T.w - tw, y: T.y + T.h - th, w: tw, h: th }; /* the earnings tank grows with the amount, up to a maximum */
@@ -563,9 +564,17 @@ js = r'''<script>
       /* once the level reaches the outlet opening, thick liquid starts pushing out into the pipe while the chamber keeps filling */
       var pv = C.map(function (c, j) { var thr = 1 - 12 / c.h; if (dd > 0) return pipe[j + 1] > 0 ? 1 : 0; return lv[j] >= 1 ? 0.45 + 0.55 * pipe[j + 1] : lv[j] > thr ? 0.45 * Math.pow((lv[j] - thr) / (1 - thr), 1.4) : 0; });
       if (S) pv = S.ph.slice(1, 4);
+      /* in a Play: the first liquid lands, pools around where it hits and spreads across the floor; while liquid pours in the surface
+         heaves under the stream; when the inflow stops it keeps waving like thick lava for a moment, then comes to rest */
+      var SURF = [0, 0, 0];
+      function cliq(c, j) { var src = j ? C[j - 1].x + CWD + 22 : VX, yb = c.y + c.h, A = lv[j] * c.h * c.w, ag = S.t - S.first[j], u = Math.min(1, Math.max(0, ag / 0.45)), since = S.t - S.lastIn[j], k = since < 0.06 ? 1 : Math.max(0, 1 - since / 1.4); k = k * k;
+        if (u < 1 && !RM.matches) { var e1 = 1 - Math.pow(1 - Math.min(1, u / 0.6), 3), W = 16 + (c.w * 1.8 - 16) * e1, m = Math.max(0, (u - 0.6) / 0.4), H = Math.min(c.h * 0.9, 2 * A / W), d = 'M' + c.x + ',' + yb, n = 28, top = yb;
+          for (var i = 0; i <= n; i++) { var px = c.x + c.w * i / n, r = Math.abs(px - src) / (W / 2), bump = r < 1 ? H * (0.5 + 0.5 * Math.cos(Math.PI * r)) : 0, yy = yb - ((1 - m) * bump + m * A / c.w); top = Math.min(top, yy); d += ' L' + px.toFixed(1) + ',' + yy.toFixed(1); }
+          SURF[j] = top; return '<path d="' + d + ' L' + (c.x + c.w) + ',' + yb + ' Z" fill="' + LQ + '"/>'; }
+        SURF[j] = yb - c.h * lv[j]; return k > 0.01 ? liq(c.x, c.w, yb, yb - c.h * lv[j], src, k, LQ) : rc(c.x, yb - c.h * lv[j], c.w, c.h * lv[j], LQ); }
       /* chambers fill from the bottom; connector pipes stay full once money has passed through them */
       C.forEach(function (c, j) { var pth = rp(c.x, c.y, c.w, +c.h.toFixed(1), 6, true);
-        o += '<clipPath id="fmcc' + j + '"><path d="' + pth + '"/></clipPath><path d="' + pth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcc' + j + ')">' + (run && lv[j] > 0 && lv[j] < 1 ? liq(c.x, c.w, c.y + c.h, c.y + c.h - c.h * lv[j], j ? C[j - 1].x + CWD + 22 : VX, 1, LQ) : sk[j] ? liq(c.x, c.w, c.y + c.h, c.y, c.x + c.w, sk[j], LQ) : rc(c.x, c.y + c.h - c.h * lv[j], c.w, c.h * lv[j], LQ)) + '</g><path d="' + pth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>' + '<line x1="' + (c.x + 6) + '" x2="' + (c.x + c.w - 6) + '" y1="' + (c.y + 13) + '" y2="' + (c.y + 13) + '" stroke="#8f82cf" stroke-opacity=".6" stroke-dasharray="4 3"/>'; }); /* dashed line: the outlet level, where the liquid settles once nothing more can spill over */
+        o += '<clipPath id="fmcc' + j + '"><path d="' + pth + '"/></clipPath><path d="' + pth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcc' + j + ')">' + (S && lv[j] > 0 ? cliq(c, j) : run && lv[j] > 0 && lv[j] < 1 ? liq(c.x, c.w, c.y + c.h, c.y + c.h - c.h * lv[j], j ? C[j - 1].x + CWD + 22 : VX, 1, LQ) : sk[j] ? liq(c.x, c.w, c.y + c.h, c.y, c.x + c.w, sk[j], LQ) : rc(c.x, c.y + c.h - c.h * lv[j], c.w, c.h * lv[j], LQ)) + '</g><path d="' + pth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>' + '<line x1="' + (c.x + 6) + '" x2="' + (c.x + c.w - 6) + '" y1="' + (c.y + 13) + '" y2="' + (c.y + 13) + '" stroke="#8f82cf" stroke-opacity=".6" stroke-dasharray="4 3"/>'; }); /* dashed line: the outlet level, where the liquid settles once nothing more can spill over */
       C.forEach(function (c, j) { var ox = c.x + c.w, y0 = c.y + 6, dx = j < 2 ? ox + 22 : TX, end = 'V' + (j < 2 ? C[j + 1].y : SY);
         o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, S ? S.pt[j + 1] : dd, S ? S.ph[j + 1] : run ? pv[j] : pipe[j + 1]); });
       var on = P > 0 && pipe[3] >= 1;
@@ -574,9 +583,9 @@ js = r'''<script>
       /* three pipes, each leaving from its own slice of the donut: impact from the left (top-left slice) down into the top of its band;
          filmmaker equity from the lower-left slice and creative team from the lower-right (50%) side, each turning into its band */
       bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (my - 7) + ' Q' + IX + ',' + my + ' ' + (IX - 7) + ',' + my + ' H' + B1 : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; g.lx = lx;
-        var sd = S ? S.pt[4] : dd, f = S ? S.ph[4] : run ? (pipe[3] >= 1 && st.spp != null ? st.spp : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
+        var sd = S ? S.pt[S.PI[g.n]] : dd, f = S ? S.ph[S.PI[g.n]] : run ? (pipe[3] >= 1 && st.spp != null ? st.spp : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
-        if (f - sd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + BCOL[g.n] + '" stroke-width="10" stroke-dasharray="0 ' + sd.toFixed(4) + ' ' + (f - sd).toFixed(4) + ' 2"/>';
+        if (f - sd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + BCOL[g.n] + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 ' + sd.toFixed(4) + ' ' + (f - sd).toFixed(4) + ' 2"/>';
         g.wet = f > 0.97 && sd < 0.9; });
       /* inside the splitter the share colours swirl, merge and part, each one leaving through its own outlet */
       function mix() { var t = RM.matches ? 0 : now / 1000, mv = run && dd === 0 ? 1 : 0.25, m = '<filter id="fmbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><g filter="url(#fmbl)" opacity="' + (0.9 * Math.min(1, (slv - 0.3) / 0.4)).toFixed(2) + '">';
@@ -585,12 +594,19 @@ js = r'''<script>
         return m + '</g>'; }
       /* the profit split: a small donut in the pie's colours; the stream goes in, and each share leaves from under its own slice */
       var DRM = DR - 9, CIRC = 2 * Math.PI * DRM, acc = 0;
-      [0, 1, 2].forEach(function (n) { var f = SPLIT[n], L = f * CIRC; /* same order as the page's pie */
-        o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + DRM + '" fill="none" stroke="' + BCOL[n] + '" stroke-width="18" stroke-dasharray="' + L.toFixed(2) + ' ' + (CIRC - L).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 ' + DCX + ' ' + DCY + ')"/>'; acc += L; });
+      [0, 1, 2].forEach(function (n) { var f = SPLIT[n], L = f * CIRC, av = 0, pw = 0; /* same order as the page's pie; muted until profit reaches it */
+        if (S && S.act[n] >= 0) { var on = S.t - S.act[n]; av = Math.min(1, on / 0.18); pw = on < 0.4 && !RM.matches ? 4 * Math.sin(Math.PI * on / 0.4) : 0; if (S.off[n] >= 0) av = Math.max(0, 1 - (S.t - S.off[n]) / 0.4); }
+        o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + DRM + '" fill="none" stroke="' + mixc(BCOL[n], '#e6e2f0', 0.62 * (1 - av)) + '" stroke-width="' + (18 + pw).toFixed(1) + '" stroke-dasharray="' + L.toFixed(2) + ' ' + (CIRC - L).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 ' + DCX + ' ' + DCY + ')"/>'; acc += L; });
       o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR - 18) + '" fill="#fff"/>';
       o += tx(DCX, DCY - 2 * FK * NK, 'Profit', 10 * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"') + tx(DCX, DCY + 9 * FK * NK, 'split', 10 * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"');
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
-      function stream(sx, c, j) { var sy = c.y + c.h - 1 - (c.h - 2) * lv[j]; sy = Math.min(sy + 2, c.y + c.h - 3); if (sy > c.y) o += rc(sx - 5.5, c.y - 1, 11, sy - c.y + 1, LQ); }
+      function stream(sx, c, j) { var sy = c.y + c.h - 1 - (c.h - 2) * lv[j]; if (S && SURF[j]) sy = SURF[j] + 1; sy = Math.min(sy + 2, c.y + c.h - 3); if (sy <= c.y) return;
+        if (!S || RM.matches) { o += rc(sx - 5.5, c.y - 1, 11, sy - c.y + 1, LQ); return; }
+        /* thick, gooey: the stream wobbles a little as it falls and swells into a soft, bulging pool where it meets the liquid */
+        var t = now / 1000, y0 = c.y - 1, n = Math.max(4, Math.round((sy - y0) / 4)), Lp = [], Rp = [];
+        for (var i = 0; i <= n; i++) { var yy = y0 + (sy - y0) * i / n, fl = Math.max(0, (yy - (sy - 12)) / 12), w = 5.2 + 0.7 * Math.sin(yy / 7 - t * 7) + 9 * fl * fl, wb = 0.9 * Math.sin(yy / 11 - t * 5) * (yy - y0) / (sy - y0 + 1);
+          Lp.push((sx + wb - w).toFixed(1) + ',' + yy.toFixed(1)); Rp.unshift((sx + wb + w).toFixed(1) + ',' + yy.toFixed(1)); }
+        o += '<path d="M' + Lp.join(' L') + ' L' + Rp.join(' L') + ' Z" fill="' + LQ + '"/><ellipse cx="' + sx + '" cy="' + (sy + 1).toFixed(1) + '" rx="' + (13 + 1.6 * Math.sin(t * 6)).toFixed(1) + '" ry="' + (4.2 + 1.1 * Math.sin(t * 8 + 1)).toFixed(1) + '" fill="' + LQ + '"/>'; }
       if (S) { if (S.ph[0] >= 1 && S.pt[0] < 0.999) stream(VX, c0, 0); for (i = 1; i < 3; i++) if (S.ph[i] >= 1 && S.pt[i] < 0.999) stream(C[i - 1].x + CWD + 22, C[i], i); }
       else { if (run && pipe[0] >= 1 && lv[0] < 1 && dr <= 0) stream(VX, c0, 0);
       for (i = 1; i < 3; i++) if (run && pipe[i] >= 1 && lv[i] < 1) stream(C[i - 1].x + CWD + 22, C[i], i); }
@@ -641,28 +657,40 @@ js = r'''<script>
       /* a small volume simulation: the earnings tank drains at a steady rate into the first chamber; a chamber that reaches its outlet
          spills into its pipe; liquid in a pipe always runs on down into the next chamber (it never vanishes); when the source stops,
          every chamber drains down to its outlet line and the pipes empty from the top, until everything has settled */
-      var Q = Math.max(E, 1.5e6) / 4, PC = Q * 0.35, XS = Q / 6, K = 6, CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0], PA = 0, VO = 450, T0 = performance.now(), last = T0, EPS = Math.max(E, 1) * 1e-4;
-      function pipeIn(k, q, dt) { /* liquid enters pipe k; once the pipe has filled it delivers out the bottom */
+      var fin = split(pour(E)[3]), ftot = fin[0] + fin[1] + fin[2], FR = [0, 1, 2].map(function (n) { return ftot ? fin[n] / ftot : 0; });
+      var Qp = Math.max(Math.max(E - SIZES[0], 0), 6e5) / 4.2, QT = Math.max(E / 1.6, Qp), PC = Qp * 0.4, XS = Qp * 0.5; /* the tank empties fast; the overflows then run on at a steady pace */
+      var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], RATE = [QT, Qp, Qp, Qp, Qp * FR[2], Qp * FR[0], Qp * FR[1]];
+      var CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0, 0, 0], D = [0, 0, 0], BA = [0, 0, 0];
+      var ORDER = [2, 0, 1], PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
+      var VO = 450, T0 = performance.now(), last = T0, EPS = Math.max(E, 1) * 1e-4;
+      function pipeIn(k, q, dt) { /* liquid enters pipe k; once the pipe has filled it delivers out the bottom; when the inflow stops it empties from the top */
+        if (!CAPS[k]) return q * dt;
         pv[k] += q * dt; var out = 0;
-        if (pv[k] >= PC - 1e-9) del[k] = 1;
-        if (del[k]) { out = Math.min(pv[k], Math.max(q, Q) * dt); pv[k] -= out; if (pv[k] < EPS) { pv[k] = 0; del[k] = 0; } }
+        if (pv[k] >= CAPS[k] - 1e-9) del[k] = 1;
+        if (del[k]) { out = Math.min(pv[k], Math.max(q, RATE[k]) * dt); pv[k] -= out; if (pv[k] < EPS * 0.2) { out += pv[k]; pv[k] = 0; del[k] = 0; } }
         return out; }
-      function intoChamber(j, v) { if (v <= 0) return; var room = CAP[j] - L[j], a = Math.min(room, v); L[j] += a; ex[j] += v - a; }
+      function intoChamber(j, v) { if (v <= 0) return; if (first[j] < 0) first[j] = simT; lastIn[j] = simT; var room = CAP[j] - L[j], a = Math.min(room, v); L[j] += a; ex[j] += v - a; }
       function stepSim(dt) {
-        var q0 = Math.min(tank, Q * dt) / dt; tank -= q0 * dt; if (tank < EPS) tank = 0;
+        simT += dt;
+        var q0 = Math.min(tank, QT * dt) / dt; tank -= q0 * dt; if (tank < EPS) { tank = 0; }
         intoChamber(0, pipeIn(0, q0, dt));
-        for (var j = 0; j < 3; j++) { var o = Math.min(ex[j], Math.max(ex[j] * K, tank ? 0 : XS * 0.9) * dt); /* once the source stops, the last of the spill runs out steadily */ ex[j] -= o; var got = pipeIn(j + 1, o / dt, dt); if (j < 2) intoChamber(j + 1, got); else PA += pipeIn(4, got / dt, dt); }
+        for (var j = 0; j < 3; j++) { var o = Math.min(ex[j], Qp * dt); if (ex[j] - o < EPS * 0.2) o = ex[j]; ex[j] -= o; var got = pipeIn(j + 1, o / dt, dt);
+          if (j < 2) intoChamber(j + 1, got); else if (got > 0) { if (dstart < 0) dstart = simT; for (var n = 0; n < 3; n++) D[n] += got * FR[n]; } }
+        /* the donut lights up slice by slice on a beat, and each slice then pours into its own pipe in the same order */
+        ORDER.forEach(function (n, i) { if (dstart < 0 || simT < dstart + i * BEAT || !FR[n]) return; if (act[n] < 0) act[n] = simT;
+          var r = Math.min(D[n], RATE[PI[n]] * dt); if (D[n] - r < EPS * 0.1) r = D[n]; D[n] -= r; BA[n] += pipeIn(PI[n], r / dt, dt);
+          if (off[n] < 0 && !tank && pv[3] + ex[2] + ex[1] + ex[0] + pv[1] + pv[2] < EPS && D[n] < EPS && pv[PI[n]] < EPS * 0.2) off[n] = simT; });
       }
-      function done() { return !tank && pv.every(function (v) { return v < EPS; }) && ex.every(function (v) { return v < EPS; }); }
-      function snap() { var sim = { b: [L[0], L[1], L[2], PA], L: L.slice(), ex: ex.slice(), xs: XS, ph: [], pt: [] };
-        pv.forEach(function (v, k) { var f = Math.min(1, v / PC); if (del[k]) { sim.ph.push(1); sim.pt.push(1 - f); } else { sim.ph.push(f); sim.pt.push(0); } });
+      function settled() { var lt = Math.max(lastIn[0], lastIn[1], lastIn[2]); return !tank && pv.every(function (v) { return v < EPS; }) && ex.every(function (v) { return v < EPS; }) && D.every(function (v) { return v < EPS; }) && simT - lt > 1.4 && ORDER.every(function (n) { return !FR[n] || (off[n] >= 0 && simT - off[n] > 0.45); }); }
+      function snap() { var sim = { b: [L[0], L[1], L[2], BA[0] + BA[1] + BA[2]], bp: [BA[0], BA[1], BA[2], 0], L: L.slice(), ex: ex.slice(), xs: XS, ph: [], pt: [], t: simT, lastIn: lastIn.slice(), first: first.slice(), act: act.slice(), off: off.slice(), PI: PI };
+        pv.forEach(function (v, k) { var f = CAPS[k] ? Math.min(1, v / CAPS[k]) : 0; if (del[k]) { sim.ph.push(1); sim.pt.push(1 - f); } else { sim.ph.push(f); sim.pt.push(0); } });
         return sim; }
       (function step(now) {
         var t = now - T0, st = { e: E, a0: E, pipe: [0, 0, 0, 0], vo: Math.min(1, t / VO) };
         if (t > VO) { var dt = Math.min(0.05, (now - last) / 1000); for (var n = 0; n < 4; n++) stepSim(dt / 4); }
         last = now;
-        var sim = snap(), paid = L[0] + L[1] + L[2] + PA; st.sim = sim; st.f1 = tank / CAPE; st.flow = paid; st.dial = paid; st.pipe = sim.ph.slice(0, 4);
-        var end = t > VO && done();
+        var sim = snap(), paid = L[0] + L[1] + L[2] + BA[0] + BA[1] + BA[2]; st.sim = sim; st.f1 = tank / CAPE; st.flow = paid; st.dial = paid; st.pipe = sim.ph.slice(0, 4);
+        var end = t > VO && settled();
         if (end) { st = fullSt(E); st.f1 = 0; st.dr = 1; }
         st.done = end; render(st); shownE = E;
         if (end) btn.innerHTML = '&#8635; Replay'; /* the earnings tank stays drained: everything it held now sits in the chambers below (Nirvan) */
