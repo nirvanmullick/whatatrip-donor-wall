@@ -790,6 +790,17 @@
         if (lf >= 1 && run) { if (!FULLT[g.n]) FULLT[g.n] = now; var a = now - FULLT[g.n]; if (a < 750) wv = 0.9 * Math.pow(1 - a / 750, 2); } else FULLT[g.n] = 0;
         g.lf = lf;
         return '<clipPath id="fmcb' + g.n + '"><rect x="' + B0 + '" y="' + (g.top - ex).toFixed(1) + '" width="78" height="' + (g.h + ex).toFixed(1) + '"/></clipPath>' + rc(B0, g.top, 78, g.h, mixc(BCOL[g.n], '#ffffff', 0.62)) + (lf > 0 ? '<g clip-path="url(#fmcb' + g.n + ')">' + (lf < 1 && run ? liq(B0, 78, yb, sy, B1, 1, BCOL[g.n]) : wv ? liq(B0, 78, yb, sy, B1, wv, BCOL[g.n]) : rc(B0, sy, 78, yb - sy, BCOL[g.n])) + '</g>' : ''); }).join('') + '</g>';
+      /* each share's liquid visibly pours in: it leaves its pipe at the side of the section, curls down the inside wall and lands in the rising pool (Nirvan) */
+      if (S && !RM.matches) bands.forEach(function (g) { var k = S.PI[g.n], f = S.ph[k], a = S.pt[k], lf = g.lf || 0; if (!(f > 0.97 && a < 0.95 && lf < 1)) return;
+        var my = g.top + g.h / 2, yb = g.top + g.h, sy = g.top + g.h * (1 - lf), t = now / 1000, sx = B1 - 11, c = BCOL[g.n];
+        o += '<g clip-path="url(#fmcs)">';
+        if (sy > my + 9) { var n = Math.max(3, Math.round((sy - my) / 4)), Lp = [], Rp = [];
+          for (var i = 0; i <= n; i++) { var yy = my + 6 + (sy - my - 6) * i / n, fl = Math.max(0, (yy - (sy - 9)) / 9), w = 4.4 + 0.6 * Math.sin(yy / 6 - t * 7) + 6 * fl * fl, wb = 0.7 * Math.sin(yy / 9 - t * 5);
+            Lp.unshift((sx + wb - w).toFixed(1) + ',' + yy.toFixed(1)); Rp.push((sx + wb + w).toFixed(1) + ',' + yy.toFixed(1)); }
+          o += '<path d="M' + (B1 + 1) + ',' + (my - 5) + ' Q' + (sx + 4.4) + ',' + (my - 5) + ' ' + (sx + 4.4) + ',' + (my + 6) + ' L' + Rp.join(' L') + ' L' + Lp.join(' L') + ' L' + (sx - 4.4) + ',' + (my + 6) + ' Q' + (sx - 3) + ',' + (my + 5) + ' ' + (B1 + 1) + ',' + (my + 5) + ' Z" fill="' + c + '"/>';
+          o += '<ellipse cx="' + sx + '" cy="' + (sy + 1).toFixed(1) + '" rx="' + (10 + 1.4 * Math.sin(t * 6)).toFixed(1) + '" ry="' + (3 + 0.8 * Math.sin(t * 8 + 1)).toFixed(1) + '" fill="' + c + '"/>'; }
+        else o += '<ellipse cx="' + (B1 - 5) + '" cy="' + my + '" rx="' + (8 + 1.4 * Math.sin(t * 6)).toFixed(1) + '" ry="' + (5 + 0.8 * Math.sin(t * 8)).toFixed(1) + '" fill="' + c + '"/>'; /* below the surface: the inflow just swells where it enters */
+        o += '</g>'; });
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += tx(B0 + 39, my + 5 * NK * FK, money(seal ? fsp[g.n] : sp[g.n]), 14 * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="middle"');
         /* one line, pinned beside the band's amount so it stays put while the bands fill */
