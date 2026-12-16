@@ -514,7 +514,7 @@ js = r'''<script>
       var CWD = ph ? 130 : 112, CMIN = ph ? 66 : 50, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
       for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 6; /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
       var tw = Math.round(160 + 50 * Math.sqrt(TK)), th = Math.round(ph ? 150 + 30 * Math.sqrt(TK) : 118 + 62 * Math.sqrt(TK)); T = { x: T.x + T.w - tw, y: T.y + T.h - th, w: tw, h: th }; /* the earnings tank grows with the amount, up to a maximum */
-      var D = C[2], TX = D.x + D.w + 22, B1 = TX - 52, B0 = B1 - 78, CL = TX + 50 - CW, LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
+      var D = C[2], TX = D.x + D.w + 22, B0 = ph ? 250 : 180, B1 = B0 + 78, CL = B0 - (ph ? 240 : 170), /* the tower sits under the earnings tank, leaving room for the split pipes */ LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
       var ORD = [0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
       var base = D.y + D.h + 16 + 48 + 84 + maxS, ay = base - 5, H = base + 20;
       svg.setAttribute('viewBox', '0 0 ' + (TX + 56) + ' ' + Math.round(H));
@@ -526,9 +526,9 @@ js = r'''<script>
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
       var fsp = run && st.e ? split(pour(st.e)[3]) : sp, bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
-      var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = B0 + 56, IY = DCY - 10;
+      var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = B1 + (ph ? 84 : 40), IY = DCY - 10; CW = TX + 50 - CL;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
-      var hl = 'Profits ' + money(P); o += tx(IX - 14, top + 29, hl, 16, ' font-weight="700" text-anchor="end" fill="#6152a0"'); /* centred over the band amounts, one colour */
+      var hl = 'Profits ' + money(P); o += tx(B0 + 39, top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
       var sr = 7, st0 = yy;
       o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + (base - sr) + ' Q' + B1 + ',' + base + ' ' + (B1 - sr) + ',' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
@@ -564,7 +564,7 @@ js = r'''<script>
       var SH = 0, slv = run ? Math.min(1, pipe[3] * 1.2) * (1 - dd) : (P > 0 && pipe[3] > 0 && !dd ? 1 : 0);
       /* three pipes, each leaving from its own slice of the donut: impact from the left (top-left slice) down into the top of its band;
          filmmaker equity from the lower-left slice and creative team from the lower-right (50%) side, each turning into its band */
-      bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (g.top + 2) : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; g.lx = lx;
+      bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (my - 7) + ' Q' + IX + ',' + my + ' ' + (IX - 7) + ',' + my + ' H' + B1 : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; g.lx = lx;
         var f = run ? (on ? Math.min(1, (g.lf || 0) * 8 + 0.02) : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
         if (f - dd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + BCOL[g.n] + '" stroke-width="10" stroke-dasharray="0 ' + dd.toFixed(4) + ' ' + (f - dd).toFixed(4) + ' 2"/>';
@@ -593,7 +593,7 @@ js = r'''<script>
       C.forEach(function (c, j) { o += fil(c.x + c.w, c.y + 12, 1, 1, (run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
         if (j < 2) { var nc = pipe[j + 1] >= 1 ? LQ : EM, ex = c.x + c.w + 22; o += fil(ex - 6, C[j + 1].y, -1, -1, nc) + fil(ex + 6, C[j + 1].y, 1, -1, nc); } });
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, bc = g.wet ? BCOL[g.n] : EM;
-        o += g.n === 2 ? fil(IX - 5, g.top, -1, -1, bc) + fil(IX + 5, g.top, 1, -1, bc) : fil(B1, my - 5, 1, -1, bc) + fil(B1, my + 5, 1, 1, bc); });
+        o += fil(B1, my - 5, 1, -1, bc) + fil(B1, my + 5, 1, 1, bc); }); /* every pipe joins its band from the side */
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
       C.forEach(function (c, j) { var mid = c.y + c.h / 2; o += tx(c.x + c.w / 2, mid - 2 * FK * NK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 14 * FK * NK, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"'); });
