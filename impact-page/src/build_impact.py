@@ -238,7 +238,7 @@ body = body.replace('<a href="#top" style="display:flex;flex-direction:column;ga
 body = body.replace('<a href="#top" style="color:#fff">Start your own fundraiser</a>', '<a href="/donate" style="color:#fff">Start your own fundraiser</a>')
 body = body.replace('<a href="#top" style="color:#fff">Host a fundraiser event</a>', '<a href="/contact" style="color:#fff">Host a fundraiser event</a>')
 body = body.replace('<a href="#top" style="color:#fff">Make a matching challenge</a>', '<a href="/matching" style="color:#fff">Make a matching challenge</a>')
-body = body.replace('<section id="top" class="hero">', '<section id="impact-top" class="hero">')
+body = body.replace('<section id="top" class="hero"', '<section id="impact-top" class="hero"')
 # live raised bar
 body = body.replace('<div style="width:21%;background:#6152a0', '<div data-imp="raised" style="width:21%;background:#6152a0')
 body = body.replace('<div style="width:22%;background:#9a8fd0', '<div data-imp="rough" style="width:22%;background:#9a8fd0')
