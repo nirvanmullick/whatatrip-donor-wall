@@ -59,9 +59,15 @@ css += '''
 #wat-imp *,#wat-imp *::before,#wat-imp *::after{box-sizing:border-box}
 #wat-imp img{max-width:100%}
 #wat-imp section[id],#wat-imp #numbers{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
+#wat-imp .mhx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:center}
+#wat-imp .mhr{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+#wat-imp .mhg{display:flex;flex-direction:column;align-items:center;gap:16px}#wat-imp .mhg .ydon{margin-top:0}
+@media(max-width:1100px){#wat-imp .mhx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){#wat-imp .mhx h3{font-size:48px!important}}
 #wat-imp #campaign-intro{scroll-margin-top:calc(var(--wat-hh,60px) + 32px)}
 #wat-imp .gift2{flex:none;overflow:visible}
 @media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
+@media(max-width:820px){#wat-imp .mhead{display:flex!important;flex-direction:column}#wat-imp .mhg{display:contents}#wat-imp .mhg .gift2{order:0;align-self:center}#wat-imp .mhead>div:not(.mhg){order:1}#wat-imp .mhg .ydon{order:2;align-self:flex-start}}
 #wat-imp .fmw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:40px;margin-top:24px;align-items:start}
 #wat-imp .fm{display:grid;cursor:pointer;border-radius:10px}
 #wat-imp .fm>.fmr,#wat-imp .fm>.fmk{display:none!important}
