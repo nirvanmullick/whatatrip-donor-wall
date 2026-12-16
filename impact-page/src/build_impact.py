@@ -75,7 +75,7 @@ css += '''
 #wat-imp .fmk{position:relative;height:30px;margin:-1px 0;z-index:1}
 #wat-imp .fmk::before{content:"";position:absolute;top:0;bottom:0;left:var(--kx);width:16px;margin-left:-8px;background:#ebe8f0;border:1px solid #d9d3ec;border-top:0;border-bottom:0;transition:background .3s}
 #wat-imp .fmk.show::before{background:#f3f0fa}
-#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:linear-gradient(180deg,#8f82cf,#6152a0)}
+#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:#c3b8e6}
 #wat-imp .fmk::after{content:"";position:absolute;z-index:1;top:8px;left:var(--kx);width:7px;height:7px;margin-left:-4.5px;border-right:2px solid #b9b4c4;border-bottom:2px solid #b9b4c4;transform:rotate(45deg);transition:border-color .3s}
 #wat-imp .fmk.flow::after{border-color:#fff}
 #wat-imp .fmk1:not(.open) i{display:none}#wat-imp .fmk1:not(.open)::before{background:#ebe8f0}#wat-imp .fmk1:not(.open)::after{border-color:#b9b4c4}
