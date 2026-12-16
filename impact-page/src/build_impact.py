@@ -470,7 +470,7 @@ js = r'''<script>
     }
     /* the liquid waterfall (Nirvan, Dec 16): compact chambers cascade down to the right, each sized by its money on the
        same scale as the profit sections; a chamber fills to the brim, then spills from its top right pipe into the next */
-    var svg = fm.querySelector('.fmsvg'), SVW = 490, LQ = '#c8bee8', EM = '#ebe7f5', PE = '#ebe7f5', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
+    var svg = fm.querySelector('.fmsvg'), SVW = 662, SVX = 0, LQ = '#c8bee8', EM = '#ebe7f5', PE = '#ebe7f5', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
     var BNM = [['Creative team', '50%'], ['Filmmaker equity', '26%'], ['T.R.U.T.H. Not D.A.R.E.', 'impact campaign · 24%'], ['Admin and fees', '5% off the top']];
     var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Costs off the top', 'Pay back investors', 'Deferred pay'];
     function bh(v) { return Math.max(MINH, v * PXM); }
@@ -479,17 +479,18 @@ js = r'''<script>
       return o; }
     function rc(x, y, w, h, c, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + c + '"' + (extra || '') + '/>'; }
     function tx(x, y, s, size, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (size * FK).toFixed(1) + '"' + (extra || '') + '>' + s + '</text>'; }
+    function rp(x, y, w, h, r, sq) { return 'M' + (x + r) + ',' + y + ' H' + (sq ? x + w : x + w - r) + (sq ? '' : ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r)) + ' V' + (y + h - r) + ' Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + ' H' + (x + r) + ' Q' + x + ',' + (y + h) + ' ' + x + ',' + (y + h - r) + ' V' + (y + r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z'; }
     function drawSvg(st) {
       if (!svg) return;
-      var ph = innerWidth <= 600; FK = ph ? 1.3 : 1; MINH = ph ? 38 : 30; CW = ph ? 322 : 290; /* bigger words on phones */
+      var ph = innerWidth <= 600, NK = ph ? 1.3 / 1.6 : 1; FK = ph ? 1.6 : 1; MINH = ph ? 44 : 30; CW = ph ? 372 : 290; /* bigger words on phones */
       var b = pour(st.flow), P = b[3], sp = split(P), mx = split(PMAX), dr = st.dr || 0, run = !st.done, pipe = st.pipe;
       var d0 = Math.min(1, Math.max(0, dr / 0.52));
-      var T = { x: 8, y: 8, w: 200, h: 150 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
+      var T = { x: ph ? 214 : 150, y: 8, w: 200, h: 150 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
       for (i = 0; i < 3; i++) { var h = bh(SIZES[i]); C.push({ x: x, y: y, w: 78, h: h }); y = Math.max(y + 50, y + h + 18); x += 90; }
       var D = C[2], TX = D.x + D.w + 22, B1 = TX - 26, B0 = B1 - 78, CL = TX + 24 - CW;
       var ORD = [3, 0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
       var base = D.y + D.h + 16 + 48 + maxS, ay = base - 13, H = base + 20;
-      svg.setAttribute('viewBox', '0 0 ' + SVW + ' ' + Math.round(H));
+      svg.setAttribute('viewBox', '0 0 ' + (TX + 30) + ' ' + Math.round(H));
       var lv = [0, 1, 2].map(function (j) { return SIZES[j] ? Math.min(1, b[j] / SIZES[j]) : 1; });
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + TX + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset=".85" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
@@ -499,15 +500,17 @@ js = r'''<script>
       o += tx(B1, top + 29, '<tspan fill="#f1d28a">Profits</tspan>\u2002<tspan fill="#fff">' + money(P) + '</tspan>', 16, ' font-weight="700" text-anchor="end"');
       bands.forEach(function (g) {  });
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
-        o += rc(B0, g.top, 78, g.h, BCOL[g.n], P > 0 ? '' : ' fill-opacity=".4"') + tx(B0 + 39, my + 5, money(sp[g.n]), 14, ' font-weight="700" fill="#fff" text-anchor="middle"');
+        o += rc(B0, g.top, 78, g.h, BCOL[g.n], P > 0 ? '' : ' fill-opacity=".4"') + tx(B0 + 39, my + 5 * NK * FK, money(sp[g.n]), 14 * NK, ' font-weight="700" fill="#fff" text-anchor="middle"');
         o += tx(B0 - 10, my - 1 * FK, nm[0], 12.5, ' text-anchor="end" fill="' + (g.n === 2 ? '#f1d28a' : '#d9d3ea') + '"') + tx(B0 - 10, my + 11 * FK, nm[1], 10.5, ' text-anchor="end" fill="#a9a1c4"'); });
       /* earnings tank: its tap drains from the bottom straight into the top of the first chamber */
       var c0 = C[0], lo = Math.max(T.x, c0.x), hi = Math.min(T.x + T.w, c0.x + c0.w), VX = hi - 16;
       o += gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, d0, Math.max(d0, pipe[0]));
-      o += '<rect x="' + T.x + '" y="' + T.y + '" width="' + T.w + '" height="' + T.h + '" rx="2" fill="#f6f3fc" stroke="' + WL + '"/>' + rc(T.x + 1, T.y + T.h - 1 - (T.h - 2) * Math.min(1, st.f1), T.w - 2, (T.h - 2) * Math.min(1, st.f1), LQ);
+      var tp = rp(T.x, T.y, T.w, T.h, 8);
+      o += '<clipPath id="fmct"><path d="' + tp + '"/></clipPath><path d="' + tp + '" fill="#f6f3fc" stroke="' + WL + '"/><g clip-path="url(#fmct)">' + rc(T.x, T.y + T.h - T.h * Math.min(1, st.f1), T.w, T.h * Math.min(1, st.f1), LQ) + '</g><path d="' + tp + '" fill="none" stroke="' + WL + '"/>';
       /* chambers fill from the bottom; connector pipes stay full once money has passed through them */
-      C.forEach(function (c, j) { o += '<rect x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="' + c.h.toFixed(1) + '" rx="2" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/>' + rc(c.x + 1, c.y + c.h - 1 - (c.h - 2) * lv[j], c.w - 2, (c.h - 2) * lv[j], LQ); });
-      C.forEach(function (c, j) { var ox = c.x + c.w, y0 = c.y + 8, dx = j < 2 ? ox + 22 : TX, end = j < 2 ? 'V' + C[j + 1].y : 'V' + (ay - 10) + ' Q' + TX + ',' + ay + ' ' + (TX - 10) + ',' + ay + ' H' + B1;
+      C.forEach(function (c, j) { var pth = rp(c.x, c.y, c.w, +c.h.toFixed(1), 6, true);
+        o += '<clipPath id="fmcc' + j + '"><path d="' + pth + '"/></clipPath><path d="' + pth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcc' + j + ')">' + rc(c.x, c.y + c.h - c.h * lv[j], c.w, c.h * lv[j], LQ) + '</g><path d="' + pth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>'; });
+      C.forEach(function (c, j) { var ox = c.x + c.w, y0 = c.y + 6, dx = j < 2 ? ox + 22 : TX, end = j < 2 ? 'V' + C[j + 1].y : 'V' + (ay - 10) + ' Q' + TX + ',' + ay + ' ' + (TX - 10) + ',' + ay + ' H' + B1;
         o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, 0, pipe[j + 1]); });
       var on = P > 0 && pipe[3] >= 1;
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, x0 = g.n === 3 ? TX - 10 : TX; if (g.n === 3 && !on) return;
@@ -518,11 +521,11 @@ js = r'''<script>
       for (i = 1; i < 3; i++) if (run && pipe[i] >= 1 && lv[i] < 1) stream(C[i - 1].x + 78 + 22, C[i], i);
       /* seamless joints: no wall line where a pipe meets its chamber */
       o += rc(VX - 6, T.y + T.h - 2, 12, 4, pipe[0] - d0 > 0 || st.f1 > 0.01 ? LQ : EM) + rc(VX - 6, c0.y - 2, 12, 4, (pipe[0] >= 1 && d0 < 1) || lv[0] > 0.97 ? LQ : EM);
-      C.forEach(function (c, j) { o += rc(c.x + c.w - 2, c.y + 2, 4, 12, pipe[j + 1] > 0 || lv[j] > 0.97 ? LQ : EM); if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
+      C.forEach(function (c, j) { o += rc(c.x + c.w - 2, c.y - 0.75, 4, 12.75, pipe[j + 1] > 0 || lv[j] > 0.97 ? LQ : EM); if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
-      o += tx(T.x + T.w + 16, T.y + 50, 'from sales, streaming, rentals,', 14, ' fill="#5b6478"') + tx(T.x + T.w + 16, T.y + 50 + 18 * FK, 'screenings, etc.', 14, ' fill="#5b6478"');
-      C.forEach(function (c, j) { o += tx(c.x + 39, c.y + c.h / 2 + 5, money(b[j]), 14, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x - 10, c.y + c.h / 2 + 5, CNM[j], 14, ' text-anchor="end" fill="#3a3245"'); });
+      ['From sales,', 'streaming, rentals,', 'screenings, etc.'].forEach(function (l, k) { o += tx(T.x - 14, T.y + T.h / 2 - 12 * FK + k * 18 * FK, l, 14, ' fill="#5b6478" text-anchor="end"'); });
+      C.forEach(function (c, j) { o += tx(c.x + 39, c.y + c.h / 2 + 5 * NK * FK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x - 10, c.y + c.h / 2 + 5, CNM[j], 14, ' text-anchor="end" fill="#3a3245"'); });
       svg.innerHTML = o;
     }
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
