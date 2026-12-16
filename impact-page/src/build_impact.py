@@ -469,13 +469,20 @@ js = r'''<script>
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]); q('r3').textContent = money(sp[3]);
       /* the statement is about the finished result, never a live count (Nirvan): it fades in once the pour is done */
       var fb = pour(e); (function (flow, P, net, sp) {
-      var m = flow <= 0 ? (e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
-        : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
-        /* once there is profit, report how much of what donors gave has been paid forward */
-        : sp[2] >= IMPACT_CAP - 500 ? 'Donor equity was repaid with a ' + Math.round(RET * 100) + '% return: all ' + moneyFull(DONATED) + ' donated, plus another ' + moneyFull(IMPACT_CAP - DONATED) + ', has gone to our impact campaign. From here on, the creative team and filmmaker equity keep earning. Thank you to everybody who believed in this project and helped make it possible.'
-        : sp[2] >= DONATED ? 'Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
-        : sp[2] >= DONATED / 2 ? money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign. ' + Math.round(sp[2] / DONATED * 100) + '% of the way there.'
-        : 'Profit! ' + money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign.';
+      /* honest, tiered statements (Nirvan, Dec 16): what this amount would mean, from paying off marketing to an unbelievable success.
+         The documentary figure is from the Center for Media & Social Impact's 2020 survey: about 1 in 5 makers said their last film turned a profit. */
+      var pb = pour(flow), M = SIZES[0], I = SIZES[1], Dp = SIZES[2], m = flow <= 0 ? 'Even if it earns nothing, the film got made. Getting it out into the world is always the main goal.'
+        : pb[0] < M * 0.995 ? 'We\'re still working to pay off the ' + money(M) + ' for marketing and getting the film out: ' + money(pb[0]) + ' paid so far.'
+        : pb[1] < I * 0.3 ? 'Marketing is paid and the film is out in the world. Even if it never earns another dollar, that was always the main goal.'
+        : pb[1] < I - 1 ? 'The film is out there, and we\'ve started paying back the ' + money(I) + ' the filmmakers invested: ' + money(pb[1]) + ' so far.'
+        : flow < BE * 0.85 ? 'The filmmakers still haven\'t been paid back for 12 years of work, but we marketed the film and got it out there. That\'s more than most films get to do.'
+        : P <= 1 && flow >= BE * 0.995 ? 'We broke even! Everyone who put in money or years of work has been paid back. Most documentaries never get here.'
+        : P <= 1 ? 'We\'re almost at break-even. Most documentaries never get this far.'
+        : sp[2] < DONATED / 2 ? 'We made a profit! Only about 1 in 5 documentaries do. ' + money(sp[2]) + ' has already gone to our impact campaign.'
+        : sp[2] < DONATED ? 'We\'re outperforming most films, and our impact campaign keeps growing: ' + money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated has been paid forward.'
+        : sp[2] < IMPACT_CAP - 500 ? 'Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
+        : flow < CAPE - 5e5 ? 'Donor equity was repaid with a ' + Math.round(RET * 100) + '% return: all ' + moneyFull(DONATED) + ' donated, plus another ' + moneyFull(IMPACT_CAP - DONATED) + ', went to our impact campaign. This is a huge success. Thank you to everybody who believed in this project.'
+        : 'An unbelievable success. Donors\' gifts came back to our impact campaign with a ' + Math.round(RET * 100) + '% return, and the creative team and filmmakers keep earning, so they can go on to make more films.';
       if (q('msg').textContent !== m) q('msg').textContent = m; })(e, fb[3], e - BE, split(fb[3]));
       q('msg').classList.toggle('hold', !!st.sim && !st.done);
       drawSvg(st);
