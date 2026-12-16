@@ -67,7 +67,7 @@ css += '''
 @media(max-width:820px){#wat-imp .mhx h3{font-size:48px!important}}
 #wat-imp .bbar>div{min-width:132px!important;box-sizing:border-box}#wat-imp .bbar>div[hidden]{display:none}
 @media(max-width:700px){#wat-imp .bbar{flex-direction:column}#wat-imp .bbar>div{flex:none!important;width:100%!important;min-width:0!important}}
-#wat-imp #campaign-intro{scroll-margin-top:calc(var(--wat-hh,60px) + 32px)}
+#wat-imp #campaign-intro{scroll-margin-top:calc(var(--wat-hh,60px) + 84px)}
 #wat-imp .gift2{flex:none;overflow:visible}
 @media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
 @media(max-width:820px){#wat-imp .mhead{display:flex!important;flex-direction:column}#wat-imp .mhg{display:contents}#wat-imp .mhg .gift2{order:0;align-self:center}#wat-imp .mhead>div:not(.mhg){order:1}#wat-imp .mhg .ydon{order:2;align-self:flex-start}}
@@ -285,6 +285,7 @@ js = r'''<script>
       var line = (document.getElementById('header') ? document.getElementById('header').offsetHeight : 0) + 61 + 80, on = null;
       links.forEach(function (a) { var s = root.querySelector('#' + a.getAttribute('data-s')); if (s && s.getBoundingClientRect().top <= line) on = a; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = links[links.length - 1];
+      if (!on) on = links[0]; /* above the campaign (the banner), the campaign is highlighted first (Nirvan) */
       if (on === cur && !mark.f) return; cur = on; mark.f = false;
       links.forEach(function (a) { a.classList.toggle('on', a === on); if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (!on) { ind.style.opacity = '0'; return; }
