@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T20:12:11.243Z",
+  "updated": "2026-12-16T03:14:33.102Z",
   "count": 105,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Marsha Rosenbaum",
       "anonymous": false,
       "amount": 2500,
-      "time": "24 hours ago",
+      "time": "1 day ago",
       "matched": true
     },
     {
@@ -24,7 +24,7 @@
       "name": "Thomas Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "7 days ago",
+      "time": "1 week ago",
       "matched": true
     },
     {
