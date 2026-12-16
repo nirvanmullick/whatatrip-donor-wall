@@ -137,6 +137,7 @@ css += '''
 #wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
 #wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
+@media(max-width:600px){#wat-imp .bcols{grid-template-columns:1fr!important}}
 #wat-imp .fmticks{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:1;display:flex;justify-content:space-between;font-size:12px;line-height:1;color:#5b6478;pointer-events:none;opacity:0;transition:opacity .2s}#wat-imp .fmtrack:hover .fmticks,#wat-imp .fmtrack:focus-within .fmticks{opacity:1} /* the ends of the range sit right on the track and show only while you use it (Nirvan) */
 #wat-imp .fmplay{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#6152a0;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
 #wat-imp .fmplay:hover{background:#544594}
@@ -313,8 +314,8 @@ js = r'''<script>
   var pie = root.querySelector('.pie'), card = root.querySelector('.piecard');
   if (pie && card) {
     var SL = [
-      { a: 0, b: 180, c: '#8796ca', ink: '#1b1526', t: 'Creative team · 50%', d: 'Traditionally, 50% of a film’s equity goes to the creative side: the director, producers and creative team.' },
-      { a: 180, b: 273.6, c: '#33697f', ink: '#fff', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 12 years as their investment in the film. (53% of the budget.)' },
+      { a: 0, b: 180, c: '#8796ca', ink: '#1b1526', t: 'Creative team · 50%', d: 'Half of all profit goes to the creative team, as on any film, and helps compensate folks who spent 13+ years working on this without pay. The creative team includes Interconnected Media (the film’s directors and producers) and Protozoa Pictures (Darren Aronofsky’s production company).' },
+      { a: 180, b: 273.6, c: '#33697f', ink: '#fff', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 13+ years as their investment in the film. (53% of the budget.)' },
       { a: 273.6, b: 360, c: '#6152a0', ink: '#fff', t: 'Philanthropic donor equity pool · 24%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (47% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
     ];
     var slices = [].slice.call(pie.querySelectorAll('.psl'));
@@ -475,7 +476,7 @@ js = r'''<script>
         : pb[0] < M * 0.995 ? 'We\'re still working to pay off the ' + money(M) + ' for marketing and getting the film out: ' + money(pb[0]) + ' paid so far.'
         : pb[1] < I * 0.3 ? 'Marketing is paid and the film is out in the world. Even if it never earns another dollar, that was always the main goal.'
         : pb[1] < I - 1 ? 'The film is out there, and we\'ve started paying back the ' + money(I) + ' the filmmakers invested: ' + money(pb[1]) + ' so far.'
-        : flow < BE * 0.85 ? 'The filmmakers still haven\'t been paid back for 12 years of work, but we marketed the film and got it out there. That\'s more than most films get to do.'
+        : flow < BE * 0.85 ? 'The filmmakers still haven\'t been paid back for 13+ years of work, but we marketed the film and got it out there. That\'s more than most films get to do.'
         : P <= 1 && flow >= BE * 0.995 ? 'We broke even! Everyone who put in money or years of work has been paid back. Most documentaries never get here.'
         : P <= 1 ? 'We\'re almost at break-even. Most documentaries never get this far.'
         : sp[2] < DONATED / 2 ? 'We made a profit! Only about 1 in 5 documentaries do. ' + money(sp[2]) + ' has already gone to our impact campaign.'
@@ -508,7 +509,7 @@ js = r'''<script>
       for (var i = 0; i <= n; i++) { px = x + w * i / n; var r = (px - src) / 14, yv = sy - k * (3.4 * Math.exp(-r * r) + 1.1 * Math.sin(px / 11 - t * 1.6) * Math.exp(-Math.abs(px - src) / 45)); d += ' L' + px.toFixed(1) + ',' + Math.min(yb, yv).toFixed(1); }
       return '<path d="' + d + ' L' + (x + w) + ',' + yb + ' Z" fill="' + col + '"/>'; }
     /* little explainers: hover (after a short pause), tap or Tab onto the tank or a chamber */
-    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing, distribution, admin and fees, paid first, off the top.', 'Pays back the filmmakers\u2019 own cash invested in the film.', 'Pay the team deferred, and sweat equity, over 12 years of work.', 'Splits the profit: 50% creative team, 26% filmmaker equity, 24% impact campaign.'];
+    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing, distribution, admin and fees, paid first, off the top.', 'Pays back the filmmakers\u2019 own cash invested in the film.', 'Pay the team deferred, and sweat equity, over 13+ years of work.', 'Splits the profit: 50% creative team, 26% filmmaker equity, 24% impact campaign.'];
     var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay', 'Profit split'][i] + ': ' + t); fm.appendChild(b); return b; });
     var tip = document.createElement('div'); tip.className = 'fmtip'; tip.setAttribute('role', 'tooltip'); fm.appendChild(tip);
     var tipT = 0, tipOn = -1, hotKey = '';
