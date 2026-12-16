@@ -139,7 +139,9 @@ css += '''
 #wat-imp .fmplay{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#6152a0;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
 #wat-imp .fmplay:hover{background:#544594}
 #wat-imp .fmplay:focus-visible{outline:2px solid #1b1526;outline-offset:3px}
-#wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
+#wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em;transition:opacity .6s ease}
+#wat-imp .fmmsg.hold{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){#wat-imp .fmmsg{transition:none}}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
 #wat-imp .fmvars{margin:4px 0 16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
 #wat-imp .fmvh{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;margin:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#1b1526;cursor:pointer;text-align:left}
@@ -463,15 +465,17 @@ js = r'''<script>
       if (document.activeElement !== dial) dial.value = money(e);
       q('live').textContent = money(st.dial);
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]); q('r3').textContent = money(sp[3]);
-      /* the readout follows the money as it comes in */
-      var m = st.flow <= 0 ? (st.done && e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
+      /* the statement is about the finished result, never a live count (Nirvan): it fades in once the pour is done */
+      var fb = pour(e); (function (flow, P, net, sp) {
+      var m = flow <= 0 ? (e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
         : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
         /* once there is profit, report how much of what donors gave has been paid forward */
         : sp[2] >= IMPACT_CAP - 500 ? 'We did it! Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign, plus another ' + moneyFull(IMPACT_CAP - DONATED) + ': a ' + Math.round(RET * 100) + '% return toward impact, not to mention the impact of the finished film itself. Thank you to everybody who believed in this project and helped make it possible.'
         : sp[2] >= DONATED ? 'Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
         : sp[2] >= DONATED / 2 ? money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign. ' + Math.round(sp[2] / DONATED * 100) + '% of the way there.'
         : 'Profit! ' + money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign.';
-      q('msg').textContent = m;
+      if (q('msg').textContent !== m) q('msg').textContent = m; })(e, fb[3], e - BE, split(fb[3]));
+      q('msg').classList.toggle('hold', !!st.sim && !st.done);
       drawSvg(st);
     }
     /* the liquid waterfall (Nirvan, Dec 16): compact chambers cascade down to the right, each sized by its money on the
