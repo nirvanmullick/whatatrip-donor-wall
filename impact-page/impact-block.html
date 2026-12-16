@@ -791,7 +791,7 @@
           m += '<path d="M' + (TX + w1 * 0.4) + ',' + (SY - 2) + ' C' + (TX - 14 + w1) + ',' + (SY + SH * 0.35) + ' ' + (lx + w2) + ',' + (SY + SH * 0.55) + ' ' + lx + ',' + (SY + SH + 2) + '" fill="none" stroke="' + BCOL[n] + '" stroke-width="9" stroke-linecap="round"/>'; });
         return m + '</g>'; }
       var spth = rp(SXL, SY, SXW, SH, 6);
-      o += '<clipPath id="fmcp"><path d="' + spth + '"/></clipPath><path d="' + spth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcp)">' + rc(SXL, SY + SH * (1 - slv), SXW, SH * slv, LQ) + (slv > 0.3 ? mix() : '') + '</g><path d="' + spth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>';
+      o += '<clipPath id="fmcp"><path d="' + spth + '"/></clipPath><path d="' + spth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcp)">' + rc(SXL, SY, SXW, SH, '#d9d1ee') + '</g><path d="' + spth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>';
       LX.forEach(function (lx) { o += rc(lx - 5, SY + SH - 2, 10, 4, slv > 0.05 ? LQ : EM); }); /* outlets flush with the splitter floor */
       o += tx(SXL + SXW / 2, SY + SH / 2 + 4 * FK * NK, 'Split', 11 * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"');
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
