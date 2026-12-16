@@ -437,7 +437,7 @@ js = r'''<script>
       sl.max = STEPS.length - 1;
       q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
     }
-    model(); sl.value = nearest(8000000);
+    var EDEF = 3000000; /* default projected earnings (Nirvan: $3M, already ambitious) */ model(); sl.value = nearest(EDEF);
     var E = STEPS[+sl.value], raf = 0;
     /* st: e = earnings, f1 = first bucket fill, a0 = its amount, flow = money that has poured down, pipe = [0..1] x4 */
     function render(st) {
@@ -698,7 +698,7 @@ js = r'''<script>
       q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
     function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(sealSt(E)); }
     var VDEF = {}; Object.keys(VARS).forEach(function (k) { VDEF[k] = VARS[k].get(); }); /* the starting figures, for Reset */
-    var rst = root.querySelector('.fmreset'); if (rst) rst.addEventListener('click', function () { Object.keys(VDEF).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); });
+    var rst = root.querySelector('.fmreset'); if (rst) rst.addEventListener('click', function () { Object.keys(VDEF).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); setE(EDEF); });
     vins.forEach(function (inp) {
       var k = inp.dataset.var;
       if (inp.type === 'range') { inp.addEventListener('input', function () { setVar(k, +inp.value); syncVars(); }); return; }
