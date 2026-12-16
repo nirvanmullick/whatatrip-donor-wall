@@ -166,6 +166,13 @@ css += '''
 #wat-imp .fmvb{margin-top:8px;padding:16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
 #wat-imp .fmvr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:10px 0 4px;border-top:1px solid #ece7f7;font-size:14px;color:#3a3245}
 #wat-imp .fmvr label{min-width:0}
+#wat-imp .fmlk{display:flex;align-items:center;gap:12px;padding:10px 0 4px;border-top:1px solid #ece7f7}
+#wat-imp .fmlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #cfc8e6;border-radius:999px;background:#f6f3fc;color:#6152a0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+#wat-imp .fmlink[aria-pressed=false]{background:#fff;color:#5b6478}
+#wat-imp .fmlink .fmlx{display:none}
+#wat-imp .fmlink[aria-pressed=false] .fmlx{display:inline}
+#wat-imp .fmlink:focus-visible{outline:2px solid #6152a0;outline-offset:2px}
+#wat-imp .fmlk small{min-width:0;font-size:13px;line-height:1.4;color:#5b6478}
 #wat-imp .fmvr b{color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmvsl{grid-column:1 / -1;width:100%;height:32px;margin:0;accent-color:#6152a0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmvh i{transition:none}}
@@ -256,7 +263,7 @@ body = body.replace('<div style="width:21%;background:#6152a0', '<div data-imp="
 body = body.replace('<div style="width:22%;background:#9a8fd0', '<div data-imp="rough" style="width:22%;background:#9a8fd0')
 body = body.replace('<div style="width:57%;background:#d9d3ec', '<div data-imp="final" style="width:57%;background:#d9d3ec')
 body = re.sub(r'<p style="margin:6px 0 0;font-size:14px;color:#4a4160">About \$342K raised \(sample figure\).*?</p>',
-              '<p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">$700K for the rough cut &#183; $915K for the final cut.</p>', body)
+              '<p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">$700K for the rough cut &#183; $900K for the final cut.</p>', body)
 assert 'sample figure' not in body and '#top"' not in body, 'leftover placeholder'
 assert '/_blob/' not in body + css
 
@@ -509,7 +516,7 @@ js = r'''<script>
     /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
        Donations are never paid back, so break-even = costs + $1.8M payback ($2.3M), not the $3.4M budget.
        INVEST = filmmaker cash invested ($450K, Nirvan); DEFER = the rest of the $1.8M. */
-    var COSTS = 350000, INVEST = 450000, DEFER = 1350000, DONATED = 1615000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0; /* admin is now part of marketing costs (Nirvan, Dec 16): profit splits 50/26/24 */
+    var COSTS = 350000, INVEST = 450000, DEFER = 1350000, DONATED = 1600000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0; /* admin is now part of marketing costs (Nirvan, Dec 16): profit splits 50/26/24 */
     var IMPACT_CAP, PMAX;                               /* profit that fills the impact pool */
     var SIZES, BE, CAPE, STEPS;                                                     /* set by model(): the marketing budget is adjustable */
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
@@ -530,12 +537,12 @@ js = r'''<script>
     /* how much of the money m has reached each bucket, then profit */
     function pour(m) { var out = [], left = m; SIZES.forEach(function (z) { var f = Math.min(Math.max(left, 0), z); out.push(f); left -= z; }); out.push(Math.max(left, 0)); return out; }
     /* the marketing and distribution budget sets break-even (budget + $1.8M payback) and the slider's end */
-    /* Nirvan (Dec 16): philanthropy goal $1.615M; above it, 5% of each extra dollar adds to marketing and 95% funds the impact campaign up front */
-    var GOAL = 1615000, EXTRA = 0, MKTX = 0, UPF = 0;
+    /* Nirvan (Dec 16): philanthropy goal $1.6M; above it, 5% of each extra dollar adds to marketing and 95% funds the impact campaign up front */
+    var LINK = true, GOAL = 1600000, EXTRA = 0, MKTX = 0, UPF = 0;
     function budget() {
       EXTRA = Math.max(0, DONATED - GOAL); MKTX = EXTRA * 0.05; UPF = EXTRA - MKTX;
       var don = Math.min(DONATED, GOAL), fm = INVEST + DEFER, prod = don + fm, mk = COSTS + MKTX, tot = prod + mk + UPF;
-      function mm(n) { return n >= 1e6 ? '$' + parseFloat((n / 1e6).toFixed(3)) + 'M' : money(n); } /* $1.615M, not $1.62M */
+      function mm(n) { return n >= 1e6 ? '$' + parseFloat((n / 1e6).toFixed(3)) + 'M' : money(n); } /* $1.6M, not $1.62M */
       function b(n, h) { root.querySelectorAll('[data-bud="' + n + '"]').forEach(function (e) { e.textContent = h; }); }
       function w(n, v) { var e = root.querySelector('[data-bseg="' + n + '"]'); if (e) { e.style.width = 'auto'; e.style.flex = Math.round(v / 1000) + ' 1 0px'; e.hidden = v <= 0; } }
       b('tot', mm(tot)); b('prod', mm(prod)); /* report: the film's own budget, like /budget (Nirvan); release marketing is repaid from earnings, not part of it */ b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
@@ -907,7 +914,7 @@ js = r'''<script>
       costs: { get: function () { return COSTS; }, set: function (n) { COSTS = n; }, min: 5e4, max: 3e6, step: 1e4 }, /* marketing: default $350K, can drop to $50K (Nirvan) */
       invest: { get: function () { return INVEST; }, set: function (n) { INVEST = n; }, min: 45e4, max: 3e6, step: 1e4 },
       defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, min: 135e4, max: 25e5, step: 1e4 }, /* sweat equity capped at $2.5M (Nirvan) */
-      donated: { get: function () { return DONATED; }, set: function (n) { DONATED = n; }, min: 1e6, max: 1e7, step: 1e3, full: 1 },
+      donated: { get: function () { return DONATED; }, set: function (n) { if (LINK) INVEST = Math.max(45e4, INVEST + Math.max(0, GOAL - n) - Math.max(0, GOAL - DONATED)); DONATED = n; }, /* the budget stays $3.4M: raise less from donors and producer investment covers the gap (Nirvan) */ min: 1e6, max: 1e7, step: 1e3, full: 1 },
       ret: { get: function () { return RET; }, set: function (n) { RET = n; }, pct: 1, max: 1 }
     };
     function fmtVar(k, v) { var d = VARS[k]; return d.pct ? Math.round(v * 1000) / 10 + '%' : d.full ? moneyFull(v) : money(v); }
@@ -923,8 +930,11 @@ js = r'''<script>
       q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
     function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(sealSt(E)); }
     var VDEF = {}; Object.keys(VARS).forEach(function (k) { VDEF[k] = VARS[k].get(); }); /* the starting figures, for Reset */
-    var brs = root.querySelector('.fmbreset'); if (brs) brs.addEventListener('click', function () { Object.keys(VDEF).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); budget(); }); /* back to the planned marketing, producer investment, deferred pay and philanthropy */
-    var rst = root.querySelector('.fmreset'); if (rst) rst.addEventListener('click', function () { Object.keys(VDEF).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); setE(EDEF); });
+    var lkb = root.querySelector('.fmlink'), lkt = root.querySelector('[data-lk]');
+    function setLink(on) { LINK = on; if (!lkb) return; lkb.setAttribute('aria-pressed', on ? 'true' : 'false'); lkb.querySelector('span').textContent = on ? 'Linked' : 'Unlinked'; if (lkt) lkt.textContent = on ? 'Budget stays at $3.4M. Raise less from donors and producer investment covers the gap.' : 'Each figure moves on its own, so the total budget changes.'; } /* Nirvan: link/unlink a fixed $3.4M budget */
+    if (lkb) lkb.addEventListener('click', function () { setLink(!LINK); });
+    var brs = root.querySelector('.fmbreset'); if (brs) brs.addEventListener('click', function () { setLink(true); ['donated'].concat(Object.keys(VDEF).filter(function (k) { return k !== 'donated'; })).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); budget(); }); /* back to the planned marketing, producer investment, deferred pay and philanthropy */
+    var rst = root.querySelector('.fmreset'); if (rst) rst.addEventListener('click', function () { setLink(true); ['donated'].concat(Object.keys(VDEF).filter(function (k) { return k !== 'donated'; })).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); setE(EDEF); });
     vins.forEach(function (inp) {
       var k = inp.dataset.var;
       if (inp.type === 'range') { inp.addEventListener('input', function () { setVar(k, +inp.value); syncVars(); }); return; }
@@ -963,7 +973,7 @@ js = r'''<script>
   }
   /* live philanthropy total: the same sum as /budget (base + Pledge gifts + the matching pool) */
   var PROXY = 'https://script.google.com/macros/s/AKfycby307o55LbT03mbFsh5_bqyxWB9zpLrxXFlDQ0ggTlPn_mV9QaBk3t4DmAqQk9WxRCt/exec';
-  var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 915000;
+  var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 900000;
   function k(n) { return '$' + Math.round(n / 1000).toLocaleString('en-US') + 'K'; }
   function show(p) {
     if (typeof p !== 'number' || !isFinite(p) || p < 0) return;
@@ -974,7 +984,7 @@ js = r'''<script>
     if (q('raised')) { q('raised').style.width = (r / all * 100).toFixed(1) + '%'; q('raised').textContent = k(raised); q('raised').title = k(raised) + ' raised'; }
     if (q('rough')) { q('rough').style.width = (roughLeft / all * 100).toFixed(1) + '%'; q('rough').style.display = roughLeft ? 'flex' : 'none'; q('rough').textContent = k(roughLeft); q('rough').title = k(roughLeft) + ' to finish the rough cut'; }
     if (q('final')) { q('final').style.width = (finalLeft / all * 100).toFixed(1) + '%'; q('final').textContent = k(finalLeft); }
-    if (q('note')) q('note').innerHTML = k(raised) + ' raised so far &#183; ' + (roughLeft ? k(roughLeft) + ' to finish the $700K rough cut &#183; ' : 'Rough cut funded &#183; ') + '$915K for the final cut.';
+    if (q('note')) q('note').innerHTML = k(raised) + ' raised so far &#183; ' + (roughLeft ? k(roughLeft) + ' to finish the $700K rough cut &#183; ' : 'Rough cut funded &#183; ') + '$900K for the final cut.';
   }
   try { var c = JSON.parse(localStorage.getItem('wat-c:pledge') || 'null'); if (c && typeof c.v === 'number') show(c.v); } catch (e) {}
   fetch(PROXY + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
