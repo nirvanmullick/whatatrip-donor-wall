@@ -66,6 +66,9 @@ css += '''
 #wat-imp .fm>.fmr,#wat-imp .fm>.fmk{display:none!important}
 #wat-imp .fmsvg{display:block;width:100%;height:auto;font-family:inherit;max-width:620px}
 #wat-imp .fmsvg text{font-family:inherit}
+#wat-imp .fm{position:relative}#wat-imp .fmhs{position:absolute;background:none;border:0;padding:0;margin:0;cursor:help;border-radius:8px;-webkit-tap-highlight-color:transparent}#wat-imp .fmhs:focus-visible{outline:2px solid #6152a0;outline-offset:2px}
+#wat-imp .fmtip{position:absolute;z-index:5;width:220px;padding:10px 12px;border-radius:8px;background:#fff;color:#1b1526;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(27,21,38,.14);border:1px solid #d9d3ec;opacity:0;pointer-events:none;transition:opacity .2s}#wat-imp .fmtip.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmtip{transition:none}}
 #wat-imp .fm:focus-visible{outline:2px solid #6152a0;outline-offset:6px}
 #wat-imp .fmr{position:relative;overflow:hidden;background:#f3f0fa;border:1px solid #d9d3ec;border-radius:8px;color:#1b1526;font-size:16px}
 #wat-imp .fmf{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#d9d1ee,#c3b8e6)}
@@ -471,8 +474,8 @@ js = r'''<script>
     /* the liquid waterfall (Nirvan, Dec 16): compact chambers cascade down to the right, each sized by its money on the
        same scale as the profit sections; a chamber fills to the brim, then spills from its top right pipe into the next */
     var svg = fm.querySelector('.fmsvg'), SVW = 662, SVX = 0, LQ = '#c8bee8', EM = '#ebe7f5', PE = '#ebe7f5', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
-    var BNM = [['Creative team', '50%'], ['Filmmaker equity', '26%'], ['T.R.U.T.H. Not D.A.R.E.', 'impact campaign · 24%'], ['Admin and fees', '5% off the top']];
-    var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Costs off the top', 'Pay back investors', 'Deferred pay'];
+    var BNM = [['Creative team', '50%'], ['Filmmaker equity', '26%'], ['Impact campaign', '24%'], ['Admin and fees', '5%']];
+    var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Marketing costs', 'Investors', 'Deferred pay'];
     function bh(v) { return Math.max(MINH, v * PXM); }
     function gtube(d, a, f) { var o = '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="12" stroke-linejoin="round"/>';
       if (f - a > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="12" stroke-linejoin="round" stroke-dasharray="0 ' + a.toFixed(4) + ' ' + (f - a).toFixed(4) + ' 2"/>';
@@ -487,14 +490,29 @@ js = r'''<script>
       if (RM.matches) k = 0; k = k * Math.min(1, (yb - sy) / 8);
       for (var i = 0; i <= n; i++) { px = x + w * i / n; var r = (px - src) / 14, yv = sy - k * (3.4 * Math.exp(-r * r) + 1.1 * Math.sin(px / 11 - t * 1.6) * Math.exp(-Math.abs(px - src) / 45)); d += ' L' + px.toFixed(1) + ',' + Math.min(yb, yv).toFixed(1); }
       return '<path d="' + d + ' L' + (x + w) + ',' + yb + ' Z" fill="' + col + '"/>'; }
+    /* little explainers: hover (after a short pause), tap or Tab onto the tank or a chamber */
+    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing and distribution, paid first, off the top.', 'Pays back the filmmakers\u2019 own cash invested in the film.', 'Pay the team deferred, and sweat equity, over 12 years of work.'];
+    var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay'][i] + ': ' + t); fm.appendChild(b); return b; });
+    var tip = document.createElement('div'); tip.className = 'fmtip'; tip.setAttribute('role', 'tooltip'); fm.appendChild(tip);
+    var tipT = 0, tipOn = -1, hotKey = '';
+    function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = TIPS[i]; tip.style.left = Math.max(0, b.offsetLeft + b.offsetWidth / 2 - 110) + 'px'; tip.style.top = (b.offsetTop + b.offsetHeight + 6) + 'px'; tip.classList.add('on'); }
+    hot.forEach(function (b, i) {
+      b.addEventListener('mouseenter', function () { clearTimeout(tipT); tipT = setTimeout(function () { tipShow(i); }, 700); });
+      b.addEventListener('mouseleave', function () { tipShow(-1); });
+      b.addEventListener('focus', function () { tipShow(i); }); b.addEventListener('blur', function () { tipShow(-1); });
+      b.addEventListener('click', function () { tipShow(tipOn === i ? -1 : i); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOn >= 0) tipShow(-1); });
+    function placeHot(R, vw, vh) { var sr = svg.getBoundingClientRect(), fr = fm.getBoundingClientRect(), k = sr.width / vw, key = vw + ',' + Math.round(sr.width) + ',' + Math.round(sr.left - fr.left) + ',' + R.map(function (r) { return Math.round(r[1]); }).join();
+      if (key === hotKey || !sr.width) return; hotKey = key;
+      R.forEach(function (r, i) { var s = hot[i].style; s.left = (sr.left - fr.left + r[0] * k) + 'px'; s.top = (sr.top - fr.top + r[1] * k) + 'px'; s.width = r[2] * k + 'px'; s.height = r[3] * k + 'px'; }); }
     function rp(x, y, w, h, r, sq) { return 'M' + (x + r) + ',' + y + ' H' + (sq ? x + w : x + w - r) + (sq ? '' : ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r)) + ' V' + (y + h - r) + ' Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + ' H' + (x + r) + ' Q' + x + ',' + (y + h) + ' ' + x + ',' + (y + h - r) + ' V' + (y + r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z'; }
     function drawSvg(st) {
       if (!svg) return;
       var ph = innerWidth <= 600, NK = ph ? 1.3 / 1.6 : 1; FK = ph ? 1.6 : 1; MINH = ph ? 44 : 30; CW = ph ? 372 : 290; /* bigger words on phones */
       var b = pour(st.flow), P = b[3], sp = split(P), mx = split(PMAX), dr = st.dr || 0, run = !st.done, pipe = st.pipe;
       var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now();
-      var T = { x: ph ? 214 : 150, y: 8, w: 200, h: 150 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
-      for (i = 0; i < 3; i++) { var h = bh(SIZES[i]); C.push({ x: x, y: y, w: 78, h: h }); y = Math.max(y + 50, y + h + 18); x += 90; }
+      var CWD = ph ? 130 : 112, CMIN = ph ? 66 : 50, T = { x: 20, y: 8, w: 200, h: 150 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
+      for (i = 0; i < 3; i++) { var h = Math.max(CMIN, SIZES[i] * PXM); C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 22; /* wide enough for the label under the amount */ }
       var D = C[2], TX = D.x + D.w + 22, B1 = TX - 26, B0 = B1 - 78, CL = TX + 24 - CW;
       var ORD = [3, 0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
       var base = D.y + D.h + 16 + 48 + maxS, ay = base - 6, H = base + 20;
@@ -505,7 +523,7 @@ js = r'''<script>
       var fsp = run && st.e ? split(pour(st.e)[3]) : sp, bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
       var top = yy - 48;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
-      o += tx(B1, top + 29, '<tspan fill="#6152a0">Profits</tspan> <tspan fill="#1b1526">' + money(P) + '</tspan>', 16, ' font-weight="700" text-anchor="end"');
+      var hl = 'Profits ' + money(P); o += tx(Math.min(B0 + 39, TX - 12 - hl.length * 4.3 * FK), top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
       var sr = 7, st0 = yy;
       o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
@@ -516,7 +534,8 @@ js = r'''<script>
         return '<clipPath id="fmcb' + g.n + '"><rect x="' + B0 + '" y="' + (g.top - ex).toFixed(1) + '" width="78" height="' + (g.h + ex).toFixed(1) + '"/></clipPath>' + rc(B0, g.top, 78, g.h, EM) + (lf > 0 ? '<g clip-path="url(#fmcb' + g.n + ')">' + (lf < 1 && run ? liq(B0, 78, yb, sy, B1, 1, BCOL[g.n]) : wv ? liq(B0, 78, yb, sy, B1, wv, BCOL[g.n]) : rc(B0, sy, 78, yb - sy, BCOL[g.n])) + '</g>' : ''); }).join('') + '</g>';
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += tx(B0 + 39, my + 5 * NK * FK, money(sp[g.n]), 14 * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="middle"');
-        o += tx(B0 - 10, my - 1 * FK, nm[0], 12.5, ' text-anchor="end" fill="' + (g.n === 2 ? '#6152a0' : '#1b1526') + '"') + tx(B0 - 10, my + 11 * FK, nm[1], 10.5, ' text-anchor="end" fill="#5b6478"'); });
+        /* one line, pinned beside the band's amount so it stays put while the bands fill */
+        o += tx(B0 - 10, my + 4.5 * FK, '<tspan fill="' + (g.n === 2 ? '#6152a0' : '#1b1526') + '">' + nm[0] + '</tspan>\u2002<tspan fill="#5b6478">' + nm[1] + '</tspan>', 13, ' text-anchor="end"'); });
       /* earnings tank: its tap drains from the bottom straight into the top of the first chamber */
       var c0 = C[0], lo = Math.max(T.x, c0.x), hi = Math.min(T.x + T.w, c0.x + c0.w), VX = hi - 16;
       o += gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, d0, Math.max(d0, pipe[0]));
@@ -527,7 +546,7 @@ js = r'''<script>
         if (act) { OUTS[j] = now; return -0.8; } var a = now - OUTS[j]; if (!run && !st.dr) OUTS[j] = 0; return OUTS[j] && a < 750 ? -0.8 * Math.pow(1 - a / 750, 2) : 0; });
       /* chambers fill from the bottom; connector pipes stay full once money has passed through them */
       C.forEach(function (c, j) { var pth = rp(c.x, c.y, c.w, +c.h.toFixed(1), 6, true);
-        o += '<clipPath id="fmcc' + j + '"><path d="' + pth + '"/></clipPath><path d="' + pth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcc' + j + ')">' + (run && lv[j] > 0 && lv[j] < 1 ? liq(c.x, c.w, c.y + c.h, c.y + c.h - c.h * lv[j], j ? C[j - 1].x + 100 : VX, 1, LQ) : sk[j] ? liq(c.x, c.w, c.y + c.h, c.y, c.x + c.w, sk[j], LQ) : rc(c.x, c.y + c.h - c.h * lv[j], c.w, c.h * lv[j], LQ)) + '</g><path d="' + pth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>'; });
+        o += '<clipPath id="fmcc' + j + '"><path d="' + pth + '"/></clipPath><path d="' + pth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcc' + j + ')">' + (run && lv[j] > 0 && lv[j] < 1 ? liq(c.x, c.w, c.y + c.h, c.y + c.h - c.h * lv[j], j ? C[j - 1].x + CWD + 22 : VX, 1, LQ) : sk[j] ? liq(c.x, c.w, c.y + c.h, c.y, c.x + c.w, sk[j], LQ) : rc(c.x, c.y + c.h - c.h * lv[j], c.w, c.h * lv[j], LQ)) + '</g><path d="' + pth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>'; });
       C.forEach(function (c, j) { var ox = c.x + c.w, y0 = c.y + 6, dx = j < 2 ? ox + 22 : TX, end = j < 2 ? 'V' + C[j + 1].y : 'V' + (ay - 10) + ' Q' + TX + ',' + ay + ' ' + (TX - 10) + ',' + ay + ' H' + B1;
         o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, 0, pipe[j + 1]); });
       var on = P > 0 && pipe[3] >= 1;
@@ -536,7 +555,7 @@ js = r'''<script>
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
       function stream(sx, c, j) { var sy = c.y + c.h - 1 - (c.h - 2) * lv[j]; sy = Math.min(sy + 2, c.y + c.h - 3); if (sy > c.y) o += rc(sx - 5.5, c.y - 1, 11, sy - c.y + 1, LQ); }
       if (run && pipe[0] >= 1 && lv[0] < 1 && dr <= 0) stream(VX, c0, 0);
-      for (i = 1; i < 3; i++) if (run && pipe[i] >= 1 && lv[i] < 1) stream(C[i - 1].x + 78 + 22, C[i], i);
+      for (i = 1; i < 3; i++) if (run && pipe[i] >= 1 && lv[i] < 1) stream(C[i - 1].x + CWD + 22, C[i], i);
       /* seamless joints: no wall line where a pipe meets its chamber */
       o += rc(VX - 6, T.y + T.h - 2, 12, 4, pipe[0] - d0 > 0 || st.f1 > 0.01 ? LQ : EM) + rc(VX - 6, c0.y - 2, 12, 4, (pipe[0] >= 1 && d0 < 1) || lv[0] > 0.97 ? LQ : EM);
       C.forEach(function (c, j) { o += rc(c.x + c.w - 2, c.y - 0.75, 4, 12.75, pipe[j + 1] > 0 || lv[j] > 0.97 ? LQ : EM); if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
@@ -550,9 +569,9 @@ js = r'''<script>
         o += fil(B1, my - 6, 1, -1, bc) + (g.n === 3 ? '' : fil(B1, my + 6, 1, 1, bc) + fil(TX - 6, my - 6, -1, -1, lc) + fil(TX - 6, my + 6, -1, 1, lc)); });
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
-      ['From sales,', 'streaming, rentals,', 'screenings, etc.'].forEach(function (l, k) { o += tx(T.x - 14, T.y + T.h / 2 - 12 * FK + k * 18 * FK, l, 14, ' fill="#5b6478" text-anchor="end"'); });
-      C.forEach(function (c, j) { o += tx(c.x + 39, c.y + c.h / 2 + 5 * NK * FK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x - 10, c.y + c.h / 2 + 5, CNM[j], 14, ' text-anchor="end" fill="#3a3245"'); });
+      C.forEach(function (c, j) { var mid = c.y + c.h / 2; o += tx(c.x + c.w / 2, mid - 2 * FK * NK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 14 * FK * NK, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"'); });
       svg.innerHTML = o;
+      placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; })), TX + 30, H);
     }
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
