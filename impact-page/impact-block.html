@@ -534,8 +534,8 @@
       '<div class="j1"><h3 id="jtitle">Join us to get involved</h3><p class="jsub">Join our campaign for safe, honest drug education.</p>' +
       '<div class="ja"><label class="jf"><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100"></label>' +
       '<label class="jf"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>' +
-      '<div class="jact"><button type="submit" class="jgo jwide">Join us</button></div></div>' +
-      '<div class="jb" hidden><fieldset class="jroles"><legend>I&#39;m a&hellip; <span class="jmute">(check all that apply)</span></legend>' + ROLES.map(function (r) { return '<label><input type="checkbox" name="role" value="' + r + '"><span>' + r + '</span></label>'; }).join('') + '</fieldset>' +
+      '</div>' +
+      '<div class="jb"><fieldset class="jroles"><legend>I&#39;m a&hellip; <span class="jmute">(check all that apply)</span></legend>' + ROLES.map(function (r) { return '<label><input type="checkbox" name="role" value="' + r + '"><span>' + r + '</span></label>'; }).join('') + '</fieldset>' +
       '<label class="jf"><span>How would you like to get involved?</span><textarea name="note" rows="3" maxlength="2000" placeholder="A few words about your interest, experience, or ideas to help"></textarea><small class="jcount" hidden></small></label>' +
       '<div class="jf jcontact"><span id="jcl">Additional contact info <span class="jmute">(optional)</span></span>' +
       '<input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" maxlength="30" aria-labelledby="jcl">' +
@@ -545,7 +545,7 @@
       '<div class="jrow"><input aria-label="City" name="city" type="text" autocomplete="address-level2" placeholder="City" maxlength="60"><input aria-label="State / Region" name="state" type="text" autocomplete="address-level1" placeholder="State" maxlength="60"></div>' +
       '<div class="jrow"><input aria-label="ZIP / Postal code" name="zip" type="text" autocomplete="postal-code" placeholder="ZIP" maxlength="20"><input aria-label="Country" name="country" type="text" autocomplete="country-name" placeholder="Country" maxlength="60"></div></div>' +
       '<label class="jig"><span class="jat" aria-hidden="true">@</span><input name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your Instagram handle" maxlength="40" aria-label="Instagram handle"></label></div>' +
-      '<div class="jact"><button type="submit" class="jgo jwide jsend">Send</button><button type="button" class="jskip">Skip</button></div></div></div>' +
+      '</div><div class="jact"><button type="submit" class="jgo jwide jsend">Join us</button></div></div>' +
       '<div class="j3" hidden><h3>Thank you for joining us</h3><p class="jsub">Please connect with us and share with friends.</p>' +
       '<div class="jfollow"><a class="jbtn" href="https://www.instagram.com/truthnotdare_org/" target="_blank" rel="noopener">' + IG + '<span>Follow @truthnotdare_org</span></a><a class="jbtn" href="https://www.instagram.com/whatatrip.film/" target="_blank" rel="noopener">' + IG + '<span>Follow @whatatrip.film</span></a></div>' +
       '<div class="jshare"><button type="button" class="jsharebtn" aria-expanded="false">Share this with a friend</button><div class="jopts" hidden><a data-net="email">Email</a><a data-net="sms">Text</a><a data-net="whatsapp" target="_blank" rel="noopener">WhatsApp</a><a data-net="facebook" target="_blank" rel="noopener">Facebook</a><a data-net="x" target="_blank" rel="noopener">X</a><a data-net="linkedin" target="_blank" rel="noopener">LinkedIn</a><button type="button" class="jcopy">Copy link</button></div></div>' +
@@ -558,8 +558,8 @@
     function send(o) { var b = JSON.stringify(o); return fetch(URL, { method: 'POST', body: b }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.ok); }).catch(function () { return fetch(URL, { method: 'POST', mode: 'no-cors', body: b }).then(function () { return true; }, function () { return false; }); }); }
     function v(n) { return el[n] ? el[n].value.trim() : ''; }
     function focusIn(box) { var t = box.querySelector('input:not([tabindex]):not([type=checkbox]),.jgo,.jbtn'); if (t) t.focus(); }
-    function step(n) { d.querySelector('.j1').hidden = n === 3; d.querySelector('.j3').hidden = n !== 3; focusIn(n === 3 ? d.querySelector('.j3') : (jb.hidden ? ja : jb)); }
-    function reset() { f.reset(); saved = null; p1 = null; ja.hidden = false; jb.hidden = true; addr.hidden = true; addBtn.hidden = false; sms.hidden = true; cnt.hidden = true; sendB.disabled = false; h3.textContent = 'Join us to get involved'; sub.textContent = 'Join our campaign for safe, honest drug education.'; }
+    function step(n) { d.querySelector('.j1').hidden = n === 3; d.querySelector('.j3').hidden = n !== 3; focusIn(n === 3 ? d.querySelector('.j3') : ja); }
+    function reset() { f.reset(); saved = null; p1 = null; addr.hidden = true; addBtn.hidden = false; sms.hidden = true; cnt.hidden = true; sendB.disabled = false; h3.textContent = 'Join us to get involved'; sub.textContent = 'Join our campaign for safe, honest drug education.'; }
     function finish() { reset(); msg.textContent = ''; step(3); }
     function open(e) { e.preventDefault(); back = document.activeElement; msg.textContent = ''; if (!d.querySelector('.j3').hidden) reset(); d.hidden = false; document.documentElement.style.overflow = 'hidden'; step(1); }
     function close() { d.hidden = true; document.documentElement.style.overflow = ''; if (!d.querySelector('.j3').hidden) { reset(); d.querySelector('.j3').hidden = true; d.querySelector('.j1').hidden = false; } if (back && back.focus) back.focus(); }
@@ -570,22 +570,19 @@
     addBtn.addEventListener('click', function () { addBtn.hidden = true; addr.hidden = false; addr.querySelector('input').focus(); });
     el['phone'].addEventListener('input', function () { var has = el['phone'].value.trim() !== ''; sms.hidden = !has; if (!has) el['sms'].checked = false; });
     el['note'].addEventListener('input', function () { var n = el['note'].value.length; cnt.hidden = n < 1500; cnt.textContent = n.toLocaleString() + ' / 2,000'; });
-    d.querySelector('.j1 .jskip').addEventListener('click', function () { var s = saved; if (p1) p1.then(function (ok) { if (!ok && s) send({ update: 1, name: s.name, email: s.email, page: location.href }); }); finish(); });
-    f.addEventListener('submit', function (e) {
+    f.addEventListener('submit', function (e) { /* one screen: part 1 (name + email) then part 2 (the rest), the same two payloads truthnotdare.org sends */
       e.preventDefault(); msg.textContent = '';
       if (!saved) {
         var em = el['email']; if (!em.value || !em.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
         saved = { name: v('name'), email: em.value.trim() };
         p1 = send({ name: saved.name, email: saved.email, role: '', note: '', 'bot-field': el['bot-field'].value, page: location.href });
-        h3.innerHTML = '<span class="jcheck" aria-hidden="true">&#10003;</span> We signed you up!'; sub.innerHTML = 'Tell us a little bit more about yourself. <span class="jmute">(optional)</span>';
-        ja.hidden = true; jb.hidden = false; d.querySelector('.jcard').scrollTop = 0; focusIn(jb); return;
       }
       var roles = [].map.call(f.querySelectorAll('input[name="role"]:checked'), function (c) { return c.value; }).join(', ');
       var data = { update: 1, name: saved.name, email: saved.email, role: roles, note: v('note'), phone: v('phone'), sms: el['sms'].checked ? 1 : 0,
         street: v('street'), city: v('city'), state: v('state'), zip: v('zip'), country: v('country'), instagram: v('instagram').replace(/^@+/, ''), 'bot-field': el['bot-field'].value, page: location.href };
-      if (!roles && !data.note && !data.phone && !data.instagram && !(data.street + data.city + data.state + data.zip + data.country)) { d.querySelector('.j1 .jskip').click(); return; }
+      var extra = roles || data.note || data.phone || data.instagram || (data.street + data.city + data.state + data.zip + data.country);
       sendB.disabled = true; msg.textContent = 'Sending…';
-      (p1 || Promise.resolve(true)).then(function () { return send(data); }).then(function (ok) { if (ok) finish(); else { sendB.disabled = false; msg.textContent = 'That didn’t go through. Please try again.'; } });
+      p1.then(function (ok) { return extra ? send(data) : (ok || send({ update: 1, name: saved.name, email: saved.email, page: location.href })); }).then(function (ok) { if (ok) finish(); else { sendB.disabled = false; msg.textContent = 'That didn’t go through. Please try again.'; } });
     });
     /* share options on the thank-you screen (same wording as truthnotdare.org) */
     var SU = 'https://truthnotdare.org', enc = encodeURIComponent;
