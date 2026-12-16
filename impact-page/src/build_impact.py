@@ -725,7 +725,7 @@ js = r'''<script>
     /* the flowing shimmer only runs while the tool is on screen; it plays once on its own the first time */
     if ('IntersectionObserver' in window) {
       var first = true;
-      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; card.classList.toggle('fmrun', on); if (on && first && es[0].intersectionRatio >= 0.35) { first = false; play(); } }, { threshold: [0, 0.35] }).observe(card);
+      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; card.classList.toggle('fmrun', on); } /* no autoplay on arrival: the tool is already drawn with its projected numbers; Play runs the cascade (Nirvan: nothing should look like it is still loading) */, { threshold: [0, 0.35] }).observe(card);
     }
   })();
   /* the T.R.U.T.H. Not D.A.R.E. buttons shimmer; pause them while they are off screen so scrolling stays smooth */
