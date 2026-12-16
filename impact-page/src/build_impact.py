@@ -511,7 +511,7 @@ js = r'''<script>
       var ph = innerWidth <= 600, NK = ph ? 1.3 / 1.6 : 1; FK = ph ? 1.6 : 1; MINH = ph ? 44 : 30; CW = ph ? 420 : 330; /* bigger words on phones */
       var seal = !!st.seal, b = pour(seal ? 0 : st.flow), P = b[3], sp = split(P), mx = split(PMAX), dr = seal ? 0 : st.dr || 0, run = !st.done, pipe = seal ? [0, 0, 0, 0] : st.pipe; /* sealed: only the earnings tank holds money until Play */
       var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now();
-      var CWD = ph ? 130 : 112, CMIN = ph ? 66 : 50, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
+      var CWD = ph ? 130 : 112, CMIN = ph ? 88 : 66, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
       for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 6; /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
       var tw = Math.round(160 + 50 * Math.sqrt(TK)), th = Math.round(ph ? 150 + 30 * Math.sqrt(TK) : 118 + 62 * Math.sqrt(TK)); T = { x: T.x + T.w - tw, y: T.y + T.h - th, w: tw, h: th }; /* the earnings tank grows with the amount, up to a maximum */
       var D = C[2], TX = D.x + D.w + 22, B0 = ph ? 250 : 180, B1 = B0 + 78, CL = B0 - (ph ? 240 : 170), /* the tower sits under the earnings tank, leaving room for the split pipes */ LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
@@ -596,7 +596,9 @@ js = r'''<script>
         o += fil(B1, my - 5, 1, -1, bc) + fil(B1, my + 5, 1, 1, bc); }); /* every pipe joins its band from the side */
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
-      C.forEach(function (c, j) { var mid = c.y + c.h / 2; o += tx(c.x + c.w / 2, mid - 2 * FK * NK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 14 * FK * NK, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"'); });
+      /* each chamber shows its set budget; underneath, how much of it the earnings have paid so far */
+      C.forEach(function (c, j) { var mid = c.y + c.h / 2, u = NK * FK, pd = b[j] >= SIZES[j] - 1 ? 'Paid in full' : b[j] > 0 ? money(b[j]) + ' paid' : 'Not yet paid';
+        o += tx(c.x + c.w / 2, mid - 9 * u, money(SIZES[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 7 * u, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"') + tx(c.x + c.w / 2, mid + 22 * u, pd, 11 * NK, ' text-anchor="middle" font-weight="700" fill="' + (b[j] > 0 ? '#6152a0' : '#6b6478') + '"'); });
       svg.innerHTML = o;
       placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; }), [[DCX - DR, DCY - DR, 2 * DR, 2 * DR]]), TX + 56, H);
     }
