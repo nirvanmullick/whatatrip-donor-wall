@@ -912,7 +912,7 @@
       var Qp = Math.max(Math.max(E - SIZES[0], 0), 6e5) / 4.2, QT = Math.max(E / 1.6, Qp), PC = Qp * 0.4, XS = Qp * 0.5; /* the tank empties fast; the overflows then run on at a steady pace */
       var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], RATE = [QT, Qp, Qp, Qp, Qp * Math.max(FR[2], SPLIT[2]), Qp * FR[0], Qp * FR[1]];
       var CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0, 0, 0], D = [0, 0, 0], BA = [0, 0, 0];
-      var Pc = 0, capHit = false, FRT = [0, 0, 0], ORDER = [2, 0, 1], PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
+      var Pc = 0, capHit = false, FRT = [0, 0, 0], ORDER = [2, 1, 0], /* impact, then filmmaker equity, then the creative team (Nirvan) */ PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
       var VO = 450, T0 = performance.now(), last = T0, EPS = Math.max(E, 1) * 1e-4;
       function pipeIn(k, q, dt) { /* liquid enters pipe k; once the pipe has filled it delivers out the bottom; when the inflow stops it empties from the top */
         if (!CAPS[k]) return q * dt;
@@ -931,7 +931,7 @@
         ORDER.forEach(function (n, i) { if (dstart < 0 || simT < dstart + i * BEAT || !FR[n]) return; if (act[n] < 0) act[n] = simT;
           var r = Math.min(D[n], RATE[PI[n]] * dt); if (D[n] - r < EPS * 0.1) r = D[n]; D[n] -= r; BA[n] += pipeIn(PI[n], r / dt, dt);
           if (off[n] < 0 && n === 2 && capHit && D[2] < EPS && pv[PI[2]] < EPS * 0.2) off[n] = simT; /* impact is repaid in full: its slice goes quiet while the others keep flowing */
-          if (off[n] < 0 && !tank && pv[3] + ex[2] + ex[1] + ex[0] + pv[1] + pv[2] < EPS && D[n] < EPS && pv[PI[n]] < EPS * 0.2) off[n] = simT; });
+          if (off[n] < 0 && (!i || (off[ORDER[i - 1]] >= 0 && simT >= off[ORDER[i - 1]] + BEAT)) && !tank && pv[3] + ex[2] + ex[1] + ex[0] + pv[1] + pv[2] < EPS && D[n] < EPS && pv[PI[n]] < EPS * 0.2) off[n] = simT; });
       }
       function settled() { var lt = Math.max(lastIn[0], lastIn[1], lastIn[2]); return !tank && pv.every(function (v) { return v < EPS; }) && ex.every(function (v) { return v < EPS; }) && D.every(function (v) { return v < EPS; }) && simT - lt > 1.4 && ORDER.every(function (n) { return !FR[n] || (off[n] >= 0 && simT - off[n] > 0.45); }); }
       function snap() { var sim = { fr: FRT.slice(), b: [L[0], L[1], L[2], BA[0] + BA[1] + BA[2]], bp: [BA[0], BA[1], BA[2], 0], L: L.slice(), ex: ex.slice(), xs: XS, ph: [], pt: [], t: simT, lastIn: lastIn.slice(), first: first.slice(), act: act.slice(), off: off.slice(), PI: PI };
