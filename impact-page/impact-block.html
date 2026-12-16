@@ -655,8 +655,8 @@
       var dr = st.done ? 1 : (st.dr || 0), dj = function (j) { return Math.min(1, Math.max(0, (dr - j * 0.12) / 0.52)); };
       ks.forEach(function (k, j) { var d = dj(j), f = Math.max(0, st.pipe[j] - d); k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('flow', f > 0); kf[j].style.top = (d * 30) + 'px'; kf[j].style.height = (f * 30) + 'px'; });
       var sp = split(P);
-      /* the column grows with profit; each band takes its true share of it (admin 5% stays a thin slice), never below a readable minimum */
-      var TMAX = innerWidth <= 600 ? 480 : 600, T = 152 + (TMAX - 152) * Math.min(1, P / PMAX), tot = sp[0] + sp[1] + sp[2] + sp[3];
+      /* the column keeps one height (Nirvan, Dec 16): only the dollar figures change; each band takes its true share (admin 5% stays a thin slice) */
+      var T = innerWidth <= 600 ? 420 : 460, tot = sp[0] + sp[1] + sp[2] + sp[3];
       var SH = [0.475, 0.247, 0.228, 0.05];
       var dp = dj(4), live = P > 0 && dp < 1; pp.classList.toggle('on', live); pp.classList.toggle('flow', live); ppi.style.top = (dp * 100) + '%';
       bands.forEach(function (g) { var n = +g.className.match(/fs(\d)/)[1]; g.querySelector('.fmst').classList.toggle('on', sp[n] > 0 && dp < 1); var share = tot > 0 ? sp[n] / tot : SH[n]; g.style.minHeight = Math.max(n === 3 ? 32 : 40, T * share) + 'px'; });
@@ -787,6 +787,10 @@
     fm.addEventListener('click', function (e) { if (!e.target.closest('input')) play(); });
     fm.addEventListener('keydown', function (e) { if (e.target.closest('input')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
     render(fullSt(E));
+    /* the profit pipe ends exactly at the lowest stem, so trunk and stems read as one shape */
+    var fm4 = root.querySelector('.fm4'), lowSt = root.querySelector('.fs3 .fmst');
+    function fitPipe() { if (fm4 && lowSt) pp.style.bottom = Math.max(0, fm4.getBoundingClientRect().bottom - lowSt.getBoundingClientRect().bottom - 1) + 'px'; }
+    fitPipe(); addEventListener('resize', fitPipe); setTimeout(fitPipe, 600);
     /* the flowing shimmer only runs while the tool is on screen; it plays once on its own the first time */
     if ('IntersectionObserver' in window) {
       var first = true;
