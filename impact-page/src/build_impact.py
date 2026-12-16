@@ -785,13 +785,15 @@ js = r'''<script>
       var fin = split(pour(E)[3]), ftot = fin[0] + fin[1] + fin[2], FR = [0, 1, 2].map(function (n) { return ftot ? fin[n] / ftot : 0; });
       var Qp = Math.max(Math.max(E - SIZES[0], 0), 6e5) / 4.2, QT = Math.max(E / 1.6, Qp), PC = Qp * 0.4, XS = Qp * 0.5; /* the tank empties fast; the overflows then run on at a steady pace */
       var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], RATE = [QT, Qp, Qp, Qp, Qp * Math.max(FR[2], SPLIT[2]), Qp * FR[0], Qp * FR[1]];
+      var PV = pour(E), VOL = [E, E - PV[0], E - PV[0] - PV[1], PV[3], fin[2], fin[0], fin[1]];
+      CAPS = CAPS.map(function (c, k) { return Math.min(c, VOL[k] * 0.6); }); /* a pipe never needs more than the liquid that will pass through it, so small profits still get through (Nirvan: $2.25M stalled) */
       var CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0, 0, 0], D = [0, 0, 0], BA = [0, 0, 0];
       var Pc = 0, capHit = false, FRT = [0, 0, 0], ORDER = [2, 1, 0], /* impact, then filmmaker equity, then the creative team (Nirvan) */ PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
       var VO = 450, T0 = performance.now(), last = T0, EPS = Math.max(E, 1) * 1e-4;
       function pipeIn(k, q, dt) { /* liquid enters pipe k; once the pipe has filled it delivers out the bottom; when the inflow stops it empties from the top */
         if (!CAPS[k]) return q * dt;
         pv[k] += q * dt; var out = 0;
-        if (pv[k] >= CAPS[k] - 1e-9) del[k] = 1;
+        if (pv[k] >= CAPS[k] - 1e-9 || (q <= 0 && pv[k] > 0)) del[k] = 1; /* once the inflow stops, whatever is in the pipe runs on out */
         if (del[k]) { out = Math.min(pv[k], Math.max(q, RATE[k]) * dt); pv[k] -= out; if (pv[k] < EPS * 0.2) { out += pv[k]; pv[k] = 0; del[k] = 0; } }
         return out; }
       function intoChamber(j, v) { if (v <= 0) return; if (first[j] < 0) first[j] = simT; lastIn[j] = simT; var room = CAP[j] - L[j], a = Math.min(room, v); L[j] += a; ex[j] += v - a; }
