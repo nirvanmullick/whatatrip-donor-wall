@@ -529,7 +529,7 @@ js = r'''<script>
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
       var PJ = seal ? pour(st.e || 0)[3] : P, fsp = seal ? split(PJ) : run && st.e ? split(pour(st.e)[3]) : sp, /* sealed (slider): bands show the projected split right away; on Play they count up from $0 */ bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
-      var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = B1 + (ph ? 84 : 40), IY = DCY - 10; CW = TX + 50 - CL;
+      var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = DCX - DR - 10, IY = DCY - 10; /* impact pipe pokes out of the donut a little, then turns down beside the other two (Nirvan) */ CW = TX + 50 - CL;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
       var hl = 'Profits ' + money(PJ); o += tx(B0 + 39, top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
