@@ -75,7 +75,7 @@ css += '''
 #wat-imp .fmk{position:relative;height:30px;margin:-1px 0;z-index:1}
 #wat-imp .fmk::before{content:"";position:absolute;top:0;bottom:0;left:var(--kx);width:16px;margin-left:-8px;background:#ebe8f0;border:1px solid #d9d3ec;border-top:0;border-bottom:0;transition:background .3s}
 #wat-imp .fmk.show::before{background:#f3f0fa}
-#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:#c3b8e6}
+#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:linear-gradient(180deg,#d9d1ee,#b8acdf);-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 10px),transparent)}
 #wat-imp .fmk::after{content:"";position:absolute;z-index:1;top:8px;left:var(--kx);width:7px;height:7px;margin-left:-4.5px;border-right:2px solid #b9b4c4;border-bottom:2px solid #b9b4c4;transform:rotate(45deg);transition:border-color .3s}
 #wat-imp .fmk.flow::after{border-color:#fff}
 #wat-imp .fmk1:not(.open) i{display:none}#wat-imp .fmk1:not(.open)::before{background:#ebe8f0}#wat-imp .fmk1:not(.open)::after{border-color:#b9b4c4}
@@ -442,7 +442,7 @@ js = r'''<script>
       ks.forEach(function (k, j) { var d = dj(j), f = Math.max(0, st.pipe[j] - d); k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('flow', f > 0 && !st.done); kf[j].style.top = (d * 30) + 'px'; kf[j].style.height = (f * 30) + 'px'; });
       var sp = split(P);
       /* the column keeps one height (Nirvan, Dec 16): only the dollar figures change; each band takes its true share (admin 5% stays a thin slice) */
-      var T = innerWidth <= 600 ? 420 : 460, tot = sp[0] + sp[1] + sp[2] + sp[3];
+      var T = innerWidth <= 600 ? 290 : 300, tot = sp[0] + sp[1] + sp[2] + sp[3];
       var SH = [0.475, 0.247, 0.228, 0.05];
       var dp = dj(4), live = P > 0 && dp < 1; pp.classList.toggle('on', live); pp.classList.toggle('flow', live && !st.done); ppi.style.top = (dp * 100) + '%';
       bands.forEach(function (g) { var n = +g.className.match(/fs(\d)/)[1]; g.querySelector('.fmst').classList.toggle('on', sp[n] > 0 && dp < 1); var share = tot > 0 ? sp[n] / tot : SH[n]; g.style.minHeight = Math.max(n === 3 ? 32 : 40, T * share) + 'px'; });
@@ -481,7 +481,7 @@ js = r'''<script>
       var T0 = performance.now();
       (function step(now) {
         var u = Math.min(1, (now - T0) / 700), k = 1 - Math.pow(1 - u, 3), st = fullSt(E);
-        st.f1 = k * E / CAPE; st.a0 = k * E; st.dr = 1; render(st);
+        st.f1 = k * E / CAPE; st.dr = 1; render(st);
         if (u < 1) raf = requestAnimationFrame(step);
       })(T0);
     }
@@ -506,7 +506,7 @@ js = r'''<script>
         var t = now - T0, st = { e: E, f1: E / CAPE, a0: E, dial: 0, flow: 0, pipe: [0, 0, 0, 0] }, end = true;
         for (var i = 0; i < ph.length; i++) { var u = Math.min(1, Math.max(0, t / ph[i].d)); ph[i].f(ph[i].e(u), st); t -= ph[i].d; if (u < 1) { end = false; break; } }
         st.dial = st.flow;
-        if (st.flow > 0) { st.f1 = (E - st.flow) / CAPE; st.a0 = E - st.flow; } /* the earnings tank drains as the money pours down */
+        if (st.flow > 0) { st.f1 = (E - st.flow) / CAPE; } /* the colour drains down, the amount earned stays put (Nirvan) */ /* the earnings tank drains as the money pours down */
         st.done = end; render(st); shownE = E;
         if (end) { btn.innerHTML = '&#8635; Replay'; refillT = setTimeout(refill, 1600); }
         if (!end) raf = requestAnimationFrame(step);
