@@ -71,7 +71,9 @@
 #wat-imp .fmsvg{display:block;width:100%;height:auto;font-family:inherit;max-width:620px}
 #wat-imp .fmsvg text{font-family:inherit}
 #wat-imp .fm{position:relative}#wat-imp .fmhs{position:absolute;background:none;border:0;padding:0;margin:0;cursor:help;border-radius:8px;-webkit-tap-highlight-color:transparent}#wat-imp .fmhs:focus-visible{outline:2px solid #6152a0;outline-offset:2px}
-#wat-imp .fmtip{position:absolute;z-index:5;width:220px;padding:10px 12px;border-radius:8px;background:#fff;color:#1b1526;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(27,21,38,.14);border:1px solid #d9d3ec;opacity:0;pointer-events:none;transition:opacity .2s}#wat-imp .fmtip.on{opacity:1}
+#wat-imp .fmtip{position:absolute;z-index:5;width:220px;padding:10px 12px;border-radius:8px;background:#1b1526;color:#f6f3fc;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(27,21,38,.18);border:0;opacity:0;pointer-events:none;transition:opacity .2s}#wat-imp .fmtip.on{opacity:1}
+#wat-imp .fmmini{position:absolute;z-index:4;height:22px;margin:0;padding:0;opacity:0;pointer-events:none;transition:opacity .2s;accent-color:#6152a0;cursor:pointer}#wat-imp .fmmini.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmmini{transition:none}}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmtip{transition:none}}
 #wat-imp .fm:focus-visible{outline:2px solid #6152a0;outline-offset:6px}
 #wat-imp .fmr{position:relative;overflow:hidden;background:#f3f0fa;border:1px solid #d9d3ec;border-radius:8px;color:#1b1526;font-size:16px}
@@ -723,16 +725,30 @@
     var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay', 'Profit split'][i] + ': ' + t); fm.appendChild(b); return b; });
     var tip = document.createElement('div'); tip.className = 'fmtip'; tip.setAttribute('role', 'tooltip'); fm.appendChild(tip);
     var tipT = 0, tipOn = -1, hotKey = '';
-    function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = TIPS[i]; tip.style.left = Math.max(0, b.offsetLeft + b.offsetWidth / 2 - 110) + 'px'; tip.style.top = (b.offsetTop + b.offsetHeight + 6) + 'px'; tip.classList.add('on'); }
+    function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = TIPS[i]; var W = fm.clientWidth, L, T; /* open in empty space beside the shape, never over the cascade */
+      if (i === 0) { L = b.offsetLeft + b.offsetWidth + 16; T = b.offsetTop + 8; } else if (i === 4) { L = b.offsetLeft - 236; T = b.offsetTop - 96; } else { L = b.offsetLeft - 236; T = b.offsetTop; }
+      if (i > 0 && i < 4 && L < 0) { L = b.offsetLeft + b.offsetWidth + 28; T = b.offsetTop - 8; } /* no room on the left: open to the right of the chamber, above the next one */
+      if (L < 0 || L + 220 > W) { L = Math.max(0, Math.min(W - 220, b.offsetLeft + b.offsetWidth / 2 - 110)); T = b.offsetTop + b.offsetHeight + 6; }
+      tip.style.left = L + 'px'; tip.style.top = T + 'px'; tip.classList.add('on'); }
     hot.forEach(function (b, i) {
       b.addEventListener('mouseenter', function () { clearTimeout(tipT); tipT = setTimeout(function () { tipShow(i); }, 700); });
       b.addEventListener('mouseleave', function () { tipShow(-1); });
       b.addEventListener('focus', function () { tipShow(i); }); b.addEventListener('blur', function () { tipShow(-1); });
       b.addEventListener('click', function () { tipShow(tipOn === i ? -1 : i); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOn >= 0) tipShow(-1); });
+    /* hover the earnings tank or Marketing costs and a small slider appears inside it; it drives the same numbers as the main sliders */
+    var v1 = root.querySelector('#fmv1'), mt = [0, 0], minis = [0, 1].map(function (i) { var m = document.createElement('input'); m.type = 'range'; m.className = 'fmmini'; m.tabIndex = -1; m.setAttribute('aria-label', i ? 'Marketing costs' : 'Projected film earnings'); fm.appendChild(m);
+      m.addEventListener('input', function () { var src = i ? v1 : sl; if (!src) return; src.value = m.value; src.dispatchEvent(new Event('input', { bubbles: true })); });
+      m.addEventListener('mouseenter', function () { hov(i, true); }); m.addEventListener('mouseleave', function () { hov(i, false); });
+      return m; });
+    function hov(i, on) { clearTimeout(mt[i]); if (on) { syncMini(); minis[i].classList.add('on'); } else mt[i] = setTimeout(function () { minis[i].classList.remove('on'); }, 400); }
+    function syncMini() { [sl, v1].forEach(function (src, i) { if (!src) return; var m = minis[i]; m.min = src.min; m.max = src.max; m.step = src.step; if (document.activeElement !== m) m.value = src.value; }); }
+    [0, 1].forEach(function (i) { hot[i].addEventListener('mouseenter', function () { hov(i, true); }); hot[i].addEventListener('mouseleave', function () { hov(i, false); }); hot[i].addEventListener('click', function () { hov(i, true); }); });
+    document.addEventListener('pointerdown', function (e) { [0, 1].forEach(function (i) { if (e.target !== minis[i] && e.target !== hot[i]) minis[i].classList.remove('on'); }); });
     function placeHot(R, vw, vh) { var sr = svg.getBoundingClientRect(), fr = fm.getBoundingClientRect(), k = sr.width / vw, key = vw + ',' + Math.round(sr.width) + ',' + Math.round(sr.left - fr.left) + ',' + R.map(function (r) { return Math.round(r[1]); }).join();
       if (key === hotKey || !sr.width) return; hotKey = key;
-      R.forEach(function (r, i) { var s = hot[i].style; s.left = (sr.left - fr.left + r[0] * k) + 'px'; s.top = (sr.top - fr.top + r[1] * k) + 'px'; s.width = r[2] * k + 'px'; s.height = r[3] * k + 'px'; }); }
+      R.forEach(function (r, i) { var s = hot[i].style; s.left = (sr.left - fr.left + r[0] * k) + 'px'; s.top = (sr.top - fr.top + r[1] * k) + 'px'; s.width = r[2] * k + 'px'; s.height = r[3] * k + 'px';
+        if (i < 2 && minis && minis[i]) { var ms = minis[i].style; ms.left = (sr.left - fr.left + r[0] * k + 10) + 'px'; ms.width = Math.max(40, r[2] * k - 20) + 'px'; ms.top = (sr.top - fr.top + (r[1] + r[3]) * k - 26) + 'px'; } }); }
     function rp(x, y, w, h, r, sq) { return 'M' + (x + r) + ',' + y + ' H' + (sq ? x + w : x + w - r) + (sq ? '' : ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r)) + ' V' + (y + h - r) + ' Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + ' H' + (x + r) + ' Q' + x + ',' + (y + h) + ' ' + x + ',' + (y + h - r) + ' V' + (y + r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z'; }
     function drawSvg(st) {
       if (!svg) return;
