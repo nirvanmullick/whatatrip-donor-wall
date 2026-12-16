@@ -59,6 +59,7 @@ css += '''
 #wat-imp *,#wat-imp *::before,#wat-imp *::after{box-sizing:border-box}
 #wat-imp img{max-width:100%}
 #wat-imp section[id],#wat-imp #numbers{scroll-margin-top:calc(var(--wat-hh,60px) + 64px)}
+#wat-imp #campaign-intro{scroll-margin-top:calc(var(--wat-hh,60px) + 32px)}
 #wat-imp .gift2{flex:none;overflow:visible}
 @media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
 #wat-imp .fmw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:40px;margin-top:24px;align-items:start}
