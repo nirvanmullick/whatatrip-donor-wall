@@ -525,10 +525,10 @@ js = r'''<script>
       var LN = { 2: 0, 1: 1, 0: 2, 3: 3 }; /* band -> lane */
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
-      var fsp = run && st.e ? split(pour(st.e)[3]) : sp, bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
+      var PJ = seal ? pour(st.e || 0)[3] : P, fsp = seal ? split(PJ) : run && st.e ? split(pour(st.e)[3]) : sp, /* sealed (slider): bands show the projected split right away; on Play they count up from $0 */ bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
       var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = B1 + (ph ? 84 : 40), IY = DCY - 10; CW = TX + 50 - CL;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
-      var hl = 'Profits ' + money(P); o += tx(B0 + 39, top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
+      var hl = 'Profits ' + money(PJ); o += tx(B0 + 39, top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
       var sr = 7, st0 = yy;
       o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + (base - sr) + ' Q' + B1 + ',' + base + ' ' + (B1 - sr) + ',' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
@@ -538,7 +538,7 @@ js = r'''<script>
         g.lf = lf;
         return '<clipPath id="fmcb' + g.n + '"><rect x="' + B0 + '" y="' + (g.top - ex).toFixed(1) + '" width="78" height="' + (g.h + ex).toFixed(1) + '"/></clipPath>' + rc(B0, g.top, 78, g.h, EM) + (lf > 0 ? '<g clip-path="url(#fmcb' + g.n + ')">' + (lf < 1 && run ? liq(B0, 78, yb, sy, B1, 1, BCOL[g.n]) : wv ? liq(B0, 78, yb, sy, B1, wv, BCOL[g.n]) : rc(B0, sy, 78, yb - sy, BCOL[g.n])) + '</g>' : ''); }).join('') + '</g>';
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
-        o += tx(B0 + 39, my + 5 * NK * FK, money(sp[g.n]), 14 * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="middle"');
+        o += tx(B0 + 39, my + 5 * NK * FK, money(seal ? fsp[g.n] : sp[g.n]), 14 * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="middle"');
         /* one line, pinned beside the band's amount so it stays put while the bands fill */
         o += tx(B0 - 10, my + 4.5 * FK, '<tspan fill="' + (g.n === 2 ? '#6152a0' : '#1b1526') + '">' + nm[0] + '</tspan>\u2002<tspan fill="#5b6478">' + nm[1] + '</tspan>', 13, ' text-anchor="end"'); });
       /* earnings tank: its tap drains from the bottom straight into the top of the first chamber */
