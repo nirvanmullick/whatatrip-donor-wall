@@ -538,7 +538,7 @@ js = r'''<script>
       function mm(n) { return n >= 1e6 ? '$' + parseFloat((n / 1e6).toFixed(3)) + 'M' : money(n); } /* $1.615M, not $1.62M */
       function b(n, h) { root.querySelectorAll('[data-bud="' + n + '"]').forEach(function (e) { e.textContent = h; }); }
       function w(n, v) { var e = root.querySelector('[data-bseg="' + n + '"]'); if (e) { e.style.width = 'auto'; e.style.flex = Math.round(v / 1000) + ' 1 0px'; e.hidden = v <= 0; } }
-      b('tot', mm(tot)); b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
+      b('tot', mm(tot)); b('prod', mm(prod)); /* report: the film's own budget, like /budget (Nirvan); release marketing is repaid from earnings, not part of it */ b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
       b('donp', Math.round(100 * don / prod) + '%'); b('fmp', Math.round(100 * fm / prod) + '%');
       SPLIT[1] = 0.5 * fm / prod; SPLIT[2] = 0.5 * don / prod; /* equity follows who funded the production budget (Nirvan): $1M of a $10M budget = 10% of the financiers' half = 5% */
       root.querySelectorAll('[data-eq]').forEach(function (e) { e.textContent = Math.round(100 * SPLIT[e.dataset.eq === 'i' ? 2 : 1]); });
