@@ -358,7 +358,7 @@
 <div data-imp="final" style="width:57%;background:#d9d3ec;color:#1b1526;display:flex;align-items:center;padding-left:8px;white-space:nowrap">Final cut, still to raise</div>
 </div>
 <p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">$700K for the rough cut &#183; $915K for the final cut.</p>
-<p style="margin:16px 0 0;font-size:15px;color:#4a4160;background:#f6f3fc;border-radius:8px;padding:12px 14px"><b>Example:</b> on $100,000 of profit, $5K covers ongoing admin and fees, then $47.5K goes to the creative team, $24.7K to filmmaker equity and $22.8K through philanthropy to T.R.U.T.H. Not D.A.R.E.</p>
+<p style="margin:16px 0 0;font-size:15px;color:#4a4160;background:#f6f3fc;border-radius:8px;padding:12px 14px"><b>Example:</b> on $100,000 of profit, $50K goes to the creative team, $26K to filmmaker equity and $24K through philanthropy to T.R.U.T.H. Not D.A.R.E.</p>
 </div>
 </div>
 </div>
@@ -396,7 +396,7 @@
 <div class="fmvr"><label for="fmv4">Philanthropy raised (donor gifts)</label><b data-vv="donated"></b><input id="fmv4" class="fmvsl" data-var="donated" type="range" min="0" max="5000000" step="5000" value="1615000"></div>
 
 
-<p class="fmvs">Profit split after admin: 50% creative team, 26% filmmaker equity, 24% impact.</p></div></div>
+<p class="fmvs">Profit split: 50% creative team, 26% filmmaker equity, 24% impact.</p></div></div>
 <p class="fmnote">Projected example. Real costs (accounting, legal, marketing) are still being set.</p>
 </div>
 </div>
@@ -623,7 +623,7 @@
     /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
        Donations are never paid back, so break-even = costs + $1.8M payback ($2.3M), not the $3.4M budget.
        INVEST = filmmaker cash invested ($450K, Nirvan); DEFER = the rest of the $1.8M. */
-    var COSTS = 750000, INVEST = 450000, DEFER = 1350000, DONATED = 1615000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0.05;
+    var COSTS = 750000, INVEST = 450000, DEFER = 1350000, DONATED = 1615000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0; /* admin is now part of marketing costs (Nirvan, Dec 16): profit splits 50/26/24 */
     var IMPACT_CAP, PMAX;                               /* profit that fills the impact pool */
     var SIZES, BE, CAPE, STEPS;                                                     /* set by model(): the marketing budget is adjustable */
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
@@ -711,8 +711,8 @@
       for (var i = 0; i <= n; i++) { px = x + w * i / n; var r = (px - src) / 14, yv = sy - k * (3.4 * Math.exp(-r * r) + 1.1 * Math.sin(px / 11 - t * 1.6) * Math.exp(-Math.abs(px - src) / 45)); d += ' L' + px.toFixed(1) + ',' + Math.min(yb, yv).toFixed(1); }
       return '<path d="' + d + ' L' + (x + w) + ',' + yb + ' Z" fill="' + col + '"/>'; }
     /* little explainers: hover (after a short pause), tap or Tab onto the tank or a chamber */
-    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing and distribution, paid first, off the top.', 'Pays back the filmmakers\u2019 own cash invested in the film.', 'Pay the team deferred, and sweat equity, over 12 years of work.', 'Splits the profit: 5% admin and fees, then 50% creative team, 26% filmmaker equity, 24% impact campaign.'];
-    var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay', 'Profit splitter'][i] + ': ' + t); fm.appendChild(b); return b; });
+    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing, distribution, admin and fees, paid first, off the top.', 'Pays back the filmmakers\u2019 own cash invested in the film.', 'Pay the team deferred, and sweat equity, over 12 years of work.', 'Splits the profit: 50% creative team, 26% filmmaker equity, 24% impact campaign.'];
+    var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay', 'Profit split'][i] + ': ' + t); fm.appendChild(b); return b; });
     var tip = document.createElement('div'); tip.className = 'fmtip'; tip.setAttribute('role', 'tooltip'); fm.appendChild(tip);
     var tipT = 0, tipOn = -1, hotKey = '';
     function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = TIPS[i]; tip.style.left = Math.max(0, b.offsetLeft + b.offsetWidth / 2 - 110) + 'px'; tip.style.top = (b.offsetTop + b.offsetHeight + 6) + 'px'; tip.classList.add('on'); }
@@ -735,8 +735,8 @@
       for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 6; /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
       var tw = Math.round(160 + 50 * Math.sqrt(TK)), th = Math.round(ph ? 150 + 30 * Math.sqrt(TK) : 118 + 62 * Math.sqrt(TK)); T = { x: T.x + T.w - tw, y: T.y + T.h - th, w: tw, h: th }; /* the earnings tank grows with the amount, up to a maximum */
       var D = C[2], TX = D.x + D.w + 22, B1 = TX - 52, B0 = B1 - 78, CL = TX + 24 - CW, LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
-      var ORD = [3, 0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
-      var base = D.y + D.h + 16 + 48 + 44 + maxS, ay = base - 5, H = base + 20;
+      var ORD = [0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
+      var base = D.y + D.h + 16 + 48 + 64 + maxS, ay = base - 5, H = base + 20;
       svg.setAttribute('viewBox', '0 0 ' + (TX + 30) + ' ' + Math.round(H));
       var lv = [0, 1, 2].map(function (j) { return SIZES[j] ? Math.min(1, b[j] / SIZES[j]) : 1; });
       /* after the pour, the connecting pipes drain down and every chamber settles just below its outlet; a chamber that will not fill never rises into its outlet */
@@ -746,12 +746,12 @@
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
       var fsp = run && st.e ? split(pour(st.e)[3]) : sp, bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
-      var top = yy - 48, SY = top - 24;
+      var top = yy - 48, DR = 30, DCX = TX - 21, DCY = top - 8, SY = DCY; var IX = B0 + 56, IY = DCY - 10;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
-      var hl = 'Profits ' + money(P); o += tx(Math.min(B0 + 39, B1 - hl.length * 4.3 * FK), top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
+      var hl = 'Profits ' + money(P); o += tx(IX - 14, top + 29, hl, 16, ' font-weight="700" text-anchor="end" fill="#6152a0"'); /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
       var sr = 7, st0 = yy;
-      o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
+      o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + (base - sr) + ' Q' + B1 + ',' + base + ' ' + (B1 - sr) + ',' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
       /* the bands are layers of one liquid: each fills from its pipe; once full, the line between it and the layer above ripples and settles */
       o += '<g clip-path="url(#fmcs)">' + bands.slice().reverse().map(function (g, k) { var lf = fsp[g.n] > 0 ? Math.min(1, sp[g.n] / fsp[g.n]) : 0, sy = g.top + g.h * (1 - lf), ex = k ? 5 : 0, yb = g.top + g.h, wv = 0;
         if (lf >= 1 && run) { if (!FULLT[g.n]) FULLT[g.n] = now; var a = now - FULLT[g.n]; if (a < 750) wv = 0.9 * Math.pow(1 - a / 750, 2); } else FULLT[g.n] = 0;
@@ -778,22 +778,26 @@
         o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, dd, run ? pv[j] : pipe[j + 1]); });
       var on = P > 0 && pipe[3] >= 1;
       /* the splitter: everything above it is paid back; here profit is divided into one stream per share */
-      var SXL = B1 + 3, SXW = TX + 9 - SXL, SH = 40, slv = run ? Math.min(1, pipe[3] * 1.2) * (1 - dd) : (P > 0 && pipe[3] > 0 && !dd ? 1 : 0);
-      bands.forEach(function (g) { var k = LN[g.n], lx = LX[k], my = g.n === 3 ? ay : g.top + g.h / 2, d = 'M' + lx + ',' + (SY + SH) + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1;
+      var SH = 0, slv = run ? Math.min(1, pipe[3] * 1.2) * (1 - dd) : (P > 0 && pipe[3] > 0 && !dd ? 1 : 0);
+      /* three pipes, each leaving from its own slice of the donut: impact from the left (top-left slice) down into the top of its band;
+         filmmaker equity from the lower-left slice and creative team from the lower-right (50%) side, each turning into its band */
+      bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (g.top + 2) : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; g.lx = lx;
         var f = run ? (on ? Math.min(1, (g.lf || 0) * 8 + 0.02) : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
-        o += '<linearGradient id="fml' + g.n + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + (SY + SH) + '" x2="0" y2="' + (SY + SH + 16) + '"><stop offset="0" stop-color="' + LQ + '"/><stop offset="1" stop-color="' + BCOL[g.n] + '"/></linearGradient>'; /* each stream takes its own colour right as it leaves the splitter */
-        if (f - dd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="url(#fml' + g.n + ')" stroke-width="10" stroke-dasharray="0 ' + dd.toFixed(4) + ' ' + (f - dd).toFixed(4) + ' 2"/>';
+        if (f - dd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + BCOL[g.n] + '" stroke-width="10" stroke-dasharray="0 ' + dd.toFixed(4) + ' ' + (f - dd).toFixed(4) + ' 2"/>';
         g.wet = f > 0 && dd < 0.9; });
       /* inside the splitter the share colours swirl, merge and part, each one leaving through its own outlet */
       function mix() { var t = RM.matches ? 0 : now / 1000, mv = run && dd === 0 ? 1 : 0.25, m = '<filter id="fmbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><g filter="url(#fmbl)" opacity="' + (0.9 * Math.min(1, (slv - 0.3) / 0.4)).toFixed(2) + '">';
         [3, 0, 1, 2].forEach(function (n) { var k = LN[n], lx = LX[k], w1 = Math.sin(t * 2.1 + k * 1.7) * 9 * mv, w2 = Math.cos(t * 1.6 + k * 2.3) * 7 * mv;
           m += '<path d="M' + (TX + w1 * 0.4) + ',' + (SY - 2) + ' C' + (TX - 14 + w1) + ',' + (SY + SH * 0.35) + ' ' + (lx + w2) + ',' + (SY + SH * 0.55) + ' ' + lx + ',' + (SY + SH + 2) + '" fill="none" stroke="' + BCOL[n] + '" stroke-width="9" stroke-linecap="round"/>'; });
         return m + '</g>'; }
-      var spth = rp(SXL, SY, SXW, SH, 6);
-      o += '<clipPath id="fmcp"><path d="' + spth + '"/></clipPath><path d="' + spth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcp)">' + rc(SXL, SY, SXW, SH, '#d9d1ee') + '</g><path d="' + spth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>';
-      LX.forEach(function (lx) { o += rc(lx - 5, SY + SH - 2, 10, 4, slv > 0.05 ? LQ : EM); }); /* outlets flush with the splitter floor */
-      o += tx(SXL + SXW / 2, SY + SH / 2 + 4 * FK * NK, 'Split', 11 * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"');
+      /* the profit split: a small donut in the pie's colours; the stream goes in, and each share leaves from under its own slice */
+      var DRM = DR - 9, CIRC = 2 * Math.PI * DRM, acc = 0;
+      o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR + 1.5) + '" fill="#fff"/>';
+      [0, 1, 2].forEach(function (n) { var f = SPLIT[n], L = f * CIRC; /* same order as the page's pie */
+        o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + DRM + '" fill="none" stroke="' + BCOL[n] + '" stroke-width="18" stroke-dasharray="' + L.toFixed(2) + ' ' + (CIRC - L).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 ' + DCX + ' ' + DCY + ')"/>'; acc += L; });
+      o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR - 18) + '" fill="' + (slv > 0.05 ? LQ : '#f6f3fc') + '"/>';
+      o += tx(DCX - DR - 8, DCY - DR + 12 * FK, 'Profit split', 12, ' text-anchor="end" fill="#3a3245" font-weight="700"');
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
       function stream(sx, c, j) { var sy = c.y + c.h - 1 - (c.h - 2) * lv[j]; sy = Math.min(sy + 2, c.y + c.h - 3); if (sy > c.y) o += rc(sx - 5.5, c.y - 1, 11, sy - c.y + 1, LQ); }
       if (run && pipe[0] >= 1 && lv[0] < 1 && dr <= 0) stream(VX, c0, 0);
@@ -807,13 +811,12 @@
       C.forEach(function (c, j) { o += fil(c.x + c.w, c.y + 12, 1, 1, (run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
         if (j < 2) { var nc = pipe[j + 1] >= 1 ? LQ : EM, ex = c.x + c.w + 22; o += fil(ex - 6, C[j + 1].y, -1, -1, nc) + fil(ex + 6, C[j + 1].y, 1, -1, nc); } });
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, bc = g.wet ? BCOL[g.n] : EM;
-        o += fil(B1, my - 5, 1, -1, bc) + (g.n === 3 ? '' : fil(B1, my + 5, 1, 1, bc)); });
-      var jc = (run ? pv[2] >= 1 : pipe[3] > 0) && dd < 1 ? LQ : EM; o += rc(TX - 6, SY - 2, 12, 4, jc) + fil(TX - 6, SY, -1, -1, jc) + fil(TX + 6, SY, 1, -1, jc);
+        o += g.n === 2 ? fil(IX - 5, g.top, -1, -1, bc) + fil(IX + 5, g.top, 1, -1, bc) : fil(B1, my - 5, 1, -1, bc) + fil(B1, my + 5, 1, 1, bc); });
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
       C.forEach(function (c, j) { var mid = c.y + c.h / 2; o += tx(c.x + c.w / 2, mid - 2 * FK * NK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 14 * FK * NK, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"'); });
       svg.innerHTML = o;
-      placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; }), [[SXL, SY, SXW, SH]]), TX + 30, H);
+      placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; }), [[DCX - DR, DCY - DR, 2 * DR, 2 * DR]]), TX + 30, H);
     }
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
@@ -895,7 +898,6 @@
       invest: { get: function () { return INVEST; }, set: function (n) { INVEST = n; }, min: 45e4, max: 3e6, step: 1e4 },
       defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, min: 135e4, max: 3e6, step: 1e4 },
       donated: { get: function () { return DONATED; }, set: function (n) { DONATED = n; }, max: 1e7, step: 1e3, full: 1 },
-      admin: { get: function () { return ADMIN; }, set: function (n) { ADMIN = n; }, pct: 1, max: 0.3 },
       ret: { get: function () { return RET; }, set: function (n) { RET = n; }, pct: 1, max: 1 }
     };
     function fmtVar(k, v) { var d = VARS[k]; return d.pct ? Math.round(v * 1000) / 10 + '%' : d.full ? moneyFull(v) : money(v); }
