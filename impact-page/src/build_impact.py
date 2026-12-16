@@ -64,6 +64,8 @@ css += '''
 #wat-imp .mhg{display:flex;flex-direction:column;align-items:center;gap:16px}#wat-imp .mhg .ydon{margin-top:0}
 @media(max-width:1100px){#wat-imp .mhx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){#wat-imp .mhx h3{font-size:48px!important}}
+#wat-imp .bbar>div{min-width:132px!important;box-sizing:border-box}#wat-imp .bbar>div[hidden]{display:none}
+@media(max-width:700px){#wat-imp .bbar{flex-direction:column}#wat-imp .bbar>div{flex:none!important;width:100%!important;min-width:0!important}}
 #wat-imp #campaign-intro{scroll-margin-top:calc(var(--wat-hh,60px) + 32px)}
 #wat-imp .gift2{flex:none;overflow:visible}
 @media(max-width:820px){#wat-imp .mhead{grid-template-columns:minmax(0,1fr)!important;padding:28px!important;gap:16px!important}#wat-imp .gift2{justify-self:center;width:160px;height:auto}}
@@ -516,9 +518,23 @@ js = r'''<script>
     /* how much of the money m has reached each bucket, then profit */
     function pour(m) { var out = [], left = m; SIZES.forEach(function (z) { var f = Math.min(Math.max(left, 0), z); out.push(f); left -= z; }); out.push(Math.max(left, 0)); return out; }
     /* the marketing and distribution budget sets break-even (budget + $1.8M payback) and the slider's end */
+    /* Nirvan (Dec 16): philanthropy goal $1.615M; above it, 5% of each extra dollar adds to marketing and 95% funds the impact campaign up front */
+    var GOAL = 1615000, EXTRA = 0, MKTX = 0, UPF = 0;
+    function budget() {
+      EXTRA = Math.max(0, DONATED - GOAL); MKTX = EXTRA * 0.05; UPF = EXTRA - MKTX;
+      var don = Math.min(DONATED, GOAL), fm = INVEST + DEFER, prod = don + fm, mk = COSTS + MKTX, tot = prod + mk + UPF;
+      function mm(n) { return n >= 1e6 ? '$' + parseFloat((n / 1e6).toFixed(3)) + 'M' : money(n); } /* $1.615M, not $1.62M */
+      function b(n, h) { root.querySelectorAll('[data-bud="' + n + '"]').forEach(function (e) { e.textContent = h; }); }
+      function w(n, v) { var e = root.querySelector('[data-bseg="' + n + '"]'); if (e) { e.style.width = 'auto'; e.style.flex = Math.round(v / 1000) + ' 1 0px'; e.hidden = v <= 0; } }
+      b('tot', mm(tot)); b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
+      b('donp', Math.round(100 * don / prod) + '%'); b('fmp', Math.round(100 * fm / prod) + '%');
+      w('don', don); w('fm', fm); w('mkt', mk); w('upf', UPF);
+      var uf = root.querySelector('.fmupf'); if (uf) uf.hidden = UPF <= 0;
+      var c1 = root.querySelector('[data-rp="uf"]'), c2 = root.querySelector('[data-rp="um"]'); if (c1) c1.textContent = money(UPF); if (c2) c2.textContent = money(MKTX);
+    }
     function model() {
       IMPACT_CAP = DONATED * (1 + RET); PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN)) || 1;
-      SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX + 1e6); /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
+      budget(); SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX + 1e6); /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
       /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
       STEPS = []; var v;
       for (v = 0; v < BE; v += 50000) STEPS.push(v);
