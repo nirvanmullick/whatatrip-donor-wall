@@ -433,7 +433,7 @@ js = r'''<script>
     /* the marketing and distribution budget sets break-even (budget + $1.8M payback) and the slider's end */
     function model() {
       IMPACT_CAP = DONATED * (1 + RET); PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN)) || 1;
-      SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX);
+      SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; CAPE = Math.round(BE + PMAX + 1e6); /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
       /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
       STEPS = []; var v;
       for (v = 0; v < BE; v += 50000) STEPS.push(v);
@@ -472,7 +472,7 @@ js = r'''<script>
       var m = flow <= 0 ? (e <= 0 ? 'Even if it earns nothing, the film got made and got out there. That was always the goal.' : '') : net < -1 ? 'A ' + money(-net) + ' loss, but the film got made and got out there. That was always the goal.'
         : P <= 1 ? 'We broke even and paid back the crew for 13+ years of work. Most films never get here.'
         /* once there is profit, report how much of what donors gave has been paid forward */
-        : sp[2] >= IMPACT_CAP - 500 ? 'We did it! Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign, plus another ' + moneyFull(IMPACT_CAP - DONATED) + ': a ' + Math.round(RET * 100) + '% return toward impact, not to mention the impact of the finished film itself. Thank you to everybody who believed in this project and helped make it possible.'
+        : sp[2] >= IMPACT_CAP - 500 ? 'Donor equity was repaid with a ' + Math.round(RET * 100) + '% return: all ' + moneyFull(DONATED) + ' donated, plus another ' + moneyFull(IMPACT_CAP - DONATED) + ', has gone to our impact campaign. From here on, the creative team and filmmaker equity keep earning. Thank you to everybody who believed in this project and helped make it possible.'
         : sp[2] >= DONATED ? 'Every dollar of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign, plus another ' + money(sp[2] - DONATED) + '.'
         : sp[2] >= DONATED / 2 ? money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has been paid forward to our impact campaign. ' + Math.round(sp[2] / DONATED * 100) + '% of the way there.'
         : 'Profit! ' + money(sp[2]) + ' of the ' + moneyFull(DONATED) + ' donated to fund our film has now been paid forward to our impact campaign.';
@@ -533,7 +533,7 @@ js = r'''<script>
     function drawSvg(st) {
       if (!svg) return;
       var ph = innerWidth <= 600, NK = ph ? 1.3 / 1.6 : 1; FK = ph ? 1.6 : 1; MINH = ph ? 44 : 30; CW = ph ? 420 : 330; /* bigger words on phones */
-      var seal = !!st.seal, b = pour(seal ? st.e || 0 : st.flow), /* slider: chambers show their projected fill and paid amounts (Nirvan); profit stays in the bands' own projection */ P = seal ? 0 : b[3], sp = split(P), mx = split(PMAX), dr = seal ? 0 : st.dr || 0, run = !st.done, pipe = seal ? [0, 0, 0, 0] : st.pipe; /* sealed: only the earnings tank holds money until Play */
+      var seal = !!st.seal, b = pour(seal ? st.e || 0 : st.flow), /* slider: chambers show their projected fill and paid amounts (Nirvan); profit stays in the bands' own projection */ P = seal ? 0 : b[3], sp = split(P), mx = split(PMAX + 1e6), dr = seal ? 0 : st.dr || 0, run = !st.done, pipe = seal ? [0, 0, 0, 0] : st.pipe; /* sealed: only the earnings tank holds money until Play */
       var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now(), S = run && st.sim ? st.sim : null; if (S) { b = S.b; P = b[3]; sp = S.bp; pipe = S.ph; }
       var CWD = ph ? 130 : 112, CMIN = ph ? 88 : 66, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
       for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 6; /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
@@ -551,6 +551,7 @@ js = r'''<script>
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
       var PJ = seal ? pour(st.e || 0)[3] : P, fsp = seal ? split(PJ) : run && st.e ? split(pour(st.e)[3]) : sp, /* sealed (slider): bands show the projected split right away; on Play they count up from $0 */ bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
+      var capd = fsp[2] >= IMPACT_CAP - 500, iop = !capd ? 1 : seal ? 0 : S ? (S.off[2] < 0 ? 1 : Math.max(0, 1 - (S.t - S.off[2] - 0.3) / 0.5)) : run ? 1 : 0, rpd = capd && (seal || !run || sp[2] >= IMPACT_CAP - 500); /* once donors are repaid +25%, the impact pipe is taken away and the rest goes to the creative team and filmmaker equity */
       var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = DCX - DR - 10, IY = DCY - 10; /* impact pipe pokes out of the donut a little, then turns down beside the other two (Nirvan) */ CW = TX + 50 - CL;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
       var hl = 'Profits ' + money(PJ); o += tx(B0 + 39, top + 29, hl, 16, ' font-weight="700" text-anchor="middle" fill="#6152a0"'); /* centred over the band amounts, one colour */
@@ -565,7 +566,7 @@ js = r'''<script>
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += tx(B0 + 39, my + 5 * NK * FK, money(seal ? fsp[g.n] : sp[g.n]), 14 * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="middle"');
         /* one line, pinned beside the band's amount so it stays put while the bands fill */
-        o += tx(B0 - 10, my + 4.5 * FK, '<tspan fill="' + (g.n === 2 ? '#6152a0' : '#1b1526') + '">' + nm[0] + '</tspan>\u2002<tspan fill="#5b6478">' + nm[1] + '</tspan>', 13, ' text-anchor="end"'); });
+        o += tx(B0 - 10, my + 4.5 * FK, '<tspan fill="' + (g.n === 2 ? '#6152a0' : '#1b1526') + '">' + nm[0] + '</tspan>\u2002<tspan fill="#5b6478">' + (g.n === 2 && rpd ? 'repaid' : nm[1]) + '</tspan>', 13, ' text-anchor="end"'); });
       /* earnings tank: its tap drains from the bottom straight into the top of the first chamber */
       var c0 = C[0], lo = Math.max(T.x, c0.x), hi = Math.min(T.x + T.w, c0.x + c0.w), VX = hi - 16;
       o += S ? gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, S.pt[0], S.ph[0]) : gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, d0, Math.max(d0, pipe[0]));
@@ -605,8 +606,10 @@ js = r'''<script>
          filmmaker equity from the lower-left slice and creative team from the lower-right (50%) side, each turning into its band */
       bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (my - 7) + ' Q' + IX + ',' + my + ' ' + (IX - 7) + ',' + my + ' H' + B1 : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; g.lx = lx;
         var sd = S ? S.pt[S.PI[g.n]] : dd, f = S ? S.ph[S.PI[g.n]] : run ? (pipe[3] >= 1 && st.spp != null ? st.spp : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
+        var gop = g.n === 2 ? iop : 1; if (!gop) { g.wet = false; return; } if (gop < 1) o += '<g opacity="' + gop.toFixed(2) + '">';
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
         if (f - sd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + BCOL[g.n] + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 ' + sd.toFixed(4) + ' ' + (f - sd).toFixed(4) + ' 2"/>';
+        if (gop < 1) o += '</g>';
         g.wet = f > 0.97 && sd < 0.9; });
       /* inside the splitter the share colours swirl, merge and part, each one leaving through its own outlet */
       function mix() { var t = RM.matches ? 0 : now / 1000, mv = run && dd === 0 ? 1 : 0.25, m = '<filter id="fmbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><g filter="url(#fmbl)" opacity="' + (0.9 * Math.min(1, (slv - 0.3) / 0.4)).toFixed(2) + '">';
@@ -639,7 +642,7 @@ js = r'''<script>
       o += fil(VX - 6, T.y + T.h, -1, 1, tc) + fil(VX + 6, T.y + T.h, 1, 1, tc) + fil(VX - 6, c0.y, -1, -1, cc) + fil(VX + 6, c0.y, 1, -1, cc);
       C.forEach(function (c, j) { o += fil(c.x + c.w, c.y + 12, 1, 1, (run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
         if (j < 2) { var nc = pipe[j + 1] >= 1 ? LQ : EM, ex = c.x + c.w + 22; o += fil(ex - 6, C[j + 1].y, -1, -1, nc) + fil(ex + 6, C[j + 1].y, 1, -1, nc); } });
-      bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, bc = g.wet ? BCOL[g.n] : EM;
+      bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, bc = g.wet ? BCOL[g.n] : EM; if (g.n === 2 && !iop) return;
         o += fil(B1, my - 5, 1, -1, bc) + fil(B1, my + 5, 1, 1, bc); }); /* every pipe joins its band from the side */
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
@@ -680,9 +683,9 @@ js = r'''<script>
          every chamber drains down to its outlet line and the pipes empty from the top, until everything has settled */
       var fin = split(pour(E)[3]), ftot = fin[0] + fin[1] + fin[2], FR = [0, 1, 2].map(function (n) { return ftot ? fin[n] / ftot : 0; });
       var Qp = Math.max(Math.max(E - SIZES[0], 0), 6e5) / 4.2, QT = Math.max(E / 1.6, Qp), PC = Qp * 0.4, XS = Qp * 0.5; /* the tank empties fast; the overflows then run on at a steady pace */
-      var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], RATE = [QT, Qp, Qp, Qp, Qp * FR[2], Qp * FR[0], Qp * FR[1]];
+      var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], RATE = [QT, Qp, Qp, Qp, Qp * Math.max(FR[2], SPLIT[2]), Qp * FR[0], Qp * FR[1]];
       var CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0, 0, 0], D = [0, 0, 0], BA = [0, 0, 0];
-      var FRT = [0, 0, 0], ORDER = [2, 0, 1], PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
+      var Pc = 0, capHit = false, FRT = [0, 0, 0], ORDER = [2, 0, 1], PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
       var VO = 450, T0 = performance.now(), last = T0, EPS = Math.max(E, 1) * 1e-4;
       function pipeIn(k, q, dt) { /* liquid enters pipe k; once the pipe has filled it delivers out the bottom; when the inflow stops it empties from the top */
         if (!CAPS[k]) return q * dt;
@@ -696,10 +699,11 @@ js = r'''<script>
         var q0 = Math.min(tank, QT * dt) / dt; tank -= q0 * dt; if (tank < EPS) { tank = 0; }
         intoChamber(0, pipeIn(0, q0, dt));
         for (var j = 0; j < 3; j++) { var o = Math.min(ex[j], Qp * 1.25 * Math.max(0.3, Math.min(1, Math.sqrt(ex[j] / XS))) * dt); /* outflow grows with the head above the outlet, so a chamber passing liquid on rises above the dashed line (Nirvan) */ if (ex[j] - o < EPS * 0.2) o = ex[j]; ex[j] -= o; FRT[j] += (Math.min(1, o / dt / Qp) - FRT[j]) * Math.min(1, dt * 5); /* how hard it is spilling, eased */ var got = pipeIn(j + 1, o / dt, dt);
-          if (j < 2) intoChamber(j + 1, got); else if (got > 0) { if (dstart < 0) dstart = simT; for (var n = 0; n < 3; n++) D[n] += got * FR[n]; } }
+          if (j < 2) intoChamber(j + 1, got); else if (got > 0) { if (dstart < 0) dstart = simT; var s0 = split(Pc); Pc += got; var s1 = split(Pc); capHit = s1[2] >= IMPACT_CAP - 1; for (var n = 0; n < 3; n++) D[n] += s1[n] - s0[n]; } /* profit divides as it arrives, so the impact share stops at its cap */ }
         /* the donut lights up slice by slice on a beat, and each slice then pours into its own pipe in the same order */
         ORDER.forEach(function (n, i) { if (dstart < 0 || simT < dstart + i * BEAT || !FR[n]) return; if (act[n] < 0) act[n] = simT;
           var r = Math.min(D[n], RATE[PI[n]] * dt); if (D[n] - r < EPS * 0.1) r = D[n]; D[n] -= r; BA[n] += pipeIn(PI[n], r / dt, dt);
+          if (off[n] < 0 && n === 2 && capHit && D[2] < EPS && pv[PI[2]] < EPS * 0.2) off[n] = simT; /* impact is repaid in full: its slice goes quiet while the others keep flowing */
           if (off[n] < 0 && !tank && pv[3] + ex[2] + ex[1] + ex[0] + pv[1] + pv[2] < EPS && D[n] < EPS && pv[PI[n]] < EPS * 0.2) off[n] = simT; });
       }
       function settled() { var lt = Math.max(lastIn[0], lastIn[1], lastIn[2]); return !tank && pv.every(function (v) { return v < EPS; }) && ex.every(function (v) { return v < EPS; }) && D.every(function (v) { return v < EPS; }) && simT - lt > 1.4 && ORDER.every(function (n) { return !FR[n] || (off[n] >= 0 && simT - off[n] > 0.45); }); }
