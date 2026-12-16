@@ -152,7 +152,7 @@ css += '''
 #wat-imp .fmvr b{color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmvsl{grid-column:1 / -1;width:100%;height:32px;margin:0;accent-color:#6152a0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmvh i{transition:none}}
-#wat-imp .fmvs{margin:8px 0 0;font-size:12px;color:#5b6478}
+#wat-imp .fmvs{margin:8px 0 0;font-size:12px;color:#5b6478}#wat-imp .fmreset{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 0;padding:0;background:none;border:0;color:#6152a0;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#wat-imp .fmreset:focus-visible{outline:2px solid #6152a0;outline-offset:2px;border-radius:4px}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
 #wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:52px}#wat-imp .fmtk{width:104px;height:104px}#wat-imp .fm2{margin:0 14% 0 4%}#wat-imp .fm3{margin:0 4% 0 12%}#wat-imp .fm35{margin:0 32px 0 4%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
 #wat-imp .fmdial{font-size:52px}#wat-imp .fmside{order:-1}#wat-imp .fmt{font-size:15px}}
@@ -681,8 +681,8 @@ js = r'''<script>
     var VARS = {
       costs: { get: function () { return COSTS; }, set: function (n) { COSTS = n; }, min: 25e4, max: 3e6, step: 1e4 },
       invest: { get: function () { return INVEST; }, set: function (n) { INVEST = n; }, min: 45e4, max: 3e6, step: 1e4 },
-      defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, min: 135e4, max: 3e6, step: 1e4 },
-      donated: { get: function () { return DONATED; }, set: function (n) { DONATED = n; }, max: 1e7, step: 1e3, full: 1 },
+      defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, min: 135e4, max: 25e5, step: 1e4 }, /* sweat equity capped at $2.5M (Nirvan) */
+      donated: { get: function () { return DONATED; }, set: function (n) { DONATED = n; }, min: 1e6, max: 1e7, step: 1e3, full: 1 },
       ret: { get: function () { return RET; }, set: function (n) { RET = n; }, pct: 1, max: 1 }
     };
     function fmtVar(k, v) { var d = VARS[k]; return d.pct ? Math.round(v * 1000) / 10 + '%' : d.full ? moneyFull(v) : money(v); }
@@ -697,6 +697,8 @@ js = r'''<script>
     function syncVars() { vins.forEach(function (i) { var k = i.dataset.var, v = VARS[k].get(); if (i.type === 'range') { if (document.activeElement !== i) i.value = v; var o = root.querySelector('[data-vv=' + k + ']'); if (o) o.textContent = fmtVar(k, v); } else if (document.activeElement !== i) i.value = fmtVar(k, v); });
       q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
     function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(sealSt(E)); }
+    var VDEF = {}; Object.keys(VARS).forEach(function (k) { VDEF[k] = VARS[k].get(); }); /* the starting figures, for Reset */
+    var rst = root.querySelector('.fmreset'); if (rst) rst.addEventListener('click', function () { Object.keys(VDEF).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); });
     vins.forEach(function (inp) {
       var k = inp.dataset.var;
       if (inp.type === 'range') { inp.addEventListener('input', function () { setVar(k, +inp.value); syncVars(); }); return; }
@@ -709,8 +711,8 @@ js = r'''<script>
     if (vh && vb) vh.addEventListener('click', function () { var o = vh.getAttribute('aria-expanded') !== 'true'; vh.setAttribute('aria-expanded', o); vb.hidden = !o; });
     syncVars();
     btn.addEventListener('click', play);
-    fm.addEventListener('click', function (e) { if (!e.target.closest('input,.fmhs')) play(); }); /* tapping an explainer only opens its note */
-    fm.addEventListener('keydown', function (e) { if (e.target.closest('input,.fmhs')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+    fm.addEventListener('click', function (e) { if (!e.target.closest('input,.fmhs,.fmreset')) play(); }); /* tapping an explainer only opens its note */
+    fm.addEventListener('keydown', function (e) { if (e.target.closest('input,.fmhs,.fmreset')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
     var st0 = sealSt(E); render(st0); /* ready state: valve closed, tubes empty, until Play or a change */
     /* the profit pipe ends exactly at the lowest stem, so trunk and stems read as one shape */
     var fm4 = root.querySelector('.fm4'), lowSt = root.querySelector('.fs3 .fmst');
