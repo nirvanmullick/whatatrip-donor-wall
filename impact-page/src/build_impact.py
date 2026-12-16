@@ -562,8 +562,8 @@ js = r'''<script>
       bands.forEach(function (g) { var k = LN[g.n], lx = LX[k], my = g.n === 3 ? ay : g.top + g.h / 2, d = 'M' + lx + ',' + (SY + SH) + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1;
         var f = run ? (on ? Math.min(1, (g.lf || 0) * 8 + 0.02) : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
-        if (f - dd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="10" stroke-dasharray="0 ' + dd.toFixed(4) + ' ' + (f - dd).toFixed(4) + ' 2"/>';
-        if (f >= 1 && dd < 0.9) o += '<path d="M' + (lx + 5) + ',' + my.toFixed(1) + ' H' + (B1 - 2) + '" stroke="url(#fmg' + g.n + ')" stroke-width="10" fill="none"/>';
+        o += '<linearGradient id="fml' + g.n + '" gradientUnits="userSpaceOnUse" x1="0" y1="' + (SY + SH) + '" x2="0" y2="' + (SY + SH + 16) + '"><stop offset="0" stop-color="' + LQ + '"/><stop offset="1" stop-color="' + BCOL[g.n] + '"/></linearGradient>'; /* each stream takes its own colour right as it leaves the splitter */
+        if (f - dd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="url(#fml' + g.n + ')" stroke-width="10" stroke-dasharray="0 ' + dd.toFixed(4) + ' ' + (f - dd).toFixed(4) + ' 2"/>';
         g.wet = f > 0 && dd < 0.9; });
       var spth = rp(SXL, SY, SXW, SH, 6);
       o += '<clipPath id="fmcp"><path d="' + spth + '"/></clipPath><path d="' + spth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcp)">' + rc(SXL, SY + SH * (1 - slv), SXW, SH * slv, LQ) + '</g><path d="' + spth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>';
