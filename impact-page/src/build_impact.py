@@ -496,7 +496,7 @@ js = r'''<script>
       var bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(sp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
       var top = yy - 48;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#1b1526"/>';
-      o += tx(CL + 16, top + 29, 'Profits', 16, ' font-weight="700" fill="#f1d28a"') + tx(B1, top + 29, money(P), 16, ' font-weight="700" fill="#fff" text-anchor="end"');
+      o += tx(B1, top + 29, '<tspan fill="#f1d28a">Profits</tspan>\u2002<tspan fill="#fff">' + money(P) + '</tspan>', 16, ' font-weight="700" text-anchor="end"');
       bands.forEach(function (g) {  });
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += rc(B0, g.top, 78, g.h, BCOL[g.n], P > 0 ? '' : ' fill-opacity=".4"') + tx(B0 + 39, my + 5, money(sp[g.n]), 14, ' font-weight="700" fill="#fff" text-anchor="middle"');
