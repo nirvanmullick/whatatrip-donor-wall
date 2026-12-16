@@ -764,11 +764,13 @@
       /* while a full chamber pours out, its surface dips a little toward the outlet; when the outflow stops it eases flat */
       var sk = [0, 1, 2].map(function (j) { var act = run && lv[j] >= 1 && pipe[j + 1] > 0 && (j < 2 ? lv[j + 1] < 1 : !!st.e && P < pour(st.e)[3] - 1);
         if (act) { OUTS[j] = now; return -0.8; } var a = now - OUTS[j]; if (!run && !st.dr) OUTS[j] = 0; return OUTS[j] && a < 750 ? -0.8 * Math.pow(1 - a / 750, 2) : 0; });
+      /* once the level reaches the outlet opening, thick liquid starts pushing out into the pipe while the chamber keeps filling */
+      var pv = C.map(function (c, j) { var thr = 1 - 12 / c.h; return lv[j] >= 1 ? 0.45 + 0.55 * pipe[j + 1] : lv[j] > thr ? 0.45 * Math.pow((lv[j] - thr) / (1 - thr), 1.4) : 0; });
       /* chambers fill from the bottom; connector pipes stay full once money has passed through them */
       C.forEach(function (c, j) { var pth = rp(c.x, c.y, c.w, +c.h.toFixed(1), 6, true);
         o += '<clipPath id="fmcc' + j + '"><path d="' + pth + '"/></clipPath><path d="' + pth + '" fill="#f3f0fa" stroke="' + WL + '" stroke-width="1.5"/><g clip-path="url(#fmcc' + j + ')">' + (run && lv[j] > 0 && lv[j] < 1 ? liq(c.x, c.w, c.y + c.h, c.y + c.h - c.h * lv[j], j ? C[j - 1].x + CWD + 22 : VX, 1, LQ) : sk[j] ? liq(c.x, c.w, c.y + c.h, c.y, c.x + c.w, sk[j], LQ) : rc(c.x, c.y + c.h - c.h * lv[j], c.w, c.h * lv[j], LQ)) + '</g><path d="' + pth + '" fill="none" stroke="' + WL + '" stroke-width="1.5"/>'; });
       C.forEach(function (c, j) { var ox = c.x + c.w, y0 = c.y + 6, dx = j < 2 ? ox + 22 : TX, end = j < 2 ? 'V' + C[j + 1].y : 'V' + (ay - 10) + ' Q' + TX + ',' + ay + ' ' + (TX - 10) + ',' + ay + ' H' + B1;
-        o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, 0, pipe[j + 1]); });
+        o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, 0, run ? pv[j] : pipe[j + 1]); });
       var on = P > 0 && pipe[3] >= 1;
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2; if (g.n === 3 && !on) return;
         o += '<path d="' + (g.n === 3 ? 'M' + TX + ',' + (ay - 18) + ' V' + (ay - 10) + ' Q' + TX + ',' + ay + ' ' + (TX - 10) + ',' + ay : 'M' + TX + ',' + my.toFixed(1)) + ' H' + (B1 - 2) + '" fill="none" stroke="' + (on ? 'url(#fmg' + g.n + ')' : EM) + '" stroke-width="12"/>'; });
@@ -778,11 +780,11 @@
       for (i = 1; i < 3; i++) if (run && pipe[i] >= 1 && lv[i] < 1) stream(C[i - 1].x + CWD + 22, C[i], i);
       /* seamless joints: no wall line where a pipe meets its chamber */
       o += rc(VX - 6, T.y + T.h - 2, 12, 4, pipe[0] - d0 > 0 || st.f1 > 0.01 ? LQ : EM) + rc(VX - 6, c0.y - 2, 12, 4, (pipe[0] >= 1 && d0 < 1) || lv[0] > 0.97 ? LQ : EM);
-      C.forEach(function (c, j) { o += rc(c.x + c.w - 2, c.y - 0.75, 4, 12.75, pipe[j + 1] > 0 || lv[j] > 0.97 ? LQ : EM); if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
+      C.forEach(function (c, j) { var ly = Math.max(c.y - 0.75, c.y + c.h - c.h * lv[j]), wet = run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97; o += rc(c.x + c.w - 2, c.y - 0.75, 4, 12.75, EM) + (wet ? rc(c.x + c.w - 2, ly, 4, c.y + 12 - ly, LQ) : ''); if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
       /* rounded joints: no hard square corner where a pipe meets a box or branches off the profit pipe */
       var tc = pipe[0] - d0 > 0 || st.f1 > 0.01 ? LQ : EM, cc = (pipe[0] >= 1 && d0 < 1) || lv[0] > 0.97 ? LQ : EM;
       o += fil(VX - 6, T.y + T.h, -1, 1, tc) + fil(VX + 6, T.y + T.h, 1, 1, tc) + fil(VX - 6, c0.y, -1, -1, cc) + fil(VX + 6, c0.y, 1, -1, cc);
-      C.forEach(function (c, j) { o += fil(c.x + c.w, c.y + 12, 1, 1, pipe[j + 1] > 0 || lv[j] > 0.97 ? LQ : EM);
+      C.forEach(function (c, j) { o += fil(c.x + c.w, c.y + 12, 1, 1, (run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
         if (j < 2) { var nc = pipe[j + 1] >= 1 ? LQ : EM, ex = c.x + c.w + 22; o += fil(ex - 6, C[j + 1].y, -1, -1, nc) + fil(ex + 6, C[j + 1].y, 1, -1, nc); } });
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, bc = on ? BCOL[g.n] : EM, lc = on ? LQ : EM;
         if (g.n === 3 && !on) return;
