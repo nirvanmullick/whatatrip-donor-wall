@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T03:14:33.102Z",
+  "updated": "2026-12-16T14:37:27.145Z",
   "count": 105,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Marsha Rosenbaum",
       "anonymous": false,
       "amount": 2500,
-      "time": "1 day ago",
+      "time": "2 days ago",
       "matched": true
     },
     {
@@ -86,7 +86,7 @@
       "ts": "2026-11-15T09:30:03.529-08:00",
       "anonymous": true,
       "amount": 1000,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "comment": "Thanks for this awesome + inspiring + important work - it was great to be part of the salon at Lightening Society too!",
       "matched": true
     },
