@@ -137,6 +137,8 @@ css += '''
 #wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
 #wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
+#wat-imp .ydon{display:inline-flex}
+#wat-imp .ydon{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:160px;margin-top:24px;padding:0 28px;border-radius:999px;background:#f1d28a;color:#1b1526;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 2px 10px rgba(27,21,38,.18)}#wat-imp .ydon:hover{background:#f6dea3}#wat-imp .ydon:focus-visible{outline:2px solid #fff;outline-offset:3px}#wat-imp .jdlg{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,4,8,.72)}#wat-imp .jdlg[hidden]{display:none}#wat-imp .jcard{position:relative;font-family:'IBM Plex Sans',system-ui,sans-serif;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:#0b0909;color:#f3ece8;border:1px solid #2c2423;border-radius:12px;padding:32px 28px 28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}#wat-imp .jcard h3{margin:0 0 6px;font-size:26px;line-height:1.2;color:#fff}#wat-imp .jcard p{margin:0 0 18px;color:#c9c2bf}#wat-imp .jx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c9c2bf;font-size:26px;cursor:pointer;border-radius:8px}#wat-imp .jx:focus-visible{outline:2px solid #6cb8ff}#wat-imp .jf{display:block;margin:0 0 12px;font-size:14px;color:#c9c2bf}#wat-imp .jf input,#wat-imp .jf textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border:1px solid #3a3030;border-radius:8px;background:#161212;color:#fff;font:inherit;font-size:16px}#wat-imp .jf input:focus,#wat-imp .jf textarea:focus{outline:2px solid #6cb8ff;outline-offset:0;border-color:transparent}#wat-imp .jroles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}#wat-imp .jroles legend{margin:0 0 8px;font-size:14px;color:#c9c2bf}#wat-imp .jroles label{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #3a3030;border-radius:999px;font-size:14px;cursor:pointer}#wat-imp .jroles input{accent-color:#2f9bff}#wat-imp .jact{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#wat-imp .jgo{min-height:48px;padding:0 28px;border:0;border-radius:6px;background:linear-gradient(90deg,#2f9bff,#a46ef2 55%,#e5311f);color:#fff;font:600 15px/1 inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}#wat-imp .jskip{min-height:44px;border:0;background:none;color:#c9c2bf;font:inherit;text-decoration:underline;cursor:pointer}#wat-imp .jmsg{min-height:20px;margin:8px 0 0;font-size:14px;color:#ff8a80}#wat-imp .jhp{position:absolute;left:-9999px}
 @media(max-width:600px){#wat-imp .bcols{grid-template-columns:1fr!important}}
 #wat-imp .fmticks{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:1;display:flex;justify-content:space-between;font-size:12px;line-height:1;color:#5b6478;pointer-events:none;opacity:0;transition:opacity .2s}#wat-imp .fmtrack:hover .fmticks,#wat-imp .fmtrack:focus-within .fmticks{opacity:1} /* the ends of the range sit right on the track and show only while you use it (Nirvan) */
 #wat-imp .fmplay{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#6152a0;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
@@ -293,12 +295,50 @@ js = r'''<script>
     var t = document.querySelector(location.hash);
     if (t && root.contains(t)) setTimeout(function () { t.scrollIntoView(); }, 60);
   }
+  /* Pledge's donate pop-up: any data-plg-action="donate" button opens it right here */
+  if (!document.querySelector('script[src*="pledge.to/embed/widget.js"]')) { var plg = document.createElement('script'); plg.src = 'https://www.pledge.to/embed/widget.js'; plg.async = true; document.head.appendChild(plg); }
+  /* Join us: the same sign-up as truthnotdare.org (same list), opened here instead of sending people away */
+  (function () {
+    var URL = 'https://script.google.com/macros/s/AKfycbzGF-9HrQgbF6EgF4mtYgQtCPdh9nTEWu1xer5dA-OEtQLY5sOaI3MMJdowVzZrRtX-4Q/exec';
+    var ROLES = ['Funder', 'Organization', 'Educator', 'Parent', 'Student', 'Harm reduction', 'Drug policy reform', 'Clinician', 'Researcher', 'Journalist / media', 'Artist / creator'];
+    var d = document.createElement('div'); d.className = 'jdlg'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'jtitle');
+    d.innerHTML = '<div class="jcard"><button type="button" class="jx" aria-label="Close">&times;</button><form novalidate>' +
+      '<div class="j1"><h3 id="jtitle">Join us to get involved</h3><p>Join our campaign for safe, honest drug education.</p>' +
+      '<label class="jf">Name<input name="name" type="text" autocomplete="name" maxlength="100"></label>' +
+      '<label class="jf">Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>' +
+      '<label class="jhp" aria-hidden="true">Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label>' +
+      '<div class="jact"><button type="submit" class="jgo">Join us</button></div></div>' +
+      '<div class="j2" hidden><h3>&#10003; We signed you up!</h3><p>Tell us a little more about yourself (optional).</p>' +
+      '<fieldset class="jroles"><legend>I&#39;m a&hellip;</legend>' + ROLES.map(function (r) { return '<label><input type="checkbox" name="role" value="' + r + '">' + r + '</label>'; }).join('') + '</fieldset>' +
+      '<label class="jf">How would you like to get involved?<textarea name="note" rows="3" maxlength="2000"></textarea></label>' +
+      '<div class="jact"><button type="submit" class="jgo">Send</button><button type="button" class="jskip">Skip</button></div></div>' +
+      '<div class="j3" hidden><h3>Thank you!</h3><p>We&#39;ll be in touch about T.R.U.T.H. Not D.A.R.E.</p><div class="jact"><button type="button" class="jgo jdone">Close</button></div></div>' +
+      '<p class="jmsg" aria-live="polite"></p></form></div>';
+    root.appendChild(d);
+    var f = d.querySelector('form'), msg = d.querySelector('.jmsg'), saved = null, back = null;
+    function send(o) { var b = JSON.stringify(o); return fetch(URL, { method: 'POST', body: b }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.ok); }).catch(function () { return fetch(URL, { method: 'POST', mode: 'no-cors', body: b }).then(function () { return true; }, function () { return false; }); }); }
+    function step(n) { [1, 2, 3].forEach(function (k) { d.querySelector('.j' + k).hidden = k !== n; }); var t = d.querySelector('.j' + n + ' input:not([tabindex]),.j' + n + ' .jgo'); if (t) t.focus(); }
+    function open(e) { e.preventDefault(); back = document.activeElement; msg.textContent = ''; d.hidden = false; document.documentElement.style.overflow = 'hidden'; step(saved ? 3 : 1); }
+    function close() { d.hidden = true; document.documentElement.style.overflow = ''; if (back && back.focus) back.focus(); }
+    root.querySelectorAll('[data-join]').forEach(function (a) { a.addEventListener('click', open); });
+    d.querySelector('.jx').addEventListener('click', close); d.querySelector('.jdone').addEventListener('click', close);
+    d.addEventListener('click', function (e) { if (e.target === d) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) close(); });
+    d.querySelector('.jskip').addEventListener('click', function () { step(3); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg.textContent = '';
+      if (!saved) { var el = f.elements, em = el['email']; if (!em.value || !em.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
+        saved = { name: el['name'].value.trim(), email: em.value.trim() };
+        send({ name: saved.name, email: saved.email, role: '', note: '', 'bot-field': el['bot-field'].value, page: location.href }); step(2); return; }
+      var roles = [].map.call(f.querySelectorAll('input[name="role"]:checked'), function (c) { return c.value; }).join(', ');
+      send({ update: 1, name: saved.name, email: saved.email, role: roles, note: f.elements['note'].value.trim(), page: location.href }); step(3); });
+  })();
   /* the gift: hover anywhere on its card and the big gift holds the little one out; it opens its
      eyes, smiles, blinks, closes them again; leave and it is pulled back in. Phones have no
      hover, so there it happens when the card scrolls into view. */
   var gift = root.querySelector('svg.gift');
   if (gift) {
-    var gbox = gift.closest('a') || gift.parentElement;
+    var gbox = gift.closest('.mhead') || gift.closest('a') || gift.parentElement; /* the whole purple box is the hover area (Nirvan) */
     var gon = function (v) { gift.classList.toggle('go', v); };
     if (window.matchMedia && matchMedia('(hover: hover)').matches) {
       gbox.addEventListener('mouseenter', function () { gon(true); });

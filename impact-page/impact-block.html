@@ -141,6 +141,8 @@
 #wat-imp .fmside{display:flex;flex-direction:column;gap:10px;min-width:0}
 #wat-imp .fmdial{font-size:64px;line-height:1;color:#6152a0;font-variant-numeric:tabular-nums}
 #wat-imp .fmsl{width:100%;accent-color:#6152a0;height:32px;margin:0}
+#wat-imp .ydon{display:inline-flex}
+#wat-imp .ydon{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:160px;margin-top:24px;padding:0 28px;border-radius:999px;background:#f1d28a;color:#1b1526;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 2px 10px rgba(27,21,38,.18)}#wat-imp .ydon:hover{background:#f6dea3}#wat-imp .ydon:focus-visible{outline:2px solid #fff;outline-offset:3px}#wat-imp .jdlg{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,4,8,.72)}#wat-imp .jdlg[hidden]{display:none}#wat-imp .jcard{position:relative;font-family:'IBM Plex Sans',system-ui,sans-serif;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:#0b0909;color:#f3ece8;border:1px solid #2c2423;border-radius:12px;padding:32px 28px 28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}#wat-imp .jcard h3{margin:0 0 6px;font-size:26px;line-height:1.2;color:#fff}#wat-imp .jcard p{margin:0 0 18px;color:#c9c2bf}#wat-imp .jx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:#c9c2bf;font-size:26px;cursor:pointer;border-radius:8px}#wat-imp .jx:focus-visible{outline:2px solid #6cb8ff}#wat-imp .jf{display:block;margin:0 0 12px;font-size:14px;color:#c9c2bf}#wat-imp .jf input,#wat-imp .jf textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border:1px solid #3a3030;border-radius:8px;background:#161212;color:#fff;font:inherit;font-size:16px}#wat-imp .jf input:focus,#wat-imp .jf textarea:focus{outline:2px solid #6cb8ff;outline-offset:0;border-color:transparent}#wat-imp .jroles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}#wat-imp .jroles legend{margin:0 0 8px;font-size:14px;color:#c9c2bf}#wat-imp .jroles label{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #3a3030;border-radius:999px;font-size:14px;cursor:pointer}#wat-imp .jroles input{accent-color:#2f9bff}#wat-imp .jact{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#wat-imp .jgo{min-height:48px;padding:0 28px;border:0;border-radius:6px;background:linear-gradient(90deg,#2f9bff,#a46ef2 55%,#e5311f);color:#fff;font:600 15px/1 inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}#wat-imp .jskip{min-height:44px;border:0;background:none;color:#c9c2bf;font:inherit;text-decoration:underline;cursor:pointer}#wat-imp .jmsg{min-height:20px;margin:8px 0 0;font-size:14px;color:#ff8a80}#wat-imp .jhp{position:absolute;left:-9999px}
 @media(max-width:600px){#wat-imp .bcols{grid-template-columns:1fr!important}}
 #wat-imp .fmticks{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:1;display:flex;justify-content:space-between;font-size:12px;line-height:1;color:#5b6478;pointer-events:none;opacity:0;transition:opacity .2s}#wat-imp .fmtrack:hover .fmticks,#wat-imp .fmtrack:focus-within .fmticks{opacity:1} /* the ends of the range sit right on the track and show only while you use it (Nirvan) */
 #wat-imp .fmplay{align-self:flex-start;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#6152a0;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
@@ -234,9 +236,24 @@
 <section id="campaign" class="tnd" style="background:#0b0909;color:#f3ece8;padding:96px 0;min-height:calc(100vh - var(--wat-hh,60px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">
 <div class="w camp">
 <div>
-<p style="margin:0 0 8px;color:#6cb8ff;font-weight:600;font-size:17px">Join our impact campaign</p>
+<p style="margin:0 0 8px;color:#6cb8ff;font-weight:600;font-size:17px">Our impact campaign</p>
 <h1 style="margin:0"><img src="https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@1d4f5727013f51b454d88e37a3b530347879387e/impact-page/img/truthnotdare-logo.webp" alt="T.R.U.T.H. Not D.A.R.E." style="display:block;width:min(600px,100%);height:auto;margin-left:-12px"></h1>
-<div class="tndcta" style="justify-content:center;margin-top:72px;max-width:576px"><a class="tndbtn" href="https://truthnotdare.org/#su">Join us</a><a class="tndbtn" href="https://truthnotdare.org/donate/">Donate</a></div>
+</div>
+<div>
+<p style="font-size:30px;font-weight:600;margin:0 0 16px;line-height:1.25;color:#fff">Honest education about the real risks and potential benefits of psychedelics and other drugs.</p>
+<p style="margin:0;color:#c9c2bf;font-size:19px;line-height:1.5">Safety-first, harm-reduction drug education, co-founded by Rick Doblin, founder of MAPS. It replaces the scare tactics many of us grew up with, and launches with What a Trip.</p>
+</div>
+</div>
+<div class="w g3" style="margin-top:72px">
+<div style="background:#161212;border-top:4px solid #2f9bff;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Not boring curriculum</h3><p style="margin:8px 0 0;color:#a99d98">Sparked by the film and built from many more real stories, for honest drug education everywhere.</p></div>
+<div style="background:#161212;border-top:4px solid #a46ef2;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Videos and materials</h3><p style="margin:8px 0 0;color:#a99d98">Inspired by the film, for schools, educators, parents and communities to use.</p></div>
+<div style="background:#161212;border-top:4px solid #e5311f;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Free screenings</h3><p style="margin:8px 0 0;color:#a99d98">Bringing What a Trip to underserved communities, at no cost.</p></div>
+</div>
+<div class="w camp" style="margin-top:80px;padding-top:56px;border-top:1px solid #2c2423">
+<div>
+<h2 class="ttl" style="font-size:56px;margin:0 0 12px;color:#fff">How to get involved</h2>
+<p style="margin:0;color:#c9c2bf;font-size:19px;max-width:520px">Sign up to hear about screenings, the curriculum and ways to help, or give to the campaign directly.</p>
+<div class="tndcta" style="margin-top:36px"><a class="tndbtn" href="https://truthnotdare.org/#su" data-join>Join us</a><a class="tndbtn" href="https://truthnotdare.org/donate/" data-plg-action="donate" data-widget-id="hkDRpXUjJCLmR2aW">Donate</a></div>
 </div>
 <figure style="margin:0">
 <div style="border-radius:10px;overflow:hidden;aspect-ratio:4/4.4;background:#2a0f0c"><img src="https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@1d4f5727013f51b454d88e37a3b530347879387e/impact-page/img/impact-rick-face.jpg" alt="Rick Doblin lit in red and blue" style="width:100%;height:100%;object-fit:cover;object-position:46% 45%;display:block"></div>
@@ -245,28 +262,6 @@
 <p class="mono" style="margin:0;font-size:14px;color:#a99d98"><span style="color:#fff">Rick Doblin</span> &#183; Co-founder of T.R.U.T.H. Not D.A.R.E.</p>
 </figcaption>
 </figure>
-</div>
-<div class="w" style="margin-top:80px;padding-top:48px;border-top:1px solid #2c2423">
-<p style="font-size:30px;font-weight:600;margin:0 0 12px;line-height:1.25;max-width:860px">Honest education about the real risks and potential benefits of psychedelics and other drugs.</p>
-<p style="margin:0;color:#a99d98;max-width:680px;font-size:18px">Safety-first, harm-reduction drug education to replace the scare tactics many of us grew up with. It launches with What a Trip.</p>
-</div>
-<div class="w g3" style="margin-top:40px">
-<div style="background:#161212;border-top:4px solid #2f9bff;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Not boring curriculum</h3><p style="margin:8px 0 0;color:#a99d98">Sparked by the film and built from many more real stories, for honest drug education everywhere.</p></div>
-<div style="background:#161212;border-top:4px solid #a46ef2;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Videos and materials</h3><p style="margin:8px 0 0;color:#a99d98">Inspired by the film, for schools, educators, parents and communities to use.</p></div>
-<div style="background:#161212;border-top:4px solid #e5311f;padding:22px;border-radius:2px"><h3 class="ttl" style="font-size:30px">Free screenings</h3><p style="margin:8px 0 0;color:#a99d98">Bringing What a Trip to underserved communities, at no cost.</p></div>
-</div>
-<div class="w" style="margin-top:64px">
-<h3 class="ttl" style="font-size:36px;margin:0 0 20px">How the campaign is funded</h3>
-<div class="g2" style="gap:16px">
-<a href="#model" style="display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#fff;background:#161212;border:1px solid #2c2423;border-top:4px solid #a46ef2;border-radius:4px;padding:20px 24px">
-<span><span style="display:block;font-weight:600;font-size:19px">Through the film</span><span style="color:#a99d98">Donor gifts to What a Trip can return up to 1.25&#215; to the campaign. See the impact model.</span></span>
-<span style="font-size:28px;color:#f1d28a">&#8595;</span>
-</a>
-<a href="https://truthnotdare.org" style="display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#fff;background:#161212;border:1px solid #2c2423;border-top:4px solid #2f9bff;border-radius:4px;padding:20px 24px">
-<span><span style="display:block;font-weight:600;font-size:19px">Give to the campaign directly</span><span style="color:#a99d98">Earmark your gift for T.R.U.T.H. Not D.A.R.E. at TRUTHnotDARE.org.</span></span>
-<span style="font-size:28px;color:#6cb8ff">&#8599;</span>
-</a>
-</div>
 </div>
 </section>
 
@@ -280,11 +275,12 @@
 <!-- MODEL -->
 <section id="model" style="background:#ece7f7;padding:96px 0 40px">
 <div class="w">
-<div class="mhead" style="background:#6152a0;color:#fff;border-radius:16px;padding:48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-bottom:32px"><svg class="gift2" viewBox="0 0 200 190" width="200" height="190" aria-hidden="true" style="flex:none;overflow:visible"><g transform="translate(200 0) scale(-1 1)"><g stroke="#1b1526" stroke-opacity=".18" stroke-width="1.5" stroke-linejoin="round"><path d="M36 64 L140 64 L140 168 L36 168 Z" fill="#f1d28a"/><path d="M140 64 L176 43 L176 147 L140 168 Z" fill="#d2ad5e"/><path d="M36 64 L72 43 L176 43 L140 64 Z" fill="#f8e6b8"/></g><g fill="#3f3470"><path d="M51 57 L155 57 L161 50 L57 50 Z"/><path d="M155 57 L161 50 L161 154 L155 161 Z"/></g><g fill="#3f3470" stroke="#1b1526" stroke-opacity=".3" stroke-width="1.4" stroke-linejoin="round"><path d="M101 54 L88 76 L96 73 L99 82 L110 56Z"/><path d="M111 54 L120 75 L126 70 L131 77 L117 53Z"/><path fill-rule="evenodd" d="M106 53 C84 16 62 24 74 44 C80 54 96 55 106 53Z M101 50 C89 31 78 32 80 41 C82 48 93 50 101 50Z"/><path fill-rule="evenodd" d="M106 53 C130 14 154 22 140 42 C132 54 116 55 106 53Z M111 50 C123 30 135 31 134 39 C132 47 120 50 111 50Z"/><ellipse cx="106" cy="53" rx="8" ry="6"/></g><g><ellipse cx="68" cy="96" rx="6" ry="8" fill="#1b1526"/><ellipse cx="106" cy="96" rx="6" ry="8" fill="#1b1526"/><circle cx="66" cy="93" r="2.2" fill="#fff"/><circle cx="104" cy="93" r="2.2" fill="#fff"/></g><circle cx="54" cy="110" r="7" fill="#d99a4e" opacity=".45"/><circle cx="120" cy="110" r="7" fill="#d99a4e" opacity=".45"/><path d="M76 108 Q87 120 98 108" fill="none" stroke="#1b1526" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#e2b85e" stroke-width="9" stroke-linecap="round"><path d="M37 118 C22 134 24 159 44 163"/><path d="M146 114 C162 132 154 162 118 164"/></g><g transform="translate(-10 12)"><g><g stroke="#1b1526" stroke-opacity=".25" stroke-width="1.2" stroke-linejoin="round"><path d="M64 132 L108 132 L108 176 L64 176 Z" fill="#3f3470"/><path d="M108 132 L124 122 L124 166 L108 176 Z" fill="#2c2350"/><path d="M64 132 L80 122 L124 122 L108 132 Z" fill="#544594"/></g><g fill="#f1d28a"><path d="M113 128.9 L116 127 L116 171 L113 172.9 Z"/><path d="M69 129.5 L113 129.5 L116 127 L72 127 Z"/><g stroke="#3f3470" stroke-width="2" stroke-linejoin="round"><path d="M90.5 128.5 L84 139.5 L88 138 L89.5 142.5 L95 129.5Z"/><path d="M95.5 128.5 L100 139 L103 136.5 L105.5 140 L98.5 128Z"/><path d="M93 128 C80 104 66 110 75 123 C80 129 88 129 93 128Z" fill="#3a2f6b"/><path d="M93 128 C106 103 121 109 112 122 C107 129 98 129 93 128Z" fill="#3a2f6b"/><path fill="none" stroke="#f1d28a" stroke-width="2.6" d="M92 126.5 C81 108 70 112 76.6 122 C80.5 127 87 127.4 92 126.5Z M94 126.5 C105 107 117 112 110.6 121 C106.6 127 99.5 127.4 94 126.5Z"/><ellipse cx="93" cy="128" rx="5" ry="4"/></g></g><circle cx="72" cy="155" r="3" fill="#e9a0c4" opacity=".4"/><circle cx="100" cy="155" r="3" fill="#e9a0c4" opacity=".4"/><path d="M75.8 147 Q78.5 150 81.2 147 M90.8 147 Q93.5 150 96.2 147" fill="none" stroke="#e4ddf7" stroke-width="1.8" stroke-linecap="round"/><path d="M82.4 156 Q86 160.2 89.6 156" fill="none" stroke="#e4ddf7" stroke-width="2" stroke-linecap="round"/><g fill="#e9c477" stroke="#1b1526" stroke-opacity=".15" stroke-width="1.2"><circle cx="60" cy="152" r="8.5"/><circle cx="121" cy="153" r="8.5"/></g></g></g><g stroke="#ece7f7" stroke-width="2.6" stroke-linecap="round" opacity=".85"><path d="M22 20v10M17 25h10"/><path d="M186 14v8M182 18h8"/><path d="M14 88v6M11 91h6"/></g></g></svg><div style="min-width:0">
-<p style="margin:0 0 12px;font-weight:700;color:#f1d28a">Our impact model</p>
-<h2 class="ttl mid" style="font-size:76px;max-width:980px;color:#fff">Your gift keeps giving</h2>
+<h2 class="ttl" style="font-size:88px;line-height:.95;color:#1b1526;margin:0 0 24px">Our impact model</h2>
+<div class="mhead" style="background:#6152a0;color:#fff;border-radius:16px;padding:48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-bottom:32px"><svg class="gift" viewBox="0 0 200 190" width="184" height="175" aria-hidden="true" style="flex:none;overflow:visible"><g transform="translate(200 0) scale(-1 1)"><g stroke="#1b1526" stroke-opacity=".18" stroke-width="1.5" stroke-linejoin="round"><path d="M36 64 L140 64 L140 168 L36 168 Z" fill="#f1d28a"/><path d="M140 64 L176 43 L176 147 L140 168 Z" fill="#d2ad5e"/><path d="M36 64 L72 43 L176 43 L140 64 Z" fill="#f8e6b8"/></g><g fill="#3f3470"><path d="M51 57 L155 57 L161 50 L57 50 Z"/><path d="M155 57 L161 50 L161 154 L155 161 Z"/></g><g fill="#3f3470" stroke="#1b1526" stroke-opacity=".3" stroke-width="1.4" stroke-linejoin="round"><path d="M101 54 L88 76 L96 73 L99 82 L110 56Z"/><path d="M111 54 L120 75 L126 70 L131 77 L117 53Z"/><path fill-rule="evenodd" d="M106 53 C84 16 62 24 74 44 C80 54 96 55 106 53Z M101 50 C89 31 78 32 80 41 C82 48 93 50 101 50Z"/><path fill-rule="evenodd" d="M106 53 C130 14 154 22 140 42 C132 54 116 55 106 53Z M111 50 C123 30 135 31 134 39 C132 47 120 50 111 50Z"/><ellipse cx="106" cy="53" rx="8" ry="6"/></g><g class="eb"><ellipse cx="68" cy="96" rx="6" ry="8" fill="#1b1526"/><ellipse cx="106" cy="96" rx="6" ry="8" fill="#1b1526"/><circle cx="66" cy="93" r="2.2" fill="#fff"/><circle cx="104" cy="93" r="2.2" fill="#fff"/></g><circle cx="54" cy="110" r="7" fill="#d99a4e" opacity=".45"/><circle cx="120" cy="110" r="7" fill="#d99a4e" opacity=".45"/><path d="M76 108 Q87 120 98 108" fill="none" stroke="#1b1526" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#e2b85e" stroke-width="9" stroke-linecap="round"><path d="M37 118 C22 134 24 159 44 163"/><path d="M146 114 C162 132 154 162 118 164"/></g><g transform="translate(-10 12)"><g class="gpush"><g stroke="#1b1526" stroke-opacity=".25" stroke-width="1.2" stroke-linejoin="round"><path d="M64 132 L108 132 L108 176 L64 176 Z" fill="#3f3470"/><path d="M108 132 L124 122 L124 166 L108 176 Z" fill="#2c2350"/><path d="M64 132 L80 122 L124 122 L108 132 Z" fill="#544594"/></g><g fill="#f1d28a"><path d="M113 128.9 L116 127 L116 171 L113 172.9 Z"/><path d="M69 129.5 L113 129.5 L116 127 L72 127 Z"/><g stroke="#3f3470" stroke-width="2" stroke-linejoin="round"><path d="M90.5 128.5 L84 139.5 L88 138 L89.5 142.5 L95 129.5Z"/><path d="M95.5 128.5 L100 139 L103 136.5 L105.5 140 L98.5 128Z"/><path d="M93 128 C80 104 66 110 75 123 C80 129 88 129 93 128Z" fill="#3a2f6b"/><path d="M93 128 C106 103 121 109 112 122 C107 129 98 129 93 128Z" fill="#3a2f6b"/><path fill="none" stroke="#f1d28a" stroke-width="2.6" d="M92 126.5 C81 108 70 112 76.6 122 C80.5 127 87 127.4 92 126.5Z M94 126.5 C105 107 117 112 110.6 121 C106.6 127 99.5 127.4 94 126.5Z"/><ellipse cx="93" cy="128" rx="5" ry="4"/></g></g><circle cx="72" cy="155" r="3" fill="#e9a0c4" opacity=".4"/><circle cx="100" cy="155" r="3" fill="#e9a0c4" opacity=".4"/><g class="es"><ellipse cx="78.5" cy="148" rx="2.5" ry="3.3" fill="#e4ddf7"/><ellipse cx="93.5" cy="148" rx="2.5" ry="3.3" fill="#e4ddf7"/></g><path class="ec" d="M75.8 147 Q78.5 150 81.2 147 M90.8 147 Q93.5 150 96.2 147" fill="none" stroke="#e4ddf7" stroke-width="1.8" stroke-linecap="round"/><path class="ssm" d="M82.4 156 Q86 160.2 89.6 156" fill="none" stroke="#e4ddf7" stroke-width="2" stroke-linecap="round"/><g fill="#e9c477" stroke="#1b1526" stroke-opacity=".15" stroke-width="1.2"><circle cx="60" cy="152" r="8.5"/><circle cx="121" cy="153" r="8.5"/></g></g></g><g stroke="#ece7f7" stroke-width="2.6" stroke-linecap="round" opacity=".85"><path d="M22 20v10M17 25h10"/><path d="M186 14v8M182 18h8"/><path d="M14 88v6M11 91h6"/></g></g></svg><div style="min-width:0">
+<h3 class="ttl mid" style="font-size:76px;max-width:980px;color:#fff;margin:0">Your gift keeps giving</h3>
 <p style="font-size:24px;font-weight:700;margin:16px 0 0;color:#fff">Donors fund the film. Profits fund impact.</p>
 <p style="font-size:20px;max-width:720px;margin:12px 0 0;color:#ece7f7">Learn more about our impact model and how philanthropy will pay it forward if the film does well.</p>
+<a class="ydon" href="/donate" data-plg-action="donate" data-widget-id="6GNakp1GtmAa92RH">Donate</a>
 </div></div>
 
 <div class="g4">
@@ -497,12 +493,50 @@
     var t = document.querySelector(location.hash);
     if (t && root.contains(t)) setTimeout(function () { t.scrollIntoView(); }, 60);
   }
+  /* Pledge's donate pop-up: any data-plg-action="donate" button opens it right here */
+  if (!document.querySelector('script[src*="pledge.to/embed/widget.js"]')) { var plg = document.createElement('script'); plg.src = 'https://www.pledge.to/embed/widget.js'; plg.async = true; document.head.appendChild(plg); }
+  /* Join us: the same sign-up as truthnotdare.org (same list), opened here instead of sending people away */
+  (function () {
+    var URL = 'https://script.google.com/macros/s/AKfycbzGF-9HrQgbF6EgF4mtYgQtCPdh9nTEWu1xer5dA-OEtQLY5sOaI3MMJdowVzZrRtX-4Q/exec';
+    var ROLES = ['Funder', 'Organization', 'Educator', 'Parent', 'Student', 'Harm reduction', 'Drug policy reform', 'Clinician', 'Researcher', 'Journalist / media', 'Artist / creator'];
+    var d = document.createElement('div'); d.className = 'jdlg'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'jtitle');
+    d.innerHTML = '<div class="jcard"><button type="button" class="jx" aria-label="Close">&times;</button><form novalidate>' +
+      '<div class="j1"><h3 id="jtitle">Join us to get involved</h3><p>Join our campaign for safe, honest drug education.</p>' +
+      '<label class="jf">Name<input name="name" type="text" autocomplete="name" maxlength="100"></label>' +
+      '<label class="jf">Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>' +
+      '<label class="jhp" aria-hidden="true">Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label>' +
+      '<div class="jact"><button type="submit" class="jgo">Join us</button></div></div>' +
+      '<div class="j2" hidden><h3>&#10003; We signed you up!</h3><p>Tell us a little more about yourself (optional).</p>' +
+      '<fieldset class="jroles"><legend>I&#39;m a&hellip;</legend>' + ROLES.map(function (r) { return '<label><input type="checkbox" name="role" value="' + r + '">' + r + '</label>'; }).join('') + '</fieldset>' +
+      '<label class="jf">How would you like to get involved?<textarea name="note" rows="3" maxlength="2000"></textarea></label>' +
+      '<div class="jact"><button type="submit" class="jgo">Send</button><button type="button" class="jskip">Skip</button></div></div>' +
+      '<div class="j3" hidden><h3>Thank you!</h3><p>We&#39;ll be in touch about T.R.U.T.H. Not D.A.R.E.</p><div class="jact"><button type="button" class="jgo jdone">Close</button></div></div>' +
+      '<p class="jmsg" aria-live="polite"></p></form></div>';
+    root.appendChild(d);
+    var f = d.querySelector('form'), msg = d.querySelector('.jmsg'), saved = null, back = null;
+    function send(o) { var b = JSON.stringify(o); return fetch(URL, { method: 'POST', body: b }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.ok); }).catch(function () { return fetch(URL, { method: 'POST', mode: 'no-cors', body: b }).then(function () { return true; }, function () { return false; }); }); }
+    function step(n) { [1, 2, 3].forEach(function (k) { d.querySelector('.j' + k).hidden = k !== n; }); var t = d.querySelector('.j' + n + ' input:not([tabindex]),.j' + n + ' .jgo'); if (t) t.focus(); }
+    function open(e) { e.preventDefault(); back = document.activeElement; msg.textContent = ''; d.hidden = false; document.documentElement.style.overflow = 'hidden'; step(saved ? 3 : 1); }
+    function close() { d.hidden = true; document.documentElement.style.overflow = ''; if (back && back.focus) back.focus(); }
+    root.querySelectorAll('[data-join]').forEach(function (a) { a.addEventListener('click', open); });
+    d.querySelector('.jx').addEventListener('click', close); d.querySelector('.jdone').addEventListener('click', close);
+    d.addEventListener('click', function (e) { if (e.target === d) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) close(); });
+    d.querySelector('.jskip').addEventListener('click', function () { step(3); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg.textContent = '';
+      if (!saved) { var el = f.elements, em = el['email']; if (!em.value || !em.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
+        saved = { name: el['name'].value.trim(), email: em.value.trim() };
+        send({ name: saved.name, email: saved.email, role: '', note: '', 'bot-field': el['bot-field'].value, page: location.href }); step(2); return; }
+      var roles = [].map.call(f.querySelectorAll('input[name="role"]:checked'), function (c) { return c.value; }).join(', ');
+      send({ update: 1, name: saved.name, email: saved.email, role: roles, note: f.elements['note'].value.trim(), page: location.href }); step(3); });
+  })();
   /* the gift: hover anywhere on its card and the big gift holds the little one out; it opens its
      eyes, smiles, blinks, closes them again; leave and it is pulled back in. Phones have no
      hover, so there it happens when the card scrolls into view. */
   var gift = root.querySelector('svg.gift');
   if (gift) {
-    var gbox = gift.closest('a') || gift.parentElement;
+    var gbox = gift.closest('.mhead') || gift.closest('a') || gift.parentElement; /* the whole purple box is the hover area (Nirvan) */
     var gon = function (v) { gift.classList.toggle('go', v); };
     if (window.matchMedia && matchMedia('(hover: hover)').matches) {
       gbox.addEventListener('mouseenter', function () { gon(true); });
