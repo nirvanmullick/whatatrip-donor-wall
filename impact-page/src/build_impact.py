@@ -148,12 +148,12 @@ css += '''
 #wat-imp .fmmsg.hold{opacity:0;transition:none}
 @media (prefers-reduced-motion:reduce){#wat-imp .fmmsg{transition:none}}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
-#wat-imp .fmvars{margin:4px 0 16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
-#wat-imp .fmvh{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;margin:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#1b1526;cursor:pointer;text-align:left}
+#wat-imp .fmvars{display:block;width:100%;margin:4px 0 16px}#wat-imp .fmvars>.fmvh{display:flex}#wat-imp .fmgear{flex:none;color:#6152a0}#wat-imp .fmvh span{flex:1;text-align:left}
+#wat-imp .fmvh{display:inline-flex;min-height:44px;align-items:center;gap:8px;padding:0 4px;margin:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#5b6478;cursor:pointer;text-align:left}#wat-imp .fmvh:hover{color:#6152a0}#wat-imp .fmvh[aria-expanded="true"] .fmgear{transform:rotate(60deg)}#wat-imp .fmgear{transition:transform .3s}
 #wat-imp .fmvh:focus-visible{outline:2px solid #6152a0;outline-offset:-2px;border-radius:8px}
 #wat-imp .fmvh i{flex:none;width:9px;height:9px;margin-top:-4px;border-right:2px solid #6152a0;border-bottom:2px solid #6152a0;transform:rotate(45deg);transition:transform .25s}
 #wat-imp .fmvh[aria-expanded="true"] i{transform:rotate(-135deg);margin-top:4px}
-#wat-imp .fmvb{padding:0 16px 16px}
+#wat-imp .fmvb{margin-top:8px;padding:16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
 #wat-imp .fmvr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:10px 0 4px;border-top:1px solid #ece7f7;font-size:14px;color:#3a3245}
 #wat-imp .fmvr label{min-width:0}
 #wat-imp .fmvr b{color:#6152a0;font-variant-numeric:tabular-nums}
@@ -190,13 +190,13 @@ css += '''
 #wat-imp input.fmdial:focus{outline:2px solid #6152a0;outline-offset:3px;border-bottom-color:transparent}
 #wat-imp .fmd .fma.loss{color:#d9d1ee;opacity:1}
 #wat-imp .fmpop{position:relative;display:inline-block;max-width:100%;margin:0 0 12px;padding:8px 14px;border-radius:12px;background:#6152a0;color:#fff;font-size:15px;font-weight:600;line-height:1.3;opacity:0;transform:translateY(6px) scale(.96);transform-origin:left bottom;transition:opacity .25s,transform .25s;pointer-events:none}
-#wat-imp .fmdw{min-height:calc(64px + 88px)}
+#wat-imp .fmdw{min-height:calc(64px + 60px)}#wat-imp .fmdrow{display:flex;align-items:flex-end;gap:12px;min-width:0}#wat-imp .fmdrow input.fmdial{flex:0 1 auto;width:auto}#wat-imp .fmdl{flex:none;margin:0 0 8px;font:700 15px/1.15 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#6152a0;cursor:text}
 #wat-imp .fmpop::after{content:"";position:absolute;left:22px;top:100%;border:7px solid transparent;border-top-color:#6152a0}
 #wat-imp .fmpop.on{opacity:1;transform:none}
 #wat-imp .fmd .fma{font-weight:700}
 #wat-imp .fmtrack{position:relative}
 #wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * var(--be,.4));width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
-#wat-imp .fmzones{position:relative;height:40px;margin-top:-2px;font-size:12px;line-height:1.3;color:#5b6478}
+#wat-imp .fmzones{position:relative;height:20px;margin:16px 0 2px;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap}#wat-imp .fmzc,#wat-imp .fmzp{position:absolute;top:0}#wat-imp .fmzc{right:calc(100% - 9px - (100% - 18px) * var(--be,.4));padding-right:10px;color:#5b6478}#wat-imp .fmzp{left:calc(9px + (100% - 18px) * var(--be,.4));padding-left:10px;color:#6152a0}#wat-imp .fmzones::after{content:'';position:absolute;top:2px;bottom:-6px;left:calc(9px + (100% - 18px) * var(--be,.4));width:2px;margin-left:-1px;background:#1b1526;border-radius:1px}#wat-imp .fmbez{position:relative;height:36px;margin-top:-2px;font-size:12px;line-height:1.3;color:#5b6478}#wat-imp .fmrep{margin:20px 0 16px;padding:20px;border:1px solid #d9d3ec;border-radius:8px;background:#fff}#wat-imp .fmrep h4{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6152a0}#wat-imp .fmrep table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px;font-variant-numeric:tabular-nums}#wat-imp .fmrep th{text-align:left;font-weight:500;color:#3a3245;padding:6px 12px 6px 0}#wat-imp .fmrep th em{font-style:normal;color:#6b6478;font-size:13px;margin-left:4px}#wat-imp .fmrep td{text-align:right;white-space:nowrap;font-weight:700;color:#1b1526;padding:6px 0}#wat-imp .fmrep td small{display:block;font-size:12px;font-weight:500;color:#6b6478}#wat-imp .fmrep tbody tr+tr th,#wat-imp .fmrep tbody tr+tr td{border-top:1px solid #ece7f7}#wat-imp .fmrep tfoot th,#wat-imp .fmrep tfoot td{border-top:2px solid #cfc8e6;font-weight:700;color:#1b1526}#wat-imp .fmrep .fmmsg{margin:0}
 #wat-imp .fmbx{position:absolute;top:0;left:calc(9px + (100% - 18px) * var(--be,.4));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 #wat-imp .fmbx b{font-size:13px;font-weight:700;color:#1b1526}
 #wat-imp .fmbx .fmcl,#wat-imp .fmbx .fmpl{position:absolute;top:0;font-size:12px;font-weight:600;color:#5b6478}
@@ -528,6 +528,9 @@ js = r'''<script>
     var EDEF = 3000000; /* default projected earnings (Nirvan: $3M, already ambitious) */ model(); sl.value = nearest(EDEF);
     var E = STEPS[+sl.value], raf = 0;
     /* st: e = earnings, f1 = first bucket fill, a0 = its amount, flow = money that has poured down, pipe = [0..1] x4 */
+    var rep = {}; if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeDial(); });
+    function sizeDial() { var d = root.querySelector('.fmdial'); if (!d) return; var cs = getComputedStyle(d), cx = (rep.c = rep.c || document.createElement('canvas').getContext('2d')); cx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; d.style.width = Math.ceil(cx.measureText(money(E)).width + 10) + 'px'; } /* the big number is only as wide as itself, so its label sits right beside it */
+    function rpt(n, h) { var el = root.querySelector('[data-rp="' + n + '"]'); if (el) el.innerHTML = h; }
     function render(st) {
       var e = st.e, flow = st.flow, b = pour(flow), P = b[3];
       fills[0].style.height = (st.f1 * 100) + '%';
@@ -547,6 +550,11 @@ js = r'''<script>
       a3.classList.toggle('loss', net < -1); prow.classList.toggle('fmloss', net < -1);
       if (document.activeElement !== dial) dial.value = money(e);
       q('live').textContent = money(st.dial);
+      (function () { var pb = pour(E), fp = split(pb[3]), k = E + '|' + BE + '|' + DONATED; if (rep.k === k) return; rep.k = k; /* the report shows the finished result for the chosen amount */
+        function stp(paid, size) { return money(paid) + (size ? '<small>' + (paid >= size - 1 ? 'paid in full' : paid > 0 ? 'of ' + money(size) : 'not yet paid') + '</small>' : ''); }
+        rpt('m0', stp(pb[0], SIZES[0])); rpt('m1', stp(pb[1], SIZES[1])); rpt('m2', stp(pb[2], SIZES[2])); rpt('mt', money(BE));
+        rpt('p2', money(fp[2]) + (fp[2] >= IMPACT_CAP - 500 ? '<small>repaid in full</small>' : '')); rpt('p1', money(fp[1])); rpt('p0', money(fp[0])); rpt('pt', money(pb[3]));
+        sizeDial(); })();
       q('r0').textContent = money(sp[0]); q('r1').textContent = money(sp[1]); q('r2').textContent = money(sp[2]); q('r3').textContent = money(sp[3]);
       /* the statement is about the finished result, never a live count (Nirvan): it fades in once the pour is done */
       var fb = pour(e); (function (flow, P, net, sp) {
