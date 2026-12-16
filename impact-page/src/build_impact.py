@@ -509,15 +509,15 @@ js = r'''<script>
     function drawSvg(st) {
       if (!svg) return;
       var ph = innerWidth <= 600, NK = ph ? 1.3 / 1.6 : 1; FK = ph ? 1.6 : 1; MINH = ph ? 44 : 30; CW = ph ? 420 : 330; /* bigger words on phones */
-      var b = pour(st.flow), P = b[3], sp = split(P), mx = split(PMAX), dr = st.dr || 0, run = !st.done, pipe = st.pipe;
+      var seal = !!st.seal, b = pour(seal ? 0 : st.flow), P = b[3], sp = split(P), mx = split(PMAX), dr = seal ? 0 : st.dr || 0, run = !st.done, pipe = seal ? [0, 0, 0, 0] : st.pipe; /* sealed: only the earnings tank holds money until Play */
       var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now();
       var CWD = ph ? 130 : 112, CMIN = ph ? 66 : 50, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = T.x + T.w - 30, y = T.y + T.h + 22, i;
       for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + 18; x += CWD + 6; /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
       var tw = Math.round(160 + 50 * Math.sqrt(TK)), th = Math.round(ph ? 150 + 30 * Math.sqrt(TK) : 118 + 62 * Math.sqrt(TK)); T = { x: T.x + T.w - tw, y: T.y + T.h - th, w: tw, h: th }; /* the earnings tank grows with the amount, up to a maximum */
-      var D = C[2], TX = D.x + D.w + 22, B1 = TX - 52, B0 = B1 - 78, CL = TX + 24 - CW, LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
+      var D = C[2], TX = D.x + D.w + 22, B1 = TX - 52, B0 = B1 - 78, CL = TX + 50 - CW, LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
       var ORD = [0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
-      var base = D.y + D.h + 16 + 48 + 64 + maxS, ay = base - 5, H = base + 20;
-      svg.setAttribute('viewBox', '0 0 ' + (TX + 30) + ' ' + Math.round(H));
+      var base = D.y + D.h + 16 + 48 + 84 + maxS, ay = base - 5, H = base + 20;
+      svg.setAttribute('viewBox', '0 0 ' + (TX + 56) + ' ' + Math.round(H));
       var lv = [0, 1, 2].map(function (j) { return SIZES[j] ? Math.min(1, b[j] / SIZES[j]) : 1; });
       /* after the pour, the connecting pipes drain down and every chamber settles just below its outlet; a chamber that will not fill never rises into its outlet */
       var dd = Math.min(1, Math.max(0, (dr - 0.15) / 0.85)), fin = pour(st.e || st.flow);
@@ -526,7 +526,7 @@ js = r'''<script>
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
       var fsp = run && st.e ? split(pour(st.e)[3]) : sp, bands = [], yy = base; ORD.forEach(function (n) { var hh = bh(fsp[n]); bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
-      var top = yy - 48, DR = 30, DCX = TX - 21, DCY = top - 8, SY = DCY; var IX = B0 + 56, IY = DCY - 10;
+      var top = yy - 48, DR = 38, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = B0 + 56, IY = DCY - 10;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#f6f3fc"/>';
       var hl = 'Profits ' + money(P); o += tx(IX - 14, top + 29, hl, 16, ' font-weight="700" text-anchor="end" fill="#6152a0"'); /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
@@ -546,6 +546,9 @@ js = r'''<script>
       o += gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, d0, Math.max(d0, pipe[0]));
       var tp = rp(T.x, T.y, T.w, T.h, 8);
       o += '<clipPath id="fmct"><path d="' + tp + '"/></clipPath><path d="' + tp + '" fill="#f6f3fc" stroke="' + WL + '"/><g clip-path="url(#fmct)">' + rc(T.x, T.y + T.h - T.h * Math.min(1, st.f1), T.w, T.h * Math.min(1, st.f1), LQ) + '</g><path d="' + tp + '" fill="none" stroke="' + WL + '"/>';
+      /* the drain valve under the tank: closed (flat) until Play turns it open (upright) */
+      var vo = run ? (st.vo == null ? 1 : st.vo) : 0, vy = T.y + T.h + 9, va = 90 * vo;
+      o += '<g transform="rotate(' + va.toFixed(1) + ' ' + VX + ' ' + vy + ')"><rect x="' + (VX - 11) + '" y="' + (vy - 2.5) + '" width="22" height="5" rx="2.5" fill="#6152a0"/></g><circle cx="' + VX + '" cy="' + vy + '" r="3" fill="#6152a0"/>';
       /* while a full chamber pours out, its surface dips a little toward the outlet; when the outflow stops it eases flat */
       var sk = [0, 1, 2].map(function (j) { var act = run && lv[j] >= 1 && pipe[j + 1] > 0 && (j < 2 ? lv[j + 1] < 1 : !!st.e && P < pour(st.e)[3] - 1);
         if (act) { OUTS[j] = now; return -0.8; } var a = now - OUTS[j]; if (!run && !st.dr) OUTS[j] = 0; return OUTS[j] && a < 750 ? -0.8 * Math.pow(1 - a / 750, 2) : 0; });
@@ -573,11 +576,10 @@ js = r'''<script>
         return m + '</g>'; }
       /* the profit split: a small donut in the pie's colours; the stream goes in, and each share leaves from under its own slice */
       var DRM = DR - 9, CIRC = 2 * Math.PI * DRM, acc = 0;
-      o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR + 1.5) + '" fill="#fff"/>';
       [0, 1, 2].forEach(function (n) { var f = SPLIT[n], L = f * CIRC; /* same order as the page's pie */
         o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + DRM + '" fill="none" stroke="' + BCOL[n] + '" stroke-width="18" stroke-dasharray="' + L.toFixed(2) + ' ' + (CIRC - L).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 ' + DCX + ' ' + DCY + ')"/>'; acc += L; });
-      o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR - 18) + '" fill="' + (slv > 0.05 ? LQ : '#f6f3fc') + '"/>';
-      o += tx(DCX - DR - 8, DCY - DR + 12 * FK, 'Profit split', 12, ' text-anchor="end" fill="#3a3245" font-weight="700"');
+      o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR - 18) + '" fill="#fff"/>';
+      o += tx(DCX, DCY - 2 * FK * NK, 'Profit', 10 * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"') + tx(DCX, DCY + 9 * FK * NK, 'split', 10 * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"');
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
       function stream(sx, c, j) { var sy = c.y + c.h - 1 - (c.h - 2) * lv[j]; sy = Math.min(sy + 2, c.y + c.h - 3); if (sy > c.y) o += rc(sx - 5.5, c.y - 1, 11, sy - c.y + 1, LQ); }
       if (run && pipe[0] >= 1 && lv[0] < 1 && dr <= 0) stream(VX, c0, 0);
@@ -596,16 +598,17 @@ js = r'''<script>
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
       C.forEach(function (c, j) { var mid = c.y + c.h / 2; o += tx(c.x + c.w / 2, mid - 2 * FK * NK, money(b[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 14 * FK * NK, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"'); });
       svg.innerHTML = o;
-      placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; }), [[DCX - DR, DCY - DR, 2 * DR, 2 * DR]]), TX + 30, H);
+      placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; }), [[DCX - DR, DCY - DR, 2 * DR, 2 * DR]]), TX + 56, H);
     }
+    function sealSt(e) { var s = fullSt(e); s.seal = 1; return s; }
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
     function glide(to) { /* slider: move smoothly from what is showing to the new amount, without replaying */
-      cancelAnimationFrame(raf); clearTimeout(refillT); valve(true); /* while adjusting, the tubes show the money in them */
+      cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); /* while adjusting, only the earnings tank fills; the drain stays sealed until Play */
       var from = shownE, T0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
       (function step(now) {
         var u = D ? Math.min(1, (now - T0) / D) : 1, k = 1 - Math.pow(1 - u, 3), e = from + (to - from) * k;
-        shownE = e; render(fullSt(u >= 1 ? to : e));
+        shownE = e; render(sealSt(u >= 1 ? to : e));
         if (u < 1) raf = requestAnimationFrame(step); else shownE = to;
       })(T0);
     }
@@ -626,7 +629,7 @@ js = r'''<script>
       /* the earnings bucket fills first; then the money pours down one bucket at a time. The counter is the
          money that has poured down, and eases out to land on the target as the last bucket finishes */
       var b = pour(E), io = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }, out = function (u) { return 1 - Math.pow(1 - u, 3); };
-      var ph = [{ d: 350, e: io, f: function () {} }], from = 0; /* the tank starts full and only drains */
+      var ph = [{ d: 450, e: io, f: function (u, s) { s.vo = u; } }], from = 0; /* the tank starts full and only drains */
       var DUR = [1100, 700, 1500, 2200];
       b.forEach(function (amt, j) {
         if (amt <= 0) return;
@@ -691,7 +694,7 @@ js = r'''<script>
     var vins = [].slice.call(root.querySelectorAll('input[data-var]'));
     function syncVars() { vins.forEach(function (i) { var k = i.dataset.var, v = VARS[k].get(); if (i.type === 'range') { if (document.activeElement !== i) i.value = v; var o = root.querySelector('[data-vv=' + k + ']'); if (o) o.textContent = fmtVar(k, v); } else if (document.activeElement !== i) i.value = fmtVar(k, v); });
       q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
-    function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(true); shownE = E; render(fullSt(E)); }
+    function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(sealSt(E)); }
     vins.forEach(function (inp) {
       var k = inp.dataset.var;
       if (inp.type === 'range') { inp.addEventListener('input', function () { setVar(k, +inp.value); syncVars(); }); return; }
@@ -704,9 +707,9 @@ js = r'''<script>
     if (vh && vb) vh.addEventListener('click', function () { var o = vh.getAttribute('aria-expanded') !== 'true'; vh.setAttribute('aria-expanded', o); vb.hidden = !o; });
     syncVars();
     btn.addEventListener('click', play);
-    fm.addEventListener('click', function (e) { if (!e.target.closest('input')) play(); });
-    fm.addEventListener('keydown', function (e) { if (e.target.closest('input')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
-    var st0 = fullSt(E); st0.dr = 1; render(st0); /* ready state: valve closed, tubes empty, until Play or a change */
+    fm.addEventListener('click', function (e) { if (!e.target.closest('input,.fmhs')) play(); }); /* tapping an explainer only opens its note */
+    fm.addEventListener('keydown', function (e) { if (e.target.closest('input,.fmhs')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+    var st0 = sealSt(E); render(st0); /* ready state: valve closed, tubes empty, until Play or a change */
     /* the profit pipe ends exactly at the lowest stem, so trunk and stems read as one shape */
     var fm4 = root.querySelector('.fm4'), lowSt = root.querySelector('.fs3 .fmst');
     function fitPipe() { if (fm4 && lowSt) pp.style.bottom = Math.max(0, fm4.getBoundingClientRect().bottom - lowSt.getBoundingClientRect().bottom - 1) + 'px';
