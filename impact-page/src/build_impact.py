@@ -75,7 +75,7 @@ css += '''
 #wat-imp .fmk{position:relative;height:30px;margin:-1px 0;z-index:1}
 #wat-imp .fmk::before{content:"";position:absolute;top:0;bottom:0;left:var(--kx);width:16px;margin-left:-8px;background:#ebe8f0;border:1px solid #d9d3ec;border-top:0;border-bottom:0;transition:background .3s}
 #wat-imp .fmk.show::before{background:#f3f0fa}
-#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:linear-gradient(180deg,#c3b8e6,#b8acdf)}
+#wat-imp .fmk i{position:absolute;top:0;left:var(--kx);width:14px;margin-left:-7px;height:0;overflow:hidden;background:linear-gradient(180deg,#8f82cf,#6152a0)}
 #wat-imp .fmk::after{content:"";position:absolute;z-index:1;top:8px;left:var(--kx);width:7px;height:7px;margin-left:-4.5px;border-right:2px solid #b9b4c4;border-bottom:2px solid #b9b4c4;transform:rotate(45deg);transition:border-color .3s}
 #wat-imp .fmk.flow::after{border-color:#fff}
 #wat-imp .fmk1:not(.open) i{display:none}#wat-imp .fmk1:not(.open)::before{background:#ebe8f0}#wat-imp .fmk1:not(.open)::after{border-color:#b9b4c4}
@@ -93,14 +93,14 @@ css += '''
 #wat-imp .fmbd b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wat-imp .fmimp .fmlb span{color:#f1d28a}
 #wat-imp .fm4 > .fmt{padding-right:46px}
-#wat-imp .fmpp{position:absolute;top:0;right:14px;bottom:33px;width:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
-#wat-imp .fmpp i{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(180deg,#c3b8e6,#a497d8);transition:height .7s cubic-bezier(.4,0,.2,1)}
+#wat-imp .fmpp{position:absolute;z-index:1;top:0;right:14px;bottom:27px;width:16px;background:#2f2840;border-radius:0 0 8px 0;overflow:hidden}
+#wat-imp .fmpp i{position:absolute;left:0;right:0;top:0;height:0;background:#a497d8;transition:height .7s cubic-bezier(.4,0,.2,1)}
 #wat-imp .fmpp.on i{height:100%}
-#wat-imp .fmst{position:relative;align-self:center;height:12px;margin:0 6px 0 -12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:0;border-right:0;overflow:hidden}
-#wat-imp .fmst::after{content:"";position:absolute;top:0;bottom:0;right:0;width:0;background:#b8acdf;transition:width .35s ease-out}
+#wat-imp .fmst{position:relative;align-self:center;height:12px;margin:0 4px 0 -12px;background:#2f2840;overflow:hidden}
+#wat-imp .fmst::after{content:"";position:absolute;top:0;bottom:0;right:0;width:0;background:#a497d8;transition:width .35s ease-out}
 #wat-imp .fmst.on::after{width:100%}
 #wat-imp .fs2 .fmst::after{transition-delay:.15s}#wat-imp .fs1 .fmst::after{transition-delay:.3s}#wat-imp .fs0 .fmst::after{transition-delay:.45s}#wat-imp .fs3 .fmst::after{transition-delay:.6s}
-#wat-imp .fmpp.flow i{background-image:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#c3b8e6,#a497d8);background-size:100% 240%,100% 100%;animation:fmpipe 1.4s linear infinite}
+#wat-imp .fmpp.flow i{background-image:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#a497d8,#a497d8);background-size:100% 240%,100% 100%;animation:fmpipe 1.4s linear infinite}
 @keyframes fmpipe{from{background-position:0 100%,0 0}to{background-position:0 -140%,0 0}}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmpp.flow i{animation:none}}
 #wat-imp .fs3 .fmlb{padding:0}
