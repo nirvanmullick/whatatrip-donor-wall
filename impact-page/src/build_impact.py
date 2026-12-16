@@ -189,9 +189,12 @@ css += '''
 #wat-imp .fmd .fma{font-weight:700}
 #wat-imp .fmtrack{position:relative}
 #wat-imp .fmbe{position:absolute;top:2px;bottom:2px;left:calc(9px + (100% - 18px) * var(--be,.4));width:2px;margin-left:-1px;background:#1b1526;border-radius:1px;pointer-events:none}
-#wat-imp .fmzones{display:grid;grid-template-columns:calc(9px + (100% - 18px) * var(--be,.4)) minmax(0,1fr);font-size:12px;line-height:1.3;color:#5b6478;margin-top:-4px}
-#wat-imp .fmzones span{padding-right:8px}
-#wat-imp .fmzones .fmz2{padding:0 0 0 8px;border-left:2px solid #1b1526;color:#3a3245;font-weight:600}
+#wat-imp .fmzones{position:relative;height:40px;margin-top:-2px;font-size:12px;line-height:1.3;color:#5b6478}
+#wat-imp .fmbx{position:absolute;top:0;left:calc(9px + (100% - 18px) * var(--be,.4));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+#wat-imp .fmbx b{font-size:13px;font-weight:700;color:#1b1526}
+#wat-imp .fmbx .fmcl,#wat-imp .fmbx .fmpl{position:absolute;top:0;font-size:12px;font-weight:600;color:#5b6478}
+#wat-imp .fmbx .fmcl{right:100%;padding-right:8px}
+#wat-imp .fmbx .fmpl{left:100%;padding-left:8px;color:#6152a0}
 
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
@@ -403,7 +406,7 @@ js = r'''<script>
     /* Simple fixed model (Nirvan, Dec 15). Money fills each bucket in turn; every bucket fills in proportion.
        Donations are never paid back, so break-even = costs + $1.8M payback ($2.3M), not the $3.4M budget.
        INVEST = filmmaker cash invested ($450K, Nirvan); DEFER = the rest of the $1.8M. */
-    var COSTS = 750000, INVEST = 450000, DEFER = 1350000, DONATED = 1615000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0; /* admin is now part of marketing costs (Nirvan, Dec 16): profit splits 50/26/24 */
+    var COSTS = 350000, INVEST = 450000, DEFER = 1350000, DONATED = 1615000, RET = 0.25, SPLIT = [0.50, 0.26, 0.24], ADMIN = 0; /* admin is now part of marketing costs (Nirvan, Dec 16): profit splits 50/26/24 */
     var IMPACT_CAP, PMAX;                               /* profit that fills the impact pool */
     var SIZES, BE, CAPE, STEPS;                                                     /* set by model(): the marketing budget is adjustable */
     function nearest(e) { var b = 0; for (var i = 1; i < STEPS.length; i++) if (Math.abs(STEPS[i] - e) < Math.abs(STEPS[b] - e)) b = i; return b; }
@@ -435,7 +438,7 @@ js = r'''<script>
       STEPS.push(CAPE);
       card.style.setProperty('--be', STEPS.indexOf(BE) / (STEPS.length - 1));
       sl.max = STEPS.length - 1;
-      q('be').textContent = 'Profit starts at ' + money(BE); q('max').textContent = money(CAPE);
+      q('be').textContent = money(BE); q('max').textContent = money(CAPE);
     }
     var EDEF = 3000000; /* default projected earnings (Nirvan: $3M, already ambitious) */ model(); sl.value = nearest(EDEF);
     var E = STEPS[+sl.value], raf = 0;
@@ -533,7 +536,7 @@ js = r'''<script>
       var sr = 7, st0 = yy;
       o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + (base - sr) + ' Q' + B1 + ',' + base + ' ' + (B1 - sr) + ',' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
       /* the bands are layers of one liquid: each fills from its pipe; once full, the line between it and the layer above ripples and settles */
-      o += '<g clip-path="url(#fmcs)">' + bands.slice().reverse().map(function (g, k) { var lf = fsp[g.n] > 0 ? Math.min(1, sp[g.n] / fsp[g.n]) : 0, sy = g.top + g.h * (1 - lf), ex = k ? 5 : 0, yb = g.top + g.h, wv = 0;
+      o += '<g clip-path="url(#fmcs)">' + bands.slice().reverse().map(function (g, k) { var lf = fsp[g.n] > 0 ? (seal ? 1 : Math.min(1, sp[g.n] / fsp[g.n])) : 0, /* slider: profit sections show their colour at the projected size; Play clears them and they refill */ sy = g.top + g.h * (1 - lf), ex = k ? 5 : 0, yb = g.top + g.h, wv = 0;
         if (lf >= 1 && run) { if (!FULLT[g.n]) FULLT[g.n] = now; var a = now - FULLT[g.n]; if (a < 750) wv = 0.9 * Math.pow(1 - a / 750, 2); } else FULLT[g.n] = 0;
         g.lf = lf;
         return '<clipPath id="fmcb' + g.n + '"><rect x="' + B0 + '" y="' + (g.top - ex).toFixed(1) + '" width="78" height="' + (g.h + ex).toFixed(1) + '"/></clipPath>' + rc(B0, g.top, 78, g.h, EM) + (lf > 0 ? '<g clip-path="url(#fmcb' + g.n + ')">' + (lf < 1 && run ? liq(B0, 78, yb, sy, B1, 1, BCOL[g.n]) : wv ? liq(B0, 78, yb, sy, B1, wv, BCOL[g.n]) : rc(B0, sy, 78, yb - sy, BCOL[g.n])) + '</g>' : ''); }).join('') + '</g>';
@@ -565,10 +568,10 @@ js = r'''<script>
       /* three pipes, each leaving from its own slice of the donut: impact from the left (top-left slice) down into the top of its band;
          filmmaker equity from the lower-left slice and creative team from the lower-right (50%) side, each turning into its band */
       bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (my - 7) + ' Q' + IX + ',' + my + ' ' + (IX - 7) + ',' + my + ' H' + B1 : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; g.lx = lx;
-        var f = run ? (on ? Math.min(1, (g.lf || 0) * 8 + 0.02) : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
+        var f = run ? (pipe[3] >= 1 && st.spp != null ? st.spp : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
         if (f - dd > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + BCOL[g.n] + '" stroke-width="10" stroke-dasharray="0 ' + dd.toFixed(4) + ' ' + (f - dd).toFixed(4) + ' 2"/>';
-        g.wet = f > 0 && dd < 0.9; });
+        g.wet = f > 0.97 && dd < 0.9; });
       /* inside the splitter the share colours swirl, merge and part, each one leaving through its own outlet */
       function mix() { var t = RM.matches ? 0 : now / 1000, mv = run && dd === 0 ? 1 : 0.25, m = '<filter id="fmbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><g filter="url(#fmbl)" opacity="' + (0.9 * Math.min(1, (slv - 0.3) / 0.4)).toFixed(2) + '">';
         [3, 0, 1, 2].forEach(function (n) { var k = LN[n], lx = LX[k], w1 = Math.sin(t * 2.1 + k * 1.7) * 9 * mv, w2 = Math.cos(t * 1.6 + k * 2.3) * 7 * mv;
@@ -637,6 +640,7 @@ js = r'''<script>
         if (amt <= 0) return;
         var a = from, z = amt, last = j === 3; from += amt;
         ph.push({ d: 300, e: io, f: function (u, s) { s.pipe[j] = u; } });
+        if (last) ph.push({ d: 650, e: io, f: function (u, s) { s.spp = u; } }); /* after the split, the three coloured streams run down their pipes together before the bands fill */
         ph.push({ d: DUR[j], e: last ? out : io, f: function (u, s) { s.flow = a + z * u; } });
       });
       ph.push({ d: 800, e: io, f: function (u, s) { s.dr = u; } }); /* then every channel empties, top to bottom: it has all gone down */
@@ -647,7 +651,7 @@ js = r'''<script>
         st.dial = st.flow;
         if (st.flow > 0) { st.f1 = (E - st.flow) / CAPE; } /* the colour drains down, the amount earned stays put (Nirvan) */ /* the earnings tank drains as the money pours down */
         st.done = end; render(st); shownE = E;
-        if (end) { btn.innerHTML = '&#8635; Replay'; refillT = setTimeout(refill, 1600); }
+        if (end) { btn.innerHTML = '&#8635; Replay'; } /* the earnings tank stays drained: everything it held now sits in the chambers below (Nirvan) */
         if (!end) raf = requestAnimationFrame(step);
       })(T0);
     }
@@ -679,7 +683,7 @@ js = r'''<script>
     dial.addEventListener('blur', function () { dial.value = money(E); });
     /* film budget variables: every one is editable and recomputes the whole model at once */
     var VARS = {
-      costs: { get: function () { return COSTS; }, set: function (n) { COSTS = n; }, min: 25e4, max: 3e6, step: 1e4 },
+      costs: { get: function () { return COSTS; }, set: function (n) { COSTS = n; }, min: 5e4, max: 3e6, step: 1e4 }, /* marketing: default $350K, can drop to $50K (Nirvan) */
       invest: { get: function () { return INVEST; }, set: function (n) { INVEST = n; }, min: 45e4, max: 3e6, step: 1e4 },
       defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, min: 135e4, max: 25e5, step: 1e4 }, /* sweat equity capped at $2.5M (Nirvan) */
       donated: { get: function () { return DONATED; }, set: function (n) { DONATED = n; }, min: 1e6, max: 1e7, step: 1e3, full: 1 },
