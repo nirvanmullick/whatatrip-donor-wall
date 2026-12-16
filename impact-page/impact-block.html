@@ -72,7 +72,7 @@
 #wat-imp .fmsvg text{font-family:inherit}
 #wat-imp .fm{position:relative}#wat-imp .fmhs{position:absolute;background:none;border:0;padding:0;margin:0;cursor:help;border-radius:8px;-webkit-tap-highlight-color:transparent}#wat-imp .fmhs:focus-visible{outline:2px solid #6152a0;outline-offset:2px}
 #wat-imp .fmtip{position:absolute;z-index:5;width:220px;padding:10px 12px;border-radius:8px;background:#1b1526;color:#f6f3fc;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(27,21,38,.18);border:0;opacity:0;pointer-events:none;transition:opacity .2s}#wat-imp .fmtip.on{opacity:1}
-#wat-imp .fmmini{position:absolute;z-index:4;height:22px;margin:0;padding:0;opacity:0;pointer-events:none;transition:opacity .2s;accent-color:#6152a0;cursor:pointer}#wat-imp .fmmini.on{opacity:1;pointer-events:auto}
+#wat-imp .fmmini{position:absolute;z-index:4;height:12px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer}#wat-imp .fmmini::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:rgba(97,82,160,.35)}#wat-imp .fmmini::-moz-range-track{height:2px;border-radius:2px;background:rgba(97,82,160,.35)}#wat-imp .fmmini::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:#6152a0;border:2px solid #fff;box-shadow:0 0 0 1px rgba(97,82,160,.4)}#wat-imp .fmmini::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:#6152a0;border:2px solid #fff}#wat-imp .fmmini.on{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmmini{transition:none}}
 @media(prefers-reduced-motion:reduce){#wat-imp .fmtip{transition:none}}
 #wat-imp .fm:focus-visible{outline:2px solid #6152a0;outline-offset:6px}
@@ -743,19 +743,20 @@
       b.addEventListener('focus', function () { tipShow(i); }); b.addEventListener('blur', function () { tipShow(-1); });
       b.addEventListener('click', function () { tipShow(tipOn === i ? -1 : i); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOn >= 0) tipShow(-1); });
-    /* hover the earnings tank or Marketing costs and a small slider appears inside it; it drives the same numbers as the main sliders */
-    var v1 = root.querySelector('#fmv1'), mt = [0, 0], minis = [0, 1].map(function (i) { var m = document.createElement('input'); m.type = 'range'; m.className = 'fmmini'; m.tabIndex = -1; m.setAttribute('aria-label', i ? 'Marketing costs' : 'Projected film earnings'); fm.appendChild(m);
-      m.addEventListener('input', function () { var src = i ? v1 : sl; if (!src) return; src.value = m.value; src.dispatchEvent(new Event('input', { bubbles: true })); });
+    /* hover the earnings tank or any adjustable chamber and a slim slider appears along its bottom edge; it drives the same numbers as the main sliders */
+    var MS = [sl, root.querySelector('#fmv1'), root.querySelector('#fmv2'), root.querySelector('#fmv3')], MN = ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay'], mt = [0, 0, 0, 0],
+      minis = MS.map(function (src, i) { var m = document.createElement('input'); m.type = 'range'; m.className = 'fmmini'; m.tabIndex = -1; m.setAttribute('aria-label', MN[i]); fm.appendChild(m);
+      m.addEventListener('input', function () { if (!src) return; src.value = m.value; src.dispatchEvent(new Event('input', { bubbles: true })); });
       m.addEventListener('mouseenter', function () { hov(i, true); }); m.addEventListener('mouseleave', function () { hov(i, false); });
       return m; });
-    function hov(i, on) { clearTimeout(mt[i]); if (on) { syncMini(); minis[i].classList.add('on'); } else mt[i] = setTimeout(function () { minis[i].classList.remove('on'); }, 400); }
-    function syncMini() { [sl, v1].forEach(function (src, i) { if (!src) return; var m = minis[i]; m.min = src.min; m.max = src.max; m.step = src.step; if (document.activeElement !== m) m.value = src.value; }); }
-    [0, 1].forEach(function (i) { hot[i].addEventListener('mouseenter', function () { hov(i, true); }); hot[i].addEventListener('mouseleave', function () { hov(i, false); }); hot[i].addEventListener('click', function () { hov(i, true); }); });
-    document.addEventListener('pointerdown', function (e) { [0, 1].forEach(function (i) { if (e.target !== minis[i] && e.target !== hot[i]) minis[i].classList.remove('on'); }); });
+    function hov(i, on) { if (!MS[i]) return; clearTimeout(mt[i]); if (on) { syncMini(); minis[i].classList.add('on'); } else mt[i] = setTimeout(function () { minis[i].classList.remove('on'); }, 400); }
+    function syncMini() { MS.forEach(function (src, i) { if (!src) return; var m = minis[i]; m.min = src.min; m.max = src.max; m.step = src.step; if (document.activeElement !== m) m.value = src.value; }); }
+    [0, 1, 2, 3].forEach(function (i) { hot[i].addEventListener('mouseenter', function () { hov(i, true); }); hot[i].addEventListener('mouseleave', function () { hov(i, false); }); hot[i].addEventListener('click', function () { hov(i, true); }); });
+    document.addEventListener('pointerdown', function (e) { minis.forEach(function (m, i) { if (e.target !== m && e.target !== hot[i]) m.classList.remove('on'); }); });
     function placeHot(R, vw, vh) { var sr = svg.getBoundingClientRect(), fr = fm.getBoundingClientRect(), k = sr.width / vw, key = vw + ',' + Math.round(sr.width) + ',' + Math.round(sr.left - fr.left) + ',' + R.map(function (r) { return Math.round(r[1]); }).join();
       if (key === hotKey || !sr.width) return; hotKey = key;
       R.forEach(function (r, i) { var s = hot[i].style; s.left = (sr.left - fr.left + r[0] * k) + 'px'; s.top = (sr.top - fr.top + r[1] * k) + 'px'; s.width = r[2] * k + 'px'; s.height = r[3] * k + 'px';
-        if (i < 2 && minis && minis[i]) { var ms = minis[i].style; ms.left = (sr.left - fr.left + r[0] * k + 10) + 'px'; ms.width = Math.max(40, r[2] * k - 20) + 'px'; ms.top = (sr.top - fr.top + (r[1] + r[3]) * k - 26) + 'px'; } }); }
+        if (i < 4 && minis && minis[i]) { var ms = minis[i].style; ms.left = (sr.left - fr.left + r[0] * k + 12) + 'px'; ms.width = Math.max(40, r[2] * k - 24) + 'px'; ms.top = (sr.top - fr.top + (r[1] + r[3]) * k - 11) + 'px'; } /* sits along the bottom edge, under the words */ }); }
     function rp(x, y, w, h, r, sq) { return 'M' + (x + r) + ',' + y + ' H' + (sq ? x + w : x + w - r) + (sq ? '' : ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r)) + ' V' + (y + h - r) + ' Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + ' H' + (x + r) + ' Q' + x + ',' + (y + h) + ' ' + x + ',' + (y + h - r) + ' V' + (y + r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z'; }
     function drawSvg(st) {
       if (!svg) return;
