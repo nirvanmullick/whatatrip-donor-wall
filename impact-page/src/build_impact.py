@@ -418,6 +418,14 @@ js = r'''<script>
     keys.forEach(function (k, j) { if (SL[j]) k.style.setProperty('--ink', SL[j].ink); });
     labs.forEach(function (l) { l.dataset.t0 = l.style.transform || 'translate(-50%,-50%)'; });
     var mid = function (i) { return (SL[i].a + SL[i].b) / 2 * Math.PI / 180; };
+    /* the financiers' half splits by who funded the production budget (Nirvan): the pie redraws when the budget sliders move */
+    root.addEventListener('wat-eq', function (ev) { var f = ev.detail.f, im = ev.detail.i, cut = 180 + 360 * f, P = function (d) { var r = d * Math.PI / 180; return (230 * Math.sin(r)).toFixed(2) + ' ' + (-230 * Math.cos(r)).toFixed(2); };
+      SL[1].b = cut; SL[2].a = cut; var pf = Math.round(f * 100), pi = Math.round(im * 100);
+      SL[1].t = 'Filmmaker sweat equity pool · ' + pf + '%'; SL[2].t = 'Philanthropic donor equity pool · ' + pi + '%';
+      SL[1].d = SL[1].d.replace(/\(\d+% of the budget\.\)/, '(' + Math.round(f * 200) + '% of the budget.)'); SL[2].d = SL[2].d.replace(/\(\d+% of the budget\)/, '(' + Math.round(im * 200) + '% of the budget)');
+      if (slices[1]) slices[1].setAttribute('d', 'M0 0 L0.0 230.0 A230 230 0 0 1 ' + P(cut) + ' Z'); if (slices[2]) slices[2].setAttribute('d', 'M0 0 L' + P(cut) + ' A230 230 0 0 1 -0.0 -230.0 Z');
+      [1, 2].forEach(function (j) { var l = labs[j]; if (!l) return; var k = mid(j); l.style.left = (50 + 33 * Math.sin(k)).toFixed(1) + '%'; l.style.top = (50 - 33 * Math.cos(k)).toFixed(1) + '%'; });
+      pie.setAttribute('aria-label', 'Film equity profit split: creative team 50%; financiers 50%, made up of filmmaker equity ' + pf + '% and philanthropy ' + pi + '%'); });
     var draw = function (i) {
       conn.classList.remove('on');
       if (i < 0 || !keys[i] || window.innerWidth < 821) return;
@@ -531,6 +539,10 @@ js = r'''<script>
       function w(n, v) { var e = root.querySelector('[data-bseg="' + n + '"]'); if (e) { e.style.width = 'auto'; e.style.flex = Math.round(v / 1000) + ' 1 0px'; e.hidden = v <= 0; } }
       b('tot', mm(tot)); b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
       b('donp', Math.round(100 * don / prod) + '%'); b('fmp', Math.round(100 * fm / prod) + '%');
+      SPLIT[1] = 0.5 * fm / prod; SPLIT[2] = 0.5 * don / prod; /* equity follows who funded the production budget (Nirvan): $1M of a $10M budget = 10% of the financiers' half = 5% */
+      root.querySelectorAll('[data-eq]').forEach(function (e) { e.textContent = Math.round(100 * SPLIT[e.dataset.eq === 'i' ? 2 : 1]); });
+      if (BNM) { BNM[1][1] = Math.round(100 * SPLIT[1]) + '%'; BNM[2][1] = Math.round(100 * SPLIT[2]) + '%'; }
+      try { root.dispatchEvent(new CustomEvent('wat-eq', { detail: { f: SPLIT[1], i: SPLIT[2] } })); } catch (x) {}
       w('don', don); w('fm', fm); w('mkt', mk); w('upf', UPF);
       var br = root.querySelector('.fmbreset'); if (br && VDEF) br.hidden = !Object.keys(VDEF).some(function (k) { return VARS[k].get() !== VDEF[k]; }); /* Reset shows only once a budget figure was changed */
       var uf = root.querySelector('.fmupf'); if (uf) uf.hidden = UPF <= 0;
@@ -603,7 +615,7 @@ js = r'''<script>
     /* the liquid waterfall (Nirvan, Dec 16): compact chambers cascade down to the right, each sized by its money on the
        same scale as the profit sections; a chamber fills to the brim, then spills from its top right pipe into the next */
     var svg = fm.querySelector('.fmsvg'), SVW = 662, SVX = 0, LQ = '#c8bee8', EM = '#ebe7f5', PE = '#ebe7f5', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
-    var BNM = [['Creative team', '50%'], ['Filmmaker equity', '26%'], ['Impact campaign', '24%'], ['Admin and fees', '5%']];
+    var BNM = [['Creative team', '50%'], ['Filmmaker equity', Math.round(100 * SPLIT[1]) + '%'], ['Impact campaign', Math.round(100 * SPLIT[2]) + '%'], ['Admin and fees', '5%']];
     var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Marketing costs', 'Producer investment', 'Deferred pay'];
     function bh(v) { return MINH + v * PXM * 0.7; } /* every section starts at a readable size and grows as its profit rises */
     function gtube(d, a, f) { var o = '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="12" stroke-linejoin="round"/>';
@@ -625,7 +637,7 @@ js = r'''<script>
     var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Producer investment', 'Deferred pay', 'Profit split'][i] + ': ' + t); fm.appendChild(b); return b; });
     var tip = document.createElement('div'); tip.className = 'fmtip'; tip.setAttribute('role', 'tooltip'); fm.appendChild(tip);
     var tipT = 0, tipOn = -1, hotKey = '';
-    function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = TIPS[i]; var W = fm.clientWidth, L, T; /* open in empty space beside the shape, never over the cascade */
+    function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = String(TIPS[i]).replace('26% filmmaker', Math.round(100 * SPLIT[1]) + '% filmmaker').replace('24% impact', Math.round(100 * SPLIT[2]) + '% impact'); var W = fm.clientWidth, L, T; /* open in empty space beside the shape, never over the cascade */
       if (i === 0) { L = b.offsetLeft + b.offsetWidth + 16; T = b.offsetTop + 8; } else if (i === 4) { L = b.offsetLeft - 236; T = b.offsetTop - 96; } else { L = b.offsetLeft - 236; T = b.offsetTop; }
       if (i > 0 && i < 4 && L < 0) { L = b.offsetLeft + b.offsetWidth + 28; T = b.offsetTop - 8; } /* no room on the left: open to the right of the chamber, above the next one */
       if (L < 0 || L + 220 > W) { L = Math.max(0, Math.min(W - 220, b.offsetLeft + b.offsetWidth / 2 - 110)); T = b.offsetTop + b.offsetHeight + 6; }
