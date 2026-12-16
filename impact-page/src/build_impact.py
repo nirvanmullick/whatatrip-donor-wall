@@ -437,13 +437,13 @@ js = r'''<script>
       var e = st.e, flow = st.flow, b = pour(flow), P = b[3];
       fills[0].style.height = (st.f1 * 100) + '%';
       for (var i = 0; i < 3; i++) fills[i + 1].style.width = (SIZES[i] ? b[i] / SIZES[i] * 100 : 100) + '%';
-      var dr = st.done ? 1 : (st.dr || 0), dj = function (j) { return Math.min(1, Math.max(0, (dr - j * 0.12) / 0.52)); };
-      ks.forEach(function (k, j) { var d = dj(j), f = Math.max(0, st.pipe[j] - d); k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('flow', f > 0); kf[j].style.top = (d * 30) + 'px'; kf[j].style.height = (f * 30) + 'px'; });
+      var dr = st.dr || 0, dj = function (j) { return Math.min(1, Math.max(0, (dr - j * 0.12) / 0.52)); };
+      ks.forEach(function (k, j) { var d = dj(j), f = Math.max(0, st.pipe[j] - d); k.classList.toggle('show', st.pipe[j] > 0); k.classList.toggle('flow', f > 0 && !st.done); kf[j].style.top = (d * 30) + 'px'; kf[j].style.height = (f * 30) + 'px'; });
       var sp = split(P);
       /* the column keeps one height (Nirvan, Dec 16): only the dollar figures change; each band takes its true share (admin 5% stays a thin slice) */
       var T = innerWidth <= 600 ? 420 : 460, tot = sp[0] + sp[1] + sp[2] + sp[3];
       var SH = [0.475, 0.247, 0.228, 0.05];
-      var dp = dj(4), live = P > 0 && dp < 1; pp.classList.toggle('on', live); pp.classList.toggle('flow', live); ppi.style.top = (dp * 100) + '%';
+      var dp = dj(4), live = P > 0 && dp < 1; pp.classList.toggle('on', live); pp.classList.toggle('flow', live && !st.done); ppi.style.top = (dp * 100) + '%';
       bands.forEach(function (g) { var n = +g.className.match(/fs(\d)/)[1]; g.querySelector('.fmst').classList.toggle('on', sp[n] > 0 && dp < 1); var share = tot > 0 ? sp[n] / tot : SH[n]; g.style.minHeight = Math.max(n === 3 ? 32 : 40, T * share) + 'px'; });
       q('a0').textContent = money(st.a0); q('a1').textContent = money(b[0]); q('a2').textContent = money(b[1]); q('a2b').textContent = money(b[2]);
       /* one running number: a loss (what is still unpaid) that shrinks and flips to profit past break-even */
@@ -466,7 +466,7 @@ js = r'''<script>
     function fullSt(e) { var b = pour(e); return { e: e, f1: e / CAPE, a0: e, dial: e, flow: e, done: 1, pipe: [e > 0 ? 1 : 0, b[1] > 0 ? 1 : 0, b[2] > 0 ? 1 : 0, b[3] > 0 ? 1 : 0] }; }
     var shownE = E, dial = q('dial');
     function glide(to) { /* slider: move smoothly from what is showing to the new amount, without replaying */
-      cancelAnimationFrame(raf); clearTimeout(refillT); valve(false);
+      cancelAnimationFrame(raf); clearTimeout(refillT); valve(true); /* while adjusting, the tubes show the money in them */
       var from = shownE, T0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
       (function step(now) {
         var u = D ? Math.min(1, (now - T0) / D) : 1, k = 1 - Math.pow(1 - u, 3), e = from + (to - from) * k;
@@ -480,7 +480,7 @@ js = r'''<script>
       var T0 = performance.now();
       (function step(now) {
         var u = Math.min(1, (now - T0) / 700), k = 1 - Math.pow(1 - u, 3), st = fullSt(E);
-        st.f1 = k * E / CAPE; st.a0 = k * E; render(st);
+        st.f1 = k * E / CAPE; st.a0 = k * E; st.dr = 1; render(st);
         if (u < 1) raf = requestAnimationFrame(step);
       })(T0);
     }
@@ -557,7 +557,7 @@ js = r'''<script>
     var vins = [].slice.call(root.querySelectorAll('input[data-var]'));
     function syncVars() { vins.forEach(function (i) { var k = i.dataset.var, v = VARS[k].get(); if (i.type === 'range') { if (document.activeElement !== i) i.value = v; var o = root.querySelector('[data-vv=' + k + ']'); if (o) o.textContent = fmtVar(k, v); } else if (document.activeElement !== i) i.value = fmtVar(k, v); });
       q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
-    function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(fullSt(E)); }
+    function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(true); shownE = E; render(fullSt(E)); }
     vins.forEach(function (inp) {
       var k = inp.dataset.var;
       if (inp.type === 'range') { inp.addEventListener('input', function () { setVar(k, +inp.value); syncVars(); }); return; }
@@ -572,7 +572,7 @@ js = r'''<script>
     btn.addEventListener('click', play);
     fm.addEventListener('click', function (e) { if (!e.target.closest('input')) play(); });
     fm.addEventListener('keydown', function (e) { if (e.target.closest('input')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
-    render(fullSt(E));
+    var st0 = fullSt(E); st0.dr = 1; render(st0); /* ready state: valve closed, tubes empty, until Play or a change */
     /* the profit pipe ends exactly at the lowest stem, so trunk and stems read as one shape */
     var fm4 = root.querySelector('.fm4'), lowSt = root.querySelector('.fs3 .fmst');
     function fitPipe() { if (fm4 && lowSt) pp.style.bottom = Math.max(0, fm4.getBoundingClientRect().bottom - lowSt.getBoundingClientRect().bottom - 1) + 'px'; }
