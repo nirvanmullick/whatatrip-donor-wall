@@ -584,7 +584,7 @@ js = r'''<script>
        same scale as the profit sections; a chamber fills to the brim, then spills from its top right pipe into the next */
     var svg = fm.querySelector('.fmsvg'), SVW = 662, SVX = 0, LQ = '#c8bee8', EM = '#ebe7f5', PE = '#ebe7f5', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
     var BNM = [['Creative team', '50%'], ['Filmmaker equity', '26%'], ['Impact campaign', '24%'], ['Admin and fees', '5%']];
-    var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Marketing costs', 'Investors', 'Deferred pay'];
+    var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Marketing costs', 'Producer investment', 'Deferred pay'];
     function bh(v) { return MINH + v * PXM * 0.7; } /* every section starts at a readable size and grows as its profit rises */
     function gtube(d, a, f) { var o = '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="12" stroke-linejoin="round"/>';
       if (f - a > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0 ' + a.toFixed(4) + ' ' + (f - a).toFixed(4) + ' 2"/>';
@@ -601,8 +601,8 @@ js = r'''<script>
       for (var i = 0; i <= n; i++) { px = x + w * i / n; var r = (px - src) / 14, yv = sy - k * (3.4 * Math.exp(-r * r) + 1.1 * Math.sin(px / 11 - t * 1.6) * Math.exp(-Math.abs(px - src) / 45)); d += ' L' + px.toFixed(1) + ',' + Math.min(yb, yv).toFixed(1); }
       return '<path d="' + d + ' L' + (x + w) + ',' + yb + ' Z" fill="' + col + '"/>'; }
     /* little explainers: hover (after a short pause), tap or Tab onto the tank or a chamber */
-    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing, distribution, admin and fees, paid first, off the top.', 'Pays back the filmmakers\u2019 own cash invested in the film.', 'Pay the team deferred, and sweat equity, over 13+ years of work.', 'Splits the profit: 50% creative team, 26% filmmaker equity, 24% impact campaign.'];
-    var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay', 'Profit split'][i] + ': ' + t); fm.appendChild(b); return b; });
+    var TIPS = ['From sales, streaming, rentals, screenings and more.', 'Marketing, distribution, admin and fees, paid first, off the top.', 'Pays back the producer investment in the film.', 'Pay the team deferred, and sweat equity, over 13+ years of work.', 'Splits the profit: 50% creative team, 26% filmmaker equity, 24% impact campaign.'];
+    var hot = TIPS.map(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fmhs'; b.setAttribute('aria-label', ['Projected film earnings', 'Marketing costs', 'Producer investment', 'Deferred pay', 'Profit split'][i] + ': ' + t); fm.appendChild(b); return b; });
     var tip = document.createElement('div'); tip.className = 'fmtip'; tip.setAttribute('role', 'tooltip'); fm.appendChild(tip);
     var tipT = 0, tipOn = -1, hotKey = '';
     function tipShow(i) { clearTimeout(tipT); tipOn = i; if (i < 0) { tip.classList.remove('on'); return; } var b = hot[i]; tip.textContent = TIPS[i]; var W = fm.clientWidth, L, T; /* open in empty space beside the shape, never over the cascade */
@@ -617,7 +617,7 @@ js = r'''<script>
       b.addEventListener('click', function () { tipShow(tipOn === i ? -1 : i); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tipOn >= 0) tipShow(-1); });
     /* hover the earnings tank or any adjustable chamber and a slim slider appears along its bottom edge; it drives the same numbers as the main sliders */
-    var MS = [sl, root.querySelector('#fmv1'), root.querySelector('#fmv2'), root.querySelector('#fmv3')], MN = ['Projected film earnings', 'Marketing costs', 'Investors', 'Deferred pay'], mt = [0, 0, 0, 0],
+    var MS = [sl, root.querySelector('#fmv1'), root.querySelector('#fmv2'), root.querySelector('#fmv3')], MN = ['Projected film earnings', 'Marketing costs', 'Producer investment', 'Deferred pay'], mt = [0, 0, 0, 0],
       minis = MS.map(function (src, i) { var m = document.createElement('input'); m.type = 'range'; m.className = 'fmmini'; m.tabIndex = -1; m.setAttribute('aria-label', MN[i]); fm.appendChild(m);
       m.addEventListener('input', function () { if (!src) return; src.value = m.value; src.dispatchEvent(new Event('input', { bubbles: true })); });
       m.addEventListener('mouseenter', function () { hov(i, true); }); m.addEventListener('mouseleave', function () { hov(i, false); });
@@ -760,7 +760,7 @@ js = r'''<script>
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
       /* each chamber shows its set budget; underneath, how much of it the earnings have paid so far */
       C.forEach(function (c, j) { var mid = c.y + c.h / 2, u = NK * FK, pd = b[j] >= SIZES[j] - 1 ? 'Paid in full' : b[j] > 0 ? money(b[j]) + ' paid' : 'Not yet paid';
-        o += tx(c.x + c.w / 2, mid - 9 * u, money(SIZES[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 7 * u, CNM[j], 13 * NK, ' text-anchor="middle" fill="#3a3245"') + tx(c.x + c.w / 2, mid + 22 * u, pd, 11 * NK, ' text-anchor="middle" font-weight="700" fill="' + (b[j] > 0 ? '#6152a0' : '#6b6478') + '"'); });
+        o += tx(c.x + c.w / 2, mid - 9 * u, money(SIZES[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 7 * u, CNM[j], (CNM[j].length > 16 ? 12 : 13) * NK, ' text-anchor="middle" fill="#3a3245"') + tx(c.x + c.w / 2, mid + 22 * u, pd, 11 * NK, ' text-anchor="middle" font-weight="700" fill="' + (b[j] > 0 ? '#6152a0' : '#6b6478') + '"'); });
       svg.innerHTML = o;
       placeHot([[T.x, T.y, T.w, T.h]].concat(C.map(function (c) { return [c.x, c.y, c.w, c.h]; }), [[DCX - DR, DCY - DR, 2 * DR, 2 * DR]]), TX + 56, H);
     }
