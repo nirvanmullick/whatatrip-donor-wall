@@ -470,12 +470,12 @@ js = r'''<script>
     }
     /* the liquid waterfall (Nirvan, Dec 16): compact chambers cascade down to the right, each sized by its money on the
        same scale as the profit sections; a chamber fills to the brim, then spills from its top right pipe into the next */
-    var svg = fm.querySelector('.fmsvg'), SVW = 490, LQ = '#c8bee8', EM = '#f4f1fb', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
+    var svg = fm.querySelector('.fmsvg'), SVW = 490, LQ = '#c8bee8', EM = '#ebe7f5', PE = '#ebe7f5', WL = '#cfc8e6', PXM = 27 / 1e6, MINH = 30, FK = 1, CW = 290;
     var BNM = [['Creative team', '50%'], ['Filmmaker equity', '26%'], ['T.R.U.T.H. Not D.A.R.E.', 'impact campaign · 24%'], ['Admin and fees', '5% off the top']];
     var BCOL = ['#8796ca', '#33697f', '#9c8fd6', '#6b6478'], CNM = ['Costs off the top', 'Pay back investors', 'Deferred pay'];
     function bh(v) { return Math.max(MINH, v * PXM); }
-    function gtube(d, a, f) { var o = '<path d="' + d + '" fill="none" stroke="' + WL + '" stroke-width="16" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + EM + '" stroke-width="12" stroke-linejoin="round"/>';
-      if (f - a > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="11" stroke-linejoin="round" stroke-dasharray="0 ' + a.toFixed(4) + ' ' + (f - a).toFixed(4) + ' 2"/>';
+    function gtube(d, a, f) { var o = '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="12" stroke-linejoin="round"/>';
+      if (f - a > 0.002) o += '<path d="' + d + '" pathLength="1" fill="none" stroke="' + LQ + '" stroke-width="12" stroke-linejoin="round" stroke-dasharray="0 ' + a.toFixed(4) + ' ' + (f - a).toFixed(4) + ' 2"/>';
       return o; }
     function rc(x, y, w, h, c, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + c + '"' + (extra || '') + '/>'; }
     function tx(x, y, s, size, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (size * FK).toFixed(1) + '"' + (extra || '') + '>' + s + '</text>'; }
@@ -497,7 +497,7 @@ js = r'''<script>
       var top = yy - 48;
       o += '<rect x="' + CL + '" y="' + top.toFixed(1) + '" width="' + CW + '" height="' + (base + 16 - top).toFixed(1) + '" rx="10" fill="#1b1526"/>';
       o += tx(CL + 16, top + 29, 'Profits', 16, ' font-weight="700" fill="#f1d28a"') + tx(B1, top + 29, money(P), 16, ' font-weight="700" fill="#fff" text-anchor="end"');
-      bands.forEach(function (g) { if (g.n !== 3) o += '<path d="M' + TX + ',' + (g.top + g.h / 2).toFixed(1) + ' H' + B1 + '" stroke="' + WL + '" stroke-width="16"/>'; });
+      bands.forEach(function (g) {  });
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += rc(B0, g.top, 78, g.h, BCOL[g.n], P > 0 ? '' : ' fill-opacity=".4"') + tx(B0 + 39, my + 5, money(sp[g.n]), 14, ' font-weight="700" fill="#fff" text-anchor="middle"');
         o += tx(B0 - 10, my - 1 * FK, nm[0], 12.5, ' text-anchor="end" fill="' + (g.n === 2 ? '#f1d28a' : '#d9d3ea') + '"') + tx(B0 - 10, my + 11 * FK, nm[1], 10.5, ' text-anchor="end" fill="#a9a1c4"'); });
@@ -511,7 +511,7 @@ js = r'''<script>
         o += gtube('M' + ox + ',' + y0 + ' H' + (dx - 8) + ' Q' + dx + ',' + y0 + ' ' + dx + ',' + (y0 + 8) + ' ' + end, 0, pipe[j + 1]); });
       var on = P > 0 && pipe[3] >= 1;
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, x0 = g.n === 3 ? TX - 10 : TX; if (g.n === 3 && !on) return;
-        o += '<path d="M' + x0 + ',' + my.toFixed(1) + ' H' + (B1 - 2) + '" stroke="' + (on ? 'url(#fmg' + g.n + ')' : EM) + '" stroke-width="' + (on ? 11 : 12) + '"/>'; });
+        o += '<path d="M' + x0 + ',' + my.toFixed(1) + ' H' + (B1 - 2) + '" stroke="' + (on ? 'url(#fmg' + g.n + ')' : EM) + '" stroke-width="12"/>'; });
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
       function stream(sx, c, j) { var sy = c.y + c.h - 1 - (c.h - 2) * lv[j]; if (sy > c.y) o += rc(sx - 5.5, c.y - 1, 11, sy - c.y + 3, LQ); }
       if (run && pipe[0] >= 1 && lv[0] < 1 && dr <= 0) stream(VX, c0, 0);
