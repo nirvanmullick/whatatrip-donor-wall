@@ -133,13 +133,17 @@ css += '''
 #wat-imp .fmplay:focus-visible{outline:2px solid #1b1526;outline-offset:3px}
 #wat-imp .fmmsg{margin:4px 0 0;font-size:14px;color:#3a3245;min-height:2.6em}
 #wat-imp .fmnote{margin:0;font-size:12px;color:#5b6478}
-#wat-imp .fmvars{margin:4px 0 16px;padding:16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
-#wat-imp .fmvh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 0 8px;font-size:15px;font-weight:700;color:#1b1526}
-#wat-imp .fmvh span{font-size:12px;font-weight:400;color:#5b6478}
-#wat-imp .fmvr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;border-top:1px solid #ece7f7;font-size:14px;color:#3a3245}
-#wat-imp .fmvr:first-of-type{border-top:0}
+#wat-imp .fmvars{margin:4px 0 16px;border:1px solid #d9d3ec;border-radius:8px;background:#f6f3fc}
+#wat-imp .fmvh{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;margin:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#1b1526;cursor:pointer;text-align:left}
+#wat-imp .fmvh:focus-visible{outline:2px solid #6152a0;outline-offset:-2px;border-radius:8px}
+#wat-imp .fmvh i{flex:none;width:9px;height:9px;margin-top:-4px;border-right:2px solid #6152a0;border-bottom:2px solid #6152a0;transform:rotate(45deg);transition:transform .25s}
+#wat-imp .fmvh[aria-expanded="true"] i{transform:rotate(-135deg);margin-top:4px}
+#wat-imp .fmvb{padding:0 16px 16px}
+#wat-imp .fmvr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:10px 0 4px;border-top:1px solid #ece7f7;font-size:14px;color:#3a3245}
 #wat-imp .fmvr label{min-width:0}
-#wat-imp .fmvr .fmin{flex:none;width:6.4em;text-align:right}
+#wat-imp .fmvr b{color:#6152a0;font-variant-numeric:tabular-nums}
+#wat-imp .fmvsl{grid-column:1 / -1;width:100%;height:32px;margin:0;accent-color:#6152a0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#wat-imp .fmvh i{transition:none}}
 #wat-imp .fmvs{margin:8px 0 0;font-size:12px;color:#5b6478}
 @media(max-width:820px){#wat-imp .fmw{grid-template-columns:minmax(0,1fr);gap:24px}#wat-imp .fmcard{padding:24px!important}
 #wat-imp .fm1{margin:0}#wat-imp .fmk1{--kx:52px}#wat-imp .fmtk{width:104px;height:104px}#wat-imp .fm2{margin:0 8% 0 4%}#wat-imp .fm3{margin:0 4% 0 8%}#wat-imp .fm35{margin:0 0 0 4%}#wat-imp .fm4{margin:0 0 0 auto;width:min(100%,360px)}
@@ -551,18 +555,19 @@ js = r'''<script>
       return Math.min(d.max, Math.max(0, Math.round(n / d.step) * d.step));
     }
     var vins = [].slice.call(root.querySelectorAll('input[data-var]'));
-    function syncVars() { vins.forEach(function (i) { if (document.activeElement !== i) i.value = fmtVar(i.dataset.var, VARS[i.dataset.var].get()); });
+    function syncVars() { vins.forEach(function (i) { var k = i.dataset.var, v = VARS[k].get(); if (i.type === 'range') { if (document.activeElement !== i) i.value = v; var o = root.querySelector('[data-vv=' + k + ']'); if (o) o.textContent = fmtVar(k, v); } else if (document.activeElement !== i) i.value = fmtVar(k, v); });
       q('vinv').textContent = money(INVEST); q('vdef').textContent = money(DEFER); }
+    function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(fullSt(E)); }
     vins.forEach(function (inp) {
-      var k = inp.dataset.var, go = function () {
-        var n = parseVar(k, inp.value);
-        if (!isNaN(n) && n !== VARS[k].get()) { VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); shownE = E; render(fullSt(E)); }
-        inp.value = fmtVar(k, VARS[k].get()); syncVars();
-      };
+      var k = inp.dataset.var;
+      if (inp.type === 'range') { inp.addEventListener('input', function () { setVar(k, +inp.value); syncVars(); }); return; }
+      var go = function () { setVar(k, parseVar(k, inp.value)); inp.value = fmtVar(k, VARS[k].get()); syncVars(); };
       inp.addEventListener('change', go);
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); inp.select(); } else if (e.key === 'Escape') { inp.value = fmtVar(k, VARS[k].get()); inp.blur(); } });
       inp.addEventListener('focus', function () { inp.select(); });
     });
+    var vh = root.querySelector('.fmvh'), vb = root.querySelector('.fmvb');
+    if (vh && vb) vh.addEventListener('click', function () { var o = vh.getAttribute('aria-expanded') !== 'true'; vh.setAttribute('aria-expanded', o); vb.hidden = !o; });
     syncVars();
     btn.addEventListener('click', play);
     fm.addEventListener('click', function (e) { if (!e.target.closest('input')) play(); });
