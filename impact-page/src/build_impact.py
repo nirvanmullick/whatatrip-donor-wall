@@ -912,9 +912,9 @@ js = r'''<script>
     /* film budget variables: every one is editable and recomputes the whole model at once */
     var VARS = {
       costs: { get: function () { return COSTS; }, set: function (n) { COSTS = n; }, min: 5e4, max: 3e6, step: 1e4 }, /* marketing: default $350K, can drop to $50K (Nirvan) */
-      invest: { get: function () { return INVEST; }, set: function (n) { INVEST = n; }, min: 45e4, max: 3e6, step: 1e4 },
+      invest: { get: function () { return INVEST; }, set: function (n) { if (LINK) { var base = Math.min(DONATED, GOAL), nd = Math.min(GOAL, Math.max(6e5, base - (n - INVEST))); n = INVEST + (base - nd); DONATED = DONATED > GOAL && nd === GOAL ? DONATED : nd; } INVEST = n; }, /* linked: more producer investment means less needed from donors, so the budget stays $3.4M (Nirvan) */ min: 45e4, max: 3e6, step: 1e4 },
       defer: { get: function () { return DEFER; }, set: function (n) { DEFER = n; }, min: 135e4, max: 25e5, step: 1e4 }, /* sweat equity capped at $2.5M (Nirvan) */
-      donated: { get: function () { return DONATED; }, set: function (n) { if (LINK) INVEST = Math.max(45e4, INVEST + Math.max(0, GOAL - n) - Math.max(0, GOAL - DONATED)); DONATED = n; }, /* the budget stays $3.4M: raise less from donors and producer investment covers the gap (Nirvan) */ min: 1e6, max: 1e7, step: 1e3, full: 1 },
+      donated: { get: function () { return DONATED; }, set: function (n) { if (LINK) INVEST = Math.max(45e4, INVEST + Math.max(0, GOAL - n) - Math.max(0, GOAL - DONATED)); DONATED = n; }, /* the budget stays $3.4M: raise less from donors and producer investment covers the gap (Nirvan) */ min: 6e5, max: 1e7, step: 1e3, full: 1 },
       ret: { get: function () { return RET; }, set: function (n) { RET = n; }, pct: 1, max: 1 }
     };
     function fmtVar(k, v) { var d = VARS[k]; return d.pct ? Math.round(v * 1000) / 10 + '%' : d.full ? moneyFull(v) : money(v); }
@@ -931,7 +931,7 @@ js = r'''<script>
     function setVar(k, n) { if (isNaN(n) || n === VARS[k].get()) return; VARS[k].set(n); model(); E = Math.min(E, CAPE); sl.value = nearest(E); cancelAnimationFrame(raf); clearTimeout(refillT); valve(false); shownE = E; render(sealSt(E)); }
     var VDEF = {}; Object.keys(VARS).forEach(function (k) { VDEF[k] = VARS[k].get(); }); /* the starting figures, for Reset */
     var lkb = root.querySelector('.fmlink'), lkt = root.querySelector('[data-lk]');
-    function setLink(on) { LINK = on; if (!lkb) return; lkb.setAttribute('aria-pressed', on ? 'true' : 'false'); lkb.querySelector('span').textContent = on ? 'Linked' : 'Unlinked'; if (lkt) lkt.textContent = on ? 'Budget stays at $3.4M. Raise less from donors and producer investment covers the gap.' : 'Each figure moves on its own, so the total budget changes.'; } /* Nirvan: link/unlink a fixed $3.4M budget */
+    function setLink(on) { LINK = on; if (!lkb) return; lkb.setAttribute('aria-pressed', on ? 'true' : 'false'); lkb.querySelector('span').textContent = on ? 'Linked' : 'Unlinked'; if (lkt) lkt.textContent = on ? 'Budget stays at $3.4M. Philanthropy and producer investment balance each other.' : 'Each figure moves on its own, so the total budget changes.'; } /* Nirvan: link/unlink a fixed $3.4M budget */
     if (lkb) lkb.addEventListener('click', function () { setLink(!LINK); });
     var brs = root.querySelector('.fmbreset'); if (brs) brs.addEventListener('click', function () { setLink(true); ['donated'].concat(Object.keys(VDEF).filter(function (k) { return k !== 'donated'; })).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); budget(); }); /* back to the planned marketing, producer investment, deferred pay and philanthropy */
     var rst = root.querySelector('.fmreset'); if (rst) rst.addEventListener('click', function () { setLink(true); ['donated'].concat(Object.keys(VDEF).filter(function (k) { return k !== 'donated'; })).forEach(function (k) { setVar(k, VDEF[k]); }); syncVars(); setE(EDEF); });
