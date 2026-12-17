@@ -7913,6 +7913,10 @@ window.dwResize = (function () {
 #wat-dw.dw-skin .dw-hgrand .sk-over{order:2 !important;}
 #wat-dw.dw-skin .dw-hgrand b{order:3 !important;margin-left:0 !important;}
 #wat-dw.dw-skin .dw-hgrand .dw-grandthx{order:4 !important;}
+/* Dec 17: "Rachel has given $216,105 and inspired others to give $107,755+" -- wraps on a phone */
+#wat-dw.dw-skin .dw-hgrand[data-skinsp]{flex-wrap:wrap !important;justify-content:center !important;column-gap:6px;row-gap:2px;}
+#wat-dw.dw-skin .dw-hgrand[data-skinsp] .sk-insp{order:4 !important;color:var(--t62);}
+#wat-dw.dw-skin .dw-hgrand[data-skinsp] .sk-insp strong{color:inherit;font-weight:700;}
 @container skhist (min-width:380px){
   #wat-dw.dw-skin .dw-card-list.is-open .dw-hgrand{
     display:flex !important;grid-template-columns:none !important;
@@ -17096,7 +17100,7 @@ window.dwResize = (function () {
         // line, so it does not also say "donated"; a plain gift is the one that does
         var gBody = [chHelp ? '' : '<span class="dw-hkind">donated</span>',
                      lbl ? '<span class="dw-via">via '+lbl+'</span>' : ''];
-        giftHTML = line((chHelp ? 'dw-hk-ch' : 'dw-hk-gift') + (r.gift.pledgeLive ? ' dw-hk-pledge' : '') + ' dw-is-give',
+        giftHTML = line((chHelp ? 'dw-hk-ch' : 'dw-hk-gift') + (r.gift.pledgeLive && (r.gift.amount || 0) < r.gift.pledgeLive ? ' dw-hk-pledge' : '')   /* Dec 17 (Nirvan): a met pledge is a gift -- 'donated', for anyone */ + ' dw-is-give',
           badgeFor(chHelp ? 'challenge' : 'gift'),
           chHelp ? 'matching challenge' : '', r.gift.pledgeLive || r.gift.amount,
           gBody.filter(function(s){ return s; }).join(' ') +
@@ -17108,7 +17112,7 @@ window.dwResize = (function () {
         if (_un) soFarHTML = line('dw-hk-gift dw-hk-sofar dw-hk-upnext-g dw-is-give', '', '', '',
           '<span class="dw-via">'+(_un.deep ? 'Starts once $'+Math.round(_un.prevCap/1000)+'K is matched'   /* v19.33: Rachel -- the long form clipped in the $100K+ ledger */
                                     : '$'+Math.round(_un.cap/1000)+'K match starts after $'+Math.round(_un.prevCap/1000)+'K challenge')+'</span>', '');
-        if (r.gift.pledgeLive && !_un) soFarHTML = line('dw-hk-gift dw-hk-sofar dw-is-give', badgeFor('gift'), '',
+        if (r.gift.pledgeLive && !_un && (r.gift.amount || 0) < r.gift.pledgeLive) soFarHTML = line('dw-hk-gift dw-hk-sofar dw-is-give', badgeFor('gift'), '',
           r.gift.amount || 0, '<span class="dw-hkind">donated</span> <span class="dw-via">matched so far</span>', '');
       }
       function helpLine(h){
@@ -18577,6 +18581,8 @@ window.dwResize = (function () {
     var nm = anon ? 'Anonymous' : esc(d.name);
     var own = anon ? null : challengeFor(d.name);
     var got = (anon || own) ? null : challengeSupporting(d.name);
+    /* Dec 17: a name that once helped a PAST challenge does not make a later gift matched (Thomas Aarts' Dec 8 gift) */
+    if (got && !got.live) { var _gts = d._ts != null ? d._ts : (d.ts ? new Date(d.ts).getTime() : 0), _lcs = liveChallenges(); if (_lcs.length && _gts >= new Date(_lcs[0].start).getTime()) got = null; }
     var lc = (d._om > 0) ? (d._omBy || liveChallenge()) : null;     // v19.00: matched by the RUNNING challenge (by date, not name)
     if (lc) got = null;
     /* v19.08, his: a challenger's CHALLENGE GIFT (Rachel's $30,000, Thor's $25,000) sits in a gold box
@@ -20956,6 +20962,7 @@ window.dwResize = (function () {
         function (r) { if (/\+/.test(txt(r.querySelector('.dw-hamt')) || '')) banded = true; });
       if (!banded) return;
       var b = g.querySelector('b');
+      if (g.dataset.skinsp) return;   /* Dec 17: the given-and-inspired line has its own figures */
       if (b && !/^over/i.test(b.textContent)) {
         var over = document.createElement('span');
         over.className = 'sk-over';
@@ -21014,6 +21021,20 @@ window.dwResize = (function () {
         }
       }
       var ico = lab.querySelector('.dw-grandico');
+      /* Dec 17 (Nirvan): someone who both gave and raised closes on what THEY gave, then what they inspired
+         others to give -- not the two added together. "Rachel has given $216,105 and inspired others to give $107,755+" */
+      var gv2 = card.querySelector('.dw-hfoot.dw-is-give .dw-hamt b'), rz2 = card.querySelector('.dw-hfoot.dw-is-help .dw-hamt b'), gb = g.querySelector(':scope > b');
+      if (!liveRow && gv2 && rz2 && gb) {
+        words = who + (pair ? ' have' : ' has') + ' given';
+        [].forEach.call(g.querySelectorAll('.sk-over'), function (o) { o.parentNode.removeChild(o); });
+        gb.textContent = gv2.textContent;
+        var insp = document.createElement('span');
+        insp.className = 'sk-insp';
+        insp.style.order = '4';
+        insp.innerHTML = 'and inspired others to give <strong>' + ((rz2.getAttribute('data-skf-base') || rz2.textContent) || '').replace(/^over\s*/i, '') + '</strong>';
+        g.appendChild(insp);
+        g.dataset.skinsp = '1';
+      }
       lab.innerHTML = '';
       if (ico) lab.appendChild(ico);
       lab.appendChild(document.createTextNode(words));

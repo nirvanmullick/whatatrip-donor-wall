@@ -3782,6 +3782,20 @@ WAT_AFTER_FORM(function () {   // (ll) waits for the Pledge form -- see the gate
         if (!b.photo && d.photo) b.photo = d.photo;
         if (!b.via && d.via) { b.via = d.via; b.viaUrl = d.viaUrl; }   /* 2026-10-02: "via David Choe's NFT ..." */
       });
+      /* Dec 17 (Nirvan): a matching pledge that has been MET is money given. Add it to that person's own total, for anyone
+         who is also a donor (Rachel: $166,105 + her met $50,000 = $216,105, as on the donor wall). Dated by the gift that met it. */
+      var _LMd = window.WAT_LIVE_MATCH;
+      if (_LMd && _LMd.on && !_LMd.test) {
+        var _got = clean.reduce(function (t, d) { return t + (d._omatch || 0); }, 0), _end = 0;
+        poolLegsOf(_LMd).forEach(function (L, i) {
+          _end += L.cap;
+          var b = byName[String(L.name || '').trim().toLowerCase()];
+          if (!b || _got < _end - 0.5) return;
+          var met = clean.filter(function (d) { return d._done && d._done.indexOf(i) >= 0; })[0], mts = met ? (met.ts || _LMd.start) : _LMd.start;
+          b.amount += L.cap; b.gifts += 1;
+          b._gifts.push({ name: L.name, amount: L.cap, ts: mts, _ts: new Date(mts).getTime(), time: relTime(mts) });
+        });
+      }
       var list = order.map(function (k) { return byName[k]; }).concat(anon);
       var _LM = window.WAT_LIVE_MATCH; if (_LM && _LM.on) { list.push({ _liveMatch: true, leg: 0, amount: _LM.cap }); if (_LM.next) list.push({ _liveMatch: true, leg: 1, amount: _LM.next.cap }); }   /* the Osters rank by their $60,000 pledge */
       /* 2026-09-30: equal amounts -> alphabetical by LAST name (Nirvan's call; same rule as the donor wall) */
@@ -4257,6 +4271,8 @@ WAT_AFTER_FORM(function () {   // (ll) waits for the Pledge form -- see the gate
   #wat-wall .wat-row-main { min-width: 0; }
   #wat-wall .wat-row-top { line-height: 1.3; }
   #wat-wall .wat-name { font-weight: 700; }
+  #wat-wall .wat-name.wat-namelink { cursor: pointer; }
+  #wat-wall .wat-name.wat-namelink:hover, #wat-wall .wat-name.wat-namelink:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
   #wat-wall .wat-amt { color: #33697f; font-weight: 700; }
   #wat-wall .wat-via { font-size:0.82rem; font-weight:600; color:#1f2430; white-space:nowrap; }
   #wat-wall .wat-via .wat-via-src { color:#5a93af; }
@@ -5323,5 +5339,37 @@ resumeFromParams();
     c.classList.add('wat-pin-form'); return true;
   }
   if (!pin()) { var n = 0, t = setInterval(function () { if (pin() || ++n > 20) clearInterval(t); }, 500); }
+})();
+</script>
+
+<script>
+/* Dec 17 (Nirvan): a donor's name (or photo) in any list on this page takes you to them on the donor wall --
+   /donors#donor-<slug>, the same address the wall's own link button gives out. Anonymous gifts stay unlinked. */
+(function () {
+  function slug(n) { return String(n || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function nameOf(el) { return String(el.textContent || '').replace(/[\u2019']s\s*$/, '').replace(/\s+/g, ' ').trim(); }
+  function linkable(n) { return n && !/^anonymous$/i.test(n); }
+  function mark(root) {
+    [].forEach.call((root || document).querySelectorAll('#wat-wall .wat-name:not([data-nl])'), function (el) {
+      el.setAttribute('data-nl', '1');
+      var n = nameOf(el); if (!linkable(n)) return;
+      el.classList.add('wat-namelink'); el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+      el.setAttribute('title', 'See ' + n + ' on the donor wall');
+    });
+  }
+  function go(el) { var n = nameOf(el); if (linkable(n)) location.href = '/donors#donor-' + slug(n); }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('#wat-wall .wat-namelink, #wat-wall .wat-row .wat-av, #wat-wall .wat-donor-head .wat-av') : null;
+    if (!t) return;
+    var el = t.classList.contains('wat-namelink') ? t : (t.closest('.wat-row, .wat-donor-head') || {}).querySelector && t.closest('.wat-row, .wat-donor-head').querySelector('.wat-namelink');
+    if (!el) return;
+    ev.preventDefault(); ev.stopPropagation(); go(el);
+  }, true);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter') return;
+    var t = ev.target; if (t && t.classList && t.classList.contains('wat-namelink')) { ev.preventDefault(); go(t); }
+  });
+  mark();
+  try { new MutationObserver(function () { mark(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
 </script>
