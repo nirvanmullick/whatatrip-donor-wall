@@ -31151,6 +31151,30 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw.skr .skr-lv{border-top-color:rgba(108,92,196,.14) !important;}
 #wat-dw.skr .skr-lv:hover{background:rgba(108,92,196,.07) !important;}
 
+/* v20.5 (Nirvan, Dec 17, 11:08 AM): on desktop the right column stays put while the names scroll; it
+   scrolls on its own if taller than the screen. Clicking a level jumps the names. Phones unchanged. */
+@media (min-width:1100px){
+  #wat-dw.sk-full.sk-sidebar.skr .skf-top > .skf-right{position:sticky !important;top:76px !important;align-self:start !important;
+    max-height:calc(100vh - 92px) !important;overflow-y:auto !important;overscroll-behavior:contain;scrollbar-width:thin;
+    scrollbar-color:rgba(108,92,196,.25) transparent;padding-right:4px;}
+  #wat-dw.sk-full.sk-sidebar.skr .skf-top > .skf-right::-webkit-scrollbar{width:6px;}
+  #wat-dw.sk-full.sk-sidebar.skr .skf-top > .skf-right::-webkit-scrollbar-thumb{background:rgba(108,92,196,.25);border-radius:3px;}
+}
+
+/* v20.6 (Nirvan, Dec 17): recent donations = 5 latest with more air */
+#wat-dw.skr .skf-recent-l > .skf-rc:nth-child(n+7){display:none !important;}
+#wat-dw.skr .skf-recent-l > .skf-rc{padding-top:9px !important;padding-bottom:9px !important;}
+#wat-dw.skr .skf-recent-l > .skf-rc + .skf-rc{border-top:1px solid rgba(108,92,196,.10);}
+/* v20.6 (Nirvan, Dec 17): perks as Kickstarter-style cards -- name, big picture, short description */
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c{display:flex !important;flex-direction:column !important;align-items:stretch !important;text-align:left !important;
+  gap:8px !important;padding:14px 14px 16px !important;height:auto !important;min-height:0 !important;grid-template-columns:none !important;}
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-t{order:1;display:block !important;font-size:17px !important;line-height:1.25 !important;margin:0 !important;white-space:normal !important;}
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-ico{order:2;display:flex !important;align-items:center;justify-content:center;width:100% !important;max-width:none !important;
+  height:auto !important;aspect-ratio:16/10;margin:0 !important;border-radius:10px !important;overflow:hidden;background:rgba(108,92,196,.08);flex:none !important;}
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-ico > img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:0 !important;max-width:none !important;max-height:none !important;}
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-ico > svg{width:64px !important;height:64px !important;}
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-ico:not(:has(img)){aspect-ratio:16/7;}
+#wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-s{order:3;display:block !important;font-size:14px !important;line-height:1.4 !important;margin:0 !important;white-space:normal !important;-webkit-line-clamp:unset !important;}
 
 </style>
 <script>
