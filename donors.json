@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T19:29:53.462Z",
+  "updated": "2026-12-17T02:45:27.183Z",
   "count": 105,
   "source": "pledge-json-v2",
   "totals": {
@@ -78,7 +78,7 @@
       "name": "Chris Pinault",
       "anonymous": false,
       "amount": 200,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": true
     },
     {
