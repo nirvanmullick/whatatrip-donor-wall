@@ -30606,6 +30606,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .dw-evc-reel{margin-top:10px;width:100%;max-width:400px;height:640px;border:0;border-radius:12px;background:#fff;display:block;}
 #wat-dw .dw-evc-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 2px;font-size:14px;}
 #wat-dw .dw-evc-sum b{font-weight:800;color:#2c2456;}
+#wat-dw .dw-evc-sum{flex-direction:column;}
+#wat-dw .dw-evc-big{font-size:17px;}
+#wat-dw .dw-evc-big b{font-size:22px;color:#5a4a9a;}
+#wat-dw .dw-evc-sum > span:not(.dw-evc-big){font-size:12.5px;color:#6b6485;}
 #wat-dw .dw-evc-mb{font-size:12.5px;color:#6b6485;margin-bottom:2px;}
 #wat-dw .dw-evc-mb span{color:#2c2456;font-weight:700;}
 #wat-dw .dw-evc-g li span.dw-evc-n{color:inherit;white-space:normal;}
@@ -30699,8 +30703,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
         (ev.ig ? ' &middot; <a href="https://www.instagram.com/' + ev.ig + '/" target="_blank" rel="noopener">@' + ev.ig + '</a>' : '') + '</div>' +
       gallery(ev) +
       '<span class="dw-evc-k">Hosted by</span>' + ev.hosts.map(function (h) { return who(h, wall); }).join(', ') +
-      '<div class="dw-evc-sum"><span><b>' + money(tot) + '</b> given by guests</span>' +
-        (matched ? '<span><b>' + money(tot + matched) + '</b> with matches</span>' : '') + '</div>' +
+      /* Nirvan 2026-12-17: the total WITH the match is the headline -- "it kind of doubles most of the gifts" */
+      '<div class="dw-evc-sum"><span class="dw-evc-big"><b>' + money(tot + matched) + '</b> raised' + (matched ? ' with matches' : '') + '</span>' +
+        (matched ? '<span>' + money(tot) + ' given by guests + ' + money(matched) + ' in matches</span>' : '') + '</div>' +
       (matched ? '<div class="dw-evc-mb">Matched by ' + order.map(function (c) { return who(MATCHERS[c], wall) + ' <span>' + money(by[c]) + '</span>'; }).join(' &middot; ') + '</div>' : '') +
       '<span class="dw-evc-k">Guests who gave</span>' +
       '<ul class="dw-evc-g">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
