@@ -866,7 +866,7 @@
         : pb[1] < I * 0.3 ? 'Marketing is paid and the film is out in the world. Even if it never earns another dollar, that was always the main goal.'
         : pb[1] < I - 1 ? 'The film is out there, and we\'ve started paying back the ' + money(I) + ' the filmmakers invested: ' + money(pb[1]) + ' so far.'
         : pb[2] < Dp * 0.1 ? 'We were able to pay back the producers for their cash investment.'
-        : flow < BE * 0.85 ? 'The filmmakers still haven\'t been paid back for 13+ years of work, but we marketed the film and got it out there. That\'s more than most films get to do.'
+        : flow < BE * 0.85 ? 'The filmmakers still haven\'t been paid back for 13+ years of work. Most films never earn a profit (less than 4% of indie films do), but we\'re on our way.'
         : P <= 1 && flow >= BE * 0.995 ? 'We broke even! Everyone who put in money or years of work has been paid back. Most documentaries never get here.'
         : P <= 1 ? 'We\'re almost at break-even. Most documentaries never get this far.'
         : sp[2] < DONATED / 2 ? 'We made a profit! Less than 4% of indie films turn a profit. ' + money(sp[2]) + ' has already gone to our impact campaign.'
