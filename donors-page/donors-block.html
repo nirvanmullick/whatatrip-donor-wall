@@ -22197,7 +22197,10 @@ window.dwResize = (function () {
        that tells you the $500 beneath it is money this person GAVE rather than money their
        evening took. */
     if (pairs.length || give.length) wrap.appendChild(head('Gifts made', 'sk-give'));
-    if (pairs.length || raise.length) wrap.appendChild(head('Funds raised', 'sk-raise'));
+    /* v19.10: someone whose only "raise" side is a donated service raised no funds */
+    var svcOnly = !pairs.length && raise.length && raise.every(function (r) {
+      return r.classList.contains('dw-hk-svc') || !!r.querySelector('.dw-hk-svc'); });
+    if (pairs.length || raise.length) wrap.appendChild(head(svcOnly ? 'Donated services' : 'Funds raised', 'sk-raise'));
     var row = 2;
     // the paired act first -- it is the only thing that has to line up across the divide
     pairs.forEach(function (pr) {
@@ -26004,7 +26007,8 @@ window.dwResize = (function () {
       if (!verb.querySelector('.skf-rz-w')) {
         var w = document.createElement('span');
         w.className = 'skf-rz-w';
-        w.textContent = row.classList.contains('dw-hk-upnext') ? 'up next' : 'raised';   /* v19.32: Kasey & David until their turn */
+        w.textContent = row.classList.contains('dw-hk-upnext') ? 'up next' :
+                        (row.classList.contains('dw-hk-svc') ? '' : 'raised');   /* v19.10: a venue, not funds -- its label already says "donated services" */   /* v19.32: Kasey & David until their turn */
         verb.appendChild(w);
       }
       /* the two lines were boxed differently -- one cell inline-flex with a 7px gap, the
