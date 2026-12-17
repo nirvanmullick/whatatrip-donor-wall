@@ -17971,6 +17971,10 @@ window.dwResize = (function () {
   /* filled by the tier loop on every render, read by the skin's section footers */
   var LEVEL_STATS = {};
   try { window.DW_LEVEL_STATS = LEVEL_STATS; } catch (e) {}
+  /* v20.3: hosted evenings for the level event counts. The event-cards script (further down) builds
+     window.DW_EVENT_HOSTS from EVENTS, but on a fast load the levels are counted before it runs, so this
+     copy is used then. KEEP IN SYNC when an event or host is added to EVENTS. */
+  var EVENT_HOSTS_EARLY = {"vicky dulai":["the portal"],"rachel hamilton":["the portal"],"nirvan mullick":["the portal"],"dream mullick":["the portal"],"darren aronofsky":["the lightning society"],"jade netanya ullmann":["the lightning society"],"eva dillon":["the lightning society"],"reed finlay":["analise roland"],"annika west":["analise roland"],"mary dohrmann":["santa monica"],"dr. mike sinel":["santa monica"],"laura lochrane":["ojai potluck"],"sara yamtich":["ojai potluck"]};
   var LEVEL_NAMES = {
     0:'Hitchhikers', 100:'Road Trippers', 250:'Mile Markers', 500:'MAPS Makers',
     1000:'Wayfinders', 2500:'Trailblazers',
@@ -18132,7 +18136,7 @@ window.dwResize = (function () {
           /* v20.1 (Nirvan, Dec 17: "Rachel should be shown as having hosted 2 events"): evenings
              on the event cards that have no HELPED_RAISE entry for this host (The Portal for
              Rachel) count too. Filled by the event-cards script; one evening counts once. */
-          ((window.DW_EVENT_HOSTS || {})[p.id] || []).forEach(function (k) {
+          ((window.DW_EVENT_HOSTS || EVENT_HOSTS_EARLY)[p.id] || []).forEach(function (k) {
             push(whoEv, p.id); if (!seen['evk:' + k]) { seen['evk:' + k] = 1; ev++; }
           });
         });
@@ -30682,6 +30686,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
      wall itself shows on each donor's card. '' = not matched (given after the $135K match pool was used up). */
   var MATCHERS = { o: 'Anna & Scott Oster', k: 'Kasey Crown & David Comfort', r: 'Rachel Hamilton' };
   var IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@4684577ed99d00aeb08704ddd6e6bb2b0ce7821b/donors-page/events/';
+  /* v20.3: adding an event or host? Also update EVENT_HOSTS_EARLY (near DW_LEVEL_STATS). */
   var EVENTS = {
     'the portal': {
       title: 'Film Funders Salon with Rick Doblin',
