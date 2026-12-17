@@ -16135,7 +16135,11 @@ window.dwResize = (function () {
     /* Nirvan's words: The Portal "donated venue valued at over 5k", Lightning Society
        "over 15k" -- both inside the $5,000 Special Thanks band (the next is $25k). */
     { name:'The Portal', over:5000, kind:'service', note:'donated venue valued at over $5,000 for our fundraising events' },
-    { name:'The Lightning Society', over:15000, kind:'service', note:'donated venue valued at over $15,000 for our fundraising events' }
+    { name:'The Lightning Society', over:15000, kind:'service', note:'donated venue valued at over $15,000 for our fundraising events' },
+    /* v19.14 (Nirvan, 2026-12-17): Insider Expeditions hosted the Amazon Wonder Summit (Nov 2026), which "raised
+       over $75k" for the film -> a donated-services credit at the $25,000 "Made Possible By" level. Like the venues,
+       it is never money: the gifts made on the trip are already counted under each guest. */
+    { name:'Insider Expeditions', over:25000, kind:'service', note:'hosted the Amazon Wonder Summit, an expedition that helped raise over $75,000 for the film' }
   ];
   // Where "Host an Event" goes, in ONE place -- the sidebar button and the CTA under a
   // supporter's contribution history both use it.
@@ -30661,6 +30665,18 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
                ['Chris Kantrowitz', 100, 'o'], ['Wendy C Franco', 100, 'o'], ['Valentin Somma', 50, 'o'],
                ['Elizabeth Gillooly', 50, 'o'], ['Charlotte Ibarra', 50, 'o']],
       anon: 220, anonBy: 'o'
+    },
+    /* Gifts from Nirvan's Nov 20 email to Insider Expeditions (auction + the two $5K gifts after the sample scenes),
+       matched to the gift records. Not shown until recorded: Rachel Hamilton's ~$25K trip gift, Chris Strong and
+       Carleton Shephard's $500 shirt pledges. Ray Rivera & Mary Dohrmann's $5K is on The Portal card (asked Nirvan). */
+    'insider expeditions': {
+      title: 'Amazon Wonder Summit with Rick Doblin',
+      when: 'November 2026', where: 'Amazon River expedition',
+      ig: 'insiderexpeditions', reel: '', photos: '',
+      hosts: ['Insider Expeditions'],
+      guests: [['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'],
+               ['Nathen Willard', 500, 'k'], ['Don Wirtshafter', 500, 'k'], ['Allen Hardison', 500, 'k'], ['Aine Corrigan', 500, 'r']],
+      anon: 0
     },
     'aubrey marcus': {
       title: 'Film Funders Salon with Rick Doblin & Aubrey Marcus',
