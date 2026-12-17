@@ -30593,6 +30593,13 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .dw-evc-play{margin-top:10px;display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;
   background:#5a4a9a;color:#fff;font-weight:700;font-size:13px;padding:7px 13px;border-radius:99px;}
 #wat-dw .dw-evc-reel{margin-top:10px;width:100%;max-width:400px;height:640px;border:0;border-radius:12px;background:#fff;display:block;}
+#wat-dw .dw-evc-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 2px;font-size:14px;}
+#wat-dw .dw-evc-sum b{font-weight:800;color:#2c2456;}
+#wat-dw .dw-evc-mb{font-size:12.5px;color:#6b6485;margin-bottom:2px;}
+#wat-dw .dw-evc-mb span{color:#2c2456;font-weight:700;}
+#wat-dw .dw-evc-g li span.dw-evc-n{color:inherit;white-space:normal;}
+#wat-dw .dw-evc-x2{font-style:normal;font-size:10.5px;font-weight:800;color:#b8860b;margin-left:3px;}
+#wat-dw .dw-evc-note{font-size:11.5px;color:#8a83a3;margin-top:6px;}
 @media(max-width:560px){#wat-dw .dw-evc-g{columns:1;}}
 </style>
 <script>
@@ -30603,26 +30610,26 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       when: 'Sunday, October 11, 2026', where: 'Mill Valley, CA',
       ig: 'theportal_house', reel: 'DfvE3uHyyGH',
       hosts: ['Vicky Dulai', 'Rachel Hamilton', 'Nirvan Mullick', 'Dream Mullick'],
-      guests: [['Rachel Dratch', 5000], ['Lauren Elizabeth Taus', 5000], ['Lindsay Caspi', 5000], ['Joko Wunderly', 5000],
-               ['Ray Rivera & Mary Dohrmann', 5000], ['Dayna West', 5000], ['Marsha Rosenbaum', 2500],
-               ['Carla Detchon', 500], ['Lyubomir-Michele Uzunov', 500], ['Douglas Frey', 100], ['Jean Fleury', 100],
-               ['Wendy Marussich', 100], ['LauraLe Wunsch', 100], ['Valerie Beltran', 50], ['Pamela O\u2019Leary', 20],
-               ['Aaron Sender', 5]],
-      anon: 550
+      guests: [['Rachel Dratch', 5000, 'o'], ['Lauren Elizabeth Taus', 5000, 'o'], ['Lindsay Caspi', 5000, 'o'], ['Joko Wunderly', 5000, 'r'],
+               ['Ray Rivera & Mary Dohrmann', 5000, 'r'], ['Dayna West', 5000, 'r'], ['Marsha Rosenbaum', 2500, ''],
+               ['Carla Detchon', 500, 'k'], ['Lyubomir-Michele Uzunov', 500, 'o'], ['Douglas Frey', 100, 'o'], ['Jean Fleury', 100, 'o'],
+               ['Wendy Marussich', 100, 'o'], ['LauraLe Wunsch', 100, 'o'], ['Valerie Beltran', 50, 'o'], ['Pamela O\u2019Leary', 20, 'o'],
+               ['Aaron Sender', 5, 'o']],
+      anon: 550, anonBy: 'o'
     },
     'the lightning society': {
       title: 'Film Preview & Funders Salon with Rick Doblin & Darren Aronofsky',
       when: 'Thursday, October 15, 2026', where: 'SoHo, New York',
       ig: 'lightningsociety', reel: '',
       hosts: ['Darren Aronofsky', 'Jade Netanya Ullmann', 'Eva Dillon'],
-      guests: [['Meg & David Roth', 15000], ['Rae Richman & Tomas McCabe', 5000], ['Sunny Bates', 5000],
-               ['Linda Goldstein', 2500], ['Anya Kamenetz', 1000], ['Allie Hoffman', 1000], ['Ashley Montgomery', 1000],
-               ['Cicek Erdem', 500], ['Santos Rodriguez', 500], ['Ethan Nadelmann', 360],
-               ['Ilana Mazlin', 250], ['Ian Pai', 200], ['Chris Pinault', 200], ['Julissa Vasquez', 150],
-               ['Jennifer Benetato', 108], ['Zhana Vrangalova', 100], ['Sandi Kaufman', 100], ['Adriaan Kolff', 100],
-               ['Chris Kantrowitz', 100], ['Wendy C Franco', 100], ['Valentin Somma', 50],
-               ['Elizabeth Gillooly', 50], ['Charlotte Ibarra', 50]],
-      anon: 220
+      guests: [['Meg & David Roth', 15000, 'k'], ['Rae Richman & Tomas McCabe', 5000, 'o'], ['Sunny Bates', 5000, 'o'],
+               ['Linda Goldstein', 2500, 'o'], ['Anya Kamenetz', 1000, 'o'], ['Allie Hoffman', 1000, 'o'], ['Ashley Montgomery', 1000, 'r'],
+               ['Cicek Erdem', 500, 'o'], ['Santos Rodriguez', 500, 'o'], ['Ethan Nadelmann', 360, 'r'],
+               ['Ilana Mazlin', 250, 'k'], ['Ian Pai', 200, 'k'], ['Chris Pinault', 200, 'r'], ['Julissa Vasquez', 150, 'o'],
+               ['Jennifer Benetato', 108, 'o'], ['Zhana Vrangalova', 100, 'r'], ['Sandi Kaufman', 100, 'o'], ['Adriaan Kolff', 100, 'o'],
+               ['Chris Kantrowitz', 100, 'o'], ['Wendy C Franco', 100, 'o'], ['Valentin Somma', 50, 'o'],
+               ['Elizabeth Gillooly', 50, 'o'], ['Charlotte Ibarra', 50, 'o']],
+      anon: 220, anonBy: 'o'
     }
   };
   function slug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -30639,16 +30646,25 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     return wall[s] ? '<a href="/donors#donor-' + s + '" data-evlink="1">' + esc(name) + '</a>' : esc(name);
   }
   function card(ev, wall) {
-    var tot = ev.guests.reduce(function (a, g) { return a + g[1]; }, 0) + (ev.anon || 0);
+    var tot = 0, by = {};
+    ev.guests.forEach(function (g) { tot += g[1]; if (g[2]) by[g[2]] = (by[g[2]] || 0) + g[1]; });
+    tot += ev.anon || 0; if (ev.anon && ev.anonBy) by[ev.anonBy] = (by[ev.anonBy] || 0) + ev.anon;
+    var matched = 0; for (var k in by) matched += by[k];
     var gs = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
+    var order = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
+    function x2(code) { return code ? ' <em class="dw-evc-x2" title="Matched by ' + esc(MATCHERS[code]) + '">&times;2</em>' : ''; }
     return '<div class="dw-evc">' +
       '<div class="dw-evc-t">' + esc(ev.title) + '</div>' +
       '<div class="dw-evc-m">' + esc(ev.when) + ' &middot; ' + esc(ev.where) +
         ' &middot; <a href="https://www.instagram.com/' + ev.ig + '/" target="_blank" rel="noopener">@' + ev.ig + '</a></div>' +
       '<span class="dw-evc-k">Hosted by</span>' + ev.hosts.map(function (h) { return who(h, wall); }).join(', ') +
-      '<span class="dw-evc-k">Guests gave <span class="dw-evc-tot">' + money(tot) + '</span></span>' +
-      '<ul class="dw-evc-g">' + gs.map(function (g) { return '<li>' + who(g[0], wall) + '<span>' + money(g[1]) + '</span></li>'; }).join('') +
-        (ev.anon ? '<li>Anonymous gifts<span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
+      '<div class="dw-evc-sum"><span><b>' + money(tot) + '</b> given by guests</span>' +
+        (matched ? '<span><b>' + money(tot + matched) + '</b> with matches</span>' : '') + '</div>' +
+      (matched ? '<div class="dw-evc-mb">Matched by ' + order.map(function (c) { return who(MATCHERS[c], wall) + ' <span>' + money(by[c]) + '</span>'; }).join(' &middot; ') + '</div>' : '') +
+      '<span class="dw-evc-k">Guests who gave</span>' +
+      '<ul class="dw-evc-g">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
+        (ev.anon ? '<li><span class="dw-evc-n">Anonymous gifts' + x2(ev.anonBy) + '</span><span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
+      (matched ? '<div class="dw-evc-note">&times;2 = doubled by a matching challenge</div>' : '') +
       (ev.reel ? '<button type="button" class="dw-evc-play" data-reel="' + ev.reel + '">&#9654; Watch the reel</button>' : '') +
     '</div>';
   }
