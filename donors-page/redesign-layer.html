@@ -1,0 +1,273 @@
+<!-- v20.0 (2026-12-17, Nirvan): TWO-COLUMN REDESIGN. Approved mockup:
+     claude.ai/artifact/2aVPaRqgy4Vk9TQk8oNsoL. Nothing is removed or rebuilt: the existing
+     elements move and are restyled.
+     - Wide screens (1100px+): the goal bar moves into the right column as a card, then a new
+       "Donor wall" block with each level's count, then Recent donations, then every perk.
+     - The three open producer levels become cards that lift on hover and open with photos.
+     - $1K+ levels show as one single list each, in amount order (no two-column grid).
+     - Matching challengers get a gold ring, a gold tag and a soft gold row.
+     - A note icon joins the little marks when the person left a testimonial.
+     - An opened name starts with clean boxes: donated, inspired (always separate), matching
+       challenges started, events hosted; each hosted event is a link that opens its card. -->
+<style>
+#wat-dw .skr-lv-chev{display:none;}
+#wat-dw .skr-levels,#wat-dw .skr-stats,#wat-dw .skr-eppics,#wat-dw .skr-tag,#wat-dw .skr-mk-q{display:none;}
+#wat-dw .skr-stats{gap:10px;flex-wrap:wrap;margin:4px 0 14px;}
+#wat-dw .skr-st{background:#f4f2fa;border-radius:10px;padding:8px 14px;min-width:96px;text-align:left;}
+#wat-dw .skr-st b{display:block;font-size:21px;line-height:1.15;color:#1f1b2e;}
+#wat-dw .skr-st span{font-size:12.5px;color:#5d5775;}
+#wat-dw .skr-st.skr-ins b{color:#5b4fa0;}
+#wat-dw button.skr-st{border:0;font:inherit;cursor:pointer;}
+#wat-dw button.skr-st:hover{background:#ebe6f7;}
+#wat-dw .skr-tag{font-size:11.5px;font-weight:700;color:#8a6410;background:#f3dd9a;border-radius:10px;padding:2px 8px;
+  white-space:nowrap;margin-left:8px;align-self:center;}
+#wat-dw .dw-card.skr-seal .skr-tag{display:inline-block;}
+#wat-dw .dw-card.skr-seal .dw-av{box-shadow:0 0 0 3px #e3bd52;border-radius:50%;}
+#wat-dw .dw-card.skr-seal > .dw-card-head{background:linear-gradient(90deg,#fbf1d2 0%,rgba(251,241,210,.5) 55%,rgba(251,241,210,0) 100%);
+  border-radius:12px;}
+#wat-dw .skr-mk-q{align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+  border:1px solid #cfc8e8;background:#fff;color:#5b4fa0;font:700 12px/1 Georgia,serif;margin-left:3px;cursor:pointer;}
+#wat-dw .dw-card.skr-hasq .skr-mk-q{display:inline-flex;}
+#wat-dw .skr-eppics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px;width:100%;max-width:560px;flex:1 1 100%;grid-column:1 / -1;box-sizing:border-box;}
+#wat-dw .skr-eppics figure{margin:0;}
+#wat-dw .skr-eppics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;}
+#wat-dw .skr-eppics figcaption{font-size:12.5px;font-weight:600;margin-top:4px;line-height:1.25;color:#2c2456;}
+#wat-dw .sk-eprow.skr-open > .skr-eppics{display:grid;margin:6px 16px 4px;width:auto;}
+@media(max-width:1099px){
+  #wat-dw.skr .skf-top > .skr-levels{display:block;background:#fff;border-radius:14px;padding:12px 16px;margin:16px 0 4px;}
+  #wat-dw.skr .skr-levels .skr-lv-h{display:flex;width:100%;align-items:center;border:0;background:none;padding:4px 0;margin:0;cursor:pointer;font-family:inherit;}
+  #wat-dw.skr .skr-lv-chev{display:inline;margin-left:auto;font-size:20px;letter-spacing:0;transition:transform .15s;}
+  #wat-dw.skr .skr-levels:not(.is-open) .skr-lv-rows{display:none;}
+  #wat-dw.skr .skr-levels.is-open .skr-lv-chev{transform:rotate(90deg);}
+  #wat-dw.skr .skr-levels.is-open .skr-lv-rows{margin-top:6px;}
+  #wat-dw.skr .dw-main > .skf-right{display:flex;flex-direction:column;margin-top:28px;}
+  #wat-dw.skr .dw-main > .skf-slid{margin-top:16px;}
+  #wat-dw.skr .sk-eprow{margin-bottom:8px;}
+}
+@media(max-width:700px){
+  #wat-dw .dw-card.skr-seal .skr-tag{display:none;}
+  #wat-dw.skr .sk-eprow > .sk-eph{padding-top:10px !important;padding-bottom:10px !important;min-height:0 !important;}
+}
+#wat-dw .skr-lv-h{display:block;border:0;background:none;padding:0;text-align:left;cursor:default;font-family:inherit;font-size:11px;letter-spacing:.16em;font-weight:700;color:#6b6585;text-transform:uppercase;margin:0 0 6px;}
+#wat-dw .skr-lv{display:flex;align-items:baseline;gap:8px;width:100%;padding:7px 0;border:0;border-top:1px solid #eeebf6;
+  background:none;font:inherit;font-size:15px;color:#1f1b2e;cursor:pointer;text-align:left;}
+#wat-dw .skr-lv:hover .skr-lv-n{text-decoration:underline;}
+#wat-dw .skr-lv-a{color:#5b4fa0;font-weight:700;width:58px;flex:none;}
+#wat-dw .skr-lv-n{flex:1;}
+#wat-dw .skr-lv-c{font-weight:700;}
+@media(min-width:1100px){
+  #wat-dw.sk-full.sk-sidebar.skr .dw-canvas{padding-left:0 !important;padding-right:0 !important;}
+  #wat-dw.sk-full.sk-sidebar.skr .dw-main{grid-template-columns:minmax(0,1fr) 320px !important;column-gap:40px !important;}
+  #wat-dw.sk-full.sk-sidebar.skr .skf-top > .skf-head{grid-column:1 !important;grid-row:1 !important;}
+  #wat-dw.sk-full.sk-sidebar.skr .skf-top > .skf-right{grid-column:2 !important;grid-row:1 / span 20 !important;margin-top:24px !important;gap:16px !important;}
+  #wat-dw.sk-full.sk-sidebar.skr .skf-wallname{margin-top:18px !important;}
+  /* the goal, as a card at the top of the right column */
+  #wat-dw.skr .skf-right > .skf-prog{display:grid !important;grid-template-columns:1fr;margin:0 !important;background:#fff;
+    border-radius:14px;padding:16px 18px !important;box-shadow:0 1px 3px rgba(60,40,120,.08);row-gap:6px;}
+  #wat-dw.skr .skf-right > .skf-prog > .skf-prog-togo{order:-2;font-size:15px;color:#5d5775;}
+  #wat-dw.skr .skf-right > .skf-prog > .skf-prog-togo .skf-rv{display:block;font-size:30px;font-weight:700;color:#1f1b2e;line-height:1.05;}
+  #wat-dw.skr .skf-right > .skf-prog > .skf-prog-track{order:-1;}
+  #wat-dw.skr .skf-right > .skf-prog > .skf-prog-l{font-size:14px;line-height:1.4;}
+  #wat-dw.skr .skf-right > .skf-prog > .skf-prog-l .skf-pl{display:block;margin-top:4px;}
+  /* the levels block */
+  #wat-dw.skr .skf-right > .skr-levels{display:block;background:#fff;border-radius:14px;padding:14px 18px 8px;
+    box-shadow:0 1px 3px rgba(60,40,120,.08);}
+  #wat-dw .skr-lv-h{font-size:11px;letter-spacing:.16em;font-weight:700;color:#6b6585;text-transform:uppercase;margin:0 0 6px;}
+  #wat-dw .skr-lv{display:flex;align-items:baseline;gap:8px;width:100%;padding:7px 0;border:0;border-top:1px solid #eeebf6;
+    background:none;font:inherit;font-size:15px;color:#1f1b2e;cursor:pointer;text-align:left;}
+  #wat-dw .skr-lv:hover .skr-lv-n{text-decoration:underline;}
+  #wat-dw .skr-lv-a{color:#5b4fa0;font-weight:700;width:58px;flex:none;}
+  #wat-dw .skr-lv-n{flex:1;}
+  #wat-dw .skr-lv-c{font-weight:700;}
+  #wat-dw .skr-lv-o{color:#7a7493;font-size:13px;font-weight:600;}
+  /* the right column's perks: bigger cards */
+  #wat-dw.skr .skf-right .skf-slid-c{background:#fff;border-radius:14px !important;}
+}
+/* open producer levels: cards that lift on hover */
+#wat-dw.skr .sk-eprow{background:#fff;border-radius:14px;margin:0 0 10px;box-shadow:0 1px 3px rgba(60,40,120,.08);
+  outline:2px solid transparent;transition:box-shadow .15s,transform .15s,outline-color .15s;padding:2px 6px;}
+#wat-dw.skr .sk-eprow:hover{outline-color:#b9b2d6;box-shadow:0 6px 18px rgba(60,40,120,.16);transform:translateY(-2px);}
+#wat-dw.skr .sk-eprow.skr-open{outline-color:#5b4fa0;transform:none;}
+#wat-dw.skr .sk-eprow > .sk-eph{cursor:pointer;}
+/* $1K+ levels: one list, in amount order */
+#wat-dw.skr .dw-tier.skf-2col .dw-grid,#wat-dw.skr .dw-tier.sk-2col .dw-grid{display:flex !important;flex-direction:column !important;
+  columns:auto !important;column-count:auto !important;grid-template-columns:none !important;}
+#wat-dw.skr .dw-tier.skf-2col .dw-grid > .dw-card,#wat-dw.skr .dw-tier.sk-2col .dw-grid > .dw-card{width:auto !important;max-width:none !important;}
+#wat-dw.skr .dw-grid > .dw-card + .dw-card{margin-top:6px;}
+#wat-dw.skr .dw-card[aria-expanded="true"] .skr-stats{display:flex;}
+/* the opened card's history: one column, so it fits beside the right column. Each challenge's
+   "donated" line is followed by what it raised; nothing is dropped. */
+#wat-dw.skr .dw-tier .dw-card .dw-hist{grid-template-columns:minmax(0,1fr) !important;}
+#wat-dw.skr .dw-tier .dw-card .dw-hist > *{min-width:0;max-width:100% !important;grid-column:1 / -1 !important;}
+#wat-dw.skr .dw-tier .dw-evc-hosted li{white-space:normal !important;}
+#wat-dw.skr .dw-tier .sk-htwo{display:block !important;width:auto !important;}
+#wat-dw.skr .dw-tier .sk-htwo > *{grid-area:auto !important;width:auto !important;max-width:none !important;border-left:0 !important;}
+#wat-dw.skr .dw-tier .sk-htwo > .sk-hcolh.sk-raise{margin-top:14px;}
+#wat-dw.skr .dw-tier .sk-htwo > .sk-chband{display:none !important;}
+#wat-dw.skr .dw-tier .sk-htwo .dw-hrow{width:auto !important;}
+#wat-dw.skr .dw-tier .sk-teaser{max-width:100% !important;box-sizing:border-box;}
+</style>
+<script>
+(function () {
+  var MQ = window.matchMedia ? window.matchMedia('(min-width:1100px)') : null;
+  var IMG = 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/';
+  var THERAPY = IMG + '2cd821c0-6504-4f70-829a-280be526ee4b/Arcturus_Therapy_blurred.png?format=750w';
+  var ARCT = IMG + '1175374f-153d-4c3f-a06c-693efe0c820a/Arcturus_Exterior.png?format=750w';
+  var THEATER = IMG + 'b9c48c42-1e1d-4d74-9c65-e533da7e89b3/WAT_theater_pre_visual.png?format=750w';
+  var EP_PICS = {
+    '$1M+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [ARCT, 'A week in Arcturus'], [THEATER, '\u201cPresented by\u201d on the big screen']],
+    '$500K+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [ARCT, 'A week in Arcturus'], [THEATER, 'Your EP title on screen']],
+    '$250K+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [THEATER, 'Your Co-EP credit on screen']]
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+  function placeRight(root) {
+    var right = root.querySelector('.skf-right');
+    var prog = root.querySelector('.skf-prog');
+    var top = root.querySelector('.skf-top');
+    var slid = root.querySelector('.skf-slid');
+    var tiers = root.querySelector('#dw-tiers');
+    var wide = MQ ? MQ.matches : window.innerWidth >= 1100;
+    if (!right || !prog || !top || !tiers) return false;
+    root.classList.toggle('skr-wide', wide);
+    var lv = root.querySelector('.skr-levels');
+    if (!lv) { lv = document.createElement('div'); lv.className = 'skr-levels'; }
+    var rec = right.querySelector('.skf-recent') || root.querySelector('.skf-recent');
+    if (wide) {
+      if (right.parentNode !== top) top.appendChild(right);
+      if (right.firstElementChild !== prog) right.insertBefore(prog, right.firstElementChild);
+      if (prog.nextElementSibling !== lv) right.insertBefore(lv, prog.nextSibling);
+      if (rec && lv.nextElementSibling !== rec) right.insertBefore(rec, lv.nextSibling);
+      if (slid && right.lastElementChild !== slid) right.appendChild(slid);
+    } else {
+      /* phone and tablet (Nirvan, Dec 17): names come right after the goal; the levels,
+         recent donations and perks follow the whole wall */
+      if (prog.parentNode !== top) top.appendChild(prog);
+      var after = tiers;
+      if (right.parentNode !== tiers.parentNode || right.previousElementSibling !== tiers) tiers.parentNode.insertBefore(right, tiers.nextSibling);
+      /* Nirvan: on a phone the level list sits under the goal, folded; tap to open it,
+         tap a level to jump there */
+      if (prog.nextElementSibling !== lv) top.insertBefore(lv, prog.nextSibling);
+      if (rec && right.firstElementChild !== rec) right.insertBefore(rec, right.firstElementChild);
+      if (slid && slid.previousElementSibling !== right) right.parentNode.insertBefore(slid, right.nextSibling);
+    }
+    fillLevels(root, lv);
+    return true;
+  }
+
+  function fillLevels(root, lv) {
+    var rows = [], total = 0;
+    [].forEach.call(root.querySelectorAll('#dw-tiers > section.dw-tier'), function (sec, i) {
+      if (sec.classList.contains('is-ep')) return;
+      var tog = sec.querySelector('.dw-tier-toggle');
+      var amt = txt(tog && tog.querySelector('.dw-tier-amt, .dw-amt, b')) || '';
+      var name = txt(tog && tog.querySelector('.dw-tier-name, .dw-tname, h3')) || '';
+      if (!amt || !name) {
+        var t = txt(tog); var m = t.match(/^(\$[\d,.]+[KkMm]?\+?)\s*(.*)$/);
+        if (m) { amt = m[1]; name = m[2]; }
+      }
+      name = name.replace(/\s*(\d+\s+(supporters?|names?)).*$/i, '');
+      var n = sec.querySelectorAll('.dw-card, .dw-chip').length;
+      total += n;
+      if (!sec.id) sec.id = 'skr-tier-' + i;
+      rows.push('<button type="button" class="skr-lv" data-skr-to="' + sec.id + '"><span class="skr-lv-a">' + esc(amt.replace(/,000,000\+$/, 'M+').replace(/,000\+$/, 'K+')) +
+        '</span><span class="skr-lv-n">' + esc(name) + '</span><span class="skr-lv-c">' + n + '</span></button>');
+    });
+    var html = '<button type="button" class="skr-lv-h" aria-expanded="false">Donor wall \u00b7 ' + total + ' supporters<span class="skr-lv-chev" aria-hidden="true">\u203a</span></button><div class="skr-lv-rows">' + rows.join('') + '</div>';
+    if (lv.getAttribute('data-sig') !== html) { lv.innerHTML = html; lv.setAttribute('data-sig', html); }
+  }
+
+  function paintCards(root) {
+    [].forEach.call(root.querySelectorAll('#dw-tiers .dw-card'), function (c) {
+      var marks = c.querySelector('.sk-marks');
+      if (c.querySelector('.sk-mk-seal') && !c.classList.contains('skr-seal')) c.classList.add('skr-seal');
+      if (c.querySelector('.sk-teaser, .dw-quote') && !c.classList.contains('skr-hasq')) c.classList.add('skr-hasq');
+      if (marks && !marks.querySelector('.skr-mk-q')) { var q0 = c.querySelector('.skr-mk-q'); if (q0) marks.appendChild(q0); }
+      var nl = c.querySelector('.sk-nl') || c.querySelector('.dw-lname');
+      if (nl && !nl.querySelector('.skr-tag')) {
+        var q = document.createElement('span'); q.className = 'skr-mk-q'; q.title = 'Left a note'; q.textContent = '\u201c';
+        (marks || nl).appendChild(q);
+        var tag = document.createElement('span'); tag.className = 'skr-tag'; tag.textContent = 'Matching Challenge';
+        nl.appendChild(tag);
+      }
+      var hist = c.querySelector('.dw-hist');
+      if (hist) {
+        var don = txt(c.querySelector('.dw-give .dw-mlong'));
+        var ins = txt(c.querySelector('.dw-mraise .dw-num'));
+        var nch = c.querySelectorAll('.dw-hrow.dw-hk-ch.dw-is-give, .dw-hrow.dw-hk-ch.sk-ch-give').length;
+        var nev = c.querySelectorAll('.dw-evc-hosted li').length + c.querySelectorAll('.dw-hist .dw-evc').length;
+        if (!nev) nev = c.querySelectorAll('.dw-hrow.dw-hk-event').length;
+        var h = '';
+        if (don) h += '<div class="skr-st"><b>' + esc(don) + '</b><span>donated</span></div>';
+        if (ins) h += '<div class="skr-st skr-ins"><b>' + esc(ins) + '</b><span>inspired by their challenges &amp; events</span></div>';
+        if (nch) h += '<div class="skr-st"><b>' + nch + '</b><span>matching challenge' + (nch > 1 ? 's' : '') + '</span></div>';
+        if (nev) h += '<button type="button" class="skr-st skr-st-ev"><b>' + nev + '</b><span>event' + (nev > 1 ? 's' : '') + ' hosted \u203a</span></button>';
+        var st = hist.querySelector('.skr-stats');
+        if (h && !st) { st = document.createElement('div'); st.className = 'skr-stats'; hist.insertBefore(st, hist.firstChild); }
+        if (st && st.getAttribute('data-sig') !== h) { st.innerHTML = h; st.setAttribute('data-sig', h); }
+      }
+    });
+  }
+
+  function paintEP(root) {
+    [].forEach.call(root.querySelectorAll('.sk-eprow'), function (row) {
+      var b = row.querySelector('.sk-epb');
+      if (!b || row.querySelector('.skr-eppics')) return;
+      var amt = txt(row.querySelector('.sk-eph .skf-hm b'));
+      var pics = EP_PICS[amt]; if (!pics) return;
+      var d = document.createElement('div'); d.className = 'skr-eppics';
+      d.innerHTML = pics.map(function (p) { return '<figure><img loading="lazy" alt="" src="' + p[0] + '"><figcaption>' + esc(p[1]) + '</figcaption></figure>'; }).join('');
+      row.insertBefore(d, b);
+    });
+    [].forEach.call(root.querySelectorAll('.sk-eprow'), function (row) {
+      var open = row.querySelector('.sk-eph[aria-expanded="true"]') || row.classList.contains('is-open') || row.classList.contains('sk-open');
+      var b = row.querySelector('.sk-epb');
+      if (!open && b) { var cs = getComputedStyle(b); open = cs.display !== 'none' && b.offsetHeight > 40; }
+      row.classList.toggle('skr-open', !!open);
+    });
+  }
+
+  function paint() {
+    var root = document.getElementById('wat-dw');
+    if (!root || !root.classList.contains('dw-ready')) return false;
+    root.classList.add('skr');
+    placeRight(root); paintCards(root); paintEP(root);
+    if (!root._skrSized) { root._skrSized = 1; setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 300); }
+    return true;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var lh = ev.target.closest && ev.target.closest('#wat-dw .skr-lv-h');
+    if (lh) { var box = lh.parentNode; var o = !box.classList.contains('is-open'); box.classList.toggle('is-open', o); lh.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
+    var lv = ev.target.closest && ev.target.closest('#wat-dw .skr-lv');
+    if (lv) {
+      var sec = document.getElementById(lv.getAttribute('data-skr-to'));
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    var evb = ev.target.closest && ev.target.closest('#wat-dw .skr-st-ev');
+    if (evb) {
+      ev.stopPropagation();
+      var card = evb.closest('.dw-card');
+      var t = card && (card.querySelector('.dw-evc-hosted') || card.querySelector('.dw-hist .dw-evc'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var q = ev.target.closest && ev.target.closest('#wat-dw .skr-mk-q');
+    if (q) {
+      var cd = q.closest('.dw-card'); var tz = cd && cd.querySelector('.sk-teaser, .dw-quote');
+      if (tz) { ev.stopPropagation(); tz.click(); }
+    }
+  }, true);
+  document.addEventListener('click', function () { setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) paintEP(r); }, 350); });
+
+  var mo = new MutationObserver(function () { clearTimeout(mo._t); mo._t = setTimeout(paint, 80); });
+  (function wait(n) {
+    var r = document.getElementById('wat-dw');
+    if (!r || !paint()) { if (n < 600) setTimeout(function () { wait(n + 1); }, 100); return; }
+    mo.observe(r, { childList: true, subtree: true });
+  })(0);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(paint, 150); });
+})();
+</script>
