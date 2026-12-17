@@ -30859,7 +30859,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   function paintPhotos() {
     for (var k in CARD_PHOTOS) {
       var c = document.querySelector('#wat-dw .dw-card[data-id="' + k + '"]'); if (!c) continue;
-      var h = c.querySelector('.dw-hist'); if (!h || h.querySelector('.dw-evc-pf')) continue;
+      var h = c.querySelector('.dw-hist .dw-hsec') || c.querySelector('.dw-hist');   /* inside the history's first section: the closed row's grid collapses only that */ if (!h || h.querySelector('.dw-evc-pf')) continue;
       h.insertAdjacentHTML('afterbegin', '<figure class="dw-evc-pf"><img loading="lazy" alt="' + esc(CARD_PHOTOS[k].cap) + '" src="' + IMG + CARD_PHOTOS[k].src + '">' +
         '<figcaption>' + esc(CARD_PHOTOS[k].cap) + '</figcaption></figure>');
     }
@@ -30885,7 +30885,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     }
     for (var hk in lines) {
       var c = document.querySelector('#wat-dw .dw-card[data-id="' + hk + '"]'); if (!c) continue;
-      var h = c.querySelector('.dw-hist'); if (!h || h.querySelector('.dw-evc-hosted')) continue;
+      var h = c.querySelector('.dw-hist .dw-hsec') || c.querySelector('.dw-hist');   /* inside the history's first section: the closed row's grid collapses only that */ if (!h || h.querySelector('.dw-evc-hosted')) continue;
       var pf = h.querySelector('.dw-evc-pf');
       var html = '<div class="dw-evc-hosted"><span class="dw-evc-k">Events hosted</span><ul>' + lines[hk].join('') + '</ul></div>';
       if (pf) pf.insertAdjacentHTML('afterend', html); else h.insertAdjacentHTML('afterbegin', html);
@@ -30905,7 +30905,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
         if (nx && nx.classList.contains('dw-evc-chipbox')) continue;
         c.insertAdjacentHTML('afterend', '<div class="dw-evc-chipbox">' + html + '</div>');
       } else {
-        var h = c.querySelector('.dw-hist'); if (!h || h.querySelector('.dw-evc[data-ev="' + key + '"]')) continue;
+        var h = c.querySelector('.dw-hist .dw-hsec') || c.querySelector('.dw-hist');   /* inside the history's first section: the closed row's grid collapses only that */ if (!h || h.querySelector('.dw-evc[data-ev="' + key + '"]')) continue;
         var after = h.querySelector('.dw-evc-hosted') || h.querySelector('.dw-evc-pf');
         if (after) after.insertAdjacentHTML('afterend', html); else h.insertAdjacentHTML('afterbegin', html);
       }
