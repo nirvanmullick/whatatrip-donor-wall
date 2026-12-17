@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:23:58.302Z",
+ "updated": "2026-12-17T16:54:21.026Z",
  "count": 222,
  "gifts": [
   {
@@ -221,7 +221,7 @@
    "ts": "2024-04-12T11:26:00",
    "amount": 500,
    "source": "gofundme",
-   "name": "Paul Lieberman"
+   "name": "Lynn & Paul Lieberman"
   },
   {
    "ts": "2024-03-27T12:00:00",
@@ -1391,7 +1391,8 @@
   "allison dew": "Allison Dew & Cameron Sojan",
   "rachel dratch": "Rachel Dratch",
   "lieberman lynn and paul": "Lynn & Paul Lieberman",
-  "david roth": "Meg & David Roth"
+  "david roth": "Meg & David Roth",
+  "tom aarts": "Thomas Aarts"
  },
  "pledgeVia": {
   "32624321": "Another Light Foundation Grant",
