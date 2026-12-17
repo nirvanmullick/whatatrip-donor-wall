@@ -66,7 +66,7 @@ const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
       smallest_level: { label: lowest.label, min: lowest.min, key: lowest.key },
       top_donor: {
         name: wall.names[key] || key.replace(/\b\w/g, c => c.toUpperCase()),
-        slug: key.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        slug: key.replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')   /* same as the wall's donorSlug */.replace(/^-|-$/g, ''),
         given: Math.round(given),
         level: top.label
       }
