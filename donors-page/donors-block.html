@@ -31094,6 +31094,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw.skr .dw-tier .sk-htwo > .sk-chband{display:none !important;}
 #wat-dw.skr .dw-tier .sk-htwo .dw-hrow{width:auto !important;}
 #wat-dw.skr .dw-tier .sk-teaser{max-width:calc(100% - 60px) !important;box-sizing:border-box;}
+#wat-dw.skr .skf-lvlsum-bar.skf-oneline{white-space:normal !important;}
+#wat-dw.skr .skf-lvlsum-bar.skf-oneline > *{display:inline !important;}
+
 </style>
 <script>
 (function () {
@@ -31173,9 +31176,13 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       if (c.querySelector('.sk-teaser, .dw-quote') && !c.classList.contains('skr-hasq')) c.classList.add('skr-hasq');
       if (marks && !marks.querySelector('.skr-mk-q')) { var q0 = c.querySelector('.skr-mk-q'); if (q0) marks.appendChild(q0); }
       var nl = c.querySelector('.sk-nl') || c.querySelector('.dw-lname');
-      if (nl && !nl.querySelector('.skr-tag')) {
+      var qs = c.querySelectorAll('.skr-mk-q');
+      for (var qi = 1; qi < qs.length; qi++) qs[qi].parentNode.removeChild(qs[qi]);
+      if (nl && !qs.length) {
         var q = document.createElement('span'); q.className = 'skr-mk-q'; q.title = 'Left a note'; q.textContent = '\u201c';
         (marks || nl).appendChild(q);
+      }
+      if (nl && !nl.querySelector('.skr-tag')) {
         var tag = document.createElement('span'); tag.className = 'skr-tag'; tag.textContent = 'Matching Challenge';
         nl.appendChild(tag);
       }
