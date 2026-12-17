@@ -15986,6 +15986,10 @@ window.dwResize = (function () {
        the jacket to still read as him. */
     'blake mycoskie' : { src:'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/027cbc72-a1fd-403b-9d95-b67cfcfda3a6/pic_blake_mycoskie.jpg?format=500w',
                          pos:'48% 20%', zoom:2.2 },
+    /* v19.13, Nirvan 2026-12-17: "If you find the picture of Rachel Dratch, can you add it to her profile card". From
+       the photo he posted in the WHAT A TRIP film family WhatsApp group after The Portal salon (Oct 11, 2026), cropped
+       to her face; kept in this repo under donors-page/events/. */
+    'rachel dratch'  : 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@543116519c28fed39a952e1658f9470c59e0e29f/donors-page/events/rachel-dratch.jpg',
     'alex enchin'    : 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/a166b89a-21a7-4916-b936-46c7c04be8bc/profile_alex-enchin.jpeg?format=300w',
     /* Khaliya's is a wide press shot -- she is left of centre with a lot of skyline, and
        the source carries a GETTY IMAGES WATERMARK in the bottom-right. ×2.4 on her face
@@ -16041,6 +16045,9 @@ window.dwResize = (function () {
   var COMPACT_BELOW = 1000;             // under this, show a compact NAME LIST (click a name for details)
   var NAME_AMOUNT_MIN = 500;            // compact lists at/above this also print the amount beside the name
   var AVATAR_MIN = 5000;                // profile circles only from the film-credit tier up
+  /* v19.13, Nirvan 2026-12-17: Rachel Dratch's photo on her card although she is in the $5K tier ("add it to her
+     profile card so there's a picture of her"). Names here get their PHOTOS entry below PHOTO_MIN too. */
+  var PHOTO_ANY_TIER = { 'rachel dratch': 1 };
   var PHOTO_MIN = 25000;                // profile photos only at this level and above; everyone else gets initials
   /* v19.41 (Nirvan, 2026-11-12): NO PAGING. A level that grew to one name past its page hid that one person behind
      "Show 1 more". Every name at every level is always shown; these were 24 and 150. */
@@ -16082,6 +16089,10 @@ window.dwResize = (function () {
        `over` also picks the band, so an evening we only know as "over $5,000" still lands
        in the $5,000 band. */
     { name:'Khaliya Khan', amount:50000, over:50000, kind:'event', time:'2 years ago' },
+    /* v19.13, Nirvan 2026-12-17: "Aubrey Marcus hosted an event that helped raise over $10,000." The Austin salon at
+       Awaken, Tue Oct 13 2026. Guests gave $13,958 (his own $5,000 included); his credit is the $8,958 the OTHER guests
+       gave, so his own gift is not counted twice. Awaken did not donate the venue: no credit for them (Nirvan). */
+    { name:'Aubrey Marcus', amount:8958, raised:13958, over:10000, kind:'event', ts:'2026-10-13T19:00:00' },
     /* Her earlier evening -- about five months before the one above. We have no exact
        take and no exact date for it; "over $5,000" and the relative time are what we
        know. Put a real date in as `ts:` when we have one and the ordering follows. */
@@ -16666,7 +16677,7 @@ window.dwResize = (function () {
     if ((p.tierAt || p.total || 0) < AVATAR_MIN) return '';
     if (!p.name) return '<span class="'+cls+' '+cls+'-anon">&#9829;</span>';
     // Profile photos are reserved for PHOTO_MIN and above; everyone else gets initials.
-    if (p.photo && (p.tierAt || p.total || 0) >= PHOTO_MIN)
+    if (p.photo && ((p.tierAt || p.total || 0) >= PHOTO_MIN || PHOTO_ANY_TIER[keyOf(p.name)]))
       return '<span class="'+cls+'"><img src="'+esc(p.photo)+'"'+(p.photoFocus || '')+' alt=""></span>';
     return '<span class="'+cls+'">'+esc(initials(p.name)).toUpperCase()+'</span>';
   }
@@ -30593,36 +30604,73 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .dw-evc-play{margin-top:10px;display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;
   background:#5a4a9a;color:#fff;font-weight:700;font-size:13px;padding:7px 13px;border-radius:99px;}
 #wat-dw .dw-evc-reel{margin-top:10px;width:100%;max-width:400px;height:640px;border:0;border-radius:12px;background:#fff;display:block;}
+#wat-dw .dw-evc-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 2px;font-size:14px;}
+#wat-dw .dw-evc-sum b{font-weight:800;color:#2c2456;}
+#wat-dw .dw-evc-sum{flex-direction:column;}
+#wat-dw .dw-evc-big{font-size:17px;}
+#wat-dw .dw-evc-big b{font-size:22px;color:#5a4a9a;}
+#wat-dw .dw-evc-sum > span:not(.dw-evc-big){font-size:12.5px;color:#6b6485;}
+#wat-dw .dw-evc-mb{font-size:12.5px;color:#6b6485;margin-bottom:2px;}
+#wat-dw .dw-evc-mb span{color:#2c2456;font-weight:700;}
+#wat-dw .dw-evc-g li span.dw-evc-n{color:inherit;white-space:normal;}
+#wat-dw .dw-evc-x2{font-style:normal;font-size:10.5px;font-weight:800;color:#b8860b;margin-left:3px;}
+#wat-dw .dw-evc-note{font-size:11.5px;color:#8a83a3;margin-top:6px;}
+#wat-dw .dw-evc{min-width:0;box-sizing:border-box;}
+#wat-dw .dw-evc-pf{margin:4px auto 14px;max-width:320px;text-align:center;}
+#wat-dw .dw-evc-pf img{width:100%;border-radius:12px;display:block;}
+#wat-dw .dw-evc-pf figcaption{font-size:12px;color:#6b6485;margin-top:6px;white-space:normal;}
+#wat-dw .dw-evc-gal{max-width:100%;display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px;padding-bottom:4px;}
+#wat-dw .dw-evc-ph{flex:none;border:0;padding:0;cursor:zoom-in;border-radius:8px;overflow:hidden;width:92px;height:92px;background:#ddd;}
+#wat-dw .dw-evc-ph img{width:100%;height:100%;object-fit:cover;display:block;}
+#wat-dw .dw-evc-reel{height:560px;max-width:340px;}
+.dw-evc-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(10,8,20,.92);display:flex;align-items:center;justify-content:center;}
+.dw-evc-lb img{max-width:92vw;max-height:88vh;border-radius:8px;}
+.dw-evc-lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;cursor:pointer;padding:8px 16px;line-height:1;}
+.dw-evc-lb-x{top:10px;right:10px;}.dw-evc-lb-p{left:8px;top:50%;transform:translateY(-50%);}.dw-evc-lb-n{right:8px;top:50%;transform:translateY(-50%);}
 @media(max-width:560px){#wat-dw .dw-evc-g{columns:1;}}
 </style>
 <script>
 (function () {
+  /* v19.12: who matched each guest's gift (Nirvan: "say who matched them"). Same attribution the
+     wall itself shows on each donor's card. '' = not matched (given after the $135K match pool was used up). */
+  var MATCHERS = { o: 'Anna & Scott Oster', k: 'Kasey Crown & David Comfort', r: 'Rachel Hamilton' };
+  var IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@543116519c28fed39a952e1658f9470c59e0e29f/donors-page/events/';
   var EVENTS = {
     'the portal': {
       title: 'Film Funders Salon with Rick Doblin',
       when: 'Sunday, October 11, 2026', where: 'Mill Valley, CA',
-      ig: 'theportal_house', reel: 'DfvE3uHyyGH',
+      ig: 'theportal_house', reel: 'DfvE3uHyyGH', photos: 'portal|9',
       hosts: ['Vicky Dulai', 'Rachel Hamilton', 'Nirvan Mullick', 'Dream Mullick'],
-      guests: [['Rachel Dratch', 5000], ['Lauren Elizabeth Taus', 5000], ['Lindsay Caspi', 5000], ['Joko Wunderly', 5000],
-               ['Ray Rivera & Mary Dohrmann', 5000], ['Dayna West', 5000], ['Marsha Rosenbaum', 2500],
-               ['Carla Detchon', 500], ['Lyubomir-Michele Uzunov', 500], ['Douglas Frey', 100], ['Jean Fleury', 100],
-               ['Wendy Marussich', 100], ['LauraLe Wunsch', 100], ['Valerie Beltran', 50], ['Pamela O\u2019Leary', 20],
-               ['Aaron Sender', 5]],
-      anon: 550
+      guests: [['Rachel Dratch', 5000, 'o'], ['Lauren Elizabeth Taus', 5000, 'o'], ['Lindsay Caspi', 5000, 'o'], ['Joko Wunderly', 5000, 'r'],
+               ['Ray Rivera & Mary Dohrmann', 5000, 'r'], ['Dayna West', 5000, 'r'], ['Marsha Rosenbaum', 2500, ''],
+               ['Carla Detchon', 500, 'k'], ['Lyubomir-Michele Uzunov', 500, 'o'], ['Douglas Frey', 100, 'o'], ['Jean Fleury', 100, 'o'],
+               ['Wendy Marussich', 100, 'o'], ['LauraLe Wunsch', 100, 'o'], ['Valerie Beltran', 50, 'o'], ['Pamela O\u2019Leary', 20, 'o'],
+               ['Aaron Sender', 5, 'o']],
+      anon: 550, anonBy: 'o'
     },
     'the lightning society': {
       title: 'Film Preview & Funders Salon with Rick Doblin & Darren Aronofsky',
       when: 'Thursday, October 15, 2026', where: 'SoHo, New York',
-      ig: 'lightningsociety', reel: '',
+      ig: 'lightningsociety', reel: '', photos: 'nyc|7',
       hosts: ['Darren Aronofsky', 'Jade Netanya Ullmann', 'Eva Dillon'],
-      guests: [['Meg & David Roth', 15000], ['Rae Richman & Tomas McCabe', 5000], ['Sunny Bates', 5000],
-               ['Linda Goldstein', 2500], ['Anya Kamenetz', 1000], ['Allie Hoffman', 1000], ['Ashley Montgomery', 1000],
-               ['Cicek Erdem', 500], ['Santos Rodriguez', 500], ['Ethan Nadelmann', 360],
-               ['Ilana Mazlin', 250], ['Ian Pai', 200], ['Chris Pinault', 200], ['Julissa Vasquez', 150],
-               ['Jennifer Benetato', 108], ['Zhana Vrangalova', 100], ['Sandi Kaufman', 100], ['Adriaan Kolff', 100],
-               ['Chris Kantrowitz', 100], ['Wendy C Franco', 100], ['Valentin Somma', 50],
-               ['Elizabeth Gillooly', 50], ['Charlotte Ibarra', 50]],
-      anon: 220
+      guests: [['Meg & David Roth', 15000, 'k'], ['Rae Richman & Tomas McCabe', 5000, 'o'], ['Sunny Bates', 5000, 'o'],
+               ['Linda Goldstein', 2500, 'o'], ['Anya Kamenetz', 1000, 'o'], ['Allie Hoffman', 1000, 'o'], ['Ashley Montgomery', 1000, 'r'],
+               ['Cicek Erdem', 500, 'o'], ['Santos Rodriguez', 500, 'o'], ['Ethan Nadelmann', 360, 'r'],
+               ['Ilana Mazlin', 250, 'k'], ['Ian Pai', 200, 'k'], ['Chris Pinault', 200, 'r'], ['Julissa Vasquez', 150, 'o'],
+               ['Jennifer Benetato', 108, 'o'], ['Zhana Vrangalova', 100, 'r'], ['Sandi Kaufman', 100, 'o'], ['Adriaan Kolff', 100, 'o'],
+               ['Chris Kantrowitz', 100, 'o'], ['Wendy C Franco', 100, 'o'], ['Valentin Somma', 50, 'o'],
+               ['Elizabeth Gillooly', 50, 'o'], ['Charlotte Ibarra', 50, 'o']],
+      anon: 220, anonBy: 'o'
+    },
+    'aubrey marcus': {
+      title: 'Film Funders Salon with Rick Doblin & Aubrey Marcus',
+      when: 'Tuesday, October 13, 2026', where: 'Awaken, Austin, TX',
+      ig: '', reel: '', photos: 'austin|6', after: true,
+      hosts: ['Aubrey Marcus'],
+      guests: [['Aubrey Marcus', 5000, 'o'], ['Allison Dew & Cameron Sojan', 5000, 'o'], ['Tom Aarts', 2000, 'r', 1000],
+               ['Jonelle Toothman', 1500, 'o'], ['Courtney Barnes', 111, 'o'], ['Sarah Gordon', 111, 'o'],
+               ['Kayla Soibelman', 111, 'o'], ['Andrew Bujalski', 50, 'k'], ['Oriel Poole', 50, 'k'], ['Maggie Kay', 25, 'o']],
+      anon: 0
     }
   };
   function slug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -30638,39 +30686,80 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var s = slug(name);
     return wall[s] ? '<a href="/donors#donor-' + s + '" data-evlink="1">' + esc(name) + '</a>' : esc(name);
   }
+  function gallery(ev) {
+    if (!ev.photos) return '';
+    var k = ev.photos.split('|')[0], n = +ev.photos.split('|')[1], h = '';
+    for (var i = 1; i <= n; i++) h += '<button type="button" class="dw-evc-ph" data-full="' + IMG + k + '-' + i + '.jpg" aria-label="Photo ' + i + ' of ' + n + '">' +
+      '<img loading="lazy" alt="" src="' + IMG + k + '-' + i + '-t.jpg"></button>';
+    return '<div class="dw-evc-gal">' + h + '</div>';
+  }
   function card(ev, wall) {
-    var tot = ev.guests.reduce(function (a, g) { return a + g[1]; }, 0) + (ev.anon || 0);
+    var tot = 0, by = {};
+    ev.guests.forEach(function (g) { tot += g[1]; if (g[2]) by[g[2]] = (by[g[2]] || 0) + (g[3] || g[1]);   /* g[3]: only part of it was matched (Tom Aarts: his Dec 8 $1,000 came after the pool ran out) */ });
+    tot += ev.anon || 0; if (ev.anon && ev.anonBy) by[ev.anonBy] = (by[ev.anonBy] || 0) + ev.anon;
+    var matched = 0; for (var k in by) matched += by[k];
     var gs = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
+    var order = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
+    function x2(code) { return code ? ' <em class="dw-evc-x2" title="Matched by ' + esc(MATCHERS[code]) + '">&times;2</em>' : ''; }
     return '<div class="dw-evc">' +
       '<div class="dw-evc-t">' + esc(ev.title) + '</div>' +
       '<div class="dw-evc-m">' + esc(ev.when) + ' &middot; ' + esc(ev.where) +
-        ' &middot; <a href="https://www.instagram.com/' + ev.ig + '/" target="_blank" rel="noopener">@' + ev.ig + '</a></div>' +
+        (ev.ig ? ' &middot; <a href="https://www.instagram.com/' + ev.ig + '/" target="_blank" rel="noopener">@' + ev.ig + '</a>' : '') + '</div>' +
+      gallery(ev) +
       '<span class="dw-evc-k">Hosted by</span>' + ev.hosts.map(function (h) { return who(h, wall); }).join(', ') +
-      '<span class="dw-evc-k">Guests gave <span class="dw-evc-tot">' + money(tot) + '</span></span>' +
-      '<ul class="dw-evc-g">' + gs.map(function (g) { return '<li>' + who(g[0], wall) + '<span>' + money(g[1]) + '</span></li>'; }).join('') +
-        (ev.anon ? '<li>Anonymous gifts<span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
-      (ev.reel ? '<button type="button" class="dw-evc-play" data-reel="' + ev.reel + '">&#9654; Watch the reel</button>' : '') +
+      /* Nirvan 2026-12-17: the total WITH the match is the headline -- "it kind of doubles most of the gifts" */
+      '<div class="dw-evc-sum"><span class="dw-evc-big"><b>' + money(tot + matched) + '</b> raised' + (matched ? ' with matches' : '') + '</span>' +
+        (matched ? '<span>' + money(tot) + ' given by guests + ' + money(matched) + ' in matches</span>' : '') + '</div>' +
+      (matched ? '<div class="dw-evc-mb">Matched by ' + order.map(function (c) { return who(MATCHERS[c], wall) + ' <span>' + money(by[c]) + '</span>'; }).join(' &middot; ') + '</div>' : '') +
+      '<span class="dw-evc-k">Guests who gave</span>' +
+      '<ul class="dw-evc-g">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
+        (ev.anon ? '<li><span class="dw-evc-n">Anonymous gifts' + x2(ev.anonBy) + '</span><span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
+      (matched ? '<div class="dw-evc-note">&times;2 = doubled by a matching challenge</div>' : '') +
+      (ev.reel ? '<span class="dw-evc-k">The reel</span><iframe class="dw-evc-reel" loading="lazy" allowfullscreen scrolling="no" ' +
+        'allow="autoplay; encrypted-media; picture-in-picture" title="' + esc(ev.title) + ' on Instagram" ' +
+        'src="https://www.instagram.com/reel/' + ev.reel + '/embed/"></iframe>' : '') +
     '</div>';
   }
+  /* v19.13: the $5K tier shows names only (no avatar circles), so a photo Nirvan asked for goes INSIDE the open card,
+     above the history. Rachel Dratch: "add it to her profile card so there's a picture of her". */
+  var CARD_PHOTOS = {
+    'rachel dratch': { src: 'portal-1.jpg', cap: 'Rachel Dratch with Nirvan at The Portal salon, Mill Valley, Oct 11, 2026' }
+  };
+  function paintPhotos() {
+    for (var k in CARD_PHOTOS) {
+      var c = document.querySelector('#wat-dw .dw-card[data-id="' + k + '"]'); if (!c) continue;
+      var h = c.querySelector('.dw-hist'); if (!h || h.querySelector('.dw-evc-pf')) continue;
+      h.insertAdjacentHTML('afterbegin', '<figure class="dw-evc-pf"><img loading="lazy" alt="' + esc(CARD_PHOTOS[k].cap) + '" src="' + IMG + CARD_PHOTOS[k].src + '">' +
+        '<figcaption>' + esc(CARD_PHOTOS[k].cap) + '</figcaption></figure>');
+    }
+  }
   function paint() {
-    var rows = document.querySelectorAll('#wat-dw .dw-hk-svc');
+    paintPhotos();
+    var rows = document.querySelectorAll('#wat-dw .dw-hk-svc, #wat-dw .dw-hk-event');
     if (!rows.length) return;
     var wall = null;
     [].forEach.call(rows, function (row) {
       if (row.querySelector('.dw-evc')) return;
-      var c = row.closest('.dw-card'); var nm = c && c.querySelector('.dw-name, .dw-lname');
-      var key = nm ? nm.textContent.replace(/^[A-Z]{1,2}(?=[A-Z][a-z])/, '').replace(/[\u203a]/g, '').trim().toLowerCase() : '';
+      var c = row.closest('.dw-card[data-id]');
+      var key = c ? String(c.getAttribute('data-id')).trim().toLowerCase() : '';
       var ev = EVENTS[key]; if (!ev) return;
-      var main = row.querySelector('.dw-hmain') || row;
       wall = wall || onWall();
+      if (ev.after) {   /* an event row sits in the two-column history; the card goes full width under that table */
+        var tb = row.closest('.dw-htable') || row;
+        if (tb.parentNode.querySelector('.dw-evc[data-ev="' + key + '"]')) return;
+        tb.insertAdjacentHTML('afterend', card(ev, wall).replace('<div class="dw-evc">', '<div class="dw-evc" data-ev="' + esc(key) + '">')); return;
+      }
+      if (!row.classList.contains('dw-hk-svc')) return;
+      var main = row.querySelector('.dw-hmain') || row;
       main.insertAdjacentHTML('beforeend', card(ev, wall));
     });
   }
   /* a link or the play button must not fold the card it sits in */
   document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('.dw-evc a, .dw-evc-play') : null;
+    var t = e.target && e.target.closest ? e.target.closest('.dw-evc a, .dw-evc-play, .dw-evc-ph') : null;
     if (!t) return;
     e.stopPropagation();
+    if (t.classList.contains('dw-evc-ph')) { e.preventDefault(); lightbox(t); return; }
     if (t.classList.contains('dw-evc-play')) {
       e.preventDefault();
       var f = document.createElement('iframe');
@@ -30680,6 +30769,24 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       t.parentNode.replaceChild(f, t);
     }
   }, true);
+  function lightbox(btn) {
+    var all = [].slice.call(btn.parentNode.querySelectorAll('.dw-evc-ph')), i = all.indexOf(btn);
+    var ov = document.createElement('div'); ov.className = 'dw-evc-lb';
+    ov.innerHTML = '<button type="button" class="dw-evc-lb-x" aria-label="Close">&times;</button>' +
+      '<button type="button" class="dw-evc-lb-p" aria-label="Previous">&#8249;</button><img alt="">' +
+      '<button type="button" class="dw-evc-lb-n" aria-label="Next">&#8250;</button>';
+    var img = ov.querySelector('img');
+    function show(j) { i = (j + all.length) % all.length; img.src = all[i].getAttribute('data-full'); }
+    function close() { ov.remove(); document.removeEventListener('keydown', key, true); }
+    function key(ev) { if (ev.key === 'Escape') close(); else if (ev.key === 'ArrowLeft') show(i - 1); else if (ev.key === 'ArrowRight') show(i + 1); }
+    ov.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (ev.target.closest('.dw-evc-lb-p')) show(i - 1); else if (ev.target.closest('.dw-evc-lb-n')) show(i + 1);
+      else if (ev.target === ov || ev.target.closest('.dw-evc-lb-x')) close();
+    });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(ov); show(i);
+  }
   var mo = new MutationObserver(function () { clearTimeout(mo._t); mo._t = setTimeout(paint, 60); });
   (function wait(n) {
     var r = document.getElementById('wat-dw');
