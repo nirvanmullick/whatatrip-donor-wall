@@ -16442,6 +16442,18 @@ window.dwResize = (function () {
   // Every name credited with helping raise -- used to add people who never gave.
   var HELP_NAMES = HELPED_RAISE.map(function(h){ return h.name; })
     .concat(CHALLENGES.map(function(c){ return c.matcher; }));
+  /* Dec 17: what each host's evenings took, for the "helped host events that raised" line (the event
+     cards override this for anyone who hosts a card). Whole evening's take, never the host's share. */
+  try { window.DW_HELPED_EVENTS = (function(){
+    var m = {};
+    HELPED_RAISE.forEach(function(h){
+      if (h.kind !== 'event') return;
+      var k = String(h.name).toLowerCase(), take = (h.raised != null ? h.raised : (h.amount != null ? h.amount : 0));
+      var e = m[k] || (m[k] = { n:0, total:0, floor:false });
+      e.n++; e.total += Math.max(take, h.over || 0); if (h.over != null && h.over >= take) e.floor = true;
+    });
+    return m;
+  })(); } catch (e) {}
   // eventId -> [every host credited on that event]
   var EVENT_HOSTS = (function(){
     var m = {};
@@ -16611,6 +16623,14 @@ window.dwResize = (function () {
         if (h.kind === 'service') return s;   /* v19.10: donated services are not money */
         return s + (h.over != null ? h.over : (h.amount || 0));
       }, 0);
+      /* Dec 17 (Nirvan): hosting an evening does NOT add to anyone's "inspired" figure. Inspired =
+         money their matching challenges unlocked + fundraisers they ran. Evenings get their own line,
+         "helped host events that raised $X" (window.DW_HOSTED, built by the event-cards script). */
+      p.inspired = 0; p.inspiredFloor = false;
+      p.help.forEach(function(h){
+        if (h.kind === 'challenge') p.inspired += (h.amount || 0);
+        else if (h.kind === 'fundraiser') { p.inspired += (h.over != null ? h.over : (h.amount || 0)); if (h.over != null) p.inspiredFloor = true; }
+      });
       // the best band any ONE event or fundraiser earned -- bands do not add up
       p.band = null;
       p.help.forEach(function(h){
@@ -18121,7 +18141,7 @@ window.dwResize = (function () {
           /* raisedShown, not raisedAll: the publishable `over` where an act has one --
              the same floor the wall prints against the person's own name, so the level's
              line and the rows inside it cannot contradict each other. */
-          r += (p.raisedShown || 0);
+          r += (p.inspired || 0);   /* Dec 17: hosted evenings are not "inspired" (Nirvan) */
           (p.help || []).forEach(function (h) {
             /* a co-hosted evening is ONE evening for the COUNT -- but both hosts belong in
                the list of people to light up, so the names are pushed before the tally is
@@ -18402,7 +18422,7 @@ window.dwResize = (function () {
         '<b class="dw-num">'+raisedAll+'</b>'+
         (acts ? '<span class="dw-mraise-a">'+acts+'</span>' : '')+'</div>'
       : '';
-    return '<div class="dw-cols">'+
+    return '<div class="dw-cols" data-insp="'+(p.inspired > 0 ? money(p.inspired)+(p.inspiredFloor ? '+' : '') : '')+'">'+
       '<span class="dw-give">'+give.map(cell).join('')+'</span>'+
       '<span class="dw-help">'+help.map(cell).join('')+'</span>'+
       '</div>'+mline;
@@ -21097,9 +21117,15 @@ window.dwResize = (function () {
         var insp = document.createElement('span');
         insp.className = 'sk-insp';
         insp.style.order = '4';
-        var rzt = ((rz2.getAttribute('data-skf-base') || rz2.textContent) || '').replace(/^over\s*/i, '').trim();
-        if (!/\+$/.test(rzt) && [].some.call(card.querySelectorAll('.dw-hrow.dw-is-help .dw-hamt'), function (a) { return /\+/.test(a.textContent || ''); })) rzt += '+';   /* an evening counted as "$20k+" keeps its plus */
-        insp.innerHTML = 'and inspired others to give <strong>' + rzt + '</strong>';
+        var cols = card.querySelector('.dw-cols[data-insp]'), rzt = cols ? cols.getAttribute('data-insp') : '';
+        if (!rzt) {
+          rzt = ((rz2.getAttribute('data-skf-base') || rz2.textContent) || '').replace(/^over\s*/i, '').trim();
+          if (!/\+$/.test(rzt) && [].some.call(card.querySelectorAll('.dw-hrow.dw-is-help .dw-hamt'), function (a) { return /\+/.test(a.textContent || ''); })) rzt += '+';   /* an evening counted as "$20k+" keeps its plus */
+        }
+        /* Dec 17 (Nirvan): evenings are not "inspired"; they get their own clause */
+        var hl = window.dwHostedLine ? window.dwHostedLine(card.getAttribute('data-id')) : null;
+        insp.innerHTML = 'and inspired others to give <strong>' + rzt + '</strong>' +
+          (hl ? ', and helped host ' + (hl.n > 1 ? 'events' : 'an event') + ' that raised <strong>' + hl.txt + '</strong>' : '');
         g.appendChild(insp);
         g.dataset.skinsp = '1';
       }
@@ -30799,6 +30825,24 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     });
     try { window.DW_EVENT_HOSTS = m; } catch (e) {}
   })();
+  /* Dec 17 (Nirvan): "helped host events that raised $X". Per host: every event card they host, at the
+     card's headline (guests + matches + pledge). Hosts with no card fall back to HELPED_RAISE evenings. */
+  (function () {
+    var m = {};
+    for (var k in EVENTS) {
+      var ev = EVENTS[k], t = (ev.anon || 0) + (ev.pledge ? ev.pledge[1] : 0);
+      ev.guests.forEach(function (g) { t += g[1] + (g[2] ? (g[3] || g[1]) : 0); });
+      if (ev.anon && ev.anonBy) t += ev.anon;
+      ev.hosts.forEach(function (h) { var hk = h.toLowerCase(); var e = m[hk] || (m[hk] = { n: 0, total: 0, floor: false }); e.n++; e.total += t; });
+    }
+    var hr = window.DW_HELPED_EVENTS || {};
+    for (var h in hr) if (!m[h]) m[h] = hr[h];
+    try { window.DW_HOSTED = m; } catch (e) {}
+    window.dwHostedLine = function (id) {
+      var e = m[String(id || '').toLowerCase()];
+      return (e && e.total > 0) ? { n: e.n, txt: (e.floor ? 'over ' : '') + money(e.total) } : null;
+    };
+  })();
   function slug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
@@ -31300,13 +31344,16 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       var hist = c.querySelector('.dw-hist');
       if (hist) {
         var don = txt(c.querySelector('.dw-give .dw-mlong'));
-        var ins = txt(c.querySelector('.dw-mraise .dw-num'));
+        var icol = c.querySelector('.dw-cols[data-insp]');
+        var ins = icol ? icol.getAttribute('data-insp') : txt(c.querySelector('.dw-mraise .dw-num'));   /* Dec 17: challenges only, not evenings */
+        var hl = window.dwHostedLine ? window.dwHostedLine(c.getAttribute('data-id')) : null;
         var nch = c.querySelectorAll('.dw-hrow.dw-hk-ch.dw-is-give, .dw-hrow.dw-hk-ch.sk-ch-give').length;
         var nev = c.querySelectorAll('.dw-evc-hosted li').length || c.querySelectorAll('.dw-hist .dw-evc').length;
         if (!nev) nev = c.querySelectorAll('.dw-hrow.dw-hk-event').length;
         var h = '';
         if (don) h += '<div class="skr-st"><b>' + esc(don) + '</b><span>donated</span></div>';
-        if (ins) h += '<div class="skr-st skr-ins"><b>' + esc(ins) + '</b><span>inspired by their challenges &amp; events</span></div>';
+        if (ins) h += '<div class="skr-st skr-ins"><b>' + esc(ins) + '</b><span>inspired by their matching challenges</span></div>';
+        if (hl) h += '<div class="skr-st skr-host"><b>' + esc(hl.txt) + '</b><span>raised at events they helped host</span></div>';
         if (nch) h += '<div class="skr-st"><b>' + nch + '</b><span>matching challenge' + (nch > 1 ? 's' : '') + '</span></div>';
         if (nev) h += '<button type="button" class="skr-st skr-st-ev"><b>' + nev + '</b><span>event' + (nev > 1 ? 's' : '') + ' hosted \u203a</span></button>';
         var st = hist.querySelector('.skr-stats');
