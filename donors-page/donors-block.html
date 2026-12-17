@@ -30710,7 +30710,6 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       hosts: ['Insider Expeditions'],
       guests: [['Rachel Hamilton', 25000, ''], ['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'], ['Ray Rivera & Mary Dohrmann', 5000, 'r'],
                ['Nathen Willard', 500, 'k'], ['Don Wirtshafter', 500, 'k'], ['Allen Hardison', 500, 'k'], ['Aine Corrigan', 500, 'r']],
-      pledged: [['Chris Strong', 500], ['Carl Shephard', 500]],   /* Nirvan: still waiting to receive; NOT in totals */
       anon: 0
     },
     /* v19.16 (Nirvan, 2026-12-17). Ojai Tea Time, Fri Aug 7 2026, at Bill Moses's studio in Ojai. Co-hosts Analise Roland and
@@ -30844,9 +30843,6 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       '<ul class="dw-evc-g' + (ev.fold ? ' dw-evc-folded' : '') + '">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
         (ev.anon ? '<li><span class="dw-evc-n">Anonymous gifts' + x2(ev.anonBy) + '</span><span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
       (matched ? '<div class="dw-evc-note">&times;2 = doubled by a matching challenge</div>' : '') +
-      (ev.pledged && ev.pledged.length ? '<span class="dw-evc-k">Pledged, not yet received</span><ul class="dw-evc-g dw-evc-pd">' +
-        ev.pledged.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
-        '</ul><div class="dw-evc-note">Not counted in the totals until received</div>' : '') +
       (ev.vimeo ? '<span class="dw-evc-k">Watch the salon</span><div class="dw-evc-vid"><iframe loading="lazy" allowfullscreen ' +
         'allow="autoplay; fullscreen; picture-in-picture" title="' + esc(ev.title) + ' recording" ' +
         'src="https://player.vimeo.com/video/' + ev.vimeo + '"></iframe></div>' : '') +
