@@ -546,7 +546,7 @@ js = r'''<script>
       function mm(n) { return n >= 1e6 ? '$' + parseFloat((n / 1e6).toFixed(3)) + 'M' : money(n); } /* $1.6M, not $1.62M */
       function b(n, h) { root.querySelectorAll('[data-bud="' + n + '"]').forEach(function (e) { e.textContent = h; }); }
       function w(n, v) { var e = root.querySelector('[data-bseg="' + n + '"]'); if (e) { e.style.width = 'auto'; e.style.flex = Math.round(v / 1000) + ' 1 0px'; e.hidden = v <= 0; } }
-      b('tot', mm(tot)); b('prod', mm(prod)); /* report: the film's own budget, like /budget (Nirvan); release marketing is repaid from earnings, not part of it */ b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
+      b('tot', mm(tot)); b('capf', moneyFull(DONATED * (1 + RET))); b('dnf', mm(DONATED)); b('rtf', mm(DONATED * RET)); /* the big gold number: up to 125% of philanthropy raised, follows the slider (Nirvan) */ b('prod', mm(prod)); /* report: the film's own budget, like /budget (Nirvan); release marketing is repaid from earnings, not part of it */ b('don', mm(don)); b('fm', mm(fm)); b('mkt', mm(mk)); b('upf', mm(UPF));
       b('donp', Math.round(100 * don / prod) + '%'); b('fmp', Math.round(100 * fm / prod) + '%');
       SPLIT[1] = 0.5 * fm / prod; SPLIT[2] = 0.5 * don / prod; /* equity follows who funded the production budget (Nirvan): $1M of a $10M budget = 10% of the financiers' half = 5% */
       root.querySelectorAll('[data-eq]').forEach(function (e) { e.textContent = Math.round(100 * SPLIT[e.dataset.eq === 'i' ? 2 : 1]); });
@@ -597,7 +597,7 @@ js = r'''<script>
       addEventListener('resize', function () { if (bdOn >= 0) bdShow(bdOn); }); })();
     function model() {
       IMPACT_CAP = DONATED * (1 + RET); PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN)) || 1;
-      budget(); SIZES = [COSTS, INVEST, DEFER]; BE = COSTS + INVEST + DEFER; /* Nirvan wants the Marketing chamber back (Dec 17): it fills first, set to the budget's marketing line ($200K) */ CAPE = Math.round(BE + PMAX + 1e6); /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
+      budget(); SIZES = [0, INVEST, DEFER]; BE = INVEST + DEFER; /* break-even $1.8M (Nirvan, Dec 17): the Marketing chamber stays, already full because the budget paid for it, and earnings pour past it */ CAPE = Math.round(BE + PMAX + 1e6); /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
       /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
       STEPS = []; var v;
       for (v = 0; v < BE; v += 50000) STEPS.push(v);
@@ -716,7 +716,7 @@ js = r'''<script>
       var seal = !!st.seal, b = pour(seal ? st.e || 0 : st.flow), /* slider: chambers show their projected fill and paid amounts (Nirvan); profit stays in the bands' own projection */ P = seal ? 0 : b[3], sp = split(P), mx = split(PMAX + 1e6), dr = seal ? 0 : st.dr || 0, run = !st.done, pipe = seal ? [0, 0, 0, 0] : st.pipe; /* sealed: only the earnings tank holds money until Play */
       var d0 = Math.min(1, Math.max(0, dr / 0.52)); var now = performance.now(), S = run && st.sim ? st.sim : null; if (S) { b = S.b; P = b[3]; sp = S.bp; pipe = S.ph; }
       var CWD = ph ? 130 : 126, /* wider so "Producer investment" has side margins (Nirvan) */ CMIN = ph ? 104 : 66, TK = Math.min(1, Math.max(0, (st.a0 || 0) / CAPE)), T = { x: 20, y: 8, w: 210, h: 180 }, C = [], x = ph ? 80 : T.x + T.w - 30, /* phones: the first chamber sits under the left part of the tank, so the cascade is narrower and draws bigger */ y = T.y + T.h + 22, i;
-      for (i = 0; i < 3; i++) { var h = CMIN + SIZES[i] * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + (ph ? 34 : 18); x += ph ? 78 : CWD + 6; /* phones: chambers step in less so the whole cascade draws bigger, with more room between them (Nirvan) */ /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
+      for (i = 0; i < 3; i++) { var h = CMIN + (i ? SIZES[i] : COSTS) * PXM; /* the chamber grows with its amount, on the same money-to-size scale */ C.push({ x: x, y: y, w: CWD, h: h }); y = y + h + (ph ? 34 : 18); x += ph ? 78 : CWD + 6; /* phones: chambers step in less so the whole cascade draws bigger, with more room between them (Nirvan) */ /* wide enough for the label under the amount; the down-pipe lands 16px inside the next chamber */ }
       var tw = Math.round(160 + 50 * Math.sqrt(TK)), th = Math.round(ph ? 150 + 30 * Math.sqrt(TK) : 118 + 62 * Math.sqrt(TK)); T = { x: T.x + T.w - tw, y: T.y + T.h - th, w: tw, h: th }; /* the earnings tank grows with the amount, up to a maximum */
       var D = C[2], TX = D.x + D.w + 22, UP = !ph, B0 = ph ? 214 : C[1].x + (CWD - 78) / 2, B1 = B0 + 78, CL = UP ? B0 - 164 : 4, /* desktop tower sits under Producer investment, so its pipes are short (Nirvan) */ /* desktop: the tower stands on the left under Marketing costs and grows upward (Nirvan) */ RX = { 0: B1 + 18, 1: B1 + 32, 2: B1 + 46 }, /* the tower sits under the earnings tank, leaving room for the split pipes */ LX = [B1 + 10, B1 + 24, B1 + 38, TX]; /* lanes out of the splitter, one per share, nearest lane feeds the top band */
       var ORD = [0, 1, 2], maxS = 0; ORD.forEach(function (n) { maxS += bh(mx[n]); });
@@ -838,8 +838,8 @@ js = r'''<script>
       /* words on top */
       o += tx(T.x + T.w / 2, T.y + T.h / 2 - 6, money(st.a0), 30, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 20 * FK, 'Projected', 16, ' text-anchor="middle" fill="#3a3245"') + tx(T.x + T.w / 2, T.y + T.h / 2 + 40 * FK, 'film earnings', 16, ' text-anchor="middle" fill="#3a3245"');
       /* each chamber shows its set budget; underneath, how much of it the earnings have paid so far */
-      C.forEach(function (c, j) { var mid = c.y + c.h / 2, u = NK * FK, pd = b[j] >= SIZES[j] - 1 ? (j ? 'Repaid!' : 'Paid!') : b[j] > 0 ? money(b[j]) + ' paid' : 'Not yet paid';
-        o += tx(c.x + c.w / 2, mid - 9 * u, money(SIZES[j]), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 7 * u, CNM[j], (CNM[j].length > 16 ? 12 : 13) * NK, ' text-anchor="middle" fill="#3a3245"') + tx(c.x + c.w / 2, mid + 22 * u, pd, 11 * NK, ' text-anchor="middle" font-weight="700" fill="' + (b[j] > 0 ? '#6152a0' : '#6b6478') + '"'); });
+      C.forEach(function (c, j) { var mid = c.y + c.h / 2, u = NK * FK, pd = !j ? 'Funded by budget' : b[j] >= SIZES[j] - 1 ? 'Repaid!' : b[j] > 0 ? money(b[j]) + ' paid' : 'Not yet paid';
+        o += tx(c.x + c.w / 2, mid - 9 * u, money(j ? SIZES[j] : COSTS), 14 * NK, ' font-weight="700" text-anchor="middle" fill="#1b1526"') + tx(c.x + c.w / 2, mid + 7 * u, CNM[j], (CNM[j].length > 16 ? 12 : 13) * NK, ' text-anchor="middle" fill="#3a3245"') + tx(c.x + c.w / 2, mid + 22 * u, pd, 11 * NK, ' text-anchor="middle" font-weight="700" fill="' + (b[j] > 0 ? '#6152a0' : '#6b6478') + '"'); });
       /* a little burst of hearts and sparkles when the impact campaign starts filling, to pull the eye down to it (Nirvan) */
       if (S && S.hz >= 0 && !RM.matches) { var hT = S.t - S.hz, gI = bands.filter(function (g) { return g.n === 2; })[0];
         if (gI && hT < 2.2) { var hx = B0 + 10, hy = gI.top + gI.h / 2;
