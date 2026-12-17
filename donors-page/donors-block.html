@@ -28133,7 +28133,7 @@ window.dwResize = (function () {
     SLID.forEach(function (sp, i) {
       var v = (sp.amt != null) ? sp.amt : ((sp.all || sp.give) ? null : slidAmt(sp.re));
       var b = el('button', 'skf-slid-c' +
-        (sp.all ? ' skf-slid-all' : '') + (sp.give ? ' skf-slid-give' : ''),
+        (sp.all ? ' skf-slid-all' : '') + (sp.give ? ' skf-slid-give' : '') + (v != null ? ' skf-has-v' : ''),
         /* v18.34: a slide may lead with a PHOTOGRAPH instead of its line icon. His: "what
            about trying to have a photo instead of the icon for that one?" Only the slide
            that carries `hero` changes; every other card keeps the drawn mark, so the set
@@ -28144,7 +28144,9 @@ window.dwResize = (function () {
             (sp.hero.pos ? ' style="object-position:' + esc(sp.hero.pos) + '"' : '') +
             '></span>'
           : '<span class="skf-slid-ico" aria-hidden="true">' + sp.ico + '</span>') +
-        '<span class="skf-slid-t">' + sp.title + '</span>' +
+        /* Nirvan 2026-12-17: in the desktop sidebar the level sits in the header, after the name
+           ("Special Thanks $5K"); .skf-slid-tv shows only there, and the foot figure hides. */
+        '<span class="skf-slid-t">' + sp.title + (v != null ? ' <span class="skf-slid-tv">' + amtWord(v) + '</span>' : '') + '</span>' +
         '<span class="skf-slid-s">' + sp.say + '</span>' +
         /* the level goes at the FOOT of the card and is not a button: it is the price, not
            a control, and a pill beside the title read as something to press. */
@@ -30543,6 +30545,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   max-width:none !important;padding:0 !important;white-space:normal !important;}
 #wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc .dw-bnote{position:static !important;margin:0 !important;
   white-space:normal !important;font-size:13.5px !important;color:#4b4560 !important;}
+#wat-dw .skf-slid-tv{display:none;}
 @media(min-width:1100px){
   #wat-dw.sk-full.sk-sidebar .dw-main{display:grid !important;grid-template-columns:minmax(0,1fr) 300px;
     column-gap:40px;align-items:start;}
@@ -30565,13 +30568,15 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-tr{display:flex !important;flex-direction:column !important;
     gap:10px !important;transform:none !important;width:auto !important;}
   #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c{flex:none !important;width:100% !important;height:auto !important;
-    display:grid !important;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto auto;
+    display:grid !important;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto;
     column-gap:12px;row-gap:2px;align-items:start;text-align:left !important;padding:10px !important;}
   #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-ico{grid-column:1;grid-row:1 / 4;
-    width:76px !important;height:76px !important;margin:0 !important;align-self:center;
+    width:92px !important;height:92px !important;margin:0 !important;align-self:center;
     display:flex !important;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;}
-  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-ico > svg{width:34px;height:34px;}
-  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-hero img{width:76px !important;height:76px !important;object-fit:cover;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-ico > svg{width:74px;height:74px;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-hero img{width:92px !important;height:92px !important;object-fit:cover;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-tv{display:inline !important;white-space:nowrap;color:color-mix(in srgb,var(--sk-ac) 88%,#000);}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c.skf-has-v > .skf-slid-v{display:none !important;}
   #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-t{grid-column:2;margin:0 !important;font-size:15px !important;line-height:1.25 !important;}
   #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-s{grid-column:2;margin:0 !important;font-size:12.5px !important;line-height:1.35 !important;
     -webkit-line-clamp:unset !important;display:block !important;}
