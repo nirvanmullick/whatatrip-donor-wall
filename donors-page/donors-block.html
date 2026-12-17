@@ -17698,6 +17698,9 @@ window.dwResize = (function () {
     var line = '<span class="dw-amt">'+verbLine(p)+
       (many ? ' <span class="dw-gifts">&middot; '+p.gifts+' gifts</span>' : '')+
       (!many && solo ? ' <span class="dw-via">via '+solo+'</span>' : '')+'</span>';
+    /* v19.16: a name here only for donated services (Wild Qi, $500 level) gave no money -- say what they gave, never "$0" */
+    var svcH = !(p.total > 0) ? (p.help || []).filter(function(h){ return h.kind === 'service'; })[0] : null;
+    if (svcH) line = '<span class="dw-amt">'+badgeFor('service')+' donated services: '+esc(svcH.note || '')+'</span>';
     return '<button type="button" class="dw-chip'+(showAmt?' dw-chip-wamt':'')+open+'" data-id="'+esc(p.id)+'" aria-expanded="'+(open?'true':'false')+'">'+
       '<span class="dw-chip-name"><span class="dw-chip-who">'+esc(p.name || 'Anonymous')+nameMark+
       '<span class="dw-chev" aria-hidden="true">&#8250;</span></span>'+amt+'</span>'+
