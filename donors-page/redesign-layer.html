@@ -181,6 +181,25 @@
 #wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) .dw-tier-body > .dw-grid.dw-grid-1 > .dw-card{width:100% !important;max-width:none !important;margin-left:0 !important;}
 }
 #wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head{margin-left:0 !important;margin-right:0 !important;}
+
+/* v20.10 (Nirvan, Dec 17, 3:52 PM): level names line up (fixed amount column), every header the same height,
+   a divider above $1M+, no gap under Co-Executive Producer, and the producer perk preview shows on hover
+   with "Click to see more". */
+#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head{height:50px !important;min-height:50px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important;overflow:visible;}
+#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .dw-tier-toggle > .dw-tier-amt{flex:0 0 108px !important;width:108px !important;}
+#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr{height:50px;}
+#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr .skf-gear, #wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr button{max-height:30px;}
+#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow{border-top:1px solid rgba(27,21,38,.46) !important;}
+#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow:first-child{border-top:1px solid rgba(27,21,38,.46) !important;}
+#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph{height:50px !important;min-height:50px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important;}
+#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > b{flex:0 0 108px !important;width:108px !important;}
+#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep > .dw-tier-body{padding-bottom:0 !important;}
+@media (min-width:701px){
+  #wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm .skf-ep-tease{opacity:0;transition:opacity .15s;}
+  #wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow:hover > .sk-eph .skf-hm .skf-ep-tease,#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph:focus-visible .skf-hm .skf-ep-tease{opacity:1;}
+  #wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow:not(.skr-open) > .sk-eph .skf-hm .skf-ep-tease::before{content:"Click to see more  \00b7  ";font-style:normal;font-weight:600;color:#5b4fa0;}
+}
+@media (max-width:700px){#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .dw-tier-toggle > .dw-tier-amt{flex:0 0 70px !important;width:70px !important;}#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > b{flex:0 0 74px !important;width:74px !important;}#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > span:not(.skf-ep-tease){overflow:visible !important;text-overflow:clip !important;letter-spacing:.06em !important;font-size:12px !important;}#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .dw-tier-toggle > .dw-tier-credit{letter-spacing:.06em !important;font-size:12px !important;}}
 /* v20.6 (Nirvan, Dec 17): recent donations = 5 latest with more air */
 #wat-dw.skr .skf-recent-l > .skf-rc:nth-child(n+7){display:none !important;}
 #wat-dw.skr .skf-recent-l > .skf-rc{padding-top:9px !important;padding-bottom:9px !important;}
