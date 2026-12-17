@@ -31165,6 +31165,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw.skr .skf-recent-l > .skf-rc:nth-child(n+7){display:none !important;}
 #wat-dw.skr .skf-recent-l > .skf-rc{padding-top:9px !important;padding-bottom:9px !important;}
 #wat-dw.skr .skf-recent-l > .skf-rc + .skf-rc{border-top:1px solid rgba(108,92,196,.10);}
+#wat-dw.skr .skf-recent-l > .skf-rc{cursor:pointer;}
+#wat-dw.skr .skf-recent-l > .skf-rc:hover .skf-rc-t > b{text-decoration:underline;color:#5b4fa0;}
 /* v20.6 (Nirvan, Dec 17): perks as Kickstarter-style cards -- name, big picture, short description */
 #wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c{display:flex !important;flex-direction:column !important;align-items:stretch !important;text-align:left !important;
   gap:8px !important;padding:14px 14px 16px !important;height:auto !important;min-height:0 !important;grid-template-columns:none !important;}
@@ -31337,6 +31339,19 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   }, true);
   document.addEventListener('click', function () { [0, 60, 350].forEach(function (t) { setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) paintEP(r); }, t); }); }, true);
 
+  /* v20.8 (Nirvan, Dec 17): a name in Recent donations takes you to that person on the wall (and opens them),
+     through the wall's own #donor-<slug> link handling. */
+  function skrSlug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  document.addEventListener('click', function (ev) {
+    var rc = ev.target.closest && ev.target.closest('#wat-dw .skf-recent-l > .skf-rc'); if (!rc) return;
+    var nm = rc.querySelector('.skf-rc-t > b'); if (!nm) return;
+    var slug = skrSlug(nm.textContent);
+    var list = window.dwCreditList || [];
+    var ok = list.some(function (p) { return p.slug === slug; }); if (!ok || /^anonymous/.test(slug)) return;
+    ev.preventDefault();
+    if (location.hash === '#donor-' + slug) { try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} }
+    else location.hash = 'donor-' + slug;
+  });
   /* v20.7: lay the page out the moment the wall is ready, so the old full-width goal bar never shows */
   window.addEventListener('wat-dw-ready', function () { try { paint(); } catch (e) {} });
   setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) r.classList.add('skr-placed'); }, 9000);
