@@ -1,21 +1,30 @@
 {
-  "updated": "2026-12-17T02:45:27.183Z",
-  "count": 105,
+  "updated": "2026-12-17T08:57:04.268Z",
+  "count": 106,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 155709,
-    "raised_with_matching": 265204,
+    "raised": 160709,
+    "raised_with_matching": 275204,
     "goal": 500000,
-    "donors": 105
+    "donors": 106
   },
   "donors": [
+    {
+      "id": 34882046,
+      "ts": "2026-12-16T19:15:45.802-08:00",
+      "name": "George McCulloch",
+      "anonymous": false,
+      "amount": 5000,
+      "time": "6 hours ago",
+      "matched": true
+    },
     {
       "id": 34846348,
       "ts": "2026-12-14T12:15:11.816-08:00",
       "name": "Marsha Rosenbaum",
       "anonymous": false,
       "amount": 2500,
-      "time": "2 days ago",
+      "time": "3 days ago",
       "matched": true
     },
     {
@@ -697,7 +706,7 @@
       "ts": "2026-10-01T20:48:05.576-07:00",
       "anonymous": true,
       "amount": 500,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
@@ -706,7 +715,7 @@
       "name": "Dan Fleitman Broder",
       "anonymous": false,
       "amount": 180,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {

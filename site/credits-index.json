@@ -1008,6 +1008,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-gagan-levy"
  },
  {
+  "slug": "george-mcculloch",
+  "name": "George McCulloch",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/george-mcculloch",
+  "goes_to": "https://whatatrip.com/donors#donor-george-mcculloch"
+ },
+ {
   "slug": "grey-gorman",
   "name": "Grey Gorman",
   "kind": "donor",

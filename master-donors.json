@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-15T06:46:57.921Z",
- "count": 327,
+ "updated": "2026-12-17T08:57:04.318Z",
+ "count": 328,
  "gifts": [
+  {
+   "date": "2026-12-16T19:15:45.802-08:00",
+   "name": "George McCulloch",
+   "name_on_record": "George McCulloch",
+   "amount": 5000,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": true,
+   "pledge_id": 34882046,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
+  },
   {
    "date": "2026-12-14T12:15:11.816-08:00",
    "name": "Marsha Rosenbaum",
