@@ -30659,9 +30659,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       when: 'Tuesday, October 13, 2026', where: 'Awaken, Austin, TX',
       ig: '', reel: '', photos: 'austin|6', after: true,
       hosts: ['Aubrey Marcus'],
-      guests: [['Aubrey Marcus', 5000, 'o'], ['Allison Dew & Cameron Sojan', 5000, 'o'], ['Tom Aarts', 2000, ''],
+      guests: [['Aubrey Marcus', 5000, 'o'], ['Allison Dew & Cameron Sojan', 5000, 'o'], ['Tom Aarts', 2000, 'r', 1000],
                ['Jonelle Toothman', 1500, 'o'], ['Courtney Barnes', 111, 'o'], ['Sarah Gordon', 111, 'o'],
-               ['Kayla Soibelman', 111, 'o'], ['Andrew Bujalski', 50, ''], ['Oriel Poole', 50, ''], ['Maggie Kay', 25, 'o']],
+               ['Kayla Soibelman', 111, 'o'], ['Andrew Bujalski', 50, 'k'], ['Oriel Poole', 50, 'k'], ['Maggie Kay', 25, 'o']],
       anon: 0
     }
   };
@@ -30687,7 +30687,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   }
   function card(ev, wall) {
     var tot = 0, by = {};
-    ev.guests.forEach(function (g) { tot += g[1]; if (g[2]) by[g[2]] = (by[g[2]] || 0) + g[1]; });
+    ev.guests.forEach(function (g) { tot += g[1]; if (g[2]) by[g[2]] = (by[g[2]] || 0) + (g[3] || g[1]);   /* g[3]: only part of it was matched (Tom Aarts: his Dec 8 $1,000 came after the pool ran out) */ });
     tot += ev.anon || 0; if (ev.anon && ev.anonBy) by[ev.anonBy] = (by[ev.anonBy] || 0) + ev.anon;
     var matched = 0; for (var k in by) matched += by[k];
     var gs = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
