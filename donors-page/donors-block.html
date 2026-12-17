@@ -15989,7 +15989,7 @@ window.dwResize = (function () {
     /* v19.13, Nirvan 2026-12-17: "If you find the picture of Rachel Dratch, can you add it to her profile card". From
        the photo he posted in the WHAT A TRIP film family WhatsApp group after The Portal salon (Oct 11, 2026), cropped
        to her face; kept in this repo under donors-page/events/. */
-    'rachel dratch'  : 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@543116519c28fed39a952e1658f9470c59e0e29f/donors-page/events/rachel-dratch.jpg',
+    'rachel dratch'  : 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@4684577ed99d00aeb08704ddd6e6bb2b0ce7821b/donors-page/events/rachel-dratch.jpg',
     'alex enchin'    : 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/a166b89a-21a7-4916-b936-46c7c04be8bc/profile_alex-enchin.jpeg?format=300w',
     /* Khaliya's is a wide press shot -- she is left of centre with a lot of skyline, and
        the source carries a GETTY IMAGES WATERMARK in the bottom-right. ×2.4 on her face
@@ -16139,7 +16139,15 @@ window.dwResize = (function () {
     /* v19.14 (Nirvan, 2026-12-17): Insider Expeditions hosted the Amazon Wonder Summit (Nov 2026), which "raised
        over $75k" for the film -> a donated-services credit at the $25,000 "Made Possible By" level. Like the venues,
        it is never money: the gifts made on the trip are already counted under each guest. */
-    { name:'Insider Expeditions', over:25000, kind:'service', note:'hosted the Amazon Wonder Summit, an expedition that helped raise over $75,000 for the film' }
+    { name:'Insider Expeditions', over:25000, kind:'service', note:'hosted the Amazon Wonder Summit, an expedition that helped raise over $75,000 for the film' },
+    /* v19.16 (Nirvan, 2026-12-17): more donated services -- "I just want to start sharing different ways that people are
+       helping". Never money (see kind:'service' above). Seatopia: fish and food for the Ojai Tea Time and the Santa
+       Monica salon. Bill Moses: his Ojai studio for Ojai Tea Time. Annika West: special guest + co-host of Ojai Tea Time.
+       Wild Qi (Ojai): lent cushions and back jacks for Ojai Tea Time ($500 level). */
+    { name:'Seatopia', over:5000, kind:'service', note:'donated fish and food valued at over $5,000 for our fundraising events in Ojai and Santa Monica' },
+    { name:'Bill Moses', over:5000, kind:'service', note:'donated his Ojai studio for Ojai Tea Time, an event that helped raise over $60,000' },
+    { name:'Annika West', over:5000, kind:'service', note:'special guest and co-host of Ojai Tea Time, an event that helped raise over $60,000' },
+    { name:'Wild Qi', over:500, kind:'service', note:'lent cushions and back jacks for Ojai Tea Time' }
   ];
   // Where "Host an Event" goes, in ONE place -- the sidebar button and the CTA under a
   // supporter's contribution history both use it.
@@ -30636,6 +30644,16 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 .dw-evc-lb img{max-width:92vw;max-height:88vh;border-radius:8px;}
 .dw-evc-lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;cursor:pointer;padding:8px 16px;line-height:1;}
 .dw-evc-lb-x{top:10px;right:10px;}.dw-evc-lb-p{left:8px;top:50%;transform:translateY(-50%);}.dw-evc-lb-n{right:8px;top:50%;transform:translateY(-50%);}
+#wat-dw .dw-evc-th{font-size:13px;margin:6px 0 2px;white-space:normal;}
+#wat-dw .dw-evc-fold{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;background:none;padding:2px 0;cursor:pointer;
+  font:inherit;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b6485;}
+#wat-dw .dw-evc-chev{display:inline-block;font-size:16px;transition:transform .2s ease;}
+#wat-dw .dw-evc-fold[aria-expanded="true"] .dw-evc-chev{transform:rotate(90deg);}
+#wat-dw .dw-evc-g.dw-evc-folded{display:none;}
+#wat-dw .dw-evc-chipbox{grid-column:1/-1;margin:4px 0 12px;white-space:normal;}
+#wat-dw .dw-chip:not(.is-open) + .dw-evc-chipbox{display:none;}
+#wat-dw .dw-evc-evl{margin:4px 0;padding-left:18px;font-size:13.5px;white-space:normal;}
+#wat-dw .dw-evc-svc{margin-top:6px;}
 @media(max-width:560px){#wat-dw .dw-evc-g{columns:1;}}
 </style>
 <script>
@@ -30643,7 +30661,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   /* v19.12: who matched each guest's gift (Nirvan: "say who matched them"). Same attribution the
      wall itself shows on each donor's card. '' = not matched (given after the $135K match pool was used up). */
   var MATCHERS = { o: 'Anna & Scott Oster', k: 'Kasey Crown & David Comfort', r: 'Rachel Hamilton' };
-  var IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@543116519c28fed39a952e1658f9470c59e0e29f/donors-page/events/';
+  var IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@4684577ed99d00aeb08704ddd6e6bb2b0ce7821b/donors-page/events/';
   var EVENTS = {
     'the portal': {
       title: 'Film Funders Salon with Rick Doblin',
@@ -30651,7 +30669,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       venue: 'The Portal', ig: 'theportal_house', reel: 'DfvE3uHyyGH', photos: 'portal|9',
       hosts: ['Vicky Dulai', 'Rachel Hamilton', 'Nirvan Mullick', 'Dream Mullick'],
       guests: [['Rachel Dratch', 5000, 'o'], ['Lauren Elizabeth Taus', 5000, 'o'], ['Lindsay Caspi', 5000, 'o'], ['Joko Wunderly', 5000, 'r'],
-               ['Ray Rivera & Mary Dohrmann', 5000, 'r'], ['Dayna West', 5000, 'r'], ['Marsha Rosenbaum', 2500, ''],
+               ['Dayna West', 5000, 'r'], ['Marsha Rosenbaum', 2500, ''],
                ['Carla Detchon', 500, 'k'], ['Lyubomir-Michele Uzunov', 500, 'o'], ['Douglas Frey', 100, 'o'], ['Jean Fleury', 100, 'o'],
                ['Wendy Marussich', 100, 'o'], ['LauraLe Wunsch', 100, 'o'], ['Valerie Beltran', 50, 'o'], ['Pamela O\u2019Leary', 20, 'o'],
                ['Aaron Sender', 5, 'o']],
@@ -30673,14 +30691,50 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     },
     /* Gifts from Nirvan's Nov 20 email to Insider Expeditions (auction + the two $5K gifts after the sample scenes),
        matched to the gift records. Not shown until recorded: Rachel Hamilton's ~$25K trip gift, Chris Strong and
-       Carleton Shephard's $500 shirt pledges. Ray Rivera & Mary Dohrmann's $5K is on The Portal card (asked Nirvan). */
+       Carleton Shephard's $500 shirt pledges. Ray Rivera & Mary Dohrmann's $5K is Mary's Amazon auction gift (Nirvan: counts under the Amazon trip). */
     'insider expeditions': {
       title: 'Amazon Wonder Summit with Rick Doblin',
       when: 'November 2026', where: 'Amazon River expedition',
       venue: 'Insider Expeditions', ig: 'insiderexpeditions', reel: '', photos: '',
       hosts: ['Insider Expeditions'],
-      guests: [['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'],
+      guests: [['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'], ['Ray Rivera & Mary Dohrmann', 5000, 'r'],
                ['Nathen Willard', 500, 'k'], ['Don Wirtshafter', 500, 'k'], ['Allen Hardison', 500, 'k'], ['Aine Corrigan', 500, 'r']],
+      anon: 0
+    },
+    /* v19.16 (Nirvan, 2026-12-17). Ojai Tea Time, Fri Aug 7 2026, at Bill Moses's studio in Ojai. Co-hosts Analise Roland and
+       Reed Finlay; special guest Annika West. Anna & Scott Oster pledged $60,000 here -- it became their matching challenge.
+       Guests who gave that day, matched by Rachel Hamilton's $30K match. */
+    'analise roland': {
+      title: 'Ojai Tea Time with Rick Doblin',
+      when: 'Friday, August 7, 2026', where: 'Ojai, CA',
+      venue: 'Bill Moses\u2019s studio', ig: '', reel: '', photos: 'ojai-tea|5', after: true,
+      hosts: ['Analise Roland', 'Reed Finlay', 'Annika West'],
+      pledge: ['Anna & Scott Oster', 60000, 'pledged $60,000 at this event, which became their $60,000 matching challenge'],
+      thanks: [['Bill Moses', 'the venue'], ['Seatopia', 'fish and food'], ['Wild Qi', 'cushions and back jacks']],
+      guests: [['Tiffany Rochelle', 500, 'r'], ['Thomas Waltcher', 250, 'r'], ['Mary Dohrmann', 50, 'r']],
+      anon: 250, anonBy: 'r'
+    },
+    /* Santa Monica sunset salon, Sun Sep 27 2026, at Dr. Mike's house (he donated the venue). Co-host Mary Dohrmann (Mary Rose,
+       The Rose Institute). Seatopia donated the fish. The Osters' $60K match launched that night. Shown on Mary's card; her chip
+       is in a lower tier, so the card opens BELOW her chip (home + chip). Guests who gave = gifts that evening. */
+    'santa monica': {
+      title: 'Sunset Salon & Screening with Rick Doblin',
+      when: 'Sunday, September 27, 2026', where: 'Santa Monica, CA',
+      venue: 'Dr. Mike\u2019s home', ig: '', reel: '', photos: 'santa-monica|3', home: 'mary dohrmann', fold: true,
+      hosts: ['Mary Dohrmann', 'Dr. Mike'],
+      thanks: [['Dr. Mike', 'the venue'], ['Seatopia', 'fish for the appetizers']],
+      guests: [['Anthony Greenberg', 500, 'o'], ['Vincent Nance', 250, 'o'], ['Roman Campolo', 250, 'o'], ['Thomas Aarts', 200, 'o'], ['David Segall', 8, 'o']],
+      anon: 750, anonBy: 'o'
+    },
+    /* Ojai potluck, Thu Oct 1 2026, at Laura Lochrane's home; organized with her friend Sara Yamtich. Rick joined by Zoom.
+       Guests = NIRVANA CRM "Ojai WAT Event" Confirmed who gave on Oct 2-3 (all matched by the Osters). No photos found. */
+    'ojai potluck': {
+      title: 'Ojai Potluck & Film Preview',
+      when: 'Thursday, October 1, 2026', where: 'Ojai, CA',
+      venue: 'Laura Lochrane\u2019s home', ig: '', reel: '', photos: '', home: 'laura lochrane',
+      hosts: ['Laura Lochrane', 'Sara Yamtich'],
+      guests: [['ALI RAD', 500, 'o'], ['Bradford Bancroft', 500, 'o'], ['Stacey Platt', 100, 'o'], ['jackie ivy', 25, 'o'],
+               ['Alexis Slutzky', 25, 'o'], ['Michelle Ellison', 15, 'o']],
       anon: 0
     },
     'aubrey marcus': {
@@ -30714,11 +30768,35 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       '<img loading="lazy" alt="" src="' + IMG + k + '-' + i + '-t.jpg"></button>';
     return '<div class="dw-evc-gal">' + h + '</div>';
   }
+  function thanksLine(ev, wall) {
+    if (!ev.thanks) return '';
+    return '<div class="dw-evc-th"><span class="dw-evc-k">With thanks to</span>' + ev.thanks.map(function (t) {
+      return who(t[0], wall) + ' <span class="dw-evc-hw">(' + esc(t[1]) + ')</span>'; }).join(', ') + '</div>';
+  }
+  function evAnchor(key) { return '/donors#donor-' + slug(EVENTS[key].home || key); }
+  /* v19.16: donated-service cards (Seatopia, Bill Moses, Annika West, Wild Qi) link to the events they made possible,
+     with those events' photos -- Nirvan: "show pictures of the events that they helped host ... and link to their Instagram". */
+  var SVC_LINKS = {
+    'seatopia': { ig: 'seatopia', events: ['analise roland', 'santa monica'] },
+    'bill moses': { events: ['analise roland'] },
+    'annika west': { events: ['analise roland'] },
+    'wild qi': { events: ['analise roland'] }
+  };
+  function svcBlock(sv) {
+    var h = '<div class="dw-evc dw-evc-svc">' + (sv.ig ? '<div class="dw-evc-m"><a href="https://www.instagram.com/' + sv.ig + '/" target="_blank" rel="noopener">@' + sv.ig + '</a></div>' : '') +
+      '<span class="dw-evc-k">Events</span><ul class="dw-evc-evl">';
+    var ph = '';
+    sv.events.forEach(function (k) { var ev = EVENTS[k]; if (!ev) return;
+      h += '<li><a href="' + evAnchor(k) + '" data-evlink="1">' + esc(ev.title) + '</a> <span class="dw-evc-hw">(' + esc(ev.when) + ', ' + esc(ev.where) + ')</span></li>';
+      ph += gallery(ev).replace('<div class="dw-evc-gal">', '').replace(/<\/div>$/, ''); });
+    return h + '</ul>' + (ph ? '<div class="dw-evc-gal">' + ph + '</div>' : '') + '</div>';
+  }
   function card(ev, wall) {
     var tot = 0, by = {};
     ev.guests.forEach(function (g) { tot += g[1]; if (g[2]) by[g[2]] = (by[g[2]] || 0) + (g[3] || g[1]);   /* g[3]: only part of it was matched (Tom Aarts: his Dec 8 $1,000 came after the pool ran out) */ });
     tot += ev.anon || 0; if (ev.anon && ev.anonBy) by[ev.anonBy] = (by[ev.anonBy] || 0) + ev.anon;
     var matched = 0; for (var k in by) matched += by[k];
+    var pl = ev.pledge ? ev.pledge[1] : 0;
     var gs = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
     var order = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
     function x2(code) { return code ? ' <em class="dw-evc-x2" title="Matched by ' + esc(MATCHERS[code]) + '">&times;2</em>' : ''; }
@@ -30729,11 +30807,14 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       gallery(ev) +
       '<span class="dw-evc-k">Hosted by</span>' + ev.hosts.map(function (h) { return who(h, wall); }).join(', ') +
       /* Nirvan 2026-12-17: the total WITH the match is the headline -- "it kind of doubles most of the gifts" */
-      '<div class="dw-evc-sum"><span class="dw-evc-big"><b>' + money(tot + matched) + '</b> raised' + (matched ? ' with matches' : '') + '</span>' +
+      thanksLine(ev, wall) +
+      '<div class="dw-evc-sum"><span class="dw-evc-big"><b>' + money(tot + matched + pl) + '</b> raised' + (matched ? ' with matches' : '') + '</span>' +
+        (pl ? '<span>' + who(ev.pledge[0], wall) + ' ' + esc(ev.pledge[2]) + '</span>' : '') +
         (matched ? '<span>' + money(tot) + ' given by guests + ' + money(matched) + ' in matches</span>' : '') + '</div>' +
       (matched ? '<div class="dw-evc-mb">Matched by ' + order.map(function (c) { return who(MATCHERS[c], wall) + ' <span>' + money(by[c]) + '</span>'; }).join(' &middot; ') + '</div>' : '') +
-      '<span class="dw-evc-k">Guests who gave</span>' +
-      '<ul class="dw-evc-g">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
+      (ev.fold ? '<button type="button" class="dw-evc-fold" aria-expanded="false">Guests who gave (' + (gs.length + (ev.anon ? 1 : 0)) + ') <span class="dw-evc-chev" aria-hidden="true">&#8250;</span></button>'
+               : '<span class="dw-evc-k">Guests who gave</span>') +
+      '<ul class="dw-evc-g' + (ev.fold ? ' dw-evc-folded' : '') + '">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
         (ev.anon ? '<li><span class="dw-evc-n">Anonymous gifts' + x2(ev.anonBy) + '</span><span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
       (matched ? '<div class="dw-evc-note">&times;2 = doubled by a matching challenge</div>' : '') +
       (ev.reel ? '<span class="dw-evc-k">The reel</span><iframe class="dw-evc-reel" loading="lazy" allowfullscreen scrolling="no" ' +
@@ -30760,16 +30841,16 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   function evTotal(ev) {
     var t = ev.anon || 0, m = (ev.anon && ev.anonBy) ? ev.anon : 0;
     ev.guests.forEach(function (g) { t += g[1]; if (g[2]) m += (g[3] || g[1]); });
-    return t + m;
+    return t + m + (ev.pledge ? ev.pledge[1] : 0);
   }
   function paintHosted() {
     var lines = {};
     for (var key in EVENTS) {
       var ev = EVENTS[key];
       ev.hosts.forEach(function (h) {
-        var hk = h.toLowerCase(); if (hk === key) return;
+        var hk = h.toLowerCase(); if (hk === key || hk === ev.home) return;
         var co = ev.hosts.length > 1 ? 'Co-hosted ' : 'Hosted ';
-        (lines[hk] = lines[hk] || []).push('<li>' + co + '<a href="/donors#donor-' + slug(key) + '" data-evlink="1">' + esc(ev.title) + '</a>' +
+        (lines[hk] = lines[hk] || []).push('<li>' + co + '<a href="' + evAnchor(key) + '" data-evlink="1">' + esc(ev.title) + '</a>' +
           (ev.venue ? ' at ' + esc(ev.venue) : '') + ' <span class="dw-evc-hw">(' + esc(ev.when) + ')</span>, which raised <b>' + money(evTotal(ev)) + '</b> with matches</li>');
       });
     }
@@ -30781,9 +30862,30 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       if (pf) pf.insertAdjacentHTML('afterend', html); else h.insertAdjacentHTML('afterbegin', html);
     }
   }
+  /* v19.16: an event whose host gave (Mary Dohrmann, Laura Lochrane) rather than hosting by credit shows its card on the
+     host's own card: inside the history of a big card, or in a full-width box under a small name chip (only while open). */
+  function paintHome() {
+    var wall = null;
+    for (var key in EVENTS) {
+      var ev = EVENTS[key]; if (!ev.home) continue;
+      var c = document.querySelector('#wat-dw .dw-card[data-id="' + ev.home + '"], #wat-dw .dw-chip[data-id="' + ev.home + '"]'); if (!c) continue;
+      wall = wall || onWall();
+      var html = card(ev, wall).replace('<div class="dw-evc">', '<div class="dw-evc" data-ev="' + esc(key) + '">');
+      if (c.classList.contains('dw-chip')) {
+        var nx = c.nextElementSibling;
+        if (nx && nx.classList.contains('dw-evc-chipbox')) continue;
+        c.insertAdjacentHTML('afterend', '<div class="dw-evc-chipbox">' + html + '</div>');
+      } else {
+        var h = c.querySelector('.dw-hist'); if (!h || h.querySelector('.dw-evc[data-ev="' + key + '"]')) continue;
+        var after = h.querySelector('.dw-evc-hosted') || h.querySelector('.dw-evc-pf');
+        if (after) after.insertAdjacentHTML('afterend', html); else h.insertAdjacentHTML('afterbegin', html);
+      }
+    }
+  }
   function paint() {
     paintPhotos();
     paintHosted();
+    paintHome();
     var rows = document.querySelectorAll('#wat-dw .dw-hk-svc, #wat-dw .dw-hk-event');
     if (!rows.length) return;
     var wall = null;
@@ -30791,7 +30893,11 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       if (row.querySelector('.dw-evc')) return;
       var c = row.closest('.dw-card[data-id]');
       var key = c ? String(c.getAttribute('data-id')).trim().toLowerCase() : '';
-      var ev = EVENTS[key]; if (!ev) return;
+      var ev = EVENTS[key];
+      if (!ev || ev.home) {
+        if (SVC_LINKS[key] && row.classList.contains('dw-hk-svc')) (row.querySelector('.dw-hmain') || row).insertAdjacentHTML('beforeend', svcBlock(SVC_LINKS[key]));
+        return;
+      }
       wall = wall || onWall();
       if (ev.after) {   /* an event row sits in the two-column history; the card goes full width under that table */
         var tb = row.closest('.dw-htable') || row;
@@ -30805,9 +30911,11 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   }
   /* a link or the play button must not fold the card it sits in */
   document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('.dw-evc a, .dw-evc-play, .dw-evc-ph') : null;
+    var t = e.target && e.target.closest ? e.target.closest('.dw-evc a, .dw-evc-play, .dw-evc-ph, .dw-evc-fold') : null;
     if (!t) return;
     e.stopPropagation();
+    if (t.classList.contains('dw-evc-fold')) { e.preventDefault(); var op = t.getAttribute('aria-expanded') !== 'true';
+      t.setAttribute('aria-expanded', op ? 'true' : 'false'); var ul = t.nextElementSibling; if (ul) ul.classList.toggle('dw-evc-folded', !op); return; }
     if (t.classList.contains('dw-evc-ph')) { e.preventDefault(); lightbox(t); return; }
     if (t.classList.contains('dw-evc-play')) {
       e.preventDefault();
