@@ -24414,6 +24414,8 @@ window.dwResize = (function () {
     var rg = document.createRange();
     [].forEach.call(two.querySelectorAll('.dw-hrow.sk-raise, .sk-raise .dw-hrow'), function (row) {
       if (row.classList.contains('dw-hfoot')) return;
+      /* v19.10: a donated-services row has no figure to sit after */
+      if (row.classList.contains('dw-hk-svc')) { var mm = row.querySelector(':scope > .dw-hmain'); if (mm && mm.dataset.skfGap) { mm.style.removeProperty('margin-left'); delete mm.dataset.skfGap; } return; }
       var amt = row.querySelector(':scope > .dw-hamt');
       var main = row.querySelector(':scope > .dw-hmain');
       if (!amt || !main || !amt.getClientRects().length || !main.getClientRects().length) return;
@@ -30496,6 +30498,20 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
      the same .skf-slid element (and its "See all Donor Perks" button) moves into the
      sidebar, and moves back into the old row below 1100px, so tablet and phone are unchanged. -->
 <style>
+/* v19.10: DONATED SERVICES rows -- one plain line, then Nirvan's sentence under it. The
+   evening/challenge row geometry (figure column, pulled-left note) does not apply. */
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc{display:block !important;overflow:visible !important;
+  width:auto !important;min-width:300px !important;max-width:none !important;height:auto !important;}
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc > .dw-hamt,
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc > .dw-hage{display:none !important;}
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc > .dw-hverb{display:inline-flex !important;align-items:center;gap:6px;
+  font-weight:700 !important;margin:0 !important;width:auto !important;}
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc .dw-svc-mini svg{width:18px;height:18px;display:block;}
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc > .dw-hmain{display:block !important;position:static !important;
+  margin:4px 0 0 !important;transform:none !important;left:auto !important;text-align:left !important;width:auto !important;
+  max-width:none !important;padding:0 !important;white-space:normal !important;}
+#wat-dw#wat-dw .dw-card-list .dw-hrow.dw-hrow.dw-hrow.dw-hk-svc .dw-bnote{position:static !important;margin:0 !important;
+  white-space:normal !important;font-size:13.5px !important;color:#4b4560 !important;}
 @media(min-width:1100px){
   #wat-dw.sk-full.sk-sidebar .dw-main{display:grid !important;grid-template-columns:minmax(0,1fr) 300px;
     column-gap:40px;align-items:start;}
