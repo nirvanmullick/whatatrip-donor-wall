@@ -25618,7 +25618,11 @@ window.dwResize = (function () {
       if (!n) return;
       seg.push(hand(k, '<b>' + n + '</b> ' + (n === 1 ? word : (many || word + 's'))));
     };
-    seg.push('<b>' + fmtMoney((st.given || 0) + (st.raised || 0)) + '</b> contributed');
+    /* v19.10 (2026-12-17, Nirvan): never one combined figure. "Do not show Rachel as having
+       contributed 300-and-some ... she's donated X amount and inspired X amount." What
+       the level gave and what it inspired others to give are two numbers, not a sum. */
+    seg.push('<b>' + fmtMoney(st.given || 0) + '</b> donated');
+    if (st.raised) seg.push('<b>' + fmtMoney(st.raised) + '</b> inspired');
     one('all', st.n, 'person', 'people');
     /* v17.92: the GIFT count is gone at his word -- "I don't think that's interesting
        enough." What people gave and how many of them there are is the story; whether it
@@ -30454,5 +30458,74 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   function start() { tries = 0; setTimeout(go, 600); }
   window.addEventListener('hashchange', start);
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+<!-- v19.10 (2026-12-17, Nirvan): "donors' names are at the top ... recent donations on the
+     right, and then the donor perks on the right too. Just stack them ... instead of ... a
+     slider carousel." / "Just have them listed vertically in the right sidebar."
+     Desktop (1100px+) only: the headline and progress bar stay full width; below them the
+     names start straight away in the left column, and the right column stacks Recent
+     donations over every featured experience, listed top to bottom. Nothing is removed:
+     the same .skf-slid element (and its "See all Donor Perks" button) moves into the
+     sidebar, and moves back into the old row below 1100px, so tablet and phone are unchanged. -->
+<style>
+@media(min-width:1100px){
+  #wat-dw.sk-full.sk-sidebar .dw-main{display:grid !important;grid-template-columns:minmax(0,1fr) 300px;
+    column-gap:40px;align-items:start;}
+  #wat-dw.sk-full.sk-sidebar .dw-main > *{grid-column:1;min-width:0;}
+  #wat-dw.sk-full.sk-sidebar .dw-main > .skf-top{display:contents !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-top > .skf-head{grid-column:1 / -1 !important;grid-row:1 !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-top > .skf-prog{grid-column:1 / -1 !important;grid-row:2 !important;margin-bottom:8px;}
+  #wat-dw.sk-full.sk-sidebar .skf-top > .skf-right{grid-column:2 !important;grid-row:3 / span 12 !important;
+    align-self:start !important;display:flex !important;flex-direction:column;gap:18px;margin-top:52px !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-top > .skf-right > .skf-recent{flex:none !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-top > .skf-right .skf-recent-l{flex:none !important;max-height:420px !important;overflow-y:auto;}
+  /* the experiences, one under another */
+  #wat-dw.sk-full.sk-sidebar .skf-right > .skf-slid{margin:0 !important;padding:14px 14px 14px !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    justify-content:space-between;margin-bottom:10px !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-row{display:block !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-a,
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-dots{display:none !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-vp{overflow:visible !important;margin:0 !important;padding:0 !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-tr{display:flex !important;flex-direction:column !important;
+    gap:10px !important;transform:none !important;width:auto !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c{flex:none !important;width:100% !important;height:auto !important;
+    display:grid !important;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto auto;
+    column-gap:12px;row-gap:2px;align-items:start;text-align:left !important;padding:10px !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-ico{grid-column:1;grid-row:1 / 4;
+    width:76px !important;height:76px !important;margin:0 !important;align-self:center;
+    display:flex !important;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-ico > svg{width:34px;height:34px;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-hero img{width:76px !important;height:76px !important;object-fit:cover;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-t{grid-column:2;margin:0 !important;font-size:15px !important;line-height:1.25 !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-s{grid-column:2;margin:0 !important;font-size:12.5px !important;line-height:1.35 !important;
+    -webkit-line-clamp:unset !important;display:block !important;}
+  #wat-dw.sk-full.sk-sidebar .skf-right .skf-slid-c > .skf-slid-v{grid-column:2;margin:2px 0 0 !important;justify-self:start;}
+  #wat-dw.sk-full.sk-sidebar .skf-wallname{margin-top:52px !important;}
+}
+</style>
+<script>
+(function () {
+  var MQ = window.matchMedia ? window.matchMedia('(min-width:1100px)') : null;
+  function place() {
+    var root = document.getElementById('wat-dw');
+    var top = root && root.querySelector('.skf-top');
+    var right = top && top.querySelector('.skf-right');
+    var slid = root && root.querySelector('.skf-slid');
+    if (!top || !slid) return false;
+    var wide = MQ ? MQ.matches : window.innerWidth >= 1100;
+    if (wide && right) {
+      if (right.lastElementChild !== slid) right.appendChild(slid);
+      root.classList.add('sk-sidebar');
+    } else {
+      root.classList.remove('sk-sidebar');
+      if (slid.parentNode !== top) top.appendChild(slid);
+    }
+    return true;
+  }
+  var n = 0;
+  (function wait() { if (!place() && n++ < 600) setTimeout(wait, 100); })();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(place, 120); });
 })();
 </script>
