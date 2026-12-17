@@ -16045,6 +16045,9 @@ window.dwResize = (function () {
   var COMPACT_BELOW = 1000;             // under this, show a compact NAME LIST (click a name for details)
   var NAME_AMOUNT_MIN = 500;            // compact lists at/above this also print the amount beside the name
   var AVATAR_MIN = 5000;                // profile circles only from the film-credit tier up
+  /* v19.13, Nirvan 2026-12-17: Rachel Dratch's photo on her card although she is in the $5K tier ("add it to her
+     profile card so there's a picture of her"). Names here get their PHOTOS entry below PHOTO_MIN too. */
+  var PHOTO_ANY_TIER = { 'rachel dratch': 1 };
   var PHOTO_MIN = 25000;                // profile photos only at this level and above; everyone else gets initials
   /* v19.41 (Nirvan, 2026-11-12): NO PAGING. A level that grew to one name past its page hid that one person behind
      "Show 1 more". Every name at every level is always shown; these were 24 and 150. */
@@ -16674,7 +16677,7 @@ window.dwResize = (function () {
     if ((p.tierAt || p.total || 0) < AVATAR_MIN) return '';
     if (!p.name) return '<span class="'+cls+' '+cls+'-anon">&#9829;</span>';
     // Profile photos are reserved for PHOTO_MIN and above; everyone else gets initials.
-    if (p.photo && (p.tierAt || p.total || 0) >= PHOTO_MIN)
+    if (p.photo && ((p.tierAt || p.total || 0) >= PHOTO_MIN || PHOTO_ANY_TIER[keyOf(p.name)]))
       return '<span class="'+cls+'"><img src="'+esc(p.photo)+'"'+(p.photoFocus || '')+' alt=""></span>';
     return '<span class="'+cls+'">'+esc(initials(p.name)).toUpperCase()+'</span>';
   }
@@ -30714,8 +30717,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var wall = null;
     [].forEach.call(rows, function (row) {
       if (row.querySelector('.dw-evc')) return;
-      var c = row.closest('.dw-card'); var nm = c && c.querySelector('.dw-name, .dw-lname');
-      var key = nm ? nm.textContent.replace(/^[A-Z]{1,2}(?=[A-Z][a-z])/, '').replace(/[\u203a]/g, '').trim().toLowerCase() : '';
+      var c = row.closest('.dw-card[data-id]');
+      var key = c ? String(c.getAttribute('data-id')).trim().toLowerCase() : '';
       var ev = EVENTS[key]; if (!ev) return;
       wall = wall || onWall();
       if (ev.after) {   /* an event row's own grid is too tight; the card goes right under it */
