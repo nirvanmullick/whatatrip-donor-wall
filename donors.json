@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T20:02:54.775Z",
+  "updated": "2026-12-17T23:34:06.343Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "George McCulloch",
       "anonymous": false,
       "amount": 5000,
-      "time": "17 hours ago",
+      "time": "20 hours ago",
       "matched": true
     },
     {
@@ -678,7 +678,7 @@
       "name": "Alexis Slutzky",
       "anonymous": false,
       "amount": 25,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
@@ -687,7 +687,7 @@
       "name": "Michelle Ellison",
       "anonymous": false,
       "amount": 15,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
