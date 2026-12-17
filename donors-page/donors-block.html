@@ -15833,6 +15833,9 @@ window.dwResize = (function () {
      from a white card without a colour of its own, and the facets are ELLIPSES
      through the sphere's centre (latitudes flattening toward the poles, longitudes
      narrowing toward the edges), which is what makes a circle read as a ball. */
+  /* v19.10: donated services -- a doorway (a venue) */
+  var SVC_SVG = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#6b5cc4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
+    '<path d="M8 42h32"/><path d="M13 42V9a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v33"/><path d="M19 42V16h10v26"/><circle cx="26" cy="30" r="1.4" fill="#6b5cc4"/></svg>';
   var BALL_SVG = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">'+
     '<defs><radialGradient id="wbg" cx="34%" cy="26%" r="78%">'+
     '<stop offset="0%" stop-color="#fdfefe"/><stop offset="34%" stop-color="#d5dce3"/>'+
@@ -16112,7 +16115,16 @@ window.dwResize = (function () {
        "over $5,000" and no more, so `over` carries both the wording and the band: it reads
        "$5k+ raised at / 1 event hosted" and lands Armada in Special Thanks. Put an exact
        `amount` in when we have one and the figure sharpens on its own. */
-    { name:'Armada', over:5000, kind:'event', ts:'2024-03-27T19:00:00' }
+    { name:'Armada', over:5000, kind:'event', ts:'2024-03-27T19:00:00' },
+    /* v19.10 (2026-12-17, Nirvan): DONATED SERVICES -- "a special category of donated
+       services." These two gave no money: they donated VENUES, valued at over $5,000, for
+       our fundraising events, and get a Special Thanks for it. kind:'service' places them
+       by its `over` band like an evening does, but it is never money: it adds nothing to
+       what anyone raised or inspired, to the level's figures, or to the budget raised. */
+    /* Nirvan's words: The Portal "donated venue valued at over 5k", Lightning Society
+       "over 15k" -- both inside the $5,000 Special Thanks band (the next is $25k). */
+    { name:'The Portal', over:5000, kind:'service', note:'donated venue valued at over $5,000 for our fundraising events' },
+    { name:'The Lightning Society', over:15000, kind:'service', note:'donated venue valued at over $15,000 for our fundraising events' }
   ];
   // Where "Host an Event" goes, in ONE place -- the sidebar button and the CTA under a
   // supporter's contribution history both use it.
@@ -16551,13 +16563,14 @@ window.dwResize = (function () {
         return s + (h.kind === 'challenge' ? h.amount : 0);
       }, 0);
       p.raised = p.help.reduce(function(s,h){
-        return s + (h.kind === 'challenge' ? 0 : (h.amount || 0));
+        return s + ((h.kind === 'challenge' || h.kind === 'service') ? 0 : (h.amount || 0));
       }, 0);
       /* EVERYTHING THEY HELPED BRING IN, in dollars: the money a challenge unlocked plus
          what each evening took (its `over` figure when that is all we have). This is never
          printed raw -- see kFloor() -- because these dollars are also counted against
          the people who gave them. The wall states a floor, not a sum. */
       p.raisedAll = p.help.reduce(function(s,h){
+        if (h.kind === 'service') return s;   /* v19.10: donated services are not money */
         return s + (h.kind === 'challenge' ? (h.amount || 0)
                   : (h.amount != null ? h.amount : (h.over || 0)));
       }, 0);
@@ -16567,6 +16580,7 @@ window.dwResize = (function () {
          but says "$50k+", and ordering her above a "$55k+" row by a number nobody can
          see reads as a bug. */
       p.raisedShown = p.help.reduce(function(s,h){
+        if (h.kind === 'service') return s;   /* v19.10: donated services are not money */
         return s + (h.over != null ? h.over : (h.amount || 0));
       }, 0);
       // the best band any ONE event or fundraiser earned -- bands do not add up
@@ -16666,12 +16680,14 @@ window.dwResize = (function () {
     if (kind === 'event')      return '<span class="dw-ball-mini" aria-hidden="true">'+BALL_SVG+'</span> ';
     if (kind === 'fundraiser') return '<span class="dw-bag-mini" aria-hidden="true">'+BAG_SVG+'</span> ';
     if (kind === 'gift')       return '<span class="dw-gift-mini" aria-hidden="true">'+GIFT_SVG+'</span> ';
+    if (kind === 'service')    return '<span class="dw-svc-mini" aria-hidden="true">'+SVC_SVG+'</span> ';
     return '<span class="dw-nobadge" aria-hidden="true"></span>';
   }
 
   // "donated $5,000"  /  "donated and raised $199,750"
   function verbLine(p){
-    var verb = (p.helped > 0 || p.band) ? 'donated and raised' : 'donated';
+    var svcOnly = p.band && !(p.helped > 0) && !p.raisedShown && (p.help || []).some(function(h){ return h.kind === 'service'; });
+    var verb = svcOnly ? 'donated services' : ((p.helped > 0 || p.band) ? 'donated and raised' : 'donated');
     return '<span class="dw-verb">'+verb+'</span> <b class="dw-num">'+money(p.total)+'</b>';
   }
   // The itemised breakdown, shown whenever someone raised as well as gave.
@@ -16880,7 +16896,7 @@ window.dwResize = (function () {
      is a fundraising event -- the word was saying the obvious in the widest phrase in the
      column, and paying for it in the width of the track beside the figures. */
   var TL_LABEL = { challenge:'matching challenge', event:'hosted an event',
-                   fundraiser:'ran a fundraiser', other:'' };
+                   fundraiser:'ran a fundraiser', service:'donated services', other:'' };
   /* No "co-hosted" anywhere on the wall: an event with two hosts is an event each of
      them hosted, and the distinction was doing nothing for a reader while costing a
      hyphenated word in every list. `h.co` still exists in the data -- it is what stops
@@ -16889,7 +16905,7 @@ window.dwResize = (function () {
      is room, the short one on a phone, where the whole line has to stay on one line.
      Same device as bothMoney() and ageHTML(). */
   var TL_SHORT = { challenge:'matching challenge', event:'hosted event',
-                   fundraiser:'fundraiser', other:'' };
+                   fundraiser:'fundraiser', service:'donated services', other:'' };
   function tlLabel(h, kind){
     var lng = TL_LABEL[kind] != null ? TL_LABEL[kind] : TL_LABEL.other;
     if (!lng) return '';
@@ -17183,6 +17199,12 @@ window.dwResize = (function () {
         var hFig = hosted
           ? (h.over != null ? kFloor(h.over, true) : (h.band ? kFloor(h.band.min, true) : null))
           : null;
+        if (kind === 'service') {
+          /* v19.10: "donated services  $5k+  venues for our fundraising events" -- no
+             "that raised", no host explainer: a donated service raised nothing itself. */
+          band = null; hFig = null;
+          parts = [h.note ? '<span class="dw-bnote">'+esc(h.note)+'</span>' : ''];
+        } else
         var parts = hosted
           ? [((band && !hFig) ? '<span class="dw-hkind">'+band.label+'</span>' : '')+HOSTINFO,
              h.note ? '<span class="dw-bnote">at '+esc(h.note)+'</span>' : '', who]
@@ -17198,7 +17220,7 @@ window.dwResize = (function () {
           hWhen = '';
         }
         return { has:has, id:h._id, kind:kind,
-          html: line('dw-hrow-help dw-is-help dw-hk-'+(kind==='challenge'?'ch':(kind==='fundraiser'?'fund':'event'))+(un ? ' dw-hk-upnext' : ''),
+          html: line('dw-hrow-help dw-is-help dw-hk-'+(kind==='challenge'?'ch':(kind==='fundraiser'?'fund':(kind==='service'?'svc':'event')))+(un ? ' dw-hk-upnext' : ''),
             label ? badgeFor(kind) : CHEER, label, un ? '' : (hosted ? hFig : h.amount),
             parts.filter(function(s){ return s; }).join(' '), hWhen),
           lists: lists };
@@ -18072,6 +18094,7 @@ window.dwResize = (function () {
             var dup = h.event && seen[h.event];
             if (h.kind === 'challenge')      { push(whoCh, p.id); if (!dup) ch++; }
             else if (h.kind === 'fundraiser'){ push(whoFr, p.id); if (!dup) fr++; }
+            else if (h.kind === 'service')   { /* v19.10: donated services are not events */ }
             else                             { push(whoEv, p.id); if (!dup) ev++; }
             if (h.event) seen[h.event] = 1;
           });
