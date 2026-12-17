@@ -30620,6 +30620,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .dw-evc-g li span{color:#6b6485;font-variant-numeric:tabular-nums;white-space:nowrap;}
 #wat-dw .dw-evc-play{margin-top:10px;display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;
   background:#5a4a9a;color:#fff;font-weight:700;font-size:13px;padding:7px 13px;border-radius:99px;}
+#wat-dw .dw-evc-vid{margin-top:10px;position:relative;width:100%;max-width:560px;aspect-ratio:16/9;}#wat-dw .dw-evc-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px;background:#000;}
 #wat-dw .dw-evc-reel{margin-top:10px;width:100%;max-width:400px;height:640px;border:0;border-radius:12px;background:#fff;display:block;}
 #wat-dw .dw-evc-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 2px;font-size:14px;}
 #wat-dw .dw-evc-sum b{font-weight:800;color:#2c2456;}
@@ -30742,6 +30743,19 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
                ['Alexis Slutzky', 25, 'o'], ['Michelle Ellison', 15, 'o']],
       anon: 0
     },
+    /* Virtual Funders Salon on Zoom, Wed May 27 2026 4pm PT, co-hosted by Rachel Hamilton and Jade Netanya Ullmann.
+       Dream's thank-you email (May 30) says it raised $40,450; the gifts below are the June 15 records (Network for Good +
+       Rachel's $25K), all from the NIRVANA CRM tag "Jade & Rachel Virtual Salon 5/27/26". Before the matching challenges, so no x2.
+       Recording: Vimeo 1196433923 (password-protected when found, Dec 17). */
+    'virtual salon': {
+      title: 'Virtual Funders Salon with Rick Doblin',
+      when: 'Wednesday, May 27, 2026', where: 'Online (Zoom)',
+      ig: '', reel: '', vimeo: '1196433923', photos: '', home: 'rachel hamilton',
+      hosts: ['Rachel Hamilton', 'Jade Netanya Ullmann'],
+      guests: [['Rachel Hamilton', 25000, ''], ['Rosalie Tolson', 5000, ''], ['Bruce Rudolph', 5000, ''], ['Elise Fried', 5000, ''],
+               ['Vicky Marchand', 242, ''], ['Daisy Pommer', 100, ''], ['Melanie Hoopes', 100, '']],
+      anon: 0
+    },
     'aubrey marcus': {
       title: 'Film Funders Salon with Rick Doblin & Aubrey Marcus',
       when: 'Tuesday, October 13, 2026', where: 'Awaken, Austin, TX',
@@ -30824,6 +30838,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       '<ul class="dw-evc-g' + (ev.fold ? ' dw-evc-folded' : '') + '">' + gs.map(function (g) { return '<li><span class="dw-evc-n">' + who(g[0], wall) + x2(g[2]) + '</span><span>' + money(g[1]) + '</span></li>'; }).join('') +
         (ev.anon ? '<li><span class="dw-evc-n">Anonymous gifts' + x2(ev.anonBy) + '</span><span>' + money(ev.anon) + '</span></li>' : '') + '</ul>' +
       (matched ? '<div class="dw-evc-note">&times;2 = doubled by a matching challenge</div>' : '') +
+      (ev.vimeo ? '<span class="dw-evc-k">Watch the salon</span><div class="dw-evc-vid"><iframe loading="lazy" allowfullscreen ' +
+        'allow="autoplay; fullscreen; picture-in-picture" title="' + esc(ev.title) + ' recording" ' +
+        'src="https://player.vimeo.com/video/' + ev.vimeo + '"></iframe></div>' : '') +
       (ev.reel ? '<span class="dw-evc-k">The reel</span><iframe class="dw-evc-reel" loading="lazy" allowfullscreen scrolling="no" ' +
         'allow="autoplay; encrypted-media; picture-in-picture" title="' + esc(ev.title) + ' on Instagram" ' +
         'src="https://www.instagram.com/reel/' + ev.reel + '/embed/"></iframe>' : '') +
