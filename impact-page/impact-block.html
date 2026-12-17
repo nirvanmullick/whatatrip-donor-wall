@@ -1237,9 +1237,14 @@
   var PROXY = 'https://script.google.com/macros/s/AKfycby307o55LbT03mbFsh5_bqyxWB9zpLrxXFlDQ0ggTlPn_mV9QaBk3t4DmAqQk9WxRCt/exec';
   var BASE = 75000, POOL = { cap: 135000, startRaised: 112770 }, ROUGH = 700000, FINAL = 900000;
   function k(n) { return '$' + Math.round(n / 1000).toLocaleString('en-US') + 'K'; }
+  /* Dec 17 (Nirvan): count matched gifts that aren't on Pledge (manual.json match:true), exactly as /donate and /budget do.
+     Without them this showed $359K raised when every other page showed $393K. The match stays capped at the $135K pool. */
+  var MM = 0, lastP = null, MATCH_T0 = Date.parse('2026-09-27T10:52:00-07:00');
   function show(p) {
     if (typeof p !== 'number' || !isFinite(p) || p < 0) return;
-    var raised = BASE + p + Math.max(0, Math.min(BASE + p - POOL.startRaised, POOL.cap));
+    lastP = p;
+    var given = BASE + p + MM;
+    var raised = given + Math.max(0, Math.min(given - POOL.startRaised, POOL.cap));
     var all = ROUGH + FINAL, r = Math.min(raised, all);
     var q = function (sel) { return root.querySelector('[data-imp="' + sel + '"]'); };
     var roughLeft = Math.max(0, ROUGH - r), finalLeft = all - Math.max(r, ROUGH);
@@ -1251,6 +1256,12 @@
   try { var c = JSON.parse(localStorage.getItem('wat-c:pledge') || 'null'); if (c && typeof c.v === 'number') show(c.v); } catch (e) {}
   fetch(PROXY + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (d) { if (d && typeof d.raised === 'number') show(d.raised); }).catch(function () {});
+  fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/manual.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var t = 0; ((d && d.gifts) || []).forEach(function (g) { var ts = Date.parse(String(g.ts || '').replace(' ', 'T')); if (g.match && ts >= MATCH_T0) t += +g.amount || 0; });
+      MM = t; if (lastP != null) show(lastP);
+    }).catch(function () {});
 })();
 </script>
 <!-- Copied from donate-page/donate-block.html (Ways-to-Help pop-ups + Start-a-Challenge modal), plus the home page fundraiser explainer. Keep in step with /donate. -->

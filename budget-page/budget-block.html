@@ -922,7 +922,7 @@
       seg.classList.toggle('wb-tl-now', st === 'now' && a < poolCap());
     });
     var lf = ln.querySelector('.wb-tl-left'), left = Math.max(0, poolCap() - a);
-    var lh = left > 0 ? money(Math.round(left)) + ' left to match' : 'Match complete! &#127881;';
+    var lh = left > 0 ? money(Math.round(left)) + ' left to match' : 'Match Completed! &#127881;';
     if (lf && lf._h !== lh) { lf._h = lh; lf.innerHTML = lh; }
     var so = ln.querySelector('.wb-tl-so'), sh = money(Math.round(a)) + ' of ' + money(poolCap()) + ' matched';
     if (so && so._h !== sh) { so._h = sh; so.textContent = sh; }
@@ -1019,7 +1019,8 @@
       if (g2) g2.textContent = money(got);
     }
     var clock;
-    if (got >= cap) clock = '<span class="wb-ml-done">Match complete! &#127881;</span>';
+    /* Dec 17 (Nirvan): once the pool is met, the corner invites the next challenge; it opens the same Start a Matching Challenge pop-up as Make a Matching Challenge */
+    if (got >= cap) clock = '<a class="wb-ml-start" data-wat-pop="match" href="https://www.whatatrip.film/matching" onclick="if(typeof window.openModal===\'function\'){event.preventDefault();event.stopPropagation();window.openModal();}">Start a Matching Challenge</a>';
     else if (left <= 0) clock = '<span class="wb-ml-done">Match ended &mdash; thank you!</span>';
     else {
       var d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4), sec = Math.floor(left % 6e4 / 1e3);
@@ -1027,6 +1028,8 @@
       clock = '&#9203; <b>' + d + 'd ' + p2(h) + 'h ' + p2(m) + 'm ' + p2(sec) + 's</b> left';
     }
     var c = ln.querySelector('.wb-ml-clock'); if (c && c.innerHTML !== clock) c.innerHTML = clock;
+    var tp = ln.querySelector('.wb-ml-top'), tpt = got >= cap ? 'Every gift was doubled, dollar for dollar' : 'Every gift doubled, dollar for dollar';   /* Dec 17 (Nirvan): past tense once met */
+    if (tp && tp.textContent !== tpt) tp.textContent = tpt;
     var by = ln.querySelector('.wb-ml-by'), js = lmJoiners(), n = js ? js.length : 0;
     var byHtml = n ? '<button type="button" class="wb-ml-ppl" aria-expanded="' + lmListOpen + '">' + n + (n === 1 ? ' person has' : ' people have') + ' given <span class="wb-ml-chev" aria-hidden="true">&#8250;</span></button>' : (js ? 'Be the first to give' : '');   /* (hh) -- '' on /budget, which has no donor feed */
     if (by && by.getAttribute('data-n') !== String(n)) { by.setAttribute('data-n', String(n)); by.innerHTML = byHtml; }
@@ -2641,6 +2644,8 @@
   #wat-bud .wb-ml-bar span { display: block; height: 100%; border-radius: 99px 0 0 99px; background: linear-gradient(90deg, #e6c87f, #cfa551); }
   #wat-bud .wb-ml-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 0.74rem; font-variant-numeric: tabular-nums; }
   #wat-bud .wb-ml-done { font-weight: 700; color: #8a6a1c; }
+  #wat-bud .wb-ml-start { display: inline-block; font-weight: 700; color: #3c2d08; background: #e6b23c; border-radius: 999px; padding: 4px 12px; text-decoration: none; white-space: nowrap; }
+  #wat-bud .wb-ml-start:hover { filter: brightness(1.06); }
   /* (hh) 2026-10-13 -- the timeline */
   #wat-bud .wb-tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 10px 0 7px; text-align: left; }
   #wat-bud .wb-tl-left { font-size: 1.12rem; font-weight: 800; color: #8a6a1c !important; }
