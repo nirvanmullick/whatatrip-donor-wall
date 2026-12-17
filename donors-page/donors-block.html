@@ -28146,7 +28146,7 @@ window.dwResize = (function () {
           : '<span class="skf-slid-ico" aria-hidden="true">' + sp.ico + '</span>') +
         /* Nirvan 2026-12-17: in the desktop sidebar the level sits in the header, after the name
            ("Special Thanks $5K"); .skf-slid-tv shows only there, and the foot figure hides. */
-        '<span class="skf-slid-t">' + sp.title + (v != null ? ' <span class="skf-slid-tv">' + amtWord(v) + '</span>' : '') + '</span>' +
+        '<span class="skf-slid-t">' + sp.title + (v != null ? ' <span class="skf-slid-tv">' + String(amtWord(v)).replace('k', 'K') + '</span>' : '') + '</span>' +
         '<span class="skf-slid-s">' + sp.say + '</span>' +
         /* the level goes at the FOOT of the card and is not a button: it is the price, not
            a control, and a pill beside the title read as something to press. */
