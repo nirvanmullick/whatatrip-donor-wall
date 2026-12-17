@@ -18129,6 +18129,12 @@ window.dwResize = (function () {
             else                             { push(whoEv, p.id); if (!dup) ev++; }
             if (h.event) seen[h.event] = 1;
           });
+          /* v20.1 (Nirvan, Dec 17: "Rachel should be shown as having hosted 2 events"): evenings
+             on the event cards that have no HELPED_RAISE entry for this host (The Portal for
+             Rachel) count too. Filled by the event-cards script; one evening counts once. */
+          ((window.DW_EVENT_HOSTS || {})[p.id] || []).forEach(function (k) {
+            push(whoEv, p.id); if (!seen['evk:' + k]) { seen['evk:' + k] = 1; ev++; }
+          });
         });
         LEVEL_STATS[key] = { n: list.length, given: g, raised: r,
           events: ev, challenges: ch, fundraisers: fr,
@@ -30777,6 +30783,17 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       anon: 0
     }
   };
+  /* v20.1: evenings a host is NOT already counted for through HELPED_RAISE (kind:'event'), so the
+     level's impact line counts every evening they hosted. Linked = host -> HELPED_RAISE entry. */
+  (function () {
+    var LINKED = { 'virtual salon': ['rachel hamilton', 'jade netanya ullmann'], 'aubrey marcus': ['aubrey marcus'], 'analise roland': ['analise roland'] };
+    var m = {};
+    for (var k in EVENTS) EVENTS[k].hosts.forEach(function (h) {
+      var hk = h.toLowerCase(); if (hk === k || (LINKED[k] || []).indexOf(hk) >= 0) return;
+      (m[hk] = m[hk] || []).push(k);
+    });
+    try { window.DW_EVENT_HOSTS = m; } catch (e) {}
+  })();
   function slug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
@@ -30882,7 +30899,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     for (var key in EVENTS) {
       var ev = EVENTS[key];
       ev.hosts.forEach(function (h) {
-        var hk = h.toLowerCase(); if (hk === key || hk === ev.home) return;
+        var hk = h.toLowerCase(); if (hk === key) return;   /* v20.1: the home host lists it too, linked to the card below */
         var co = ev.hosts.length > 1 ? 'Co-hosted ' : 'Hosted ';
         (lines[hk] = lines[hk] || []).push('<li>' + co + '<a href="' + evAnchor(key) + '" data-evlink="1">' + esc(ev.title) + '</a>' +
           (ev.venue ? ' at ' + esc(ev.venue) : '') + ' <span class="dw-evc-hw">(' + esc(ev.when) + ')</span>, which raised <b>' + money(evTotal(ev)) + '</b> with matches</li>');
@@ -31191,7 +31208,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
         var don = txt(c.querySelector('.dw-give .dw-mlong'));
         var ins = txt(c.querySelector('.dw-mraise .dw-num'));
         var nch = c.querySelectorAll('.dw-hrow.dw-hk-ch.dw-is-give, .dw-hrow.dw-hk-ch.sk-ch-give').length;
-        var nev = c.querySelectorAll('.dw-evc-hosted li').length + c.querySelectorAll('.dw-hist .dw-evc').length;
+        var nev = c.querySelectorAll('.dw-evc-hosted li').length || c.querySelectorAll('.dw-hist .dw-evc').length;
         if (!nev) nev = c.querySelectorAll('.dw-hrow.dw-hk-event').length;
         var h = '';
         if (don) h += '<div class="skr-st"><b>' + esc(don) + '</b><span>donated</span></div>';

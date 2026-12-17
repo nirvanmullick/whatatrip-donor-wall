@@ -203,7 +203,7 @@
         var don = txt(c.querySelector('.dw-give .dw-mlong'));
         var ins = txt(c.querySelector('.dw-mraise .dw-num'));
         var nch = c.querySelectorAll('.dw-hrow.dw-hk-ch.dw-is-give, .dw-hrow.dw-hk-ch.sk-ch-give').length;
-        var nev = c.querySelectorAll('.dw-evc-hosted li').length + c.querySelectorAll('.dw-hist .dw-evc').length;
+        var nev = c.querySelectorAll('.dw-evc-hosted li').length || c.querySelectorAll('.dw-hist .dw-evc').length;
         if (!nev) nev = c.querySelectorAll('.dw-hrow.dw-hk-event').length;
         var h = '';
         if (don) h += '<div class="skr-st"><b>' + esc(don) + '</b><span>donated</span></div>';
