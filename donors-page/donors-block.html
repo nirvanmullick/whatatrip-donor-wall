@@ -16323,7 +16323,7 @@ window.dwResize = (function () {
     });
     return order.map(function (k) { return byKey[k]; });
   }
-  function suppList(){return SUPPLEMENTAL_DONORS.map(function(d){return {name:d.name,anonymous:d.anonymous,amount:d.amount,comment:d.comment,source:d.source,via:d.via,viaUrl:d.viaUrl,video:d.video,art:d.art,ts:d.ts,time:relTime(d.ts),_ts:new Date(d.ts).getTime()};});}
+  function suppList(){return SUPPLEMENTAL_DONORS.map(function(d){return {name:d.name,anonymous:d.anonymous,amount:d.amount,match:d.match,comment:d.comment,source:d.source,via:d.via,viaUrl:d.viaUrl,video:d.video,art:d.art,ts:d.ts,time:relTime(d.ts),_ts:new Date(d.ts).getTime()};});}
   /* ==================== THE MASTER DONOR LIST (on GitHub) ====================
      2026-09-30, Nirvan: "make one master list that gets auto updated ... in addition to our
      manual updates and fixes ... stored on GitHub". Every gift that is NOT on Pledge now lives
