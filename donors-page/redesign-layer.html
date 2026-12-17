@@ -129,6 +129,7 @@
   #wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm .skf-ep-tease{display:none !important;}
 }
 
+#wat-dw.dw-ready:not(.skr-placed){opacity:0 !important;}
 /* v20.4 (Nirvan, Dec 17): softer -- producer cards and the level list blend into the page */
 #wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow{background:rgba(108,92,196,.07) !important;box-shadow:none !important;border:1px solid rgba(108,92,196,.14) !important;outline:0 !important;transform:none !important;
   transition:background-color .18s,border-color .18s !important;}
@@ -139,6 +140,7 @@
 #wat-dw.skr .skr-levels{background:transparent !important;box-shadow:none !important;border-radius:0 !important;padding-left:2px !important;padding-right:2px !important;}
 #wat-dw.skr .skr-lv{border-top-color:rgba(108,92,196,.14) !important;}
 #wat-dw.skr .skr-lv:hover{background:rgba(108,92,196,.07) !important;}
+
 
 </style>
 <script>
@@ -260,9 +262,9 @@
     });
     [].forEach.call(root.querySelectorAll('.sk-eprow'), function (row) {
       var open = row.querySelector('.sk-eph[aria-expanded="true"]') || row.classList.contains('is-open') || row.classList.contains('sk-open');
-      var b = row.querySelector('.sk-epb');
-      if (!open && b) { var cs = getComputedStyle(b); open = cs.display !== 'none' && b.offsetHeight > 40; }
-      row.classList.toggle('skr-open', !!open);
+      /* v20.7: open = the row's own open state only. The old height check caught the closing
+         animation mid-way and left the photos showing (Nirvan, Dec 17). */
+      if (row.classList.contains('skr-open') !== !!open) row.classList.toggle('skr-open', !!open);
     });
   }
 
@@ -271,6 +273,7 @@
     if (!root || !root.classList.contains('dw-ready')) return false;
     root.classList.add('skr');
     placeRight(root); paintCards(root); paintEP(root);
+    if (!root.classList.contains('skr-placed')) root.classList.add('skr-placed');
     if (!root._skrSized) { root._skrSized = 1; setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 300); }
     return true;
   }
@@ -298,8 +301,11 @@
       if (tz) { ev.stopPropagation(); tz.click(); }
     }
   }, true);
-  document.addEventListener('click', function () { setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) paintEP(r); }, 350); });
+  document.addEventListener('click', function () { [0, 60, 350].forEach(function (t) { setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) paintEP(r); }, t); }); }, true);
 
+  /* v20.7: lay the page out the moment the wall is ready, so the old full-width goal bar never shows */
+  window.addEventListener('wat-dw-ready', function () { try { paint(); } catch (e) {} });
+  setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) r.classList.add('skr-placed'); }, 9000);
   var mo = new MutationObserver(function () { clearTimeout(mo._t); mo._t = setTimeout(paint, 80); });
   (function wait(n) {
     var r = document.getElementById('wat-dw');
