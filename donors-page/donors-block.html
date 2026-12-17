@@ -30620,6 +30620,11 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .dw-evc-x2{font-style:normal;font-size:10.5px;font-weight:800;color:#b8860b;margin-left:3px;}
 #wat-dw .dw-evc-note{font-size:11.5px;color:#8a83a3;margin-top:6px;}
 #wat-dw .dw-evc{min-width:0;box-sizing:border-box;}
+#wat-dw .dw-evc-hosted{margin:2px 0 14px;padding:10px 14px;border-radius:12px;background:#f4f1fb;border:1px solid #e4def3;}
+#wat-dw .dw-evc-hosted ul{margin:4px 0 0;padding:0 0 0 18px;font-size:14px;line-height:1.45;white-space:normal;}
+#wat-dw .dw-evc-hosted li{margin:3px 0;}
+#wat-dw .dw-evc-hosted a{color:#5a4aa0;font-weight:600;}
+#wat-dw .dw-evc-hw{color:#6b6485;font-size:12px;}
 #wat-dw .dw-evc-pf{margin:4px auto 14px;max-width:320px;text-align:center;}
 #wat-dw .dw-evc-pf img{width:100%;border-radius:12px;display:block;}
 #wat-dw .dw-evc-pf figcaption{font-size:12px;color:#6b6485;margin-top:6px;white-space:normal;}
@@ -30643,7 +30648,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     'the portal': {
       title: 'Film Funders Salon with Rick Doblin',
       when: 'Sunday, October 11, 2026', where: 'Mill Valley, CA',
-      ig: 'theportal_house', reel: 'DfvE3uHyyGH', photos: 'portal|9',
+      venue: 'The Portal', ig: 'theportal_house', reel: 'DfvE3uHyyGH', photos: 'portal|9',
       hosts: ['Vicky Dulai', 'Rachel Hamilton', 'Nirvan Mullick', 'Dream Mullick'],
       guests: [['Rachel Dratch', 5000, 'o'], ['Lauren Elizabeth Taus', 5000, 'o'], ['Lindsay Caspi', 5000, 'o'], ['Joko Wunderly', 5000, 'r'],
                ['Ray Rivera & Mary Dohrmann', 5000, 'r'], ['Dayna West', 5000, 'r'], ['Marsha Rosenbaum', 2500, ''],
@@ -30655,7 +30660,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     'the lightning society': {
       title: 'Film Preview & Funders Salon with Rick Doblin & Darren Aronofsky',
       when: 'Thursday, October 15, 2026', where: 'SoHo, New York',
-      ig: 'lightningsociety', reel: '', photos: 'nyc|7',
+      venue: 'The Lightning Society', ig: 'lightningsociety', reel: '', photos: 'nyc|7',
       hosts: ['Darren Aronofsky', 'Jade Netanya Ullmann', 'Eva Dillon'],
       guests: [['Meg & David Roth', 15000, 'k'], ['Rae Richman & Tomas McCabe', 5000, 'o'], ['Sunny Bates', 5000, 'o'],
                ['Linda Goldstein', 2500, 'o'], ['Anya Kamenetz', 1000, 'o'], ['Allie Hoffman', 1000, 'o'], ['Ashley Montgomery', 1000, 'r'],
@@ -30672,7 +30677,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     'insider expeditions': {
       title: 'Amazon Wonder Summit with Rick Doblin',
       when: 'November 2026', where: 'Amazon River expedition',
-      ig: 'insiderexpeditions', reel: '', photos: '',
+      venue: 'Insider Expeditions', ig: 'insiderexpeditions', reel: '', photos: '',
       hosts: ['Insider Expeditions'],
       guests: [['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'],
                ['Nathen Willard', 500, 'k'], ['Don Wirtshafter', 500, 'k'], ['Allen Hardison', 500, 'k'], ['Aine Corrigan', 500, 'r']],
@@ -30749,8 +30754,36 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
         '<figcaption>' + esc(CARD_PHOTOS[k].cap) + '</figcaption></figure>');
     }
   }
+  /* v19.15 (Nirvan, 2026-12-17): "a little ecosystem for people to explore" -- every host who has a card on the wall
+     gets a line in their history naming the event they hosted and what it raised (with matches), linked to the event's
+     card. A linked line only: it does NOT add to the host's "inspired" figure (co-hosts share one evening's money). */
+  function evTotal(ev) {
+    var t = ev.anon || 0, m = (ev.anon && ev.anonBy) ? ev.anon : 0;
+    ev.guests.forEach(function (g) { t += g[1]; if (g[2]) m += (g[3] || g[1]); });
+    return t + m;
+  }
+  function paintHosted() {
+    var lines = {};
+    for (var key in EVENTS) {
+      var ev = EVENTS[key];
+      ev.hosts.forEach(function (h) {
+        var hk = h.toLowerCase(); if (hk === key) return;
+        var co = ev.hosts.length > 1 ? 'Co-hosted ' : 'Hosted ';
+        (lines[hk] = lines[hk] || []).push('<li>' + co + '<a href="/donors#donor-' + slug(key) + '" data-evlink="1">' + esc(ev.title) + '</a>' +
+          (ev.venue ? ' at ' + esc(ev.venue) : '') + ' <span class="dw-evc-hw">(' + esc(ev.when) + ')</span>, which raised <b>' + money(evTotal(ev)) + '</b> with matches</li>');
+      });
+    }
+    for (var hk in lines) {
+      var c = document.querySelector('#wat-dw .dw-card[data-id="' + hk + '"]'); if (!c) continue;
+      var h = c.querySelector('.dw-hist'); if (!h || h.querySelector('.dw-evc-hosted')) continue;
+      var pf = h.querySelector('.dw-evc-pf');
+      var html = '<div class="dw-evc-hosted"><span class="dw-evc-k">Events hosted</span><ul>' + lines[hk].join('') + '</ul></div>';
+      if (pf) pf.insertAdjacentHTML('afterend', html); else h.insertAdjacentHTML('afterbegin', html);
+    }
+  }
   function paint() {
     paintPhotos();
+    paintHosted();
     var rows = document.querySelectorAll('#wat-dw .dw-hk-svc, #wat-dw .dw-hk-event');
     if (!rows.length) return;
     var wall = null;
