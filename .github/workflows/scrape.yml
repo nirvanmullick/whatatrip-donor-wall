@@ -75,7 +75,7 @@ jobs:
         continue-on-error: true
         run: |
           npm install --no-save --no-package-lock puppeteer-core@23 > /dev/null
-          node donor-summary.js
+          node donor-summary.cjs
 
       - name: Commit what changed
         id: commit
