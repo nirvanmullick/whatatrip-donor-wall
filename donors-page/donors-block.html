@@ -7916,6 +7916,7 @@ window.dwResize = (function () {
 /* Dec 17: "Rachel has given $216,105 and inspired others to give $107,755+" -- wraps on a phone */
 #wat-dw.dw-skin .dw-hgrand[data-skinsp]{flex-wrap:wrap !important;justify-content:center !important;column-gap:6px;row-gap:2px;}
 #wat-dw.dw-skin .dw-hgrand[data-skinsp] .sk-insp{order:4 !important;color:var(--t62);}
+#wat-dw.dw-skin .dw-hgrand[data-skinsp] .dw-grandthx{order:5 !important;}
 #wat-dw.dw-skin .dw-hgrand[data-skinsp] .sk-insp strong{color:inherit;font-weight:700;}
 @container skhist (min-width:380px){
   #wat-dw.dw-skin .dw-card-list.is-open .dw-hgrand{
@@ -18582,7 +18583,8 @@ window.dwResize = (function () {
     var own = anon ? null : challengeFor(d.name);
     var got = (anon || own) ? null : challengeSupporting(d.name);
     /* Dec 17: a name that once helped a PAST challenge does not make a later gift matched (Thomas Aarts' Dec 8 gift) */
-    if (got && !got.live) { var _gts = d._ts != null ? d._ts : (d.ts ? new Date(d.ts).getTime() : 0), _lcs = liveChallenges(); if (_lcs.length && _gts >= new Date(_lcs[0].start).getTime()) got = null; }
+    if (got && got.live) got = null;   /* a running challenge is credited per gift (d._om) only, never by name */
+    if (got) { var _gts = d._ts != null ? d._ts : (d.ts ? new Date(d.ts).getTime() : 0), _lcs = liveChallenges(); if (_lcs.length && _gts >= new Date(_lcs[0].start).getTime()) got = null; }
     var lc = (d._om > 0) ? (d._omBy || liveChallenge()) : null;     // v19.00: matched by the RUNNING challenge (by date, not name)
     if (lc) got = null;
     /* v19.08, his: a challenger's CHALLENGE GIFT (Rachel's $30,000, Thor's $25,000) sits in a gold box
@@ -21031,7 +21033,9 @@ window.dwResize = (function () {
         var insp = document.createElement('span');
         insp.className = 'sk-insp';
         insp.style.order = '4';
-        insp.innerHTML = 'and inspired others to give <strong>' + ((rz2.getAttribute('data-skf-base') || rz2.textContent) || '').replace(/^over\s*/i, '') + '</strong>';
+        var rzt = ((rz2.getAttribute('data-skf-base') || rz2.textContent) || '').replace(/^over\s*/i, '').trim();
+        if (!/\+$/.test(rzt) && [].some.call(card.querySelectorAll('.dw-hrow.dw-is-help .dw-hamt'), function (a) { return /\+/.test(a.textContent || ''); })) rzt += '+';   /* an evening counted as "$20k+" keeps its plus */
+        insp.innerHTML = 'and inspired others to give <strong>' + rzt + '</strong>';
         g.appendChild(insp);
         g.dataset.skinsp = '1';
       }
