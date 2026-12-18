@@ -31755,6 +31755,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     return Math.max(0, t);
   }
 
+  function D_when(k) { var ev = window.DW_EV.EVENTS[k]; return ev ? ev.when : ''; }
   function venueName(ev) { return String(ev.venue || '').replace(/[\u2019']s (home|studio|house)$/i, ''); }
   function evLinks(pid) {
     var D = window.DW_EV, out = { events: [], ig: '', venue: 0 };
@@ -31836,6 +31837,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
          adds up several gifts. Only the person's own guest record counts (the CRM event rule), never a date alone. */
       if (!atKey) { bd = 60 * 864e5; for (var k2 in D.EVENTS) { var e2 = D.EVENTS[k2], d2 = ts - evWhenTs(e2);
         if (d2 > -2 * 864e5 && d2 < bd && !attUsed[k2] && e2.guests.some(function (x) { return low(x[0]) === pid; })) { at = shortTitle(e2.title); atKey = k2; bd = d2; } } }
+      /* v20.35: a gift paid well after the evening (Marsha Rosenbaum's Portal gift came in two months later) still belongs to it */
+      if (!atKey) for (var k3 in D.EVENTS) { var e3 = D.EVENTS[k3];
+        if (!attUsed[k3] && ts - evWhenTs(e3) > -2 * 864e5 && e3.guests.some(function (x) { return low(x[0]) === pid && x[1] === g.amount; })) { at = shortTitle(e3.title); atKey = k3; break; } }
       if (atKey && D.EVENTS[atKey].hosts.some(function (h) { return low(h) === pid; })) atKey = '';   /* their own evening is under Events Hosted */
       if (atKey) attUsed[atKey] = 1;
       var via = g.via || (g.source === 'gofundme' ? 'GoFundMe' : g.source === 'networkforgood' ? 'Network for Good' : '');
@@ -31850,6 +31854,13 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       rows.push({ k: 'gift', ts: ts, amt: g.amount || 0, at: at, atKey: atKey, via: via, time: g.time, mt: mt, mx: mx.length > 1 ? mx : null, pledge: g.pledgeLive && (g.amount || 0) < g.pledgeLive ? g.pledgeLive : 0 });
     });
     chs.forEach(function (h, i) { if (!used[i]) rows.push({ k: 'ch', ts: tsOf(h.start), amt: h.pledge || 0, h: h }); });
+    /* v20.35 (Nirvan): every event a person is listed at shows on their profile, even when the gift itself is not in
+       the records yet (Rachel at the Amazon Wonder Summit) or became a matching challenge (the Osters at Ojai Tea Time) */
+    for (var k4 in D.EVENTS) { var e4 = D.EVENTS[k4];
+      if (attUsed[k4] || e4.hosts.some(function (h) { return low(h) === pid; })) continue;
+      var pl4 = e4.pledge && low(e4.pledge[0]) === pid ? e4.pledge[1] : 0;
+      if (pl4 || e4.guests.some(function (x) { return low(x[0]) === pid; })) { attUsed[k4] = 1; rows.push({ k: 'att', ts: evWhenTs(e4), amt: 0, at: shortTitle(e4.title), atKey: k4, pl: pl4 }); }
+    }
     evs.forEach(function (e) { rows.push({ k: 'ev', ts: e.ts, amt: e.total, e: e }); });
     funds.forEach(function (h) { rows.push({ k: 'fund', ts: h._ts || tsOf(h.ts), amt: h.amount, h: h }); });
     otherEv.forEach(function (h) { rows.push({ k: 'ev2', ts: h._ts || 0, amt: h.over || (h.band && h.band.min) || 0, h: h }); });
@@ -31894,6 +31905,12 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   }
   function rowHTML(M, r) {
     var d = r.time || ago(r.ts), ff = M.first;
+    if (r.k === 'att') {
+      var ln = '<button type="button" class="skp-evl" data-skp-pop="' + esc(r.atKey) + '">' + esc(r.at) + '</button>';
+      return '<div class="skp-row" data-k="gift" data-at="1"><span class="skp-a"></span><span class="skp-t">' + I.ev +
+        (r.pl ? 'Pledged ' + money(r.pl) + ' at ' + ln + ', which became ' + (isPl(M.name) ? 'their' : 'a') + ' matching challenge' : 'Gave at ' + (/^the /i.test(r.at) ? '' : 'the ') + ln) +
+        '</span><span class="skp-d">' + esc(D_when(r.atKey)) + '</span></div>';
+    }
     if (r.k === 'gift') {
       var t = I.gift + 'Donated' + (r.at ? ' <em>at ' + (/^the /i.test(r.at) ? '' : 'the ') + (r.atKey ? '<button type="button" class="skp-evl" data-skp-pop="' + esc(r.atKey) + '">' + esc(r.at) + '</button>' : esc(r.at)) + '</em>' : '') + (r.via ? ' <em>through ' + esc(r.via) + '</em>' : '') +
         (r.mx ? r.mx.map(function (x) { return ' <span class="skr-mt">' + I.ch + '<span>' + money(x.part) + ' matched by ' + who(x.who) + '\u2019s ' + (x.amt ? money(x.amt) + ' ' : '') + 'matching challenge</span></span>'; }).join('')
