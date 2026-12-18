@@ -709,6 +709,18 @@
     return Math.max(0, t);
   }
 
+  function venueName(ev) { return String(ev.venue || '').replace(/[\u2019']s (home|studio|house)$/i, ''); }
+  function evLinks(pid) {
+    var D = window.DW_EV, out = { events: [], ig: '', venue: 0 };
+    var sv = D.SVC && D.SVC[pid]; if (sv) { out.events = sv.events.slice(); out.ig = sv.ig || ''; }
+    for (var k in D.EVENTS) { var ev = D.EVENTS[k];
+      var isVenue = ev.venue && low(venueName(ev)) === pid;
+      var thanked = (ev.thanks || []).some(function (t) { return low(t[0]) === pid; });
+      if (isVenue) { out.venue = 1; if (!out.ig && ev.ig) out.ig = ev.ig; }
+      if ((isVenue || thanked) && out.events.indexOf(k) < 0) out.events.push(k);
+    }
+    return out;
+  }
   function model(p) {
     var D = window.DW_EV; if (!D) return null;
     var pid = low(p.id || p.name), name = p.name || p.id;
@@ -719,7 +731,10 @@
     for (var k in D.EVENTS) { var ev = D.EVENTS[k]; if (ev.hosts.some(function (h) { return low(h) === pid; })) evs.push({ key: k, ev: ev, ts: evWhenTs(ev), total: D.total(ev), ins: evInspired(ev, pid) }); }
     /* v20.25 (Nirvan): a sponsor (Seatopia) shows the salons it made possible. Services never count as money given or inspired */
     var spon = null;
-    if (!evs.length && D.SVC && D.SVC[pid]) { spon = D.SVC[pid]; spon.events.forEach(function (k) { var ev = D.EVENTS[k]; if (ev) evs.push({ key: k, ev: ev, ts: evWhenTs(ev), total: D.total(ev), ins: 0, sp: 1 }); }); if (!evs.length) spon = null; }
+    /* v20.35 (Nirvan): everyone connected to an event shows it on their profile: the venue (The Portal, Lightning Society,
+       Insider Expeditions, Bill Moses), anyone thanked for helping (Seatopia, Wild Qi), and the service credits in D.SVC */
+    var cn = evLinks(pid);
+    if (!evs.length && cn.events.length) { spon = cn; cn.events.forEach(function (k) { var ev = D.EVENTS[k]; if (ev) evs.push({ key: k, ev: ev, ts: evWhenTs(ev), total: D.total(ev), ins: 0, sp: 1 }); }); if (!evs.length) spon = null; }
     var hostSets = evs.map(function (e) { return e.ev.hosts.map(low).sort().join('|'); });
     var otherEv = helps.filter(function (h) {
       if (h.kind !== 'event') return false;
@@ -825,6 +840,8 @@
     return '<div class="skp-evc">' + media +
       '<div class="skp-evw"><div><span class="skp-k">' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</span>' + list(hosts.map(who)) + '</div>' +
       (withs.length ? '<div><span class="skp-k">With</span>' + list(withs.map(esc)) + '</div>' : '') +
+      (ev.venue && !(ev.thanks || []).some(function (t) { return low(t[0]) === low(venueName(ev)); }) && hosts.map(low).indexOf(low(venueName(ev))) < 0
+        ? '<div><span class="skp-k">Venue</span>' + who(venueName(ev)) + esc(ev.venue.slice(venueName(ev).length)) + '</div>' : '') +
       (ev.thanks && ev.thanks.length ? '<div><span class="skp-k">Thanks to</span>' + list(ev.thanks.map(function (t) { return who(t[0]) + ' <span class="skr-for">(' + esc(t[1]) + ')</span>'; })) + '</div>' : '') + '</div>' +
       (cells ? '<span class="skp-k">' + (people === 1 ? '1 person gave' : people + ' people gave') + '</span><ul class="skp-chg skp-evp">' + cells + '</ul>' + sum : '') +
       '</div>';
@@ -955,7 +972,7 @@
     var cnt = function (n) { return n ? ' <span class="skp-tc">' + n + '</span>' : ''; };
     if (M.nGift || nCh) tabs.push(['gift', 'Gifts Given' + cnt(M.nGift + nCh), I.gift]);
     if (nCh) tabs.push(['ch', 'Matching Challenges' + cnt(nCh), I.ch]);
-    if (nEv) tabs.push(['ev', (M.spon ? (SPONSORS[M.pid] ? 'Events Sponsored' : 'Events Supported') : 'Events Hosted') + cnt(nEv), I.ev]);
+    if (nEv) tabs.push(['ev', (M.spon ? (SPONSORS[M.pid] ? 'Events Sponsored' : M.spon.venue ? 'Events Hosted' : 'Events Supported') : 'Events Hosted') + cnt(nEv), I.ev]);
     if (M.nAtt) tabs.push(['att', 'Events Attended' + cnt(M.nAtt), I.ev]);
     if (M.inspired > 0) tabs.push(['ins', 'Gifts Inspired', I.ins]);
     var notes = '';
