@@ -7,11 +7,11 @@ src, out, sha = sys.argv[1], sys.argv[2], sys.argv[3]
 s = open(src, encoding='utf-8').read()
 IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@%s/impact-page/img/' % sha
 BLOBS = {
-    '/_blob/1f4aaa7f198aa9c7a5f19ccc6c2b22cd': IMG + 'impact-hero-desert.jpg',
-    '/_blob/rickhero': IMG + 'impact-hero-rick.jpg',
-    '/_blob/ed73362c81913dec307a1b3c617ba72f': IMG + 'impact-rick-face.jpg',
-    '/_blob/5983b27dafe378e30983894be22abca6': IMG + 'impact-arcturus.jpg',
-    '/_blob/a734f2f47de4c8b6e28e4d1d91b97a74': IMG + 'truthnotdare-logo.webp',
+    '/_blob/1f4aaa7f198aa9c7a5f19ccc6c2b22cd': IMG + 'impact-hero-desert.webp',
+    '/_blob/rickhero': IMG + 'impact-hero-rick.webp',
+    '/_blob/ed73362c81913dec307a1b3c617ba72f': IMG + 'impact-rick-face.webp',
+    '/_blob/5983b27dafe378e30983894be22abca6': IMG + 'impact-arcturus.webp',
+    '/_blob/a734f2f47de4c8b6e28e4d1d91b97a74': IMG + 'truthnotdare-logo-1000.webp',
 }
 
 # ---- CSS: scope every rule to #wat-imp
