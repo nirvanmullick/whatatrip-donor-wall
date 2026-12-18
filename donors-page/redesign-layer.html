@@ -1183,6 +1183,18 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
       (sk && sk.querySelector('.skp-row[data-skp-ev="' + key + '"]') ? '<button type="button" class="skp-more" data-skp-more="' + esc(key) + '">See more about this event &rsaquo;</button>'
         : hosts.length && onWall(hosts[0]) ? '<a class="skp-more" href="/donors#donor-' + slug(hosts[0]) + '" data-skp-host="1">See photos and everyone who gave &rsaquo;</a>' : '');
     var mb = m.querySelector('[data-skp-more]'); if (mb) mb._sk = sk;
+    /* v20.54 (Nirvan, Dec 18): a few of the event's photos, not just a button to them. Each opens the gallery there. */
+    if (ev.photos) {
+      var pp = ev.photos.split('|'), pn = +pp[1] || 0, cv = cover(key, ev), th = [];
+      for (var pi = 1; pi <= pn && th.length < 3; pi++) { var nm = pp[0] + '-' + pi; if (!v || ev.reel || ev.vimeo || nm !== cv) th.push(nm); }
+      if (th.length) {
+        var strip = document.createElement('div'); strip.className = 'skp-mthumbs';
+        strip.innerHTML = th.map(function (n) { return '<img alt="" loading="lazy" src="' + D.IMG + n + '.jpg" data-full="' + D.IMG + n + '.jpg">'; }).join('');
+        var mi = m.querySelector('.skp-mi'), btn = mi.querySelector('.skp-more');
+        mi.insertBefore(strip, btn || null);
+        strip.addEventListener('click', function (e2) { var im = e2.target.closest('img'); if (!im) return; e2.preventDefault(); e2.stopPropagation(); m.hidden = true; if (window.skpGallery) window.skpGallery(im.getAttribute('data-full')); });
+      }
+    }
     m.hidden = false;
   }
   /* v20.34: a service or venue credit (Wild Qi, Sara Yamtich) is a plain sentence plus a small
@@ -2125,6 +2137,9 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .skr-pk-l li small{display:block;font-size:13px;color:#6b6485;line-height:1.35;margin-top:1px;}
 #wat-dw .skr-pk-say{margin:10px 0 0;font-size:14.5px;color:#3b3550;line-height:1.45;}
 #wat-dw .skr-pk-say a{color:#4b3f86;font-weight:600;}
+#wat-dw .skr-pk-top{margin:0 0 10px;font-size:15.5px;color:#2b2540;}
+#wat-dw .skr-pk-top:empty{display:none;}
+#wat-dw .skr-pk-tax{margin:12px 0 0;font-size:13px;color:#6b6485;line-height:1.4;}
 #wat-dw .skr-pkb{margin:18px 0 6px 46px;padding:16px 22px 12px;background:#f3f0fa;border-radius:12px;font-family:"Source Sans Pro","Source Sans 3",-apple-system,system-ui,sans-serif;}
 #wat-dw .skr-pkb-h{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6485;margin:0 0 10px;}
 #wat-dw .skr-pkb-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.3,.7,.2,1),opacity .3s ease;}
@@ -2167,6 +2182,22 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > em{transform:translateY(4px) !important;transition:transform .3s ease;}
 #wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow.skr-pkon > .sk-eph .skf-hr > em{transform:translateY(3px) rotate(90deg) !important;}
 @media (max-width:760px){#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph{height:auto !important;min-height:50px !important;padding-top:10px !important;padding-bottom:10px !important;}#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > b{align-self:center !important;margin-top:0 !important;}#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > em{transform:translateY(7px) !important;}#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow.skr-pkon > .sk-eph .skf-hr > em{transform:translateY(5px) rotate(90deg) !important;}}
+/* v20.54: the event pop-up's button is the site's purple button with white text (the site's link colour was turning its text purple) */
+#skp-mod#skp-mod .skp-more,#skp-mod#skp-mod a.skp-more:link,#skp-mod#skp-mod a.skp-more:visited,#skp-mod#skp-mod a.skp-more:hover{background:#6152a0 !important;color:#fff !important;border-radius:12px !important;padding:10px 18px !important;font-weight:600 !important;text-decoration:none !important;border:0 !important;}
+#skp-mod#skp-mod .skp-more:hover{background:#544690 !important;}
+#skp-mod .skp-mthumbs{display:flex;gap:8px;margin:14px 0 2px;}
+#skp-mod .skp-mthumbs img{width:96px;height:72px;object-fit:cover;border-radius:10px;cursor:pointer;display:block;}
+@media (max-width:700px){#skp-mod .skp-mthumbs img{width:30%;height:64px;}}
+/* v20.54: teal community links darkened for readability */
+#wat-dw .dw-matchlink,#wat-dw .dw-hostinfo,#wat-dw .skf-comm-more.skf-comm-cred{color:#3a7390 !important;}
+#wat-dw .skr-pkb .skr-pkb-pics{display:flex !important;gap:10px;margin:14px 0 0;max-width:none;}
+#wat-dw .skr-pkb .skr-pkb-pics figure{flex:0 1 180px;margin:0;cursor:pointer;}
+#wat-dw .skr-pkb .skr-pkb-pics img{width:100%;height:96px;object-fit:cover;border-radius:10px;display:block;}
+#wat-dw .skr-pkb .skr-pkb-pics figcaption{font-size:12.5px;color:#5a5373;margin-top:4px;line-height:1.3;}
+@media (max-width:700px){#wat-dw .skr-pkb .skr-pkb-pics figure{flex-basis:48%;}#wat-dw .skr-pkb .skr-pkb-pics img{height:80px;}}
+/* v20.54 (Nirvan): names sit closer together */
+#wat-dw#wat-dw .dw-tier:not(.sk-ep) .dw-card.dw-card-list > .dw-card-head{padding-top:7px !important;padding-bottom:6px !important;}
+#wat-dw#wat-dw .dw-tier:not(.sk-ep) .dw-grid > .dw-card.dw-card-list:not(.skp-open):not(.dw-open){margin-top:0 !important;}
 </style>
 <script>
 (function () {
@@ -2183,11 +2214,17 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     });
     return out;
   }
-  function panel(items, extra) {
+  /* v20.54 (Nirvan, Dec 18): the level's own funding line first, then what the credit is, the perks, and the tax note */
+  var CREDIT = {
+    '$1M+': 'Donors of $1 million or more receive an <b>Executive Producer</b> credit and a <b>Presented By</b> credit in the film\u2019s title sequence, along with optional additional perks that could include:',
+    '$500K+': 'Donors of $500,000 or more receive an <b>Executive Producer</b> credit in the film\u2019s title sequence, along with optional additional perks that could include:',
+    '$250K+': 'Donors of $250,000 or more receive a <b>Co-Executive Producer</b> credit in the film\u2019s title sequence, along with optional additional perks that could include:'
+  };
+  var TAX = 'Some perks are limited and subject to availability. Donations are tax deductible minus the fair market value of any perks received.';
+  function panel(items, intro) {
     var d = document.createElement('div'); d.className = 'skr-pk';
-    d.innerHTML = '<div class="skr-pk-in"><div class="skr-pk-box"><p class="skr-pk-intro">' + INTRO + '</p><ul class="skr-pk-l">' +
-      items.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; }).join('') + '</ul></div></div>';
-    if (extra) d.querySelector('.skr-pk-box').appendChild(extra);
+    d.innerHTML = '<div class="skr-pk-in"><div class="skr-pk-box"><p class="skr-pk-say skr-pk-top"></p><p class="skr-pk-intro">' + intro + '</p><ul class="skr-pk-l">' +
+      items.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; }).join('') + '</ul><p class="skr-pk-tax">' + TAX + '</p></div></div>';
     return d;
   }
   function seeBtn() { var s = document.createElement('span'); s.className = 'skp-seeperks'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.innerHTML = '<span class="skp-sp-l">See all perks \u203a</span><span class="skp-sp-s">Perks</span>'; return s; }
@@ -2206,9 +2243,17 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       var amt = (t.querySelector('.dw-tier-amt') || {}).textContent || '', cr = (t.querySelector('.dw-tier-credit') || {}).textContent || '';
       var d = document.createElement('div'); d.className = 'skr-pkb';
       d.innerHTML = '<div class="skr-pkb-h"></div><ul class="skr-pk-l">' + it.slice(0, FEW).map(li).join('') + '</ul>' +
-        (it.length > FEW ? '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.slice(FEW).map(li).join('') + '</ul></div></div><span class="skr-pkb-tog" role="button" tabindex="0">See all ' + it.length + ' perks</span>' : '');
+        (it.length > FEW ? '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.slice(FEW).map(li).join('') + '</ul></div></div><span class="skr-pkb-tog" role="button" tabindex="0">See all ' + it.length + ' perks</span>' : '') + '<p class="skr-pk-tax">' + TAX + '</p>';
+      d._it = it;
       d.querySelector('.skr-pkb-h').textContent = amt.replace(/\s+/g, '') + ' ' + cr.replace(/\s+/g, ' ').trim() + ' perks';
       d._n = it.length; if (ls) ls.after(d); else bd.appendChild(d);
+    });
+    /* v20.54 (Nirvan): a perk that has its own pop-up (the week in Arcturus, the film credit) shows its picture; tap opens it */
+    if (window.skfPerkPic) [].forEach.call(root.querySelectorAll('.skr-pkb'), function (d) {
+      if (d._pics || !d._it) return; d._pics = 1;
+      var seen = {}, figs = [];
+      d._it.forEach(function (x) { if (/donor wall/i.test(x[0])) return; var pc = window.skfPerkPic(x[0]); if (pc && !seen[pc.i]) { seen[pc.i] = 1; figs.push('<figure data-pi="' + pc.i + '"><img loading="lazy" alt="" src="' + esc(pc.u) + '"><figcaption>' + esc(x[0]) + '</figcaption></figure>'); } });
+      if (figs.length) { var fs = document.createElement('div'); fs.className = 'skr-eppics skr-pkb-pics'; fs.innerHTML = figs.join(''); d.insertBefore(fs, d.querySelector('.skr-pk-tax')); }
     });
     [].forEach.call(root.querySelectorAll('.dw-tier.sk-ep .sk-eprow'), function (row) {
       var h = row.querySelector(':scope > .sk-eph'); if (!h) return;
@@ -2217,16 +2262,16 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       if (hr && !hr.querySelector('.skp-seeperks')) { var em = hr.querySelector('em'); var s = seeBtn(); if (em) hr.insertBefore(s, em); else hr.appendChild(s); }
       var pics = row.querySelector(':scope > .skr-eppics'), say = row.querySelector('.skf-lvlsum-say');
       var have = row.querySelector(':scope > .skr-pk');
-      if (have) {   /* the pictures and the contact line can arrive after the panel was built */
-        var bx = have.querySelector('.skr-pk-box') || have.firstElementChild, sy = have.querySelector('.skr-pk-say');
-        if (bx && pics && !have.querySelector('.skr-eppics')) bx.insertBefore(pics.cloneNode(true), sy || null);
-        if (bx && say && !sy) { var p2 = document.createElement('p'); p2.className = 'skr-pk-say'; p2.innerHTML = say.innerHTML; bx.appendChild(p2); }
-        return;
+      if (!have) {
+        var lis = row.querySelectorAll('.sk-epb li'); if (!lis.length) return;
+        var amt = ((hm && hm.querySelector('b')) || {}).textContent || '';
+        have = panel(itemsOf(lis), CREDIT[amt.replace(/\s+/g, '')] || '');
+        h.parentNode.insertBefore(have, h.nextSibling);
       }
-      var lis = row.querySelectorAll('.sk-epb li'); if (!lis.length) return;
-      var extra = document.createDocumentFragment();
-      if (pics) extra.appendChild(pics.cloneNode(true)); if (say) { var p = document.createElement('p'); p.className = 'skr-pk-say'; p.innerHTML = say.innerHTML; extra.appendChild(p); }
-      h.parentNode.insertBefore(panel(itemsOf(lis), extra), h.nextSibling);
+      /* the pictures and the funding line can arrive after the panel was built */
+      var tax = have.querySelector('.skr-pk-tax'), top = have.querySelector('.skr-pk-top');
+      if (pics && !have.querySelector('.skr-eppics')) tax.parentNode.insertBefore(pics.cloneNode(true), tax);
+      if (say && top.innerHTML !== say.innerHTML) top.innerHTML = say.innerHTML;
     });
   }
   window.skrPaintPk = paintPk;
@@ -2256,8 +2301,23 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     if (s) return;   /* the row's own handler opens it */
     var tg = t.closest && t.closest('#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-toggle');
     if (tg && !(t.closest('.skp-seeperks'))) { var tier = tg.closest('.dw-tier'); if (tier && tier.dataset.open === '1') tier.classList.remove('skr-pkon'); }
-    var all = t.closest && t.closest('#wat-dw .skf-allbtn[data-all="0"]');
-    if (all) [].forEach.call(document.querySelectorAll('#wat-dw .skr-pkon'), function (e) { e.classList.remove('skr-pkon'); });
+  }, true);
+  /* v20.54 (Nirvan, Dec 18): + opens EVERY level and - closes every level, whatever each was before. Never a toggle. */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('#wat-dw .skf-allbtn'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var want = b.getAttribute('data-all') === '1';
+    [].forEach.call(document.querySelectorAll('#wat-dw .dw-tier'), function (t) {
+      var open = t.dataset.open === '1';
+      if (open === want) return;
+      var tg = t.querySelector(':scope > .dw-tier-head .dw-tier-toggle') || t.querySelector(':scope > .dw-tier-head');
+      if (tg && window.skrTap) window.skrTap(tg);
+    });
+    [].forEach.call(document.querySelectorAll('#wat-dw .dw-tier.sk-ep .sk-eprow'), function (row) {
+      if (row.classList.contains('skr-pkon') !== want) row.classList.toggle('skr-pkon', want);
+      var h = row.querySelector(':scope > .sk-eph'); if (h) h.setAttribute('aria-expanded', want ? 'true' : 'false');
+    });
+    if (!want) [].forEach.call(document.querySelectorAll('#wat-dw .skr-pkon'), function (e) { e.classList.remove('skr-pkon'); });
   }, true);
   var n = 0; (function go() { paintPk(); if (++n < 40) setTimeout(go, n < 10 ? 300 : 1500); })();
 })();
@@ -2267,8 +2327,34 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   function keyOf(src) { src = String(src || ''); return /Therapy/i.test(src) ? /therapy/i : /Arcturus_Exterior/i.test(src) ? /arcturus/i : /theater/i.test(src) ? /exec producer credit|title credit/i : null; }
   document.addEventListener('click', function (ev) {
     var f = ev.target.closest && ev.target.closest('#wat-dw .skr-eppics figure'); if (!f) return;
+    if (f.hasAttribute('data-pi') && window.skfOpenPerkI) { ev.preventDefault(); ev.stopPropagation(); window.skfOpenPerkI(+f.getAttribute('data-pi')); return; }
     var im = f.querySelector('img'), re = im && keyOf(im.getAttribute('src'));
     if (re && window.skfOpenPerk) { ev.preventDefault(); ev.stopPropagation(); if (!window.skfOpenPerk(re) && /therapy/.test(String(re))) {} }
   }, true);
+})();
+
+/* v20.54 (Nirvan, Dec 18): each level's names start where its title starts ("Special Thanks"). Measured once per width. */
+(function () {
+  var key = '';
+  function align() {
+    var root = document.getElementById('wat-dw'); if (!root || !root.classList.contains('skr-placed')) return;
+    var k = innerWidth + '|' + (document.fonts ? document.fonts.status : '');
+    var tiers = root.querySelectorAll('.dw-tier:not(.sk-ep)'); if (!tiers.length) return;
+    var reads = [];
+    [].forEach.call(tiers, function (t) {
+      if (t.dataset.open !== '1') return;
+      var cr = t.querySelector(':scope > .dw-tier-head .dw-tier-credit');
+      var g = t.querySelector(':scope > .dw-tier-body > .dw-grid, :scope > .dw-tier-body > .dw-chips'); if (!cr || !g) return;
+      if (g._alK === k) return;
+      var nm = null; [].some.call(g.querySelectorAll('.dw-lname, .dw-chip-who'), function (n) { if (n.getClientRects().length) { nm = n; return true; } });
+      if (!nm) return;
+      reads.push([g, Math.round(cr.getBoundingClientRect().left - nm.getBoundingClientRect().left) + (parseFloat(g.style.paddingLeft) || 0)]);
+    });
+    reads.forEach(function (r) { var v = Math.max(0, Math.min(80, r[1])); r[0]._alK = k; if (r[0].style.paddingLeft !== v + 'px') r[0].style.paddingLeft = v + 'px'; });
+  }
+  window.skrAlignNames = align;
+  var n = 0; (function go() { align(); if (++n < 30) setTimeout(go, n < 10 ? 500 : 2000); })();
+  window.addEventListener('resize', function () { setTimeout(align, 300); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#wat-dw .dw-tier-head, #wat-dw .skf-allbtn')) setTimeout(align, 450); }, true);
 })();
 </script>
