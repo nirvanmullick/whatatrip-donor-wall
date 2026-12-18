@@ -29,7 +29,7 @@
   border:1px solid #cfc8e8;background:#fff;color:#5b4fa0;font:700 12px/1 Georgia,serif;margin-left:3px;cursor:pointer;}
 #wat-dw .dw-card.skr-hasq .skr-mk-q{display:inline-flex;}
 #wat-dw .skr-eppics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px;width:100%;max-width:560px;flex:1 1 100%;grid-column:1 / -1;box-sizing:border-box;}
-#wat-dw .skr-eppics figure{margin:0;}
+#wat-dw .skr-eppics figure{margin:0;cursor:pointer;}
 #wat-dw .skr-eppics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;}
 #wat-dw .skr-eppics figcaption{font-size:12.5px;font-weight:600;margin-top:4px;line-height:1.25;color:#2c2456;}
 #wat-dw .sk-eprow.skr-open > .skr-eppics{display:grid;margin:6px 16px 4px;width:auto;}
@@ -2215,11 +2215,17 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       var hm = h.querySelector('.skf-hm'), hr = h.querySelector('.skf-hr');
       if (hm && !hm.querySelector('.skr-hc')) { var c = document.createElement('span'); c.className = 'skr-hc'; c.textContent = 'Inquire within'; var cr = hm.querySelector('span:not(.skf-ep-tease)'); if (cr) cr.parentNode.insertBefore(c, cr.nextSibling); else hm.appendChild(c); }
       if (hr && !hr.querySelector('.skp-seeperks')) { var em = hr.querySelector('em'); var s = seeBtn(); if (em) hr.insertBefore(s, em); else hr.appendChild(s); }
-      if (row.querySelector(':scope > .skr-pk')) return;
+      var pics = row.querySelector(':scope > .skr-eppics'), say = row.querySelector('.skf-lvlsum-say');
+      var have = row.querySelector(':scope > .skr-pk');
+      if (have) {   /* the pictures and the contact line can arrive after the panel was built */
+        var bx = have.querySelector('.skr-pk-box') || have.firstElementChild, sy = have.querySelector('.skr-pk-say');
+        if (bx && pics && !have.querySelector('.skr-eppics')) bx.insertBefore(pics.cloneNode(true), sy || null);
+        if (bx && say && !sy) { var p2 = document.createElement('p'); p2.className = 'skr-pk-say'; p2.innerHTML = say.innerHTML; bx.appendChild(p2); }
+        return;
+      }
       var lis = row.querySelectorAll('.sk-epb li'); if (!lis.length) return;
       var extra = document.createDocumentFragment();
-      var pics = row.querySelector(':scope > .skr-eppics'); if (pics) extra.appendChild(pics.cloneNode(true));
-      var say = row.querySelector('.skf-lvlsum-say'); if (say) { var p = document.createElement('p'); p.className = 'skr-pk-say'; p.innerHTML = say.innerHTML; extra.appendChild(p); }
+      if (pics) extra.appendChild(pics.cloneNode(true)); if (say) { var p = document.createElement('p'); p.className = 'skr-pk-say'; p.innerHTML = say.innerHTML; extra.appendChild(p); }
       h.parentNode.insertBefore(panel(itemsOf(lis), extra), h.nextSibling);
     });
   }
@@ -2254,5 +2260,15 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     if (all) [].forEach.call(document.querySelectorAll('#wat-dw .skr-pkon'), function (e) { e.classList.remove('skr-pkon'); });
   }, true);
   var n = 0; (function go() { paintPk(); if (++n < 40) setTimeout(go, n < 10 ? 300 : 1500); })();
+})();
+
+/* v20.53: perk pictures open the perk's gallery pop-up */
+(function () {
+  function keyOf(src) { src = String(src || ''); return /Therapy/i.test(src) ? /therapy/i : /Arcturus_Exterior/i.test(src) ? /arcturus/i : /theater/i.test(src) ? /exec producer credit|title credit/i : null; }
+  document.addEventListener('click', function (ev) {
+    var f = ev.target.closest && ev.target.closest('#wat-dw .skr-eppics figure'); if (!f) return;
+    var im = f.querySelector('img'), re = im && keyOf(im.getAttribute('src'));
+    if (re && window.skfOpenPerk) { ev.preventDefault(); ev.stopPropagation(); if (!window.skfOpenPerk(re) && /therapy/.test(String(re))) {} }
+  }, true);
 })();
 </script>
