@@ -1474,9 +1474,11 @@
 }
 @media (max-width:700px),(hover:none){ #wat-dw .dw-card-head .sk-marks .sk-mk,#wat-dw .dw-chip .sk-mk{display:none !important;} }
 /* the amount on the right of each name */
-#wat-dw .dw-card-head .skr-amt{margin-left:auto;padding:0 34px 0 16px;align-self:center;font-size:15.5px;font-weight:600;color:#3d3755;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#wat-dw .dw-card-head .skr-amt{margin-left:auto;padding:0 34px 0 16px;align-self:center;font-size:15.5px;font-weight:600;color:#3d3755;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .25s ease,transform .25s ease;}
+/* Nirvan: the amount shows when you hover a name, a small reward for looking */
+#wat-dw .dw-card:not(.is-open):hover > .dw-card-head .skr-amt{opacity:1;transform:none;}
 #wat-dw .dw-card.is-open > .dw-card-head .skr-amt{visibility:hidden;}
-@media (max-width:700px){ #wat-dw .dw-card-head .skr-amt{padding-right:8px;font-size:14.5px;} }
+@media (max-width:700px),(hover:none){ #wat-dw .dw-card-head .skr-amt{display:none !important;} }
 /* anonymous givers look like everyone else */
 #wat-dw#wat-dw .skp .skp-chg li.skp-anon,#wat-dw#wat-dw .skp .skp-chg li.skp-anon span{font-style:normal !important;background:#fff !important;color:#3d3755 !important;font-weight:600 !important;}
 #wat-dw#wat-dw .skp .skp-chg li.skp-anon b{color:inherit;}
