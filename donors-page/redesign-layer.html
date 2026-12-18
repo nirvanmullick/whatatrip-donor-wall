@@ -530,6 +530,26 @@
 #skp-mod .skp-mi .skp-big{font-size:28px;font-weight:700;color:#5b4fa0;margin-top:6px;}
 #skp-mod .skp-more{margin-top:16px;border:0;border-radius:999px;padding:9px 16px;background:#5b4fa0;color:#fff;font-weight:600;font-size:14px;cursor:pointer;}
 #skp-mod .skp-mx{position:absolute;right:10px;top:8px;border:0;background:#f1eef9;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2;color:#2b2540;}
+/* v20.13 cleanup (Nirvan, Dec 18) */
+#wat-dw.sk-full .dw-tier:not(.sk-ep) > .skf-pkfoot.is-side{display:none !important;}
+#wat-dw .dw-tier-head .skp-seeperks{margin-left:auto;margin-right:14px;font-size:13px;font-weight:600;color:#5b4fa0;white-space:nowrap;cursor:pointer;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:999px;}
+#wat-dw .dw-tier-head .skp-seeperks:hover{background:rgba(96,78,160,.10);}
+#wat-dw .dw-tier.skf-pkopen .dw-tier-head .skp-seeperks{background:rgba(96,78,160,.12);}
+#wat-dw .dw-tier:not(.sk-ep) .dw-tier-chev{font-size:22px !important;line-height:1 !important;color:#3a3450 !important;}
+#wat-dw .dw-card.is-open.skp-on .sk-marks,#wat-dw .dw-card.is-open.skp-on .skr-tag{display:none !important;}
+#wat-dw .dw-when .skp-lvl{display:none;}
+#wat-dw .dw-card.is-open.skp-on .dw-when .skp-lvl{display:inline;color:#5b4fa0;font-weight:600;}
+#wat-dw .dw-card.skp-on,#wat-dw .dw-card.skp-on:focus,#wat-dw .dw-card.skp-on:focus-visible,#wat-dw .dw-card.skp-on .dw-card-head:focus,#wat-dw .dw-card.skp-on .dw-card-head:focus-visible{outline:none !important;}
+#wat-dw .dw-card.is-open.skp-on{box-shadow:none !important;border:0 !important;}
+#wat-dw .dw-card.is-open.skp-on .dw-hist{border-top:0 !important;}
+#wat-dw .skp .skp-lede{background:#e9e3f7 !important;padding:30px 34px !important;margin:10px 0 34px !important;border-radius:18px;}
+#wat-dw .skp .skp-m.skp-vt > .skp-vt-in{position:absolute;inset:0;background:none;color:#2b2540;padding:12px 14px;bottom:auto;top:0;}
+#wat-dw .skp .skp-lede{text-wrap:balance;}
+#wat-dw .skp .skp-tabs{gap:18px;}
+#wat-dw .skp .skp-m.skp-vt{background:linear-gradient(135deg,#f1ecfc,#ddd3f6) !important;}
+#wat-dw .skp .skp-tab svg.skp-ins{color:#b07ad6;}
+@media (max-width:760px){#wat-dw .dw-tier-head .skp-seeperks{display:none !important;}}
+@media (max-width:700px){#wat-dw .skp .skp-lede{padding:20px 18px !important;}#wat-dw .dw-tier-head .skp-seeperks{margin-right:6px;font-size:12px;padding:3px 6px;}}
 @media (max-width:700px){
   #wat-dw .skp .skp-lede{font-size:16px;padding:16px 16px;}
   #wat-dw .skp .skp-row{grid-template-columns:76px minmax(0,1fr) auto;font-size:14px;}
@@ -559,6 +579,7 @@
   var I = {
     gift: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.2-4.6-9.6-9.1C.6 8.4 2.6 4.5 6.4 4.5c2.3 0 3.9 1.4 5.6 3.4 1.7-2 3.3-3.4 5.6-3.4 3.8 0 5.8 3.9 4 7.4C19.2 16.4 12 21 12 21z"/></svg>',
     ch: '<svg viewBox="0 0 48 48"><g fill="currentColor"><path fill-rule="evenodd" d="M4 13h40v8.4H4Z M7.4 21.4h33.2V44H7.4Z"/><path fill="#fff" d="M22.1 13h3.8v31h-3.8Z"/><path d="M24 13c-4.1 0-9.4-1.1-9.4-5.3 0-2.8 2.1-4.1 4.2-4.1 3.8 0 5.2 5.7 5.2 9.4zm0 0c4.1 0 9.4-1.1 9.4-5.3 0-2.8-2.1-4.1-4.2-4.1-3.8 0-5.2 5.7-5.2 9.4z"/></g></svg>',
+    ins: '<svg class="skp-ins" viewBox="0 0 24 24"><path fill="currentColor" d="M11 21s-6.6-4.2-8.8-8.3C.6 9.5 2.4 6 5.9 6c2.1 0 3.6 1.3 5.1 3.1C12.5 7.3 14 6 16.1 6c3.5 0 5.3 3.5 3.7 6.7C17.6 16.8 11 21 11 21z"/><path fill="currentColor" d="M20 1.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7zM23 7l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4z"/></svg>',
     ev: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v4"/><circle cx="12" cy="13" r="8" fill="currentColor" fill-opacity=".15"/><path d="M4 13h16M5.5 9h13M5.5 17h13M12 5c-3 3-3 13 0 16M12 5c3 3 3 13 0 16"/></g><path fill="currentColor" d="M20.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>'
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -713,8 +734,8 @@
     if (nEv) parts.push('<button type="button" class="skp-nb" data-skp-f="ev">' + nEv + ' ' + (coAll ? 'co-hosted ' : 'hosted ') + 'event' + (nEv > 1 ? 's' : '') + '</button>');
     if (M.funds.length) parts.push(M.funds.length + ' fundraiser' + (M.funds.length > 1 ? 's' : ''));
     var lede = esc(ff) + ' has given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>' +
-      (M.inspired > 0 ? ' and inspired others to give <button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button>' : '') +
-      (parts.length && M.inspired > 0 ? ',<br>through ' + list(parts) : '') + '.';
+      (M.inspired > 0 ? ' and inspired others to give <span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button>' + (parts.length ? ',' : '') + '</span>' : '') +
+      (parts.length && M.inspired > 0 ? ' through ' + list(parts) : '') + '.';
     var qel = card.querySelector('.dw-quote .dw-qtext');
     var q = qel ? qel.textContent.replace(/\s+/g, ' ').trim() : '';
     var D = window.DW_EV, media = '';
@@ -725,19 +746,19 @@
       if (ev.vimeo) media += '<button type="button" class="skp-m skp-vt" data-skp-pop="' + esc(e.key) + '"><span class="skp-vt-in"><small>Zoom recording</small><b>' + esc(shortTitle(ev.title)) + '</b><em>' + esc(String(ev.when).replace(/^[A-Za-z]+,\s*/, '')) + '</em><i>&#9654; Watch</i></span></button>';
     });
     var tabs = [['all', 'All', '']];
-    if (M.nGift) tabs.push(['gift', 'Gifts', I.gift]);
-    if (nCh) tabs.push(['ch', 'Matching challenges', I.ch]);
-    if (nEv) tabs.push(['ev', 'Events', I.ev]);
-    if (M.inspired > 0) tabs.push(['ins', 'Inspired', '']);
+    if (M.nGift) tabs.push(['gift', 'Gifts Given', I.gift]);
+    if (nCh) tabs.push(['ch', 'Matching Challenges', I.ch]);
+    if (nEv) tabs.push(['ev', 'Events Hosted', I.ev]);
+    if (M.inspired > 0) tabs.push(['ins', 'Gifts Inspired', I.ins]);
     var notes = '';
     if (M.inspired > 0) {
       var bits = [];
       var chTot = 0, chN = 0; M.chs.forEach(function (h) { chTot += h.amount || 0; chN += (h.supporters || []).length; });
-      if (nCh) bits.push('<b>' + money(chTot) + '</b> from ' + chN + ' people who gave to ' + esc(ff) + '\u2019s ' + (nCh > 1 ? (nCh === 2 ? 'two' : nCh) + ' matching challenges' : 'matching challenge'));
+      if (nCh) bits.push('<b>' + money(chTot) + '</b> came from ' + chN + ' people who answered ' + esc(ff) + '\u2019s ' + (nCh > 1 ? (nCh === 2 ? 'two' : nCh) + ' matching challenges' : 'matching challenge'));
       var evIns = 0; M.evs.forEach(function (e) { evIns += e.ins; });
-      if (evIns > 0) bits.push('about <b>' + money(Math.round(evIns / 1000) * 1000) + '</b> more at the ' + (M.evs.length > 1 ? (M.evs.length === 2 ? 'two' : M.evs.length) + ' events' : 'event') + ' ' + esc(ff) + ' ' + (coAll ? 'co-hosted' : 'hosted'));
+      if (evIns > 0) bits.push('about <b>' + money(Math.round(evIns / 1000) * 1000) + '</b> came from guests at the ' + (M.evs.length > 1 ? (M.evs.length === 2 ? 'two' : M.evs.length) + ' events' : 'event') + ' ' + esc(ff) + ' ' + (coAll ? 'co-hosted' : 'hosted'));
       var fT = 0; M.funds.forEach(function (h) { fT += h.amount || 0; }); if (fT) bits.push('<b>' + money(fT) + '</b> through fundraising');
-      notes += '<div class="skp-note" data-k="insnote">On top of giving ' + money(given) + ', ' + esc(ff) + ' has inspired over <b>' + money(Math.floor(M.inspired / 1000) * 1000) + '</b> in support for this film: ' + list(bits) + '.</div>';
+      notes += '<div class="skp-note" data-k="insnote">' + list(bits).replace(/^about/, 'About') + '.</div>';
     }
     if (M.evs.length) {
       var tot = 0, ppl = 0; M.evs.forEach(function (e) { tot += e.total; ppl += e.ev.guests.length; });
@@ -766,19 +787,61 @@
       r.hidden = !show;
     });
   }
+
+  /* v20.13: perks open from a quiet "See perks" on the level's own header (the floating pill is hidden),
+     and the opened card says the level under the name */
+  function paintChrome(root) {
+    [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep)'), function (t) {
+      var f = t.querySelector(':scope > .skf-pkfoot'), tog = t.querySelector(':scope > .dw-tier-head .dw-tier-toggle') || t.querySelector(':scope > .dw-tier-head');
+      if (!f || !tog || tog.querySelector('.skp-seeperks')) return;
+      var s = document.createElement('span'); s.className = 'skp-seeperks'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.textContent = 'See perks \u203a';
+      var ch = tog.querySelector('.dw-tier-chev'); if (ch) tog.insertBefore(s, ch); else tog.appendChild(s);
+    });
+    /* the level's Impact line counts "inspired" the same way the cards now do */
+    [].forEach.call(root.querySelectorAll('.dw-tier'), function (t) {
+      var bar = t.querySelector('.skf-lvlsum-bar'); if (!bar) return;
+      var d = 0; [].forEach.call(t.querySelectorAll('.dw-card.skp-on'), function (c) { d += c._skpDelta || 0; });
+      var ib = null;
+      [].forEach.call(bar.querySelectorAll('b'), function (b) { var n = b.nextSibling; if (n && /inspired/.test(n.textContent || '')) ib = b; });
+      if (!ib) return;
+      if (ib._skpBase == null || ib.textContent !== ib._skpShown) ib._skpBase = +ib.textContent.replace(/[^0-9]/g, '');
+      var v = '$' + Math.round(ib._skpBase + d).toLocaleString('en-US');
+      if (ib.textContent !== v) ib.textContent = v;
+      ib._skpShown = v;
+    });
+    [].forEach.call(root.querySelectorAll('.dw-card.skp-on'), function (c) {
+      var w = c.querySelector('.dw-when'); if (!w || w.querySelector('.skp-lvl')) return;
+      var sec = c.closest('.dw-tier'), cr = sec && sec.querySelector('.dw-tier-credit'); if (!cr) return;
+      var lv = cr.textContent.replace(/\s+/g, ' ').trim().toLowerCase().replace(/\b[a-z]/g, function (m) { return m.toUpperCase(); });
+      w.insertAdjacentHTML('afterbegin', '<span class="skp-lvl">' + esc(lv) + ' \u00b7 </span>');
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('#wat-dw .skp-seeperks'); if (!s) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var f = s.closest('.dw-tier').querySelector(':scope > .skf-pkfoot'); if (f) f.click();
+  }, true);
   window.dwPaintProfiles = function (root) {
     var P = window.dwPeople; if (!P || !window.DW_EV) return;
     var byId = {}; P.forEach(function (p) { byId[low(p.id)] = p; });
     [].forEach.call(root.querySelectorAll('.dw-card[data-id]'), function (c) {
       var hist = c.querySelector(':scope > .dw-hist'); if (!hist) return;
       var p = byId[low(c.getAttribute('data-id'))]; if (!p) return;
-      if (hist.querySelector(':scope > .skp')) { if (!c.classList.contains('skp-on')) c.classList.add('skp-on'); return; }
+      var have = hist.querySelector(':scope > .skp');
+      if (have) {
+        if (!c.classList.contains('skp-on')) c.classList.add('skp-on');
+        var qt = c.querySelector('.dw-quote .dw-qtext'), sq = have.querySelector('.skp-q');   /* the quote can be corrected after the card is built */
+        if (qt && sq) { var nt = qt.textContent.replace(/\s+/g, ' ').trim(); if (nt && sq.textContent !== nt) sq.textContent = nt; }
+        return;
+      }
       var b; try { b = build(c, p); } catch (e) { return; } if (!b) return;
       hist.insertAdjacentHTML('afterbegin', b.html);
       var skn = hist.querySelector('.skp'); filter(skn, 'all');
       if (skn.querySelector('.skp-tabs[hidden]')) { var gc = skn.querySelector('[data-k=giftcta]'); if (gc) gc.hidden = false; }   /* just gifts: no tabs, and the Donate invitation shows under them */
+      c._skpDelta = b.M.inspired - (p.raisedShown != null ? p.raisedShown : (p.raisedAll || 0));
       c.classList.add('skp-on');
     });
+    paintChrome(root);
   };
   function modal() {
     var m = document.getElementById('skp-mod');
