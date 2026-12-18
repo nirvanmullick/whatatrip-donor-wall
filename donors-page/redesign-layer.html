@@ -960,6 +960,11 @@
   #wat-dw .skp .skp-lede.skp-lede-m{flex-direction:column;align-items:stretch;gap:12px;text-align:center;padding:12px 12px 16px !important;}
   #wat-dw .skp .skp-lede-m .skp-m{width:100%;height:150px;}
   #wat-dw#wat-dw .dw-card.skp-on .dw-hist{margin-left:0 !important;}
+  /* on a phone the open card uses the full width, and dates sit under the words so nothing is squeezed */
+  #wat-dw#wat-dw .dw-grid > .dw-card-list.is-open.skp-on{margin-left:-90px !important;padding-left:20px !important;padding-right:14px !important;width:auto !important;max-width:none !important;}
+  #wat-dw#wat-dw .dw-card.is-open.skp-on > .dw-card-head{width:calc(100% + 24px) !important;margin-right:-14px !important;padding-right:14px !important;}
+  #wat-dw .skp .skp-row{grid-template-columns:72px minmax(0,1fr) !important;row-gap:2px;}
+  #wat-dw .skp .skp-row > .skp-d{grid-column:2;}
   #wat-dw .skp.skp-lite .skp-lede{padding:12px 16px !important;font-size:16px;}
   #wat-dw .skp.skp-lite .skp-cta{flex-direction:column;align-items:flex-start;gap:10px;}
 }
