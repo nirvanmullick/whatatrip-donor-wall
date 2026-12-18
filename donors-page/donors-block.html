@@ -31823,7 +31823,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     if (nEv) tabs.push(['ev', 'Events Hosted', I.ev]);
     if (M.inspired > 0) tabs.push(['ins', 'Gifts Inspired', I.ins]);
     var notes = '';
-    if (M.inspired > 0) {
+    if (M.inspired > 0 && !hostOnly) {   /* a host-only summary already says it */
       var bits = [];
       var chTot = 0, chN = 0; M.chs.forEach(function (h) { chTot += h.amount || 0; var seen = {}; (h.supporters || []).forEach(function (x) { var nm = String(x.name || '').trim().toLowerCase(); if (!nm || x.anonymous || nm === 'anonymous') chN++; else if (!seen[nm]) { seen[nm] = 1; chN++; } }); });
       if (nCh) bits.push('<b>' + money(chTot) + '</b> came from ' + chN + ' people who gave to ' + esc(ff) + '\u2019s matching challenge' + (nCh > 1 ? 's' : ''));
