@@ -31787,6 +31787,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     /* v20.22 (Nirvan): plain and friendly. What they did, then what it led to:
        "Rachel has given $216,105, started 2 matching challenges and co-hosted 2 events, raising another $139,707 from others." */
     var V = isPl(M.name) ? ' have ' : ' has ';
+    var lf = /^anon-/i.test(ff) ? 'This anonymous donor' : ff;   /* an anonymous card has no name to show */
     var acts = [];
     if (given > 0) acts.push('given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>');
     if (nCh) acts.push('started <button type="button" class="skp-nb" data-skp-f="ch">' + nCh + ' matching challenge' + (nCh > 1 ? 's' : '') + '</button>');
@@ -31795,7 +31796,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var nChP = 0; M.chs.forEach(function (h) { var seen = {}; (h.supporters || []).forEach(function (x) { var nm = String(x.name || '').trim().toLowerCase(); if (!nm || x.anonymous || nm === 'anonymous') nChP++; else if (!seen[nm]) { seen[nm] = 1; nChP++; } }); });
     var nEvP = 0; M.evs.forEach(function (e) { nEvP += e.ev.guests.length + (e.ev.anon ? 1 : 0); });
     var from = nCh && !nEv && !M.funds.length ? nChP : nEv && !nCh && !M.funds.length ? nEvP : 0;
-    var lede = esc(ff) + V + list(acts) +
+    var lede = esc(lf) + V + list(acts) +
       (M.inspired > 0 ? ', raising ' + (given > 0 ? 'another ' : '') + '<span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button></span> from ' + (from ? from + (from === 1 ? ' person' : ' people') : 'others') : '') + '.';
     /* v20.22 (Nirvan): someone who only hosted reads "Vicky has co-hosted 1 event, raising $56,510 from 15 people." */
     var hostOnly = !given && !nCh && !M.funds.length && M.evs.length && !M.otherEv.length;
@@ -31823,10 +31824,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     if (nEv) tabs.push(['ev', 'Events Hosted', I.ev]);
     if (M.inspired > 0) tabs.push(['ins', 'Gifts Inspired', I.ins]);
     var notes = '';
-    if (M.inspired > 0 && !hostOnly) {   /* a host-only summary already says it */
+    if (M.inspired > 0 && !hostOnly && !from) {   /* when the money came from one place, the summary already says it */
       var bits = [];
       var chTot = 0, chN = 0; M.chs.forEach(function (h) { chTot += h.amount || 0; var seen = {}; (h.supporters || []).forEach(function (x) { var nm = String(x.name || '').trim().toLowerCase(); if (!nm || x.anonymous || nm === 'anonymous') chN++; else if (!seen[nm]) { seen[nm] = 1; chN++; } }); });
-      if (nCh) bits.push('<b>' + money(chTot) + '</b> came from ' + chN + ' people who gave to ' + esc(ff) + '\u2019s matching challenge' + (nCh > 1 ? 's' : ''));
+      if (nCh) bits.push('<b>' + money(chTot) + '</b> came from ' + chN + (chN === 1 ? ' person' : ' people') + ' who gave to ' + esc(ff) + '\u2019s matching challenge' + (nCh > 1 ? 's' : ''));
       var evIns = 0; M.evs.forEach(function (e) { evIns += e.ins; });
       if (evIns > 0) bits.push('about <b>' + money(Math.round(evIns / 1000) * 1000) + '</b> from guests at ' + esc(ff) + '\u2019s event' + (M.evs.length > 1 ? 's' : ''));
       var fT = 0; M.funds.forEach(function (h) { fT += h.amount || 0; }); if (fT) bits.push('<b>' + money(fT) + '</b> through fundraising');
