@@ -31281,6 +31281,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #skp-mod.skp-nov .skp-mv{display:none;}
 #skp-mod a.skp-more{display:inline-block;text-decoration:none;}
 @media (max-width:700px){ #skp-mod .skp-mv .skp-mph{width:100%;} }
+
+/* v20.30: a gift split across two matching challenges shows both, one under the other */
+#wat-dw .skp .skp-row[data-k="gift"] .skp-t{flex-wrap:wrap;row-gap:6px;}
 </style>
 <script>
 (function () {
@@ -31717,6 +31720,27 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     funds.forEach(function (h) { inspired += h.amount || 0; });
     evs.forEach(function (e) { inspired += e.ins; });
     var gifts = (p._gifts || []).slice(), used = {}, mbUsed = 0, attUsed = {};
+    /* v20.30 (Nirvan): a gift that sits in someone's matching challenge list names that challenge on the giver's profile too.
+       One gift can be split across two challenges (Meg & David Roth: part Kasey & David's, part Rachel's). */
+    var parts = [];
+    (Array.isArray(window.dwPeople) ? window.dwPeople : Object.values(window.dwPeople || {})).forEach(function (q) {
+      (q.help || []).forEach(function (h) {
+        if (h.kind !== 'challenge' || !h.matcher || low(h.matcher) === pid) return;
+        (h.supporters || []).forEach(function (sp) { if (!sp.anonymous && low(sp.name) === pid && (sp.amount || 0) > 0) parts.push({ who: h.matcher, amt: h.pledge || h.amount || 0, part: sp.amount, ts: sp._t || tsOf(sp.ts) || 0 }); });
+      });
+    });
+    var seenM = {}; parts = parts.filter(function (x) { var k0 = low(x.who) + '|' + x.part + '|' + x.ts; if (seenM[k0]) return false; seenM[k0] = 1; return true; });
+    var gParts = {};
+    parts.forEach(function (x) {
+      var best = -1, bd = Infinity;
+      gifts.forEach(function (g, j) {
+        var gts = g._ts || tsOf(g.ts), took = (gParts[j] || []).reduce(function (a, y) { return a + y.part; }, 0);
+        if ((g.amount || 0) - took < x.part - 1) return;
+        var d = x.ts && gts ? Math.abs(gts - x.ts) : (g._omBy ? 0 : 1);
+        if (d < bd) { bd = d; best = j; }
+      });
+      if (best >= 0) (gParts[best] = gParts[best] || []).push(x);
+    });
     var rows = [];
     /* each challenge claims ONE gift: a live pledge first, else the same-sized gift nearest its start */
     var claim = {};
@@ -31748,7 +31772,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       if (g._om > 0 && g._omBy && g._omBy.matcher) mt = { who: g._omBy.matcher, amt: g._omBy.pledge || g._omBy.amount || 0, by: g._om };
       else if (mb && !mb.live && !mbUsed && mb.matcher && (mb.gift == null || mb.gift === (g.amount || 0))) { mt = { who: mb.matcher, amt: mb.amount || 0, by: g.amount || 0 }; mbUsed = 1; }
       if (mt && low(mt.who) === pid) mt = null;
-      rows.push({ k: 'gift', ts: ts, amt: g.amount || 0, at: at, atKey: atKey, via: via, time: g.time, mt: mt, pledge: g.pledgeLive && (g.amount || 0) < g.pledgeLive ? g.pledgeLive : 0 });
+      var mx = (gParts[j] || []).slice();
+      if (mt && !mx.some(function (x) { return low(x.who) === low(mt.who); })) mx.unshift({ who: mt.who, amt: mt.amt, part: mt.by });
+      if (mx.length) { var byT = 0; mx.forEach(function (x) { byT += x.part || 0; }); mx.sort(function (a, b) { return (b.part || 0) - (a.part || 0); }); mt = { who: mx[0].who, amt: mx[0].amt, by: Math.min(byT, g.amount || byT) }; }
+      rows.push({ k: 'gift', ts: ts, amt: g.amount || 0, at: at, atKey: atKey, via: via, time: g.time, mt: mt, mx: mx.length > 1 ? mx : null, pledge: g.pledgeLive && (g.amount || 0) < g.pledgeLive ? g.pledgeLive : 0 });
     });
     chs.forEach(function (h, i) { if (!used[i]) rows.push({ k: 'ch', ts: tsOf(h.start), amt: h.pledge || 0, h: h }); });
     evs.forEach(function (e) { rows.push({ k: 'ev', ts: e.ts, amt: e.total, e: e }); });
@@ -31791,7 +31818,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var d = r.time || ago(r.ts), ff = M.first;
     if (r.k === 'gift') {
       var t = I.gift + 'Donated' + (r.at ? ' <em>at ' + (/^the /i.test(r.at) ? '' : 'the ') + (r.atKey ? '<button type="button" class="skp-evl" data-skp-pop="' + esc(r.atKey) + '">' + esc(r.at) + '</button>' : esc(r.at)) + '</em>' : '') + (r.via ? ' <em>through ' + esc(r.via) + '</em>' : '') +
-        (r.mt ? ' <span class="skr-mt">' + I.ch + '<span>Matched by ' + who(r.mt.who) + '\u2019s ' + (r.mt.amt ? money(r.mt.amt) + ' ' : '') + 'matching challenge</span></span>' : '');
+        (r.mx ? r.mx.map(function (x) { return ' <span class="skr-mt">' + I.ch + '<span>' + money(x.part) + ' matched by ' + who(x.who) + '\u2019s ' + (x.amt ? money(x.amt) + ' ' : '') + 'matching challenge</span></span>'; }).join('')
+          : r.mt ? ' <span class="skr-mt">' + I.ch + '<span>Matched by ' + who(r.mt.who) + '\u2019s ' + (r.mt.amt ? money(r.mt.amt) + ' ' : '') + 'matching challenge</span></span>' : '');
       return '<div class="skp-row" data-k="gift"' + (r.atKey ? ' data-at="1"' : '') + '><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + t + '</span><span class="skp-d">' + esc(d) + '</span></div>';
     }
     if (r.k === 'ch') {
@@ -31888,7 +31916,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     /* v20.26 (Nirvan): say when someone's matching challenge doubled their gift */
     var mts = M.rows.filter(function (r) { return r.k === 'gift' && r.mt; });
     if (mts.length && given > 0) {
-      var mw = [], mtot = 0; mts.forEach(function (r) { mtot += r.mt.by || 0; if (mw.indexOf(r.mt.who) < 0) mw.push(r.mt.who); });
+      var mw = [], mtot = 0; mts.forEach(function (r) { mtot += r.mt.by || 0; (r.mx || [r.mt]).forEach(function (x) { if (mw.indexOf(x.who) < 0) mw.push(x.who); }); });
       lede = lede.replace(/\.$/, '') + (/raising/.test(lede) ? '. ' + list(mw.map(who)) + '\u2019s matching challenge' + (mw.length > 1 ? 's' : '') + ' doubled ' : ', and ' + list(mw.map(who)) + '\u2019s matching challenge' + (mw.length > 1 ? 's' : '') + ' doubled ') +
         (mtot >= given ? 'it.' : money(mtot) + ' of it.');
     }
