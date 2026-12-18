@@ -30842,6 +30842,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     'sara yamtich': { events: ['ojai potluck'] },
     'alex dolce': { events: ['santa monica', 'analise roland', 'ojai potluck'] }
   };
+  try { if (window.DW_EV) window.DW_EV.SVC = SVC_LINKS; } catch (e) {}   /* v20.25: read by the profile card */
   function svcBlock(sv) {
     var h = '<div class="dw-evc dw-evc-svc">' + (sv.ig ? '<div class="dw-evc-m"><a href="https://www.instagram.com/' + sv.ig + '/" target="_blank" rel="noopener">@' + sv.ig + '</a></div>' : '') +
       '<span class="dw-evc-k">Events</span><ul class="dw-evc-evl">';
@@ -31247,6 +31248,11 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-ico:not(:has(img)){aspect-ratio:16/7;}
 #wat-dw.skr.sk-full.sk-sidebar .skf-right .skf-slid .skf-slid-c > .skf-slid-s{order:3;display:block !important;font-size:14px !important;line-height:1.4 !important;margin:0 !important;white-space:normal !important;-webkit-line-clamp:unset !important;}
 
+
+/* v20.25: sponsor's Instagram link under the summary */
+#wat-dw .skp .skr-ig{display:block;margin-top:10px;font-size:15px;}
+#wat-dw .skp .skr-ig a{color:#5b3fa8;font-weight:700;text-decoration:none;}
+#wat-dw .skp .skr-ig a:hover{text-decoration:underline;}
 </style>
 <script>
 (function () {
@@ -31628,6 +31634,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   function low(s) { return String(s || '').trim().toLowerCase(); }
   /* v20.22 (Nirvan): a joint credit ("Kasey & David", "The Osters") takes "have", one person takes "has" */
   function isPl(n) { n = String(n || ''); return /&| and /i.test(n) || (/^the \S+s$/i.test(n.trim()) && !/foundation|family/i.test(n)); }
+  var SPONSORS = { 'seatopia': 1 };   /* Nirvan: Seatopia's credit reads "sponsored" */
   function firstName(n) { n = String(n || ''); if (/&| and |^the /i.test(n) || n.split(' ').length < 2) return n; return n.split(' ')[0]; }
   function ago(ts) {
     if (!ts) return '';
@@ -31667,6 +31674,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var funds = helps.filter(function (h) { return h.kind === 'fundraiser' && (h.amount || 0) > 0; });
     var evs = [];
     for (var k in D.EVENTS) { var ev = D.EVENTS[k]; if (ev.hosts.some(function (h) { return low(h) === pid; })) evs.push({ key: k, ev: ev, ts: evWhenTs(ev), total: D.total(ev), ins: evInspired(ev, pid) }); }
+    /* v20.25 (Nirvan): a sponsor (Seatopia) shows the salons it made possible. Services never count as money given or inspired */
+    var spon = null;
+    if (!evs.length && D.SVC && D.SVC[pid]) { spon = D.SVC[pid]; spon.events.forEach(function (k) { var ev = D.EVENTS[k]; if (ev) evs.push({ key: k, ev: ev, ts: evWhenTs(ev), total: D.total(ev), ins: 0, sp: 1 }); }); if (!evs.length) spon = null; }
     var hostSets = evs.map(function (e) { return e.ev.hosts.map(low).sort().join('|'); });
     var otherEv = helps.filter(function (h) {
       if (h.kind !== 'event') return false;
@@ -31706,7 +31716,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     otherEv.forEach(function (h) { rows.push({ k: 'ev2', ts: h._ts || 0, amt: h.over || (h.band && h.band.min) || 0, h: h }); });
     evs.slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }).forEach(function (e, i) { e.n = i + 1; });
     rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || b.amt - a.amt; });
-    return { p: p, pid: pid, name: name, first: firstName(name), chs: chs, funds: funds, evs: evs, otherEv: otherEv, inspired: inspired, rows: rows,
+    return { spon: spon, p: p, pid: pid, name: name, first: firstName(name), chs: chs, funds: funds, evs: evs, otherEv: otherEv, inspired: inspired, rows: rows,
       nGift: rows.filter(function (r) { return r.k === 'gift'; }).length };
   }
 
@@ -31810,6 +31820,18 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var hostOnly = !given && !nCh && !M.funds.length && M.evs.length && !M.otherEv.length;
     if (hostOnly) {
     }
+    if (M.spon && !given && !nCh) {
+      var sT = 0; M.evs.forEach(function (e) { sT += e.total; });
+      var evNames = M.evs.slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }).map(function (e) {
+        var t = shortTitle(e.ev.title), city = String(e.ev.where || '').split(',')[0];
+        return '<button type="button" class="skp-nb" data-skp-f="ev">' + esc(t) + '</button>' + (city && t.toLowerCase().indexOf(city.toLowerCase()) < 0 && !/online/i.test(city) ? ' in ' + esc(city) : '');
+      });
+      var nS = M.evs.length, over = Math.floor(sT / 1000) * 1000;
+      lede = SPONSORS[M.pid]
+        ? esc(ff) + ' sponsored ' + (nS === 1 ? 'one of our fundraising salons, ' : nS + ' of our fundraising salons, ') + list(evNames) + ', helping raise <b>over ' + money(over) + '</b> for the film.'
+        : esc(ff) + ' helped make ' + list(evNames) + ' possible, ' + (nS === 1 ? 'an evening that' : 'evenings that') + ' raised <b>over ' + money(over) + '</b> for the film.';
+      if (M.spon.ig) lede += '<span class="skr-ig"><a href="https://www.instagram.com/' + esc(M.spon.ig) + '/" target="_blank" rel="noopener">Follow @' + esc(M.spon.ig) + ' on Instagram \u203a</a></span>';
+    }
     /* v20.18 (Nirvan, Dec 18): a gift that is a work of art tells its own story (David Choe's NFT of Rick) */
     var art = (p._gifts || []).filter(function (g) { return g.art; })[0];
     if (art && !nCh && !nEv) {
@@ -31829,7 +31851,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var tabs = [['all', 'All', '']];
     if (M.nGift || nCh) tabs.push(['gift', 'Gifts Given', I.gift]);
     if (nCh) tabs.push(['ch', 'Matching Challenges', I.ch]);
-    if (nEv) tabs.push(['ev', 'Events Hosted', I.ev]);
+    if (nEv) tabs.push(['ev', M.spon ? (SPONSORS[M.pid] ? 'Events Sponsored' : 'Events Supported') : 'Events Hosted', I.ev]);
     if (M.inspired > 0) tabs.push(['ins', 'Gifts Inspired', I.ins]);
     var notes = '';
     if (M.inspired > 0 && !hostOnly && !from) {   /* when the money came from one place, the summary already says it */
