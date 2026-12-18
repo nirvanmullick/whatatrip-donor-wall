@@ -31562,6 +31562,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .skp .skp-m.skp-vt{background:linear-gradient(135deg,#f1ecfc,#ddd3f6) !important;}
 #wat-dw .skp .skp-tab svg.skp-ins{color:#b07ad6;}
 @media (max-width:760px){#wat-dw .dw-tier-head .skp-seeperks{display:none !important;}}
+/* v20.14 (Nirvan): in an open card the name and level stay pinned while you scroll; the Giving history tabs pin right under them */
+#wat-dw .dw-card.is-open.skp-on > .dw-card-head{position:sticky !important;top:var(--skp-top,0px);z-index:7;background:#f5f3fb !important;box-shadow:24px 0 0 #f5f3fb,-24px 0 0 #f5f3fb;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;border-radius:16px 16px 0 0;}
+#wat-dw .dw-card.is-open.skp-on .skp .skp-bar{top:calc(var(--skp-top,0px) + var(--skp-hh,0px)) !important;background:#f5f3fb !important;box-shadow:24px 0 0 #f5f3fb,-24px 0 0 #f5f3fb;}
+#wat-dw .dw-card.is-open.skp-on .skp .skp-pin{display:none !important;}
 @media (max-width:700px){#wat-dw .skp .skp-lede{padding:20px 18px !important;}#wat-dw .dw-tier-head .skp-seeperks{margin-right:6px;font-size:12px;padding:3px 6px;}}
 @media (max-width:700px){
   #wat-dw .skp .skp-lede{font-size:16px;padding:16px 16px;}
@@ -31925,7 +31929,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       [].forEach.call(document.querySelectorAll('#wat-dw .dw-card.is-open .skp'), function (sk) {
         var th = sk.closest('section') && sk.closest('section').querySelector('.dw-tier-head'), off = 0;
         if (th) { var cs = getComputedStyle(th); if (cs.position === 'sticky') off = (parseFloat(cs.top) || 0) + th.offsetHeight; }
-        if (sk._off !== off) { sk._off = off; sk.style.setProperty('--skp-top', off + 'px'); }
+        var cd = sk.closest('.dw-card'), hd = cd && cd.querySelector(':scope > .dw-card-head'), hh = hd ? hd.offsetHeight : 0;
+        if (sk._off !== off || sk._hh !== hh) { sk._off = off; sk._hh = hh; cd.style.setProperty('--skp-top', off + 'px'); cd.style.setProperty('--skp-hh', hh + 'px'); }
         var lede = sk.querySelector('.skp-mh'), on = lede.getBoundingClientRect().top < off && sk.getBoundingClientRect().bottom > 160;
         if (sk.classList.contains('skp-pinned') !== on) sk.classList.toggle('skp-pinned', on);
       });
