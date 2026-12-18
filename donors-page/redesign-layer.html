@@ -706,13 +706,25 @@
       return '<div class="skp-row" data-k="gift"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + t + '</span><span class="skp-d">' + esc(d) + '</span></div>';
     }
     if (r.k === 'ch') {
-      var h = r.h, n = (h.supporters || []).length, matched = h.pledge ? Math.min(h.amount || 0, h.pledge) : 0;
+      /* v20.17 (Nirvan): each matching challenge is its own tinted section, open from the start, so the people who answered it show right away */
+      var h = r.h, sup = h.supporters || [], n = sup.length, matched = h.pledge ? Math.min(h.amount || 0, h.pledge) : 0;
       var running = h.live && (h.amount || 0) < (h.pledge || 0);
-      var verb = running ? 'Matching challenge running' : 'Matching challenge made';
-      var lk = n ? ' &middot; <button type="button" class="skp-lk" data-skp-open="1">' + (running ? n + (n === 1 ? ' person has' : ' people have') + ' given ' + money(h.amount) + ' so far' : 'inspired ' + n + (n === 1 ? ' person' : ' people') + ' to give ' + money(h.amount)) + ' &rsaquo;</button>' : '';
-      var x = n ? '<div class="skp-x">' + pplList(h.supporters.map(function (s) { return { name: s.name, amount: s.amount }; }),
-        matched ? '<li class="skp-own"><span>+ Matched dollar for dollar by ' + esc(ff) + '</span><b>' + money(matched) + '</b></li>' : '') + '</div>' : '';
-      return '<div class="skp-row" data-k="ch"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + I.ch + verb + lk + '</span><span class="skp-d">' + esc(d) + '</span>' + x + '</div>';
+      var named = [], byN = {}, anonN = 0, anonT = 0;
+      sup.forEach(function (s) { var nm = String(s.name || '').trim(); if (!nm || s.anonymous || /^anonymous$/i.test(nm)) { anonN++; anonT += s.amount || 0; } else { var k0 = nm.toLowerCase(); if (byN[k0]) byN[k0].amount += s.amount || 0; else { byN[k0] = { name: nm, amount: s.amount || 0 }; named.push(byN[k0]); } } });
+      n = named.length + anonN;   /* people, not gifts: one person giving twice counts once */
+      named.sort(function (a, b) { return b.amount - a.amount; });
+      var cells = named.map(function (g) { return '<li><span>' + esc(g.name) + '</span><b>' + money(g.amount) + '</b></li>'; }).join('') +
+        (anonN ? '<li class="skp-anon"><span>Anonymous' + (anonN > 1 ? ' &middot; ' + anonN + ' gifts' : '') + '</span><b>' + money(anonT) + '</b></li>' : '');
+      var pct = h.pledge ? Math.min(100, Math.round(100 * (h.amount || 0) / h.pledge)) : 0;
+      var head = '<button type="button" class="skp-ch-h" data-skp-open="1" aria-expanded="true">' +
+        '<span class="skp-ch-ic">' + I.ch + '</span>' +
+        '<span class="skp-ch-tt"><b>' + (running ? 'Matching challenge running' : 'Matching challenge') + ' &middot; ' + money(h.pledge || r.amt) + '</b>' +
+        '<em>' + (n ? (running ? n + (n === 1 ? ' person has' : ' people have') + ' given ' + money(h.amount) + ' so far' : n + (n === 1 ? ' person' : ' people') + ' answered with ' + money(h.amount)) : 'Waiting for its first gift') + '</em></span>' +
+        '<span class="skp-ch-d">' + esc(d) + '</span><span class="skp-ch-chev" aria-hidden="true">&#8250;</span></button>';
+      var bar = h.pledge ? '<div class="skp-ch-bar"><i style="width:' + pct + '%"></i></div><div class="skp-ch-cap">' +
+        (pct >= 100 ? 'Fully matched: ' + esc(ff) + ' matched every dollar, ' + money(matched) + ' in all.' : esc(ff) + ' matches every dollar up to ' + money(h.pledge) + '. ' + money(matched) + ' matched so far.') + '</div>' : '';
+      var body = '<div class="skp-x">' + bar + (cells ? '<ul class="skp-chg">' + cells + '</ul>' : '') + '</div>';
+      return '<div class="skp-row skp-chrow open" data-k="ch">' + head + body + '</div>';
     }
     if (r.k === 'ev') {
       var e = r.e, ev = e.ev, D = window.DW_EV;
@@ -758,7 +770,7 @@
     var notes = '';
     if (M.inspired > 0) {
       var bits = [];
-      var chTot = 0, chN = 0; M.chs.forEach(function (h) { chTot += h.amount || 0; chN += (h.supporters || []).length; });
+      var chTot = 0, chN = 0; M.chs.forEach(function (h) { chTot += h.amount || 0; var seen = {}; (h.supporters || []).forEach(function (x) { var nm = String(x.name || '').trim().toLowerCase(); if (!nm || x.anonymous || nm === 'anonymous') chN++; else if (!seen[nm]) { seen[nm] = 1; chN++; } }); });
       if (nCh) bits.push('<b>' + money(chTot) + '</b> came from ' + chN + ' people who answered ' + esc(ff) + '\u2019s ' + (nCh > 1 ? (nCh === 2 ? 'two' : nCh) + ' matching challenges' : 'matching challenge'));
       var evIns = 0; M.evs.forEach(function (e) { evIns += e.ins; });
       if (evIns > 0) bits.push('about <b>' + money(Math.round(evIns / 1000) * 1000) + '</b> came from guests at the ' + (M.evs.length > 1 ? (M.evs.length === 2 ? 'two' : M.evs.length) + ' events' : 'event') + ' ' + esc(ff) + ' ' + (coAll ? 'co-hosted' : 'hosted'));
@@ -1105,5 +1117,62 @@
     mod.querySelector('.pk-box').scrollTop = 0;
     return true;
   };
+})();
+</script>
+<style>
+/* v20.17 (Nirvan, Dec 18): matching challenges as open, tinted sections in the giving history */
+#wat-dw .skp .skp-row.skp-chrow{display:block;background:#efe9fb;border:1px solid #e0d6f5;border-radius:14px;padding:0;margin:12px 0;overflow:hidden;}
+#wat-dw .skp .skp-ch-h{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:14px 18px;font:inherit;text-align:left;cursor:pointer;color:#2b2540;}
+#wat-dw .skp .skp-ch-h:hover{background:#e9e1f9;}
+#wat-dw .skp .skp-ch-ic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;}
+#wat-dw .skp .skp-ch-ic svg,#wat-dw .skp .skp-ch-ic img{margin:0 !important;}
+#wat-dw .skp .skp-ch-tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+#wat-dw .skp .skp-ch-tt b{font-size:16px;color:#241d3b;}
+#wat-dw .skp .skp-ch-tt em{font-style:normal;font-size:14.5px;color:#5b3fa8;font-weight:600;}
+#wat-dw .skp .skp-ch-d{flex:0 0 auto;font-size:12.5px;color:#8a83a3;white-space:nowrap;}
+#wat-dw .skp .skp-ch-chev{flex:0 0 auto;font-size:22px;line-height:1;color:#6152a0;transform:rotate(90deg);transition:transform .2s ease;}
+#wat-dw .skp .skp-row.skp-chrow:not(.open) .skp-ch-chev{transform:rotate(0deg);}
+#wat-dw .skp .skp-row.skp-chrow .skp-x{padding:0 18px 16px;}
+#wat-dw .skp .skp-ch-bar{height:6px;border-radius:99px;background:#ddd3f2;overflow:hidden;margin:2px 0 6px;}
+#wat-dw .skp .skp-ch-bar i{display:block;height:100%;background:linear-gradient(90deg,#8d76d6,#6152a0);border-radius:99px;}
+#wat-dw .skp .skp-ch-cap{font-size:13.5px;color:#5a5373;margin:0 0 12px;}
+#wat-dw .skp .skp-chg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;}
+#wat-dw .skp .skp-chg li{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:8px;padding:7px 10px;font-size:14px;color:#2b2540;list-style:none;}
+#wat-dw .skp .skp-chg li::before,#wat-dw .skp .skp-chg li::marker{content:none;display:none;}
+#wat-dw .skp .skp-chg li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#wat-dw .skp .skp-chg li b{font-weight:700;color:#3d3268;white-space:nowrap;}
+#wat-dw .skp .skp-chg li.skp-anon{background:#f7f4fd;color:#6b6485;font-style:italic;}
+@media (max-width:900px){#wat-dw .skp .skp-chg{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){
+  #wat-dw .skp .skp-chg{grid-template-columns:1fr;}
+  #wat-dw .skp .skp-ch-h{padding:12px 12px;gap:10px;flex-wrap:wrap;}
+  #wat-dw .skp .skp-ch-d{order:5;width:100%;padding-left:46px;}
+  #wat-dw .skp .skp-row.skp-chrow .skp-x{padding:0 12px 12px;}
+}
+/* v20.17: profile media (a video, a reel, photos) always sits with the summary: beside it when there is one, in a strip under it when there are several */
+#wat-dw .skp .skp-lede-v .dw-media{margin:0 !important;flex:0 0 auto;align-self:center;align-items:center;gap:6px;}
+#wat-dw .skp .skp-lede-v .dw-media-frame{width:150px;}
+#wat-dw .skp .skp-media .dw-media{margin:0;flex:0 0 auto;}
+#wat-dw .skp .skp-media .dw-media-frame{width:120px;}
+@media (max-width:700px){#wat-dw .skp .skp-lede-v .dw-media{align-self:center;} #wat-dw .skp .skp-lede-v .dw-media-frame{width:180px;}}
+</style>
+<script>
+(function () {
+  /* v20.17: a profile's own media (e.g. David Choe's NFT video) moves up beside the summary instead of floating under the Donate line */
+  function placeMedia() {
+    [].forEach.call(document.querySelectorAll('#wat-dw .dw-card.skp-on'), function (c) {
+      var m = c.querySelector('.dw-hist > .dw-media'), sk = c.querySelector('.dw-hist > .skp'); if (!m || !sk) return;
+      var lede = sk.querySelector('.skp-lede'); if (!lede) return;
+      var row = sk.querySelector('.skp-media');
+      if (!row && !lede.classList.contains('skp-lede-m')) {
+        var lt = document.createElement('div'); lt.className = 'skp-lt';
+        while (lede.firstChild) lt.appendChild(lede.firstChild);
+        lede.classList.add('skp-lede-m', 'skp-lede-v'); lede.appendChild(m); lede.appendChild(lt);
+      } else if (row) { row.appendChild(m); }
+      else { var t = lede.querySelector('.skp-m'); row = document.createElement('div'); row.className = 'skp-media'; if (t) row.appendChild(t); row.appendChild(m); lede.classList.remove('skp-lede-m'); lede.parentNode.insertBefore(row, lede.nextSibling); }
+    });
+  }
+  document.addEventListener('click', function () { setTimeout(placeMedia, 80); setTimeout(placeMedia, 500); }, true);
+  setInterval(placeMedia, 1500);
 })();
 </script>
