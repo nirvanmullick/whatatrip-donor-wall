@@ -740,8 +740,8 @@ js = r'''<script>
       var top = top0, DR = DR0, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = DCX - DR - 10, IY = DCY - 22; /* leaves from the middle of the impact slice, not the seam with filmmaker equity (Nirvan) */ /* impact pipe pokes out of the donut a little, then turns down beside the other two (Nirvan) */ CW = TX + 50 - CL;
       var ctop = UP ? yy - 48 : top; /* yy is the top of the stack */
       o += '<rect x="' + CL + '" y="' + ctop.toFixed(1) + '" width="' + (UP ? VBW - 4 - CL : CW) + '" height="' + (base + 16 - ctop).toFixed(1) + '" rx="10" fill="#f6f3fc"/>'; /* on desktop the card hugs the tower; the split pipes run outside it */
-      if (UP) { var hs = VID ? 24 : 19, hw = (8 + money(PJ).length) * hs * 0.52; /* desktop: the amount sits right after "Profits", and the label column gets its own heading (Nirvan) */
-        o += tx(B0, ctop + 29, 'Profits<tspan dx="' + (hs * 0.4).toFixed(1) + '" style="font-variant-numeric:tabular-nums">' + money(PJ) + '</tspan>', hs, ' font-weight="700" fill="#6152a0"') + tx(Math.max(B1 + 12, B0 + hw + 16), ctop + 29, 'Profit split', hs, ' font-weight="700" fill="#6152a0"'); }
+      var HX = 0; if (UP) { var hs = VID ? 24 : 19, hw = (8 + money(PJ).length) * hs * 0.52; /* desktop: the amount sits right after "Profits", and the label column gets its own heading (Nirvan) */
+        o += tx(B0, ctop + 29, 'Profits<tspan dx="' + (hs * 0.4).toFixed(1) + '" style="font-variant-numeric:tabular-nums">' + money(PJ) + '</tspan>', hs, ' font-weight="700" fill="#6152a0"') + tx(HX = Math.max(B1 + 12, B0 + hw + 16), ctop + 29, 'Profit split', hs, ' font-weight="700" fill="#6152a0"'); }
       else o += tx(B0 - 8, ctop + 29, 'Profits', 16, ' font-weight="700" fill="#6152a0" text-anchor="end"') + tx(B0 + BW + 4, ctop + 29, money(PJ), 16, ' font-weight="700" text-anchor="end" fill="#6152a0" style="font-variant-numeric:tabular-nums"'); /* "Profits" and the M both stay put; only the digits move (Nirvan) */ /* centred over the band amounts, one colour */
       /* the stack has soft corners like the chambers; bottom right stays square where the admin pipe joins flush */
       var sr = 7, st0 = yy;
@@ -755,9 +755,13 @@ js = r'''<script>
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += tx(B0 + BW / 2 + (VID ? 36 : UP ? 30 : 24), my + 5 * NK * FK, money(seal ? fsp[g.n] : sp[g.n]), VID ? 21 : (UP ? 17 : 14) * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="end" style="font-variant-numeric:tabular-nums"');
         /* the category, then its share on its own line ("24% of profits"); once the impact share is complete it says so in words (Nirvan) */
-        var fs = VID ? 19 : UP ? 15 : 13, f2 = fs - 2, lh = (fs + 3) * FK, L2 = g.n === 2 && rpd ? (UP ? [money(DONATED) + ' in gifts paid forward', 'in full, plus 25% more'] : [money(DONATED) + ' in gifts paid', 'forward in full,', 'plus 25% more']) : ['gets ' + nm[1] + ' of profits'], y1 = my - (L2.length * lh) / 2 + 4.5 * FK, ax = UP ? B1 + 12 : B0 - 10, an = UP ? '' : ' text-anchor="end"';
+        var fs = VID ? 19 : UP ? 15 : 13, f2 = fs - 2, lh = (fs + 3) * FK, L2 = g.n === 2 && rpd ? [money(DONATED) + ' in gifts paid', 'forward in full,', 'plus 25% more'] : ['gets ' + nm[1] + ' of profits'], y1 = my - (L2.length * lh) / 2 + 4.5 * FK, ax = UP ? HX : B0 - 10, an = UP ? '' : ' text-anchor="end"';
+        g.bt = y1 - fs * FK; g.bb = y1 + lh * L2.length + 3 * FK; /* the text block, so a divider never crosses it */
         o += tx(ax, y1, nm[0], fs, ' fill="' + (g.n === 2 ? '#6152a0' : '#1b1526') + '"' + an);
         L2.forEach(function (ln, i) { o += tx(ax, y1 + lh * (i + 1), ln, f2, ' fill="#5b6478"' + an); }); });
+      /* a thin divider between the rows, lined up under "Profit split" (Nirvan); left out where a long label would cross it */
+      bands.forEach(function (g) { if (g.top <= yy + 1 || (g.n === 2 && !iop)) return; if (bands.some(function (h) { return h.bt != null && (g.n !== 2 || iop) && h.bt < g.top + 2 && h.bb > g.top - 2; })) return;
+        o += '<line x1="' + (UP ? HX : CL + 12) + '" x2="' + (UP ? VBW - 20 : B0 - 8) + '" y1="' + g.top.toFixed(1) + '" y2="' + g.top.toFixed(1) + '" stroke="#d9d3ec" stroke-width="1"/>'; });
       /* earnings tank: its tap drains from the bottom straight into the top of the first chamber */
       var c0 = C[1], lo = Math.max(T.x, c0.x), hi = Math.min(T.x + T.w, c0.x + c0.w), VX = hi - 16;
       o += S ? gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, S.pt[1], S.ph[1]) : gtube('M' + VX + ',' + (T.y + T.h) + ' V' + c0.y, d0, Math.max(d0, pipe[1])); /* the tank pours straight into Producer investment */
