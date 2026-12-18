@@ -667,7 +667,10 @@
   function evWhenTs(ev) { return tsOf(String(ev.when || '').replace(/^[A-Za-z]+,\s*/, '')); }
   function shortTitle(t) { t = String(t || ''); if (/Darren Aronofsky/.test(t)) return 'Lightning Society Film Funders Salon'; if (/Aubrey Marcus/.test(t)) return 'Austin Film Funders Salon'; return t.replace(/\s+with\s+Rick Doblin.*$/i, '').replace(/^Film Preview & /, ''); }
   function onWall(name) { return !!document.querySelector('#wat-dw .dw-card[data-id="' + low(name).replace(/"/g, '') + '"], #wat-dw .dw-chip[data-id="' + low(name).replace(/"/g, '') + '"]'); }
-  function who(name) { return onWall(name) ? '<a href="/donors#donor-' + slug(name) + '" data-evlink="1">' + esc(name) + '</a>' : esc(name); }
+  /* v20.32 (Nirvan): people with a page elsewhere on the site link there until everyone has a profile */
+  var SITE_PAGES = { 'darren aronofsky': '/about' };
+  function who(name) { if (SITE_PAGES[low(name)] && !onWall(name)) return '<a href="' + SITE_PAGES[low(name)] + '">' + esc(name) + '</a>';
+    return onWall(name) ? '<a href="/donors#donor-' + slug(name) + '" data-evlink="1">' + esc(name) + '</a>' : esc(name); }
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 
   /* what a host inspired at one evening: everything the room gave, less the host's own gift (and its
