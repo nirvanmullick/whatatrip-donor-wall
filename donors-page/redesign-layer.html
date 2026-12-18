@@ -1817,8 +1817,8 @@
 body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,116,170) !important;z-index:1000 !important;}
 #wat-dw .dw-pin{position:relative !important;top:auto !important;}
 #wat-dw .dw-tb-title{display:none !important;}
-#wat-dw#wat-dw .dw-tier-head{top:var(--header-height,58px) !important;}
-#wat-dw#wat-dw .skf-right{top:calc(var(--header-height,58px) + 14px) !important;}
+#wat-dw#wat-dw .dw-tier-head{top:var(--skr-hh,58px) !important;}   /* v20.40: the page's own --header-height reads 0 inside <main>, so level headers hid under the menu */
+#wat-dw#wat-dw .skf-right{top:calc(var(--skr-hh,58px) + 14px) !important;}
 /* Impact: one friendly sentence */
 #wat-dw .skf-lvlsum-bar.skr-imp-on{font-size:0 !important;}
 #wat-dw .skf-lvlsum-bar.skr-imp-on > *{display:none !important;}
@@ -1933,8 +1933,12 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     function start() { if (!qt && qs.length > 1) qt = setInterval(function () { show(qi + 1); }, 9000); }
   }
 
+  function setHH() { var w = document.getElementById('wat-dw'), h = document.getElementById('header'); if (!w || !h) return;
+    var v = Math.ceil(h.getBoundingClientRect().height) + 'px'; if (w.style.getPropertyValue('--skr-hh') !== v) w.style.setProperty('--skr-hh', v); }
+  window.addEventListener('resize', setHH);
   function polish(root) {
     root = root || document.getElementById('wat-dw'); if (!root) return;
+    setHH();
     /* one amount style ($100K+, $25K+, $1M+) is set where the wall builds its headers, so nothing here rewrites them */
     /* "Guided Therapy w Rick" -> "with Rick" */
     /* v20.37 (Nirvan): no emojis after perks, and "with Rick" everywhere perks are listed */
