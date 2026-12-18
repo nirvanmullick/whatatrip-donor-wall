@@ -751,7 +751,7 @@
     var sl = root.querySelector('.fmsl'), btn = root.querySelector('.fmplay'), card = root.querySelector('.fmcard');
     function moneyFull(n) { return '$' + Math.round(Math.max(0, n)).toLocaleString('en-US'); }
     function money(n) { n = Math.max(0, n);
-      if (n >= 1e6) return '$' + (Math.round(n / 1e4) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
+      if (n >= 995000) { if ([INVEST, DEFER, DONATED].some(function (f) { return Math.abs(n - f) < 1; }) && Math.round(n / 1e4) % 10) return '$' + (Math.round(n / 1e4) / 100).toFixed(2) + 'M'; return '$' + (Math.round(n / 1e5) / 10).toFixed(1) + 'M'; } /* one decimal, always ($4.0M), so moving figures never change width; only the fixed budget lines (deferred pay $1.35M) keep two (Nirvan, Dec 18) */
       if (n >= 1e3) return '$' + Math.round(n / 1e3).toLocaleString('en-US') + 'K'; return '$' + Math.round(n); }
     /* profit (Nirvan, Dec 15): 5% off the top for ongoing admin and fees, then the rest splits 50/26/24;
        the impact share stops once it is full and the rest goes 50:26 */
