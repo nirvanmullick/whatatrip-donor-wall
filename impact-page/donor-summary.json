@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T05:59:22.505Z",
+  "updated": "2026-12-18T08:54:20.252Z",
   "source": "https://whatatrip.com/donors",
-  "donors": 320,
+  "donors": 234,
   "smallest_level": {
     "label": "$5+",
     "min": 0,
@@ -10,7 +10,7 @@
   "top_donor": {
     "name": "Rachel Hamilton",
     "slug": "rachel-hamilton",
-    "given": 216105,
+    "given": 165000,
     "level": "$100K+"
   }
 }
