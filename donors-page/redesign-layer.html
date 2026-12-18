@@ -2109,3 +2109,147 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .skr-cc-sum{display:none;margin-left:14px;font-size:15px;color:#6b6585;font-weight:400;white-space:nowrap;align-self:center;}
 #wat-dw .dw-card.skf-cc:not(.is-open):hover .skr-cc-sum{display:inline;}
 </style>
+<style>
+/* v20.51 (Nirvan, Dec 18): perks open INSIDE the level, at its top, as a short invitation and a bullet list --
+   no pop-up -- and every level row (the three unclaimed ones too) shows its count and "See all perks" in the same place. */
+#wat-dw .skr-pk{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.3,.7,.2,1),opacity .3s ease,margin .38s ease;margin:0;}
+#wat-dw .skr-pk > .skr-pk-in{overflow:hidden;min-height:0;}
+#wat-dw .skr-pkon > .skr-pk{grid-template-rows:1fr;opacity:1;margin:4px 0 14px;}
+#wat-dw .dw-tier[data-open="0"] > .skr-pk{grid-template-rows:0fr;opacity:0;margin:0;}
+#wat-dw .skr-pk-box{background:#f3f0fa;border-radius:12px;padding:16px 22px 14px;margin:0 6px;font-family:"Source Sans Pro","Source Sans 3",-apple-system,system-ui,sans-serif;}
+#wat-dw .skr-pk-intro{margin:0 0 10px;font-size:15.5px;line-height:1.45;color:#2b2540;}
+#wat-dw .skr-pk-intro b{color:#4b3f86;}
+#wat-dw .skr-pk-l{margin:0;padding:0 0 0 20px;columns:2;column-gap:34px;font-size:15px;line-height:1.4;color:#2b2540;}
+#wat-dw .skr-pk-l li{break-inside:avoid;margin:0 0 6px;padding:0;list-style:disc;}
+#wat-dw .skr-pk-l li::marker{color:#8a7fc0;}
+#wat-dw .skr-pk-l li small{display:block;font-size:13px;color:#6b6485;line-height:1.35;margin-top:1px;}
+#wat-dw .skr-pk-say{margin:10px 0 0;font-size:14.5px;color:#3b3550;line-height:1.45;}
+#wat-dw .skr-pk-say a{color:#4b3f86;font-weight:600;}
+#wat-dw .skr-pkb{margin:18px 0 6px 46px;padding:16px 22px 12px;background:#f3f0fa;border-radius:12px;font-family:"Source Sans Pro","Source Sans 3",-apple-system,system-ui,sans-serif;}
+#wat-dw .skr-pkb-h{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6485;margin:0 0 10px;}
+#wat-dw .skr-pkb-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.3,.7,.2,1),opacity .3s ease;}
+#wat-dw .skr-pkb-more > div{overflow:hidden;min-height:0;}
+#wat-dw .skr-pkb.is-all .skr-pkb-more{grid-template-rows:1fr;opacity:1;}
+#wat-dw .skr-pkb-tog{display:inline-block;margin:4px 0 0;font-size:13.5px;font-weight:600;color:#5b4fa0;cursor:pointer;padding:3px 8px;margin-left:-8px;border-radius:8px;}
+#wat-dw .skr-pkb-tog:hover{background:rgba(96,78,160,.10);}
+@media (max-width:700px){#wat-dw .skr-pkb{margin:14px 0 4px;padding:14px 16px 10px;}}
+#wat-dw .skr-pk .skr-eppics{display:flex !important;gap:10px;margin:12px 0 0;}
+#wat-dw .skr-pk .skr-eppics figure{flex:0 1 180px;margin:0;}
+#wat-dw .skr-pk .skr-eppics img{width:100%;height:96px;object-fit:cover;border-radius:10px;display:block;}
+#wat-dw .skr-pk .skr-eppics figcaption{font-size:12.5px;color:#5a5373;margin-top:4px;line-height:1.3;}
+@media (max-width:700px){#wat-dw .skr-pk-l{columns:1;}#wat-dw .skr-pk-box{padding:14px 16px 12px;margin:0;}#wat-dw .skr-pk .skr-eppics figure{flex-basis:33%;}#wat-dw .skr-pk .skr-eppics img{height:70px;}}
+/* the unclaimed levels: their own pieces of header go, our count and link come in */
+#wat-dw .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-ep-left,#wat-dw .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-perkpill{display:none !important;}
+#wat-dw .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm .skf-ep-tease{display:none !important;}
+#wat-dw .dw-tier.sk-ep .sk-eprow > .skf-lvlsum,#wat-dw .dw-tier.sk-ep .sk-eprow > .skr-eppics,#wat-dw .dw-tier.sk-ep .sk-eprow > .sk-epb{display:none !important;}
+#wat-dw .sk-eph .skr-hc{margin-left:12px;font-size:12.5px;font-weight:600;color:#7a7493;letter-spacing:.02em;text-transform:none;white-space:nowrap;}
+#wat-dw .sk-eph .skp-seeperks{margin-left:auto;margin-right:14px;font-size:13px;font-weight:600;color:#5b4fa0;white-space:nowrap;cursor:pointer;letter-spacing:0;text-transform:none;padding:4px 8px;border-radius:8px;}
+#wat-dw .sk-eph .skp-seeperks:hover{background:rgba(96,78,160,.10);}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > span.skr-hc{display:inline !important;margin-left:12px !important;font-size:12.5px !important;font-weight:600 !important;color:#7a7493 !important;letter-spacing:.02em !important;text-transform:none !important;flex:0 0 auto !important;}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks span{letter-spacing:0 !important;text-transform:none !important;font:inherit !important;margin:0 !important;color:#5b4fa0 !important;}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm .skf-ep-tease{display:none !important;}
+@media (max-width:700px){#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > span.skr-hc{display:none !important;}#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks{margin-right:20px !important;padding:3px 8px !important;font-size:12px !important;}}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr em{line-height:1 !important;display:inline-block !important;transform-origin:50% 55% !important;width:auto !important;min-width:0 !important;flex:0 0 auto !important;}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks .skp-sp-s{display:none !important;}
+@media (max-width:760px){#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks .skp-sp-l{display:none !important;}#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks .skp-sp-s{display:inline !important;}}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks{flex:0 0 auto !important;margin:0 58px 0 0 !important;font-size:13px !important;font-weight:600 !important;color:#5b4fa0 !important;letter-spacing:0 !important;text-transform:none !important;padding:4px 8px !important;line-height:1.2 !important;}
+#wat-dw .skr-pkon > .dw-tier-head .skp-seeperks,#wat-dw .sk-eprow.skr-pkon .skp-seeperks{background:rgba(96,78,160,.12);}
+#wat-dw .skp-seeperks .skp-sp-s{display:none;}
+@media (max-width:760px){#wat-dw .skp-seeperks .skp-sp-l{display:none;}#wat-dw .skp-seeperks .skp-sp-s{display:inline;}#wat-dw .sk-eph .skp-seeperks{display:inline-block !important;margin-right:6px;font-size:12px;padding:3px 8px;}}
+#wat-dw .sk-eprow > .sk-eph em{transition:transform .3s ease;}
+#wat-dw .sk-eprow.skr-pkon > .sk-eph em{transform:rotate(90deg);}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > b{font-weight:700 !important;}
+@media (max-width:760px){
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm{white-space:normal !important;overflow:visible !important;align-items:center;}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > span:not(.skr-hc):not(.skf-ep-tease){flex:1 1 auto !important;min-width:0;white-space:normal !important;font-size:13px !important;letter-spacing:.06em !important;line-height:1.3 !important;}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks{margin:0 22px 0 8px !important;padding:0 4px !important;}
+}
+</style>
+<script>
+(function () {
+  var clean = function (t) { return (window.skrCleanPerk ? window.skrCleanPerk(t) : String(t || '').replace(/\s+/g, ' ').trim()); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var INTRO = 'Join us at this level to have a <b>tremendous impact</b> and help bring this film out. Along with helping bring Rick\u2019s story to the screen in a major way, here are some of the perks you would get:';
+  function itemsOf(lis) {
+    var out = [];
+    [].forEach.call(lis, function (li) {
+      var c = li.cloneNode(true), sub = c.querySelector('.sk-pk-sub'), info = li.querySelector('.skf-info');
+      var note = sub ? clean(sub.textContent) : (info ? clean(info.getAttribute('data-note')) : '');
+      if (sub) sub.remove(); [].forEach.call(c.querySelectorAll('button,.skf-pk-ico'), function (b) { b.remove(); });
+      var t = clean(c.textContent); if (t) out.push([t, note]);
+    });
+    return out;
+  }
+  function panel(items, extra) {
+    var d = document.createElement('div'); d.className = 'skr-pk';
+    d.innerHTML = '<div class="skr-pk-in"><div class="skr-pk-box"><p class="skr-pk-intro">' + INTRO + '</p><ul class="skr-pk-l">' +
+      items.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; }).join('') + '</ul></div></div>';
+    if (extra) d.querySelector('.skr-pk-box').appendChild(extra);
+    return d;
+  }
+  function seeBtn() { var s = document.createElement('span'); s.className = 'skp-seeperks'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.innerHTML = '<span class="skp-sp-l">See all perks \u203a</span><span class="skp-sp-s">Perks</span>'; return s; }
+  function paintPk() {
+    var root = document.getElementById('wat-dw'); if (!root) return;
+    /* levels with names: the perks sit at the BOTTOM of the level, after the names and the impact line --
+       a few, then "See all N perks" (Nirvan, Dec 18) */
+    [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep)'), function (t) {
+      var sp = t.querySelector(':scope > .dw-tier-head .skp-sp-l'); if (sp && sp.textContent !== 'See all perks \u203a') sp.textContent = 'See all perks \u203a';
+      var bd = t.querySelector(':scope > .dw-tier-body'); if (!bd) return;
+      var have = t.querySelector('.skr-pkb'), ls = t.querySelector('.skf-lvlsum.skf-lvlsum-own');
+      if (have) { if (ls && have.previousElementSibling !== ls) ls.after(have); return; }
+      var lis = t.querySelectorAll(':scope > .skf-lvlpk .skf-pk-l > li'); if (!lis.length) return;
+      var it = itemsOf(lis), FEW = 4;
+      var li = function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; };
+      var amt = (t.querySelector('.dw-tier-amt') || {}).textContent || '', cr = (t.querySelector('.dw-tier-credit') || {}).textContent || '';
+      var d = document.createElement('div'); d.className = 'skr-pkb';
+      d.innerHTML = '<div class="skr-pkb-h"></div><ul class="skr-pk-l">' + it.slice(0, FEW).map(li).join('') + '</ul>' +
+        (it.length > FEW ? '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.slice(FEW).map(li).join('') + '</ul></div></div><span class="skr-pkb-tog" role="button" tabindex="0">See all ' + it.length + ' perks</span>' : '');
+      d.querySelector('.skr-pkb-h').textContent = amt.replace(/\s+/g, '') + ' ' + cr.replace(/\s+/g, ' ').trim() + ' perks';
+      d._n = it.length; if (ls) ls.after(d); else bd.appendChild(d);
+    });
+    [].forEach.call(root.querySelectorAll('.dw-tier.sk-ep .sk-eprow'), function (row) {
+      var h = row.querySelector(':scope > .sk-eph'); if (!h) return;
+      var hm = h.querySelector('.skf-hm'), hr = h.querySelector('.skf-hr');
+      if (hm && !hm.querySelector('.skr-hc')) { var c = document.createElement('span'); c.className = 'skr-hc'; c.textContent = 'Inquire within'; var cr = hm.querySelector('span:not(.skf-ep-tease)'); if (cr) cr.parentNode.insertBefore(c, cr.nextSibling); else hm.appendChild(c); }
+      if (hr && !hr.querySelector('.skp-seeperks')) { var em = hr.querySelector('em'); var s = seeBtn(); if (em) hr.insertBefore(s, em); else hr.appendChild(s); }
+      if (row.querySelector(':scope > .skr-pk')) return;
+      var lis = row.querySelectorAll('.sk-epb li'); if (!lis.length) return;
+      var extra = document.createDocumentFragment();
+      var pics = row.querySelector(':scope > .skr-eppics'); if (pics) extra.appendChild(pics.cloneNode(true));
+      var say = row.querySelector('.skf-lvlsum-say'); if (say) { var p = document.createElement('p'); p.className = 'skr-pk-say'; p.innerHTML = say.innerHTML; extra.appendChild(p); }
+      h.parentNode.insertBefore(panel(itemsOf(lis), extra), h.nextSibling);
+    });
+  }
+  window.skrPaintPk = paintPk;
+  /* the rows: a tap opens or closes the level's perks. No pop-up. */
+  window.dwEpPop = function (row) {
+    if (!row) return false; paintPk();
+    if (!row.querySelector(':scope > .skr-pk')) return false;
+    row.classList.toggle('skr-pkon');
+    var h = row.querySelector(':scope > .sk-eph'); if (h) h.setAttribute('aria-expanded', row.classList.contains('skr-pkon') ? 'true' : 'false');
+    return true;
+  };
+  function showAll(d, on) { d.classList.toggle('is-all', on); var g = d.querySelector('.skr-pkb-tog'); if (g) g.textContent = on ? 'Show fewer' : 'See all ' + d._n + ' perks'; }
+  window.dwPerksPop = function (tier) {
+    if (!tier) return false; if (tier.classList.contains('sk-ep')) return true; paintPk();
+    var d = tier.querySelector(':scope > .dw-tier-body > .skr-pkb'); if (!d) return false;
+    var go = function () { showAll(d, true); setTimeout(function () { var r = d.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - Math.max(120, (window.innerHeight - r.height) / 2), behavior: 'smooth' }); }, 420); };
+    if (tier.dataset.open !== '1') { var tg = tier.querySelector(':scope > .dw-tier-head .dw-tier-toggle'); if (tg) window.skrTap(tg); setTimeout(go, 250); } else go();
+    return true;
+  };
+  document.addEventListener('click', function (ev) {
+    var g = ev.target.closest && ev.target.closest('#wat-dw .skr-pkb-tog'); if (!g) return;
+    ev.stopPropagation(); var d = g.closest('.skr-pkb'); showAll(d, !d.classList.contains('is-all'));
+  }, true);
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var s = t.closest && t.closest('#wat-dw .sk-eph .skp-seeperks');
+    if (s) return;   /* the row's own handler opens it */
+    var tg = t.closest && t.closest('#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-toggle');
+    if (tg && !(t.closest('.skp-seeperks'))) { var tier = tg.closest('.dw-tier'); if (tier && tier.dataset.open === '1') tier.classList.remove('skr-pkon'); }
+    var all = t.closest && t.closest('#wat-dw .skf-allbtn[data-all="0"]');
+    if (all) [].forEach.call(document.querySelectorAll('#wat-dw .skr-pkon'), function (e) { e.classList.remove('skr-pkon'); });
+  }, true);
+  var n = 0; (function go() { paintPk(); if (++n < 40) setTimeout(go, n < 10 ? 300 : 1500); })();
+})();
+</script>
