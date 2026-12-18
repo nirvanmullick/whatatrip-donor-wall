@@ -969,6 +969,8 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
     var from = nCh && !nEv && !M.funds.length ? nChP : nEv && !nCh && !M.funds.length ? nEvP : 0;
     var lede = esc(lf) + V + list(acts) +
       (M.inspired > 0 ? ', raising ' + (given > 0 ? 'another ' : '') + '<span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button></span> from ' + (from ? from + (from === 1 ? ' person' : ' people') : 'others') : '') + '.';
+    /* v20.48 (Nirvan): a lone gift says why it was given */
+    if (acts.length === 1 && given > 0 && !(M.inspired > 0)) lede = lede.replace(/\.$/, '') + ' to help bring Rick\u2019s story to the screen.';
     /* v20.22 (Nirvan): someone who only hosted reads "Vicky has co-hosted 1 event, raising $56,510 from 15 people." */
     var hostOnly = !given && !nCh && !M.funds.length && M.evs.length && !M.otherEv.length && !M.spon;
     if (hostOnly) {
@@ -982,7 +984,7 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
       /* v20.35: one event -> the real figure its section shows, not the rounded level figure */
       if (M.evs.length === 1 && M.evs[0].total > 0) nt = nt.replace(/helped raise (over )?\$[\d,]+( for the film)?/, 'raised ' + money(M.evs[0].total));
       lede = esc(ff) + ' ' + esc(nt) + '.';
-      if (M.spon && M.spon.ig) lede += '<span class="skr-ig"><a href="https://www.instagram.com/' + esc(M.spon.ig) + '/" target="_blank" rel="noopener">Follow @' + esc(M.spon.ig) + ' on Instagram \u203a</a></span>';
+      if (M.spon && M.spon.ig) lede += '<span class="skr-igh" hidden data-ig="' + esc(M.spon.ig) + '"></span>';   /* v20.48: shown as the usual handle line under the name */
     }
     else if (M.spon && !given && !nCh) {
       var sT = 0; M.evs.forEach(function (e) { sT += e.total; });
@@ -994,7 +996,7 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
       lede = SPONSORS[M.pid]
         ? esc(ff) + ' sponsored ' + (nS === 1 ? 'one of our fundraising salons, ' : nS + ' of our fundraising salons, ') + list(evNames) + ', helping raise <b>over ' + money(over) + '</b> for the film.'
         : esc(ff) + ' helped make ' + list(evNames) + ' possible, ' + (nS === 1 ? 'an evening that' : 'evenings that') + ' raised <b>over ' + money(over) + '</b> for the film.';
-      if (M.spon.ig) lede += '<span class="skr-ig"><a href="https://www.instagram.com/' + esc(M.spon.ig) + '/" target="_blank" rel="noopener">Follow @' + esc(M.spon.ig) + ' on Instagram \u203a</a></span>';
+      if (M.spon.ig) lede += '<span class="skr-igh" hidden data-ig="' + esc(M.spon.ig) + '"></span>';   /* v20.48: shown as the usual handle line under the name */
     }
     /* v20.26 (Nirvan): say when someone's matching challenge doubled their gift */
     var mts = M.rows.filter(function (r) { return r.k === 'gift' && r.mt; });
@@ -1096,6 +1098,19 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
       var sec = c.closest('.dw-tier'), cr = sec && sec.querySelector('.dw-tier-credit'); if (!cr) return;
       var lv = cr.textContent.replace(/\s+/g, ' ').trim().toLowerCase().replace(/\b[a-z]/g, function (m) { return m.toUpperCase(); });
       w.insertAdjacentHTML('afterbegin', '<span class="skp-lvl">' + esc(lv) + ' \u00b7 </span>');
+    });
+    /* v20.48 (Nirvan): a venue or sponsor's Instagram uses the same handle line as everyone else's (Blake, David Choe) */
+    [].forEach.call(root.querySelectorAll('.dw-card.skp-on'), function (c) {
+      var g = c.querySelector('.skr-igh'), hd = c.querySelector(':scope > .dw-card-head'); if (!g || !hd || hd.querySelector('.dw-igline')) return;
+      var h = g.getAttribute('data-ig'), w = hd.querySelector('.dw-when') || hd.querySelector('.sk-nl'); if (!h || !w) return;
+      w.insertAdjacentHTML('afterend', '<div class="dw-igline"><a class="dw-ig" href="https://www.instagram.com/' + esc(h) + '/" target="_blank" rel="noopener noreferrer" aria-label="' + esc(h) + ' on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.3" r="1.15" fill="currentColor" stroke="none"/></svg>@' + esc(h) + '</a></div>');
+    });
+    /* v20.48 (Nirvan): hovering the Unnamed Community Credit says how many people gave how much */
+    [].forEach.call(root.querySelectorAll('.dw-card.skf-cc'), function (c) {
+      var nl = c.querySelector('.dw-card-head .sk-nl'); if (!nl || nl.querySelector('.skr-cc-sum')) return;
+      var nb = c.querySelector('.skf-cc-sub b'), amt = c.querySelector('.skf-cc-amt .dw-num'); if (!nb || !amt) return;
+      var nm = nl.querySelector('.dw-name'); if (!nm) return;
+      nm.insertAdjacentHTML('afterend', '<span class="skr-cc-sum">' + esc(nb.textContent.trim()) + ' people contributed ' + esc(amt.textContent.trim()) + '</span>');
     });
   }
   document.addEventListener('click', function (ev) {
@@ -2080,4 +2095,17 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 /* v20.47 (Nirvan): each level's amount sits right next to its name. The amounts are right-aligned in a narrow
    column, so the + signs line up and the names start close to them, on every level row, open or pinned */
 #wat-dw#wat-dw .dw-tier-head .dw-tier-amt,#wat-dw#wat-dw .sk-eph .skf-hm > b{width:3.9em !important;min-width:3.9em !important;flex:0 0 3.9em !important;text-align:right !important;margin-right:.35em !important;}
+#wat-dw#wat-dw .dw-tier-head .dw-tier-amt{margin-right:calc(.35em + var(--skr-amt-fix,0px)) !important;}
+@media (max-width:767px){#wat-dw#wat-dw .dw-tier-head .dw-tier-amt{--skr-amt-fix:-4px;}}
+
+/* v20.48 (Nirvan): the row highlight and the open panel start well left of the photo, not tight against it */
+@media(min-width:900px){
+  #wat-dw.sk-full .dw-card-list::before{left:calc(var(--sk-pl,0px) - 10px) !important;width:calc(var(--sk-pw,100%) + 10px) !important;}
+  #wat-dw.sk-full .dw-card-list:not(.is-open):hover::before{width:calc(100% - var(--sk-pl,0px) + 10px) !important;}
+}
+/* v20.48 (Nirvan): every story bubble is centered */
+#wat-dw#wat-dw .skp .skp-lede,#wat-dw#wat-dw .skp.skp-lite .skp-lede,#wat-dw#wat-dw .skp .skp-lede.skp-lede-m{text-align:center !important;}
+#wat-dw .skp .skr-igh{display:none !important;}
+#wat-dw .skr-cc-sum{display:none;margin-left:14px;font-size:15px;color:#6b6585;font-weight:400;white-space:nowrap;align-self:center;}
+#wat-dw .dw-card.skf-cc:not(.is-open):hover .skr-cc-sum{display:inline;}
 </style>
