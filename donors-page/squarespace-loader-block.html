@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <div id="wat-donors-mount" class="wat-ld-wait">
-  <div class="watld"><div class="watld-dw"><div class="watld-dw-mid" role="status" aria-label="Loading the donor wall"><div class="watld-rk"><i class="watld-ring"></i><img alt="" width="124" height="124" src="https://pledgeling-res.cloudinary.com/image/upload/c_thumb,g_face,z_0.7,f_auto,h_440,w_440,q_80/v1/prod-media/images/fundraiser_landing_pages/Gi3SsICSnaakROU6zCbf_1WHAT_A_TRIP_Deck_5_25_2026.001.jpeg"></div><div class="watld-tx"><div class="watld-big">Loading<span class="watld-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="watld-sub"><span><b class="watld-n">282</b> donors,</span> <span>credit levels,</span> <span>and donor perks</span></div></div></div></div></div>
+  <div class="watld"><div class="watld-dw"><div class="watld-dw-mid" role="status" aria-label="Loading the donor wall"><div class="watld-rk"><i class="watld-ring"></i><img alt="" width="124" height="124" src="https://pledgeling-res.cloudinary.com/image/upload/c_thumb,g_face,z_0.7,f_auto,h_440,w_440,q_80/v1/prod-media/images/fundraiser_landing_pages/Gi3SsICSnaakROU6zCbf_1WHAT_A_TRIP_Deck_5_25_2026.001.jpeg"></div><div class="watld-tx"><div class="watld-big">Loading<span class="watld-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="watld-sub"><span>our community</span> <span>of <b class="watld-n">282</b></span> <span>supporters</span></div></div></div></div></div>
 </div>
 <style>
   #wat-donors-mount.wat-ld-wait { min-height: 600px; }
@@ -77,9 +77,12 @@
   /* where Rick's portrait will be on the wall: [window width, left, top, size, headline left, headline size], all
      measured from the top-left of this block. This browser's own last measurement if the window is the same width,
      else the nearest of a table measured on the live page 11/13/2026. */
-  var W = window.innerWidth, g = null, T = [[360,12,151,92,119,18.9],[390,11,154,92,118,20.3],[430,8,152,104,127,22.4],[600,-1,133,104,118,24],[700,-4,133,104,115,24],[800,58,224,112,196,33.6],[900,74,235,112,212,37.8],[1024,84,237,124,238,43],[1150,94,135,124,248,44],[1280,105,131,150,293,44],[1440,118,131,150,306,44],[1700,138,131,150,326,44]];
+  var W = window.innerWidth, g = null, T = [[360,34,152,92,141,18.9],[390,34,141,92,141,20.3],[430,34,138,104,153,22.4],[600,35,133,104,154,24],[700,38,133,104,157,24],[760,40,133,104,159,24],[761,55,186,112,193,32],[799,58,188,112,196,33.6],[899,65,175,112,203,37.8],[900,74,134,76,170,34],[1024,84,134,76,180,34],[1099,90,89,76,186,34],[1100,35,89,76,131,34],[1150,37,89,76,133,34],[1280,41,89,76,137,34],[1440,46,89,76,142,34],[1700,54,89,76,150,34]];   /* v20.49: re-measured for the new header (Dec 18) */
   try { var k = JSON.parse(localStorage.getItem('wat-dw-rk') || 'null'); if (k && k.length === 6 && Math.abs(k[0] - W) <= 2) g = k; } catch (e) {}
-  if (!g) { g = T[0]; for (var i = 1; i < T.length; i++) if (Math.abs(T[i][0] - W) < Math.abs(g[0] - W)) g = T[i]; }
+  if (!g) { g = T[0]; for (var i = 1; i < T.length; i++) if (Math.abs(T[i][0] - W) < Math.abs(g[0] - W)) g = T[i];
+    /* between two widths with the same layout, slide in proportion (the header is centred, so it moves with the window) */
+    for (var j = 0; j + 1 < T.length; j++) { var a = T[j], z = T[j + 1];
+      if (W > a[0] && W < z[0] && a[2] === z[2] && a[3] === z[3]) { var f = (W - a[0]) / (z[0] - a[0]); g = [W, Math.round(a[1] + f * (z[1] - a[1])), a[2], a[3], Math.round(a[4] + f * (z[4] - a[4])), a[5]]; break; } } }
   var s = root.style;
   s.setProperty('--rk-l', g[1] + 'px'); s.setProperty('--rk-t', g[2] + 'px'); s.setProperty('--rk-s', g[3] + 'px');
   s.setProperty('--rk-g', Math.max(14, g[4] - g[1] - g[3]) + 'px'); s.setProperty('--rk-f', g[5] + 'px');
