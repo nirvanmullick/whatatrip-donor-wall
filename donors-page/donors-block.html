@@ -31212,6 +31212,19 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   #wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow:not(.skr-open) > .sk-eph .skf-hm .skf-ep-tease::before{content:"Click to see more  \00b7  ";font-style:normal;font-weight:600;color:#5b4fa0;}
 }
 @media (max-width:700px){#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .dw-tier-toggle > .dw-tier-amt{flex:0 0 70px !important;width:70px !important;}#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > b{flex:0 0 74px !important;width:74px !important;}#wat-dw.skr.sk-full.dw-skin .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > span:not(.skf-ep-tease){overflow:visible !important;text-overflow:clip !important;letter-spacing:.06em !important;font-size:12px !important;}#wat-dw.skr.sk-full.sk-credits .dw-tier:not(.sk-ep) > .dw-tier-head > .dw-tier-toggle > .dw-tier-credit{letter-spacing:.06em !important;font-size:12px !important;}}
+@media (min-width:1100px){
+#wat-dw.skr.skr-wide .skf-right .skf-slid:not(.skr-all) .skf-slid-c.skr-extra{display:none !important;}
+#wat-dw.skr .skr-moreperks{display:block;width:100%;margin:10px 0 4px;padding:10px 14px;border:1px solid #cfc6ea;border-radius:12px;background:#fff;color:#4a3f86;font:inherit;font-weight:700;font-size:14px;cursor:pointer;}
+#wat-dw.skr .skr-moreperks:hover{background:#f4f1fb;}
+#wat-dw.skr .skf-right > .skr-levels .skr-lv-h{display:flex;width:100%;align-items:center;cursor:pointer;margin:0;padding:4px 0;}
+#wat-dw.skr .skf-right > .skr-levels .skr-lv-chev{display:inline;margin-left:auto;font-size:20px;letter-spacing:0;transition:transform .15s;}
+#wat-dw.skr .skf-right > .skr-levels:not(.is-open) .skr-lv-rows{display:none;}
+#wat-dw.skr .skf-right > .skr-levels.is-open .skr-lv-chev{transform:rotate(90deg);}
+#wat-dw.skr .skf-right > .skr-levels{margin-top:14px;}
+#wat-dw.skr .skf-right > .skf-prog{order:1;}#wat-dw.skr .skf-right > .skf-slid{order:2;}#wat-dw.skr .skf-right > .skf-recent{order:3;}#wat-dw.skr .skf-right > .skr-levels{order:4;}
+}
+#wat-dw.skr .skr-hc{margin-left:12px;font-size:12.5px;font-weight:600;color:#7a7493;letter-spacing:.02em;text-transform:none;white-space:nowrap;}
+@media (max-width:700px){#wat-dw.skr .skr-hc{display:none;}}
 /* v20.6 (Nirvan, Dec 17): recent donations = 5 latest with more air */
 #wat-dw.skr .skf-recent-l > .skf-rc:nth-child(n+7){display:none !important;}
 #wat-dw.skr .skf-recent-l > .skf-rc{padding-top:9px !important;padding-bottom:9px !important;}
@@ -31260,9 +31273,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     if (wide) {
       if (right.parentNode !== top) top.appendChild(right);
       if (right.firstElementChild !== prog) right.insertBefore(prog, right.firstElementChild);
-      if (prog.nextElementSibling !== lv) right.insertBefore(lv, prog.nextSibling);
-      if (rec && lv.nextElementSibling !== rec) right.insertBefore(rec, lv.nextSibling);
-      if (slid && right.lastElementChild !== slid) right.appendChild(slid);
+      /* v20.11 (Nirvan, Dec 18): goal, then the picture perks, then recent donations, then the level list folded */
+      if (slid && prog.nextElementSibling !== slid) right.insertBefore(slid, prog.nextSibling);
+      if (rec && slid && slid.nextElementSibling !== rec) right.insertBefore(rec, slid.nextSibling);
+      if (right.lastElementChild !== lv) right.appendChild(lv);
     } else {
       /* phone and tablet (Nirvan, Dec 17): names come right after the goal; the levels,
          recent donations and perks follow the whole wall */
@@ -31294,6 +31308,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       var n = sec.querySelectorAll('.dw-card, .dw-chip').length;
       total += n;
       if (!sec.id) sec.id = 'skr-tier-' + i;
+      var cr = tog && tog.querySelector('.dw-tier-credit');   /* v20.11: the count on the level's own header */
+      if (cr) { var hc = tog.querySelector('.skr-hc'); if (!hc) { hc = document.createElement('span'); hc.className = 'skr-hc'; cr.parentNode.insertBefore(hc, cr.nextSibling); }
+        var ht = n + (n === 1 ? ' supporter' : ' supporters'); if (hc.textContent !== ht) hc.textContent = ht; }
       rows.push('<button type="button" class="skr-lv" data-skr-to="' + sec.id + '"><span class="skr-lv-a">' + esc(amt.replace(/,000,000\+$/, 'M+').replace(/,000\+$/, 'K+')) +
         '</span><span class="skr-lv-n">' + esc(name) + '</span><span class="skr-lv-c">' + n + '</span></button>');
     });
@@ -31337,6 +31354,20 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     });
   }
 
+  /* v20.11 (Nirvan, Dec 18): show the first 4 perks with pictures; the rest open with one button (nothing removed) */
+  function foldPerks(root) {
+    var s = root.querySelector('.skf-right .skf-slid'); if (!s || !root.classList.contains('skr-wide')) return;
+    var cs = [].slice.call(s.querySelectorAll('.skf-slid-c')), shown = 0, extra = 0;
+    cs.forEach(function (c) { var x = !(c.querySelector('img') && shown < 4); if (!x) shown++; else extra++; if (c.classList.contains('skr-extra') !== x) c.classList.toggle('skr-extra', x); });
+    var b = s.querySelector('.skr-moreperks');
+    if (extra && !b) { b = document.createElement('button'); b.type = 'button'; b.className = 'skr-moreperks'; s.appendChild(b); }
+    if (b) { var t = s.classList.contains('skr-all') ? 'Show fewer perks' : 'Show ' + extra + ' more perks ›'; if (b.textContent !== t) b.textContent = t; }
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('#wat-dw .skr-moreperks'); if (!b) return;
+    ev.stopPropagation(); var s = b.closest('.skf-slid'); s.classList.toggle('skr-all'); foldPerks(document.getElementById('wat-dw'));
+  }, true);
+
   function paintEP(root) {
     [].forEach.call(root.querySelectorAll('.sk-eprow'), function (row) {
       var b = row.querySelector('.sk-epb');
@@ -31359,7 +31390,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var root = document.getElementById('wat-dw');
     if (!root || !root.classList.contains('dw-ready')) return false;
     root.classList.add('skr');
-    placeRight(root); paintCards(root); paintEP(root); try { if (window.dwPaintProfiles) window.dwPaintProfiles(root); } catch (e) {}
+    placeRight(root); paintCards(root); paintEP(root); foldPerks(root); try { if (window.dwPaintProfiles) window.dwPaintProfiles(root); } catch (e) {}
     if (!root.classList.contains('skr-placed')) root.classList.add('skr-placed');
     if (!root._skrSized) { root._skrSized = 1; setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 300); }
     return true;
