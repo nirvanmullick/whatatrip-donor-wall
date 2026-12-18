@@ -25905,7 +25905,9 @@ window.dwResize = (function () {
         var nm = null;
         [].forEach.call(body.querySelectorAll('.dw-lname, .dw-chip-who'), function (n) {
           if (!nm && n.getClientRects().length) nm = n; });
-        if (nm) {
+        var mlk = innerWidth + '|' + (document.fonts ? document.fonts.status : '') + '|' + t.dataset.open;   /* v20.51: once per width, not every tick */
+        if (nm && grid._mlk !== mlk) {
+          grid._mlk = mlk;
           setML(grid, '0px');
           var dn = Math.round(lab.getBoundingClientRect().left -
                               nm.getBoundingClientRect().left);
@@ -25915,8 +25917,7 @@ window.dwResize = (function () {
       var amt = head.querySelector('.dw-tier-amt');
       var foot = body.querySelector(':scope > .skf-lvlsum');
       if (!foot || !amt || !amt.getClientRects().length || !foot.getClientRects().length) return;
-      setML(foot, '0px');
-      var d = Math.round(foot.getBoundingClientRect().left -
+      var d = Math.round(foot.getBoundingClientRect().left - (parseFloat(foot.style.marginLeft) || 0) -
                          amt.getBoundingClientRect().left);
       if (d > 0 && d < 280) {
         setML(foot, (-d) + 'px');
@@ -26703,7 +26704,9 @@ window.dwResize = (function () {
        Placed between the head and the perk body, which puts it in the same slot a level's
        first name occupies -- and, being a DOM move rather than a grid `order`, it lands in
        the right place whether the row is laid out as a grid or as plain blocks. */
-    if (foot.previousElementSibling !== head || foot.parentNode !== row)
+    var fprev = foot.previousElementSibling;
+    if (fprev && fprev.classList.contains('skr-pk')) fprev = fprev.previousElementSibling;   /* v20.51 perks panel */
+    if (fprev !== head || foot.parentNode !== row)
       row.insertBefore(foot, body === row ? null : body);
     if (foot.dataset.skfTxt === txt) return;
     foot.dataset.skfTxt = txt;
@@ -33972,6 +33975,8 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hm > span:not(.skr-hc):not(.skf-ep-tease){flex:1 1 auto !important;min-width:0;white-space:normal !important;font-size:13px !important;letter-spacing:.06em !important;line-height:1.3 !important;}
 #wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > .skp-seeperks{margin:0 22px 0 8px !important;padding:0 4px !important;}
 }
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow > .sk-eph .skf-hr > em{transform:translateY(4px) !important;transition:transform .3s ease;}
+#wat-dw#wat-dw.skr .dw-tier.sk-ep .sk-eprow.skr-pkon > .sk-eph .skf-hr > em{transform:translateY(3px) rotate(90deg) !important;}
 </style>
 <script>
 (function () {
