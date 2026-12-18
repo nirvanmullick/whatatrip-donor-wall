@@ -16069,6 +16069,7 @@ window.dwResize = (function () {
       foot:'Help raise over $5,000 and you can also get a credit here.' }
   ];
 
+  var SVC_BAND_500 = { min:500, tier:500, label:'worth over $500', plus:'$500+' };
   var SHOW_EMPTY_CREDIT_TIERS = true;   // show unfilled credit tiers as "still available"
   var COUNT_HELPED_TOWARD_TIER = false;  // v19.37 (Nirvan, 2026-11-12): money a matching challenge UNLOCKED no longer lifts the challenger's credit level -- only their own giving does. It is still shown as "helped raise".
   var COMPACT_BELOW = 1000;             // under this, show a compact NAME LIST (click a name for details)
@@ -16177,7 +16178,7 @@ window.dwResize = (function () {
        helping". Never money (see kind:'service' above). Seatopia: fish and food for the Ojai Tea Time and the Santa
        Monica salon. Bill Moses: his Ojai studio for Ojai Tea Time. Annika West: special guest + co-host of Ojai Tea Time.
        Wild Qi (Ojai): lent cushions and back jacks for Ojai Tea Time ($500 level). */
-    { name:'Seatopia', over:5000, kind:'service', note:'donated fish and food valued at over $5,000 for our fundraising events in Ojai and Santa Monica' },
+    { name:'Seatopia', over:500, credit:500, kind:'service', note:'donated fish and food for our fundraising events in Ojai and Santa Monica' }   /* v20.50 (Nirvan, Dec 18): $500 level, not $5,000 */,
     { name:'Bill Moses', over:25000, kind:'service', note:'donated his Ojai studio for Ojai Tea Time with Rick Doblin, an event that helped raise over $60,000' },
     { name:'Annika West', over:5000, kind:'service', note:'was the special guest and co-host of Ojai Tea Time with Rick Doblin, an event that helped raise over $60,000' },
     { name:'Wild Qi', over:500, kind:'service', note:'lent cushions and back jacks to support Ojai Tea Time with Rick Doblin' },
@@ -16507,7 +16508,7 @@ window.dwResize = (function () {
       var time = h.time || (h.ts ? relTime(h.ts) : '');
       add(h.name, { kind: h.kind || 'other', amount: h.amount, note: h.note,
                     // `over` is the publishable figure for the night -- see HELPED_RAISE
-                    over: (h.over != null ? h.over : null),
+                    over: (h.over != null ? h.over : null), credit: h.credit || null,
                     raised: (h.raised != null ? h.raised : h.amount),
                     supporters: h.supporters || [], people: h.people, co: !!h.co,
                     event: h.event || null, hosts: h.event ? EVENT_HOSTS[h.event] : null, _host: h.name,
@@ -16661,6 +16662,11 @@ window.dwResize = (function () {
             if (!p.band || RAISE_BANDS[i].tier > p.band.tier) p.band = RAISE_BANDS[i];
             break;
           }
+        }        /* v20.50 (Nirvan, Dec 18: Seatopia's fish belong at the $500 level): a donated SERVICE under $5,000 marked credit:500 is credited
+           at the $500 level. Only those -- an evening that took under $5,000 still earns no band. */
+        if (!h.band && h.kind === 'service' && h.credit === 500) {
+          h.band = SVC_BAND_500;
+          if (!p.band || SVC_BAND_500.tier > p.band.tier) p.band = SVC_BAND_500;
         }
       });
       // what this person is credited with IN MONEY: their gifts, plus challenge dollars
@@ -21828,8 +21834,15 @@ window.dwResize = (function () {
       if ((a.textContent || '').trim() !== want) a.textContent = want;
     });
   }
+  var indKey = '';
   function setIndents() {
     setAmountLength();
+    /* v20.50 (speed): apply() runs this on every pass, and clearing --sk-amtw to measure made the browser lay out the
+       whole wall twice each time. The answer only changes with the window width, the fonts or the amounts shown. */
+    var k = window.innerWidth + '|' + ((document.fonts && document.fonts.status) || '') + '|' +
+      [].map.call(root.querySelectorAll('.dw-tier-head .dw-tier-amt'), function (a) { return a.textContent; }).join(',');
+    if (k === indKey && root.style.getPropertyValue('--sk-amtw')) return;
+    indKey = k;
     var secs = [], gap = 11;
     root.style.removeProperty('--sk-amtw');
     [].forEach.call(root.querySelectorAll('.dw-tier'), function (sec) {
@@ -24549,20 +24562,63 @@ window.dwResize = (function () {
     }, 0);
   });
 
+  /* v20.50 (speed; Nirvan, Dec 18: "huge gaps of blank things until the names load in"). The page could not paint
+     while this ran: every card was measured one at a time, each measurement right after the last card's write, so the
+     browser laid the whole 26,000-element wall out again for every card -- over a thousand times -- and the warm-up
+     pass below opened every card of every level to measure it. Now:
+       - shut cards are measured in three sweeps (undo, read all, write all): three layouts instead of one per card;
+       - a level's warm-up (which only matters once someone opens a card there) runs at once only for a level with an
+         open card, and for the rest one level at a time in the quiet moments after the wall is showing. */
+  var mqQ = [], mqT = 0;
+  function mqPump() {
+    mqT = 0;
+    var r = document.getElementById('wat-dw');
+    var at = r && r._skrShownAt;
+    if (!at) { if (r && r.classList.contains('skr-placed')) r._skrShownAt = Date.now(); mqT = setTimeout(mqPump, 400); return; }
+    if (Date.now() - at < 1500) { mqT = setTimeout(mqPump, 300); return; }
+    var t = mqQ.shift();
+    if (t && t.isConnected) measureLevel(t);
+    if (mqQ.length) mqT = setTimeout(mqPump, 120);
+  }
+  function mqAdd(t) { if (mqQ.indexOf(t) < 0) mqQ.push(t); if (!mqT) mqT = setTimeout(mqPump, 120); }
+  function sizeShut(list) {
+    var rows = [];
+    list.forEach(function (card) { openRoom(card); if (card.classList.contains('skf-tight')) card.classList.remove('skf-tight'); });
+    list.forEach(function (card) {
+      var box = card.getBoundingClientRect(); if (!box.width) return;
+      var nm = card.querySelector('.dw-lname'); if (!nm) { rows.push({ c: card }); return; }
+      var n = nm.getBoundingClientRect(), l = n.left, r = n.right;
+      var av = card.querySelector('.dw-av') || card.querySelector('.sk-nl');
+      if (av && av.getClientRects().length) { var a = av.getBoundingClientRect(); if (a.left < l) l = a.left; if (a.right > r) r = a.right; }
+      var hd = card.querySelector('.dw-card-head');
+      rows.push({ c: card, pl: Math.round(l - box.left - 10) + 'px', pw: Math.round(r - l + 22) + 'px', ph: hd ? Math.round(hd.getBoundingClientRect().bottom - box.top + 3) + 'px' : null });
+    });
+    rows.forEach(function (o) {
+      var c = o.c;
+      if (o.pl != null) {
+        if (c.style.getPropertyValue('--sk-pl') !== o.pl) c.style.setProperty('--sk-pl', o.pl);
+        if (c.style.getPropertyValue('--sk-pw') !== o.pw) c.style.setProperty('--sk-pw', o.pw);
+        if (o.ph && c.dataset.skfPh !== o.ph) { c.dataset.skfPh = o.ph; c.style.setProperty('--skf-pillh', o.ph); }
+      }
+      c._skfSizedAt = sizeEpoch + '|s|' + (c._skfCw || 0);
+    });
+  }
   function sizeCards() {
     placeLvlPk();
     if (window.innerWidth < 900) return;
-    [].forEach.call(root.querySelectorAll('.dw-tier'), measureLevel);
+    [].forEach.call(root.querySelectorAll('.dw-tier'), function (t) {
+      if (t.querySelector('.dw-card-list.is-open')) measureLevel(t); else mqAdd(t);
+    });
     /* v19.46: a SHUT card that has already been sized is left alone until something that could change the answer has
-       happened (a resize, the fonts landing, the page finishing loading, the level's width changing). This pass runs
-       dozens of times as the page settles and was re-measuring all ~65 cards on every one of them. */
+       happened (a resize, the fonts landing, the page finishing loading, the level's width changing). */
+    var shut = [];
     [].forEach.call(root.querySelectorAll('.dw-card-list'), function (c) {
       var open = c.classList.contains('is-open');
-      var k = sizeEpoch + '|' + (open ? 'o' : 's') + '|' + (c._skfCw || 0);
-      if (!open && c._skfSizedAt === k) return;
+      if (!open) { if (c._skfSizedAt !== sizeEpoch + '|s|' + (c._skfCw || 0)) shut.push(c); return; }
       sizeCard(c);
-      c._skfSizedAt = sizeEpoch + '|' + (open ? 'o' : 's') + '|' + (c._skfCw || 0);
+      c._skfSizedAt = sizeEpoch + '|o|' + (c._skfCw || 0);
     });
+    if (shut.length) sizeShut(shut);
   }
   var sizeEpoch = 0;
   function sizeBump() { sizeEpoch++; }
