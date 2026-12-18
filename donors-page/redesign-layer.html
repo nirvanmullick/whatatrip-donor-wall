@@ -1,3 +1,4 @@
+<script>window.WAT_SKR = 1; /* v20.55: the block skips layout passes this layer replaces */</script>
 <!-- v20.0 (2026-12-17, Nirvan): TWO-COLUMN REDESIGN. Approved mockup:
      claude.ai/artifact/2aVPaRqgy4Vk9TQk8oNsoL. Nothing is removed or rebuilt: the existing
      elements move and are restyled.
@@ -299,9 +300,9 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
 (function () {
   var MQ = window.matchMedia ? window.matchMedia('(min-width:1100px)') : null;
   var IMG = 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/';
-  var THERAPY = IMG + '2cd821c0-6504-4f70-829a-280be526ee4b/Arcturus_Therapy_blurred.png?format=750w';
-  var ARCT = IMG + '1175374f-153d-4c3f-a06c-693efe0c820a/Arcturus_Exterior.png?format=750w';
-  var THEATER = IMG + 'b9c48c42-1e1d-4d74-9c65-e533da7e89b3/WAT_theater_pre_visual.png?format=750w';
+  var THERAPY = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-therapy-1400.webp';
+  var ARCT = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-exterior-1400.webp';
+  var THEATER = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/theater-credits-1400.webp';
   var EP_PICS = {
     '$1M+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [ARCT, 'A week in Arcturus'], [THEATER, '\u201cPresented by\u201d on the big screen']],
     '$500K+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [ARCT, 'A week in Arcturus'], [THEATER, 'Your EP title on screen']],
@@ -2324,7 +2325,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 
 /* v20.53: perk pictures open the perk's gallery pop-up */
 (function () {
-  function keyOf(src) { src = String(src || ''); return /Therapy/i.test(src) ? /therapy/i : /Arcturus_Exterior/i.test(src) ? /arcturus/i : /theater/i.test(src) ? /exec producer credit|title credit/i : null; }
+  function keyOf(src) { src = String(src || ''); return /Therapy/i.test(src) ? /therapy/i : /Arcturus[_-]Exterior/i.test(src) ? /arcturus/i : /theater/i.test(src) ? /exec producer credit|title credit/i : null; }
   document.addEventListener('click', function (ev) {
     var f = ev.target.closest && ev.target.closest('#wat-dw .skr-eppics figure'); if (!f) return;
     if (f.hasAttribute('data-pi') && window.skfOpenPerkI) { ev.preventDefault(); ev.stopPropagation(); window.skfOpenPerkI(+f.getAttribute('data-pi')); return; }

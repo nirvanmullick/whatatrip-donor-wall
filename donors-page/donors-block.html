@@ -1,4 +1,7 @@
 <script>
+/* v20.55: this block ships with the two-column layer at its end; flagged here, first, so the start-up passes that
+   layer replaces can be skipped before it has even been read. */
+window.WAT_SKR = 1;
 /* v19.47: answers the page's loader already asked for at the very top of the page (window.WAT_PRE) are used first,
    so the three donor feeds are on their way before this code has arrived. No loader, or a stale answer -> ask now. */
 window.WAT_PREGET = window.WAT_PREGET || function (key, url) {
@@ -15999,12 +16002,12 @@ window.dwResize = (function () {
   var PHOTOS = {
     /* v18.99: Anna & Scott together (808x758). Crop chosen by eye against the real image at 160/96/56/36px:
        both faces, centred, nothing cut at the circle's edge. */
-    'anna & scott oster': { src: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/e1731a77-c913-49a4-af5e-b007bc273f1e/Screenshot+2026-09-28+at+3.43.57%E2%80%AFPM.png?format=500w', pos: '45.2% 35.3%', zoom: 1.354 },
+    'anna & scott oster': { src: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/face-0928-400.webp', pos: '45.2% 35.3%', zoom: 1.354 },
     /* Jade's own portrait replaces the JN initials disc. Same treatment as everyone
        else's -- black and white on the wall, colour under the cursor -- which the skin
        does with a filter on the disc, so no second version of the file is needed. */
     'will nathan'   : 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/5335b64a-7868-4faf-82cc-28f9cccf5e9b/profile_will_nathan.webp?format=500w',
-    'jade netanya ullmann': 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/f3cd8af6-2a4b-497f-a846-1ea8a70345c6/profile_jade-ullmann.png?format=500w',
+    'jade netanya ullmann': 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/jade-ullmann-400.webp',
     'analise roland' : 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/f0ebd1d6-3394-4946-80c3-16e9a1636b82/profile_analise_roland.jpeg?format=500w',
     'lyn lear'       : 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/e8084fd7-5bbc-4da0-98de-f6d5ab141ef8/profile_Lyn%2BLear%2BHeadshot.webp?format=500w',
     'thor halvorssen': 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/02bc9b40-77ac-453f-bc01-8a1821b71a6c/Profile-Thor-Halvorssen-V1.webp?format=500w',
@@ -27880,10 +27883,10 @@ window.dwResize = (function () {
          session and the sandbox cannot reach the Squarespace CDN -- so it ships centred and
          add-your-name-frame-check.html loads the real URL in HIS browser with a focal-point
          ladder. Rule 9. */
-      hero: { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/76b2e2e5-27bc-454e-9bc1-db04bae5638e/WAT+5+add+your+name+pic.png?format=1500w',
+      hero: { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/add-your-name-1400.webp',
               alt: 'The What a Trip donor wall.' },
       shots: [
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/76b2e2e5-27bc-454e-9bc1-db04bae5638e/WAT+5+add+your+name+pic.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/add-your-name-1400.webp',
           alt: 'The What a Trip donor wall.',
           cap: 'Where your name goes on the wall.' }
       ],
@@ -27910,10 +27913,10 @@ window.dwResize = (function () {
          for a picture I have not seen is the mistake that put a chin-crop of Rick on the live
          page twice. It ships centred; film-credit-frame-check.html loads the real URL in HIS
          browser at the exact geometry with a focal-point ladder, and it is one line to set. */
-      hero: { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/b9c48c42-1e1d-4d74-9c65-e533da7e89b3/WAT_theater_pre_visual.png?format=1500w',
+      hero: { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/theater-credits-1400.webp',
               alt: 'A cinema screen, previsualising the film&rsquo;s credits.' },
       shots: [
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/b9c48c42-1e1d-4d74-9c65-e533da7e89b3/WAT_theater_pre_visual.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/theater-credits-1400.webp',
           alt: 'A cinema screen, previsualising the film&rsquo;s credits.',
           cap: 'Where your name goes.' }
       ],
@@ -27941,17 +27944,17 @@ window.dwResize = (function () {
       say: 'A week in the house Rick built at 21 for psychedelic journeys.',
       /* NO CROP -- rule 9. The exterior ships centred. Exterior first (where you are),
          then the rooms. The living room keeps the 85% the $1M card already ships with. */
-      hero: { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/1175374f-153d-4c3f-a06c-693efe0c820a/Arcturus_Exterior.png?format=1500w',
+      hero: { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-exterior-1400.webp',
               alt: 'The exterior of Arcturus, the house Rick Doblin designed and built in Sarasota at twenty-one.' },
       shots: [
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/1175374f-153d-4c3f-a06c-693efe0c820a/Arcturus_Exterior.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-exterior-1400.webp',
           alt: 'The exterior of Arcturus, the house Rick Doblin designed and built in Sarasota at twenty-one.',
           cap: 'The exterior of Arcturus in Sarasota, Florida.' },
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/2cd821c0-6504-4f70-829a-280be526ee4b/Arcturus_Therapy_blurred.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-therapy-1400.webp',
           alt: 'The living room at Arcturus.',
           cap: 'The living room of Arcturus.',
           pos: '50% 85%' },
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/a1569d9e-6dd7-4502-ad8f-35e7ce7142d7/Arcturus_Bedroom.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-bedroom-1400.webp',
           alt: 'A bedroom at Arcturus.',
           cap: 'A bedroom at Arcturus.' },
         /* v19.04, his: the Dwell feature, "The House That Helped Build the Modern Psychedelics
@@ -27959,7 +27962,7 @@ window.dwResize = (function () {
            never cropped to 16/9 -- a cover crop would cut the headline -- and the browser's
            address bar and the white strip under the article are clipped off. LAST in the set
            (mine, flagged): the house photos lead, the press credit closes. */
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/33bffd51-cabe-4b71-9a99-5b84e95e7d77/Screenshot+2026-09-27+at+5.23.12%E2%80%AFPM.jpg?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-press-1400.webp',
           alt: 'Dwell magazine feature on Arcturus: The House That Helped Build the Modern Psychedelics Movement.',
           cap: '&ldquo;The House That Helped Build the Modern Psychedelics Movement&rdquo; &mdash; as featured in DWELL.',
           fit: 'contain', clip: '9.6% 0 7.2% 0', bg: '#fff' },
@@ -28043,7 +28046,7 @@ window.dwResize = (function () {
          word and this joins them, but a card's copy is his and I am not adding punctuation
          to it uninvited. */
       say: 'Guided session w Rick in home he built for psychedelic therapy',
-      hero: { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/2cd821c0-6504-4f70-829a-280be526ee4b/Arcturus_Therapy_blurred.png?format=1500w',
+      hero: { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-therapy-1400.webp',
               alt: 'The living room at Arcturus, set up for a guided session.',
               pos: '50% 85%' },
       /* v18.40 -- HIS COPY, VERBATIM. Two paragraphs now: the story, ending on "What a
@@ -28099,7 +28102,7 @@ window.dwResize = (function () {
          the frame is now clickable (block 20), so the uncropped picture is one tap away
          whatever the crop does. */
       shots: [
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/2cd821c0-6504-4f70-829a-280be526ee4b/Arcturus_Therapy_blurred.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-therapy-1400.webp',
           alt: 'The living room at Arcturus, set up for a guided session.',
           /* v18.45, his captions. TWO TYPOS FIXED AND FLAGGED, per the standing rule: a
              double space in "first  guided", and "from through the skylight" -> "through
@@ -28108,10 +28111,10 @@ window.dwResize = (function () {
              1983. Both are his, both are now on the same screen. */
           cap: 'The living room of Arcturus.',
           pos: '50% 85%' },
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/1175374f-153d-4c3f-a06c-693efe0c820a/Arcturus_Exterior.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-exterior-1400.webp',
           alt: 'The exterior of Arcturus, the house Rick Doblin designed and built in Sarasota at twenty-one.',
           cap: 'The exterior of Arcturus in Sarasota, Florida.' },
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/a1569d9e-6dd7-4502-ad8f-35e7ce7142d7/Arcturus_Bedroom.png?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-bedroom-1400.webp',
           alt: 'A bedroom at Arcturus.',
           cap: 'The bedroom in Arcturus where Rick&rsquo;s first guided MDMA therapy ' +
                'session took place in 1984. You can see the Arcturus star through the ' +
@@ -28121,7 +28124,7 @@ window.dwResize = (function () {
            never cropped to 16/9 -- a cover crop would cut the headline -- and the browser's
            address bar and the white strip under the article are clipped off. LAST in the set
            (mine, flagged): the house photos lead, the press credit closes. */
-        { u: 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/33bffd51-cabe-4b71-9a99-5b84e95e7d77/Screenshot+2026-09-27+at+5.23.12%E2%80%AFPM.jpg?format=1500w',
+        { u: 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-press-1400.webp',
           alt: 'Dwell magazine feature on Arcturus: The House That Helped Build the Modern Psychedelics Movement.',
           cap: '&ldquo;The House That Helped Build the Modern Psychedelics Movement&rdquo; &mdash; as featured in DWELL.',
           fit: 'contain', clip: '9.6% 0 7.2% 0', bg: '#fff' },
@@ -29386,7 +29389,14 @@ window.dwResize = (function () {
       if (body.nextElementSibling !== f) t.insertBefore(f, body.nextSibling);
       var hide = !body.getClientRects().length || t.getAttribute('data-open') === '0';
       if (f.hidden !== hide) f.hidden = hide;
-      pkSide(t, f, pk, body);
+      /* v20.55: the redesign shows perks in its own panels and hides this button and list -- placing them
+         measured every level for nothing (over a second at start-up) */
+      var nm = window.innerWidth >= 761 && !!body.querySelector('.dw-card, .dw-chip, .dw-grid > *');
+      if (f.classList.contains('is-side') !== nm) { f.classList.toggle('is-side', nm); pk.classList.toggle('is-side', nm); }
+      if (window.WAT_SKR && root.classList.contains('sk-full')) {
+        /* keep the gap the hidden button left above the names (14px + 14px), which is the spacing on the page now */
+        var ptv = nm ? '28px' : ''; if (body.style.paddingTop !== ptv) body.style.paddingTop = ptv; if (t.style.minHeight) t.style.minHeight = '';
+      } else pkSide(t, f, pk, body);
       /* reconcile with the remembered state; a shut level forgets it */
       var k = pkKey(t);
       if (t.getAttribute('data-open') === '0' || !body.getClientRects().length) PKOPEN[k] = false;
@@ -30252,6 +30262,8 @@ window.dwResize = (function () {
        card and b how far the last chevron reaches. A level with quotes keeps >= 440px so a
        quote does not become a thin column. Measured only while every name is shut. */
     if (!root.classList.contains('sk-credits') || window.innerWidth < 761) return;
+    /* v20.55: the redesign lays the names out full width itself; this column measuring forced a layout per name */
+    if (window.WAT_SKR || root.classList.contains('skr')) return;
     [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep)'), function (t) {
       var cards = t.querySelectorAll(':scope > .dw-tier-body > .dw-grid > .dw-card-list');
       if (!cards.length || t.querySelector('.dw-grid > .dw-card-list.is-open')) return;
@@ -31841,6 +31853,7 @@ resumeFromParams();
 })();
 </script>
 
+<script>window.WAT_SKR = 1; /* v20.55: the block skips layout passes this layer replaces */</script>
 <!-- v20.0 (2026-12-17, Nirvan): TWO-COLUMN REDESIGN. Approved mockup:
      claude.ai/artifact/2aVPaRqgy4Vk9TQk8oNsoL. Nothing is removed or rebuilt: the existing
      elements move and are restyled.
@@ -32142,9 +32155,9 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
 (function () {
   var MQ = window.matchMedia ? window.matchMedia('(min-width:1100px)') : null;
   var IMG = 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/';
-  var THERAPY = IMG + '2cd821c0-6504-4f70-829a-280be526ee4b/Arcturus_Therapy_blurred.png?format=750w';
-  var ARCT = IMG + '1175374f-153d-4c3f-a06c-693efe0c820a/Arcturus_Exterior.png?format=750w';
-  var THEATER = IMG + 'b9c48c42-1e1d-4d74-9c65-e533da7e89b3/WAT_theater_pre_visual.png?format=750w';
+  var THERAPY = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-therapy-1400.webp';
+  var ARCT = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/arcturus-exterior-1400.webp';
+  var THEATER = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@8ad33c2c38abf3869a76523c54fb2336c51cd7aa/shared/img/theater-credits-1400.webp';
   var EP_PICS = {
     '$1M+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [ARCT, 'A week in Arcturus'], [THEATER, '\u201cPresented by\u201d on the big screen']],
     '$500K+': [[THERAPY, 'Guided therapy with Rick in Arcturus'], [ARCT, 'A week in Arcturus'], [THEATER, 'Your EP title on screen']],
@@ -34167,7 +34180,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 
 /* v20.53: perk pictures open the perk's gallery pop-up */
 (function () {
-  function keyOf(src) { src = String(src || ''); return /Therapy/i.test(src) ? /therapy/i : /Arcturus_Exterior/i.test(src) ? /arcturus/i : /theater/i.test(src) ? /exec producer credit|title credit/i : null; }
+  function keyOf(src) { src = String(src || ''); return /Therapy/i.test(src) ? /therapy/i : /Arcturus[_-]Exterior/i.test(src) ? /arcturus/i : /theater/i.test(src) ? /exec producer credit|title credit/i : null; }
   document.addEventListener('click', function (ev) {
     var f = ev.target.closest && ev.target.closest('#wat-dw .skr-eppics figure'); if (!f) return;
     if (f.hasAttribute('data-pi') && window.skfOpenPerkI) { ev.preventDefault(); ev.stopPropagation(); window.skfOpenPerkI(+f.getAttribute('data-pi')); return; }
