@@ -32272,6 +32272,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   #wat-dw#wat-dw .dw-tier:has(> .dw-tier-head .dw-tier-toggle[aria-expanded="false"]) > .dw-tier-head .dw-sortwrap{display:none !important;}
   /* the extra "$100K+ perks" pill under the names repeated the Perks link in the header (already gone on desktop since v20.13) */
   #wat-dw .dw-tier:not(.sk-ep) > .skf-perkpill{display:none !important;}
+  /* the producer levels' "Perks" is the same purple text link, not a pill */
+  #wat-dw#wat-dw .sk-eph .skf-perkpill{background:none !important;border:0 !important;box-shadow:none !important;padding:0 4px !important;}
+  #wat-dw#wat-dw .sk-eph .skf-perkpill::after{font-size:13px !important;font-weight:600 !important;color:rgb(91,79,160) !important;}
 }
 }
 /* v20.19 (Nirvan): an anonymous gift is a person like everyone else in the list, just without a name */
