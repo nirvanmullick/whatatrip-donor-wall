@@ -618,7 +618,7 @@
 #wat-dw .skp .skp-lede{background:#e9e3f7 !important;padding:30px 34px !important;margin:10px 0 34px !important;border-radius:18px;}
 #wat-dw .skp .skp-m.skp-vt > .skp-vt-in{position:absolute;inset:0;background:none;color:#2b2540;padding:12px 14px;bottom:auto;top:0;}
 #wat-dw .skp .skp-lede{text-wrap:balance;}
-#wat-dw .skp .skp-tabs{gap:18px;}
+#wat-dw .skp .skp-tabs{gap:6px 18px;flex-wrap:wrap;}
 #wat-dw .skp .skp-m.skp-vt{background:linear-gradient(135deg,#f1ecfc,#ddd3f6) !important;}
 #wat-dw .skp .skp-tab svg.skp-ins{color:#b07ad6;}
 @media (max-width:760px){#wat-dw .dw-tier-head .skp-seeperks{display:none !important;}}
@@ -709,6 +709,16 @@
     return Math.max(0, t);
   }
 
+  /* v20.36: how many people gave at these events, each person once, not counting the person whose profile this is */
+  function evPeople(evs, pid) {
+    var seen = {}, n = 0;
+    evs.forEach(function (e) { var ev = e.ev;
+      ev.guests.forEach(function (g) { var k = low(g[0]); if (k === pid || seen[k]) return; seen[k] = 1; n++; });
+      if (ev.pledge) { var k2 = low(ev.pledge[0]); if (k2 !== pid && !seen[k2]) { seen[k2] = 1; n++; } }
+      if (ev.anon) n++;
+    });
+    return n;
+  }
   function D_when(k) { var ev = window.DW_EV.EVENTS[k]; return ev ? ev.when : ''; }
   function venueName(ev) { return String(ev.venue || '').replace(/[\u2019']s (home|studio|house)$/i, ''); }
   function evLinks(pid) {
@@ -791,6 +801,9 @@
          adds up several gifts. Only the person's own guest record counts (the CRM event rule), never a date alone. */
       if (!atKey) { bd = 60 * 864e5; for (var k2 in D.EVENTS) { var e2 = D.EVENTS[k2], d2 = ts - evWhenTs(e2);
         if (d2 > -2 * 864e5 && d2 < bd && !attUsed[k2] && e2.guests.some(function (x) { return low(x[0]) === pid; })) { at = shortTitle(e2.title); atKey = k2; bd = d2; } } }
+      /* v20.36: an anonymous gift made at an evening (the Toronto dinner's $25,000) */
+      if (!atKey && /^anon-/.test(pid)) for (var k5 in D.EVENTS) { var e5 = D.EVENTS[k5], d5 = ts - evWhenTs(e5);
+        if (!attUsed[k5] && e5.anon === g.amount && d5 > -2 * 864e5 && d5 < 60 * 864e5) { at = shortTitle(e5.title); atKey = k5; break; } }
       /* v20.35: a gift paid well after the evening (Marsha Rosenbaum's Portal gift came in two months later) still belongs to it */
       if (!atKey) for (var k3 in D.EVENTS) { var e3 = D.EVENTS[k3];
         if (!attUsed[k3] && ts - evWhenTs(e3) > -2 * 864e5 && e3.guests.some(function (x) { return low(x[0]) === pid && x[1] === g.amount; })) { at = shortTitle(e3.title); atKey = k3; break; } }
@@ -934,7 +947,7 @@
     if (nEv) acts.push((coAll ? 'co-hosted ' : 'hosted ') + '<button type="button" class="skp-nb" data-skp-f="ev">' + (priv ? (nEv === 1 ? 'a private fundraising event' : nEv + ' private fundraising events') : nEv + ' event' + (nEv > 1 ? 's' : '')) + '</button>');
     if (M.funds.length) acts.push('run ' + M.funds.length + ' fundraiser' + (M.funds.length > 1 ? 's' : ''));
     var nChP = 0; M.chs.forEach(function (h) { var seen = {}; (h.supporters || []).forEach(function (x) { var nm = String(x.name || '').trim().toLowerCase(); if (!nm || x.anonymous || nm === 'anonymous') nChP++; else if (!seen[nm]) { seen[nm] = 1; nChP++; } }); });
-    var nEvP = 0; M.evs.forEach(function (e) { nEvP += evParts(e.ev).n; });
+    var nEvP = evPeople(M.evs, M.pid);
     var from = nCh && !nEv && !M.funds.length ? nChP : nEv && !nCh && !M.funds.length ? nEvP : 0;
     var lede = esc(lf) + V + list(acts) +
       (M.inspired > 0 ? ', raising ' + (given > 0 ? 'another ' : '') + '<span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button></span> from ' + (from ? from + (from === 1 ? ' person' : ' people') : 'others') : '') + '.';
@@ -1005,13 +1018,14 @@
       var fT = 0; M.funds.forEach(function (h) { fT += h.amount || 0; }); if (fT) bits.push('<b>' + money(fT) + '</b> through fundraising');
       notes += '<div class="skp-note" data-k="insnote">' + list(bits).replace(/^about/, 'About') + '.</div>';
     }
-    if (M.evs.length && !hostOnly) {   /* a host-only lede already says this */
-      var tot = 0, ppl = 0; M.evs.forEach(function (e) { tot += e.total; ppl += evParts(e.ev).n; });
-      notes += '<div class="skp-note" data-k="evnote">' + (M.evs.length > 1 ? 'Together, these events raised ' : 'This event raised ') + '<b>' + money(tot) + '</b> from ' + ppl + ' people.</div>';
+    if (M.evs.length && M.spon && M.evs.length > 1) {   /* v20.36: only where nothing above says it already (Seatopia) */
+      var tot = 0; M.evs.forEach(function (e) { tot += e.total; }); var ppl = evPeople(M.evs, M.pid);
+      notes += '<div class="skp-note" data-k="evnote">Together, these events raised <b>' + money(tot) + '</b> from ' + ppl + (ppl === 1 ? ' person' : ' people') + '.</div>';
     }
-    var donate = '<div class="skp-cta" data-k="giftcta"><p>Join ' + esc(ff) + ' and help finish the film.</p><button type="button" data-skp-donate="1">Donate</button></div>';
-    var chcta = '<div class="skp-cta" data-k="chcta"><p>Join ' + esc(ff) + ' and start a matching challenge of $25,000 or more.</p><button type="button" data-wat-pop="match">Start a Matching Challenge</button></div>';
-    var evcta = '<div class="skp-cta" data-k="evcta"><p>Join ' + esc(ff) + ' and host an event.</p><button type="button" data-wat-pop="host">Host an event</button></div>';
+    var jn = /^anon-/i.test(ff) ? 'them' : esc(ff);   /* v20.36: never print an anonymous card's internal id */
+    var donate = '<div class="skp-cta" data-k="giftcta"><p>Join ' + jn + ' and help finish the film.</p><button type="button" data-skp-donate="1">Donate</button></div>';
+    var chcta = '<div class="skp-cta" data-k="chcta"><p>Join ' + jn + ' and start a matching challenge of $25,000 or more.</p><button type="button" data-wat-pop="match">Start a Matching Challenge</button></div>';
+    var evcta = '<div class="skp-cta" data-k="evcta"><p>Join ' + jn + ' and host an event.</p><button type="button" data-wat-pop="host">Host an event</button></div>';
     var nTiles = (media.match(/class="skp-m/g) || []).length;
     var lite = !(M.inspired > 0) && !nCh && !nEv && !M.funds.length;   /* v20.15: just gifts -> a light card */
     var ledeHTML = nTiles === 1 ? '<div class="skp-lede skp-lede-m">' + media + '<div class="skp-lt">' + lede + '</div></div>' : '<div class="skp-lede">' + lede + '</div>';
@@ -1140,20 +1154,66 @@
   }
   /* v20.34: a service or venue credit (Wild Qi, Sara Yamtich, Alex Dolce) is a plain sentence plus a small
      thumbnail for each event it supported; the thumbnail opens that event. No big decorative icon. */
+  function roleOf(box, k) {
+    var c = box.closest('.dw-chip'), id = low(c ? c.getAttribute('data-id') : ''), ev = window.DW_EV.EVENTS[k];
+    if (ev.hosts.some(function (h) { return low(h) === id; })) return ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1 ? 'Co-hosted' : 'Hosted';
+    if (ev.guests.some(function (g) { return low(g[0]) === id; }) || (ev.pledge && low(ev.pledge[0]) === id)) return 'Gave at';
+    return 'Helped with';
+  }
+  function thumbHTML(k, role) {
+    var D = window.DW_EV, ev = D.EVENTS[k];
+    var th = ev.photos ? '<img alt="" loading="lazy" src="' + D.IMG + cover(k, ev) + '-t.jpg">' : '<i class="skr-svz">' + I.ev + '</i>';
+    return '<span class="skr-svev" role="link" tabindex="0" data-svc-pop="' + esc(k) + '">' + th + '<span>' + (role ? '<small>' + role + '</small>' : '') + '<b>' + esc(shortTitle(ev.title)) + '</b><small>' + esc(ev.when) + '</small></span></span>';
+  }
   function svcThumbs(root) {
     var D = window.DW_EV; if (!D || !D.SVC || !root) return;
+    /* v20.36: every small-donor pop-up shows the events that person gave at, hosted or helped */
+    [].forEach.call(root.querySelectorAll('.dw-chip'), function (c) {
+      var det = c.querySelector('.dw-chipdetail'); if (!det || det.querySelector('.dw-svc-evs')) return;
+      var id = low(c.getAttribute('data-id') || ''); if (!id) return;
+      var ks = [];
+      for (var k in D.EVENTS) { var ev = D.EVENTS[k];
+        var hit = ev.hosts.some(function (h) { return low(h) === id; }) || ev.guests.some(function (g) { return low(g[0]) === id; }) ||
+          (ev.pledge && low(ev.pledge[0]) === id) || (ev.thanks || []).some(function (t) { return low(t[0]) === id; }) || (ev.venue && low(venueName(ev)) === id);
+        if (hit) ks.push(k); }
+      if (!ks.length) return;
+      var b = document.createElement('span'); b.className = 'dw-svc-evs'; b.setAttribute('data-evs', ks.join('|'));
+      var first = det.querySelector('.dw-amt'); if (first && first.nextSibling) det.insertBefore(b, first.nextSibling); else det.appendChild(b);
+    });
+    [].forEach.call(root.querySelectorAll('.dw-svc-evs[data-evs]'), function (box) {
+      if (box.getAttribute('data-done')) return;
+      box.innerHTML = box.getAttribute('data-evs').split('|').map(function (k) { return thumbHTML(k, roleOf(box, k)); }).join(''); box.setAttribute('data-done', '1');
+    });
     [].forEach.call(root.querySelectorAll('.dw-svc-evs[data-svc]'), function (box) {
       if (box.getAttribute('data-done')) return;
       var sv = D.SVC[box.getAttribute('data-svc')]; if (!sv) return;
       var h = '';
       sv.events.forEach(function (k) { var ev = D.EVENTS[k]; if (!ev) return;
-        var th = ev.photos ? '<img alt="" loading="lazy" src="' + D.IMG + cover(k, ev) + '-t.jpg">' : '<i class="skr-svz">' + I.ev + '</i>';
-        h += '<span class="skr-svev" role="link" tabindex="0" data-svc-pop="' + esc(k) + '">' + th + '<span><b>' + esc(shortTitle(ev.title)) + '</b><small>' + esc(ev.when) + '</small></span></span>';
+        h += thumbHTML(k, '');
       });
       box.innerHTML = h; box.setAttribute('data-done', '1');
     });
   }
   window.skrSvcThumbs = svcThumbs;
+  /* v20.36: a level's "raised another $X from others" counts every dollar once: each challenge once, each event once,
+     never a gift or match by someone in the same level, never a gift a member's challenge already counts */
+  window.skrTierIns = function (people) {
+    var D = window.DW_EV, set = {}, codes = {}, chSeen = {}, evSeen = {}, tot = 0;
+    people.forEach(function (p) { set[low(p.id || p.name)] = 1; });
+    for (var c in D.MATCHERS) if (set[low(D.MATCHERS[c])]) codes[c] = 1;
+    people.forEach(function (p) { var M = null; try { M = model(p); } catch (e) {} if (!M) return;
+      M.chs.forEach(function (h) { var key = low(h.matcher) + '|' + (h.amount || 0) + '|' + (h.start || ''); if (chSeen[key]) return; chSeen[key] = 1;
+        var a = h.amount || 0; (h.supporters || []).forEach(function (x) { if (!x.anonymous && set[low(x.name)]) a -= x.amount || 0; }); tot += Math.max(0, a); });
+      M.funds.forEach(function (h) { tot += h.amount || 0; });
+      M.evs.forEach(function (e) { if (e.sp || evSeen[e.key]) return; evSeen[e.key] = 1; var ev = e.ev, t = D.total(ev);
+        ev.guests.forEach(function (g) { var m = g[2] ? (g[3] || g[1]) : 0; if (set[low(g[0])] || (g[2] && codes[g[2]])) t -= g[1] + m; });
+        if (ev.anon && ev.anonBy && codes[ev.anonBy]) t -= ev.anon * 2;
+        if (ev.pledge && set[low(ev.pledge[0])]) t -= ev.pledge[1];
+        tot += Math.max(0, t); });
+    });
+    return tot;
+  };
+  window.skrModel = function (p) { try { return model(p); } catch (e) { return null; } };
   document.addEventListener('click', function (ev) {
     var t = ev.target; if (!t.closest) return;
     var x = t.closest('#wat-dw [data-svc-pop]'); if (!x) return;
@@ -1841,6 +1901,11 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       var n = ppl ? +ppl[1] : 0;
       var one = '';
       if (n === 1) { var sec = bar.closest('.dw-tier'), nm = sec && sec.querySelector('.dw-card .dw-name'); one = nm ? nm.textContent.trim() : ''; if (one && !/&| and |^the /i.test(one) && one.split(' ').length > 1) one = one.split(' ')[0]; }
+      var sec2 = bar.closest('.dw-tier');
+      if (ins && sec2 && window.skrTierIns) {   /* v20.36: each dollar once per level */
+        var ppl2 = [].map.call(sec2.querySelectorAll('.dw-card.dw-card-list'), person).filter(Boolean);
+        if (ppl2.length) { var ti = window.skrTierIns(ppl2); ins = ti > 0 ? [0, money(ti)] : null; }
+      }
       var h = (n === 1 ? (one ? one.replace(/[<>&]/g, '') + ' gave ' : 'One supporter gave ') : n ? 'Together, these ' + n + ' people gave ' : 'Together, they gave ') + '<b>' + don[1] + '</b>' +
         (ins ? ' and raised another <b>' + ins[1] + '</b> from others' : '') + '.';
       var sp = bar.querySelector(':scope > .skr-imp');
