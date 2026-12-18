@@ -1274,6 +1274,7 @@
         if (th) { var cs = getComputedStyle(th); if (cs.position === 'sticky') off = (parseFloat(cs.top) || 0) + th.offsetHeight; }
         var cd = sk.closest('.dw-card'), hd = cd && cd.querySelector(':scope > .dw-card-head'), hh = hd ? hd.offsetHeight : 0;
         if (sk._off !== off || sk._hh !== hh) { sk._off = off; sk._hh = hh; cd.style.setProperty('--skp-top', off + 'px'); cd.style.setProperty('--skp-hh', hh + 'px'); }
+        var bar9 = sk.querySelector('.skp-bar'), bh = bar9 ? bar9.offsetHeight : 0; if (sk._bh !== bh) { sk._bh = bh; cd.style.setProperty('--skp-bh', bh + 'px'); }
         var lede = sk.querySelector('.skp-mh'), on = lede.getBoundingClientRect().top < off && sk.getBoundingClientRect().bottom > 160;
         if (sk.classList.contains('skp-pinned') !== on) sk.classList.toggle('skp-pinned', on);
       });
@@ -2049,4 +2050,13 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   #wat-dw#wat-dw.sk-full .skf-find-head{margin-top:6px !important;}
   #wat-dw#wat-dw.sk-full .skf-find-head,#wat-dw#wat-dw.sk-full .skf-find-note{font-size:16px !important;}
 }
+
+/* v20.43: a challenge or event section taller than the screen keeps its header pinned under the level header, name and tabs while you scroll its names */
+#wat-dw .skp .skp-row.skp-chrow,#wat-dw .skp .skp-row.skp-evrow{overflow:visible !important;}
+#wat-dw .dw-card.is-open.skp-on .skp .skp-ch-h,#wat-dw .dw-card.is-open.skp-on .skp .skp-ev-h{position:sticky;top:calc(var(--skp-top,0px) + var(--skp-hh,0px) + var(--skp-bh,0px));z-index:4;}
+#wat-dw .skp .skp-ch-h{background:#fcf6e6;border-radius:14px 14px 0 0;}
+#wat-dw .skp .skp-row.skp-chrow:not(.open) .skp-ch-h{border-radius:14px;}
+#wat-dw .skp .skp-ev-h{border-radius:16px 16px 0 0;}
+#wat-dw .skp .skp-row.skp-evrow:not(.open) .skp-ev-h{border-radius:16px;}
+#wat-dw .skp .skp-row.skp-chrow .skp-x{border-radius:0 0 14px 14px;}
 </style>
