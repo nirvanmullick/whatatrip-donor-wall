@@ -1,8 +1,11 @@
-<!-- WHAT A TRIP - /impact page LOADER v2 (12/15/2026): always waits for VERSION (up to 4s) so a new release shows on the first load.
+<!-- WHAT A TRIP - /impact page LOADER v4 (12/18/2026; starts the top photo and fonts at once, takes whichever CDN answers first for a new version). v2: always waits for VERSION (up to 4s) so a new release shows on the first load.
      Paste this ENTIRE small block into ONE Code Block on /impact (replacing everything else on that page's body).
      The real code lives on GitHub: nirvanmullick/whatatrip-donor-wall -> impact-page/impact-block.html -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@21e1c8284000f3258b59fb748ebe84bbee212c5a/impact-page/img/impact-hero-rick.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=Source+Sans+3:wght@400;600;700;900&amp;display=swap">
 <div id="wat-impact-mount" class="wat-ld-wait"><div class="watld"><div class="watld-card"><div class="watld-cap" aria-live="polite">Loading&hellip;</div></div></div></div>
 <style>
   #wat-impact-mount.wat-ld-wait { min-height: 1400px; }
@@ -25,7 +28,9 @@
     ci = (ci + 1) % caps.length; capEl.style.opacity = '0'; setTimeout(function () { capEl.textContent = caps[ci]; capEl.style.opacity = '1'; }, 230); }, 1700);
   function get(u, opt) { return fetch(u, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
   function ok(v) { return /^[0-9a-f]{7,40}$/.test(v || ''); }
-  function file(v) { return get('https://cdn.jsdelivr.net/gh/' + REPO + '@' + v + '/' + FILE).catch(function () { return get('https://raw.githubusercontent.com/' + REPO + '/' + v + '/' + FILE); }); }
+  function file(v) { /* v4: ask jsDelivr and GitHub at the same time and use whichever answers first (a brand-new version can take jsDelivr ~1s to fetch) */
+    var a = get('https://cdn.jsdelivr.net/gh/' + REPO + '@' + v + '/' + FILE), b = get('https://raw.githubusercontent.com/' + REPO + '/' + v + '/' + FILE);
+    return new Promise(function (res, rej) { var n = 0; function no() { if (++n === 2) rej(new Error('file')); } a.then(res, no); b.then(res, no); }); }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   var known = null; try { known = localStorage.getItem(KEY); } catch (e) {}
   if (!ok(known)) known = null;
