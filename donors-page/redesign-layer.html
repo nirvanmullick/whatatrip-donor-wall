@@ -290,6 +290,12 @@
 #wat-dw .skr-svev small{display:block;font-size:13px;color:#6f6a80;line-height:1.3;}
 </style>
 <script>
+/* v20.46: a click we pass on to the wall (fold a level, fold a profile, open a quote) is replayed
+   by script, at screen position 0,0. The wall ignores clicks that land far from where the finger
+   went down (its drag guard), so those replays did nothing and open things would not close.
+   Press at the same spot first so the replay always counts as a plain click. */
+window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 0, clientY: 0 })); } catch (e) {} el.click(); };
+
 (function () {
   var MQ = window.matchMedia ? window.matchMedia('(min-width:1100px)') : null;
   var IMG = 'https://images.squarespace-cdn.com/content/v1/5cb1600577b90384f9245e9e/';
@@ -480,7 +486,7 @@
     var q = ev.target.closest && ev.target.closest('#wat-dw .skr-mk-q');
     if (q) {
       var cd = q.closest('.dw-card'); var tz = cd && cd.querySelector('.sk-teaser, .dw-quote');
-      if (tz) { ev.stopPropagation(); tz.click(); }
+      if (tz) { ev.stopPropagation(); window.skrTap(tz); }
     }
   }, true);
   document.addEventListener('click', function () { [0, 60, 350].forEach(function (t) { setTimeout(function () { var r = document.getElementById('wat-dw'); if (r) paintEP(r); }, t); }); }, true);
@@ -1096,7 +1102,7 @@
     var s = ev.target.closest && ev.target.closest('#wat-dw .skp-seeperks'); if (!s) return;
     ev.preventDefault(); ev.stopPropagation();
     if (window.dwPerksPop && window.dwPerksPop(s.closest('.dw-tier'))) return;   /* v20.16: perks open in a pop-up */
-    var f = s.closest('.dw-tier').querySelector(':scope > .skf-pkfoot'); if (f) f.click();
+    var f = s.closest('.dw-tier').querySelector(':scope > .skf-pkfoot'); if (f) window.skrTap(f);
   }, true);
   window.dwPaintProfiles = function (root) {
     var P = window.dwPeople; if (!P || !window.DW_EV) return;
@@ -1899,7 +1905,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     var tier = t.closest('.dw-tier'), body = tier && tier.querySelector(':scope > .dw-tier-body'); if (!body) return;
     if (t.getAttribute('aria-expanded') === 'true') {
       e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-      fold(body, function () { passing = true; t.click(); passing = false; });
+      fold(body, function () { passing = true; window.skrTap(t); passing = false; });
     } else {
       setTimeout(function () { if (t.getAttribute('aria-expanded') === 'true') { body.classList.remove('skr-in'); void body.offsetWidth; body.classList.add('skr-in'); unfold(body); } }, 0);
     }
@@ -1928,7 +1934,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
         var d = e.target.closest('.skr-qc-d button'); if (d) { show([].indexOf.call(d.parentNode.children, d)); return; }
         if (e.target.closest('.skr-qc-n')) {
           var c = qs[qi].c; try { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {}
-          if (!c.classList.contains('is-open')) setTimeout(function () { var h = c.querySelector('.dw-card-head'); if (h) h.click(); }, 450);
+          if (!c.classList.contains('is-open')) setTimeout(function () { var h = c.querySelector('.dw-card-head'); if (h) window.skrTap(h); }, 450);
         }
       });
       box.addEventListener('mouseenter', function () { clearInterval(qt); qt = null; });
@@ -2040,7 +2046,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var c = h.parentNode; e.preventDefault(); e.stopPropagation();
     c.classList.add('skr-folding');
-    setTimeout(function () { h._skrGo = 1; h.click(); h._skrGo = 0; c.classList.remove('skr-folding'); }, 240);
+    setTimeout(function () { h._skrGo = 1; window.skrTap(h); h._skrGo = 0; c.classList.remove('skr-folding'); }, 240);
   }, true);
 })();
 </script>
@@ -2063,4 +2069,11 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .skp .skp-ev-h{border-radius:16px 16px 0 0;}
 #wat-dw .skp .skp-row.skp-evrow:not(.open) .skp-ev-h{border-radius:16px;}
 #wat-dw .skp .skp-row.skp-chrow .skp-x{border-radius:0 0 14px 14px;}
+
+/* v20.46 (Nirvan): every open card is the same lavender panel, including the Unnamed Community Credit,
+   with one clean edge: no white fill, shadow, ring or outline left over from the older card style */
+#wat-dw .dw-card.is-open:not(.skp-on){background:transparent !important;box-shadow:none !important;outline:0 !important;border:0 !important;}
+#wat-dw .dw-card.is-open:not(.skp-on)::before{background:#dad4ec !important;box-shadow:none !important;outline:0 !important;border:0 !important;}
+#wat-dw .dw-card.is-open:not(.skp-on)::after{box-shadow:none !important;outline:0 !important;border:0 !important;background:none !important;}
+#wat-dw .dw-card.is-open:not(.skp-on) > .dw-card-head{background:transparent !important;box-shadow:none !important;}
 </style>
