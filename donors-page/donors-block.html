@@ -20755,6 +20755,8 @@ window.dwResize = (function () {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       var down = y >= lastY;
       lastY = y;
+      /* v20.15 (Nirvan): only a real photograph replaces Rick in the bar; initials never do */
+      if (best && !best.av.querySelector('img')) best = null;
       show(best ? avKey(best.av) : HERO, best ? best.av : null, down);
     }
     /* the driver: one read per frame while the page is moving, and nothing at all when it
@@ -31614,7 +31616,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   }
   function tsOf(x) { if (x == null) return 0; if (typeof x === 'number') return x; var t = Date.parse(x); return isNaN(t) ? 0 : t; }
   function evWhenTs(ev) { return tsOf(String(ev.when || '').replace(/^[A-Za-z]+,\s*/, '')); }
-  function shortTitle(t) { return String(t || '').replace(/\s+with\s+Rick Doblin.*$/i, '').replace(/^Film Preview & /, ''); }
+  function shortTitle(t) { t = String(t || ''); if (/Darren Aronofsky/.test(t)) return 'Lightning Society Film Funders Salon'; if (/Aubrey Marcus/.test(t)) return 'Austin Film Funders Salon'; return t.replace(/\s+with\s+Rick Doblin.*$/i, '').replace(/^Film Preview & /, ''); }
   function onWall(name) { return !!document.querySelector('#wat-dw .dw-card[data-id="' + low(name).replace(/"/g, '') + '"], #wat-dw .dw-chip[data-id="' + low(name).replace(/"/g, '') + '"]'); }
   function who(name) { return onWall(name) ? '<a href="/donors#donor-' + slug(name) + '" data-evlink="1">' + esc(name) + '</a>' : esc(name); }
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -31784,9 +31786,13 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var donate = '<div class="skp-cta" data-k="giftcta"><p>Join ' + esc(ff) + ' by donating $5 or more to support this film.</p><button type="button" data-skp-donate="1">Donate</button></div>';
     var chcta = '<div class="skp-cta" data-k="chcta"><p>Join ' + esc(ff) + ' and launch a matching challenge of $25,000 or more.</p><button type="button" data-wat-pop="match">Start a Matching Challenge</button></div>';
     var evcta = '<div class="skp-cta" data-k="evcta"><p>Join ' + esc(ff) + ' and host an event.</p><button type="button" data-wat-pop="host">Host an event</button></div>';
+    var nTiles = (media.match(/class="skp-m/g) || []).length;
+    var lite = !(M.inspired > 0) && !nCh && !nEv && !M.funds.length;   /* v20.15: just gifts -> a light card */
+    var ledeHTML = nTiles === 1 ? '<div class="skp-lede skp-lede-m">' + media + '<div class="skp-lt">' + lede + '</div></div>' : '<div class="skp-lede">' + lede + '</div>';
+    if (nTiles === 1) media = '';
     var photo = p.photo ? '<img alt="" src="' + esc(p.photo) + '">' : '';
-    var html = '<div class="skp" data-skp="' + esc(M.pid) + '">' +
-      '<div class="skp-lede">' + lede + '</div>' +
+    var html = '<div class="skp' + (lite ? ' skp-lite' : '') + '" data-skp="' + esc(M.pid) + '">' +
+      ledeHTML +
       (q ? '<div class="skp-q">' + esc(q) + '</div>' : '') +
       (media ? '<div class="skp-media">' + media + '</div>' : '') +
       '<div class="skp-mh">Giving history</div>' +
@@ -31936,5 +31942,59 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       });
     });
   }, { passive: true });
+})();
+</script>
+<style>
+/* v20.15 (Nirvan, Dec 18): cleaner open cards, and a lighter card for people with less to show */
+/* the pinned name sits exactly on the card: no notch sticking out on the left */
+#wat-dw#wat-dw .dw-card.is-open.skp-on > .dw-card-head{margin-left:-10px !important;margin-right:-20px !important;padding-left:10px !important;padding-right:20px !important;width:calc(100% + 30px) !important;max-width:none !important;box-sizing:border-box !important;box-shadow:none !important;}
+#wat-dw#wat-dw .dw-card.skp-on > .dw-card-head > .dw-rowchev{margin-left:0 !important;flex:0 0 auto !important;width:auto !important;min-width:0 !important;}
+#wat-dw .dw-card.is-open.skp-on .skp .skp-bar{box-shadow:calc(-1 * var(--skp-bl,0px)) 0 0 #f5f3fb, var(--skp-br,0px) 0 0 #f5f3fb !important;}
+/* the link icon lives up by the name, not floating in the bottom corner */
+#wat-dw .dw-card.skp-on .dw-card-head > .dw-share{position:relative !important;right:auto !important;bottom:auto !important;top:auto !important;margin:0 14px 0 auto;flex:0 0 auto;align-self:center;}
+#wat-dw .dw-card.skp-on .dw-card-head > .dw-share .dw-share-ok{right:36px;}
+/* names slide softly under the pinned level header instead of being sliced in half */
+#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:linear-gradient(rgb(236,231,247),rgba(236,231,247,0));}
+/* one picture: it sits inside the summary bubble instead of alone on an empty row */
+#wat-dw .skp .skp-lede.skp-lede-m{display:flex;align-items:center;gap:26px;text-align:left;padding:18px 26px 18px 18px !important;}
+#wat-dw .skp .skp-lede-m .skp-m{width:170px;height:106px;flex:0 0 auto;}
+#wat-dw .skp .skp-lede-m .skp-lt{flex:1 1 auto;min-width:0;}
+/* just gifts: a light card. Small bubble, no big gaps, the Donate invitation on one line */
+#wat-dw .dw-card.skp-on .dw-hist{padding-top:0 !important;margin-top:4px !important;}
+#wat-dw .dw-card.skp-on .skp{margin-top:0 !important;padding-top:0 !important;}
+#wat-dw .dw-card.skp-on .skp .skp-lede{margin-top:4px !important;}
+#wat-dw .skp.skp-lite{margin-top:0 !important;padding-top:0 !important;}
+#wat-dw .skp.skp-lite .skp-lede{margin:0 0 18px !important;padding:14px 22px !important;font-size:17px;line-height:1.5;text-align:left;}
+#wat-dw .skp.skp-lite .skp-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:14px 0 6px;margin-top:10px;border-top:1px solid #e6e1f2;}
+#wat-dw .skp.skp-lite .skp-cta[hidden]{display:none;}
+#wat-dw .skp.skp-lite .skp-cta p{margin:0;font-size:15px;}
+#wat-dw .skp.skp-lite .skp-cta button{padding:8px 20px;font-size:14px;flex:0 0 auto;}
+@media (max-width:700px){
+  #wat-dw .skp .skp-lede.skp-lede-m{flex-direction:column;align-items:stretch;gap:12px;text-align:center;padding:12px 12px 16px !important;}
+  #wat-dw .skp .skp-lede-m .skp-m{width:100%;height:150px;}
+  #wat-dw#wat-dw .dw-card.skp-on .dw-hist{margin-left:0 !important;}
+  #wat-dw .skp.skp-lite .skp-lede{padding:12px 16px !important;font-size:16px;}
+  #wat-dw .skp.skp-lite .skp-cta{flex-direction:column;align-items:flex-start;gap:10px;}
+}
+</style>
+<script>
+(function () {
+  /* v20.15: the link icon moves up beside the name; the pinned tabs bar is measured to fill the card edge to edge */
+  function fit() {
+    [].forEach.call(document.querySelectorAll('#wat-dw .dw-card.skp-on'), function (c) {
+      var h = c.querySelector(':scope > .dw-card-head'), sh = c.querySelector('.dw-share');
+      if (h && sh && sh.parentNode !== h) { var ch = h.querySelector(':scope > .dw-rowchev'); h.insertBefore(sh, ch || null); }
+      if (!c.classList.contains('is-open')) return;
+      var bar = c.querySelector('.skp .skp-bar'); if (!bar) return;
+      var cr = c.getBoundingClientRect(), br = bar.getBoundingClientRect(); if (!br.width) return;
+      var bl = Math.max(0, Math.round(br.left - (cr.left + 10))), brr = Math.max(0, Math.round(cr.right - br.right));
+      if (c._bl !== bl || c._br !== brr) { c._bl = bl; c._br = brr; c.style.setProperty('--skp-bl', bl + 'px'); c.style.setProperty('--skp-br', brr + 'px'); }
+    });
+  }
+  var t = 0; function soon() { if (t) return; t = requestAnimationFrame(function () { t = 0; fit(); }); }
+  document.addEventListener('click', function () { setTimeout(fit, 60); setTimeout(fit, 450); }, true);
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  setInterval(fit, 1500);
 })();
 </script>
