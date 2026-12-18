@@ -22509,9 +22509,9 @@ window.dwResize = (function () {
        "Help Bring the Rick / Doblin Story to the Screen" -- the one pair of words on the
        page that has to stay together. A non-breaking space settles it without touching
        the wording. */
-    '<span class="skf-h1-d">Help Bring the Rick&nbsp;Doblin Story to the Screen</span>' +
-    /* v19.11, his: the phone headline matches the desktop's wording */
-    '<span class="skf-h1-m">Help Bring the Rick&nbsp;Doblin Story to the Screen</span>'));
+    /* v20.41 (Nirvan, Dec 18): shorter, on one line */
+    '<span class="skf-h1-d">Help bring Rick\u2019s story to the screen</span>' +
+    '<span class="skf-h1-m">Help bring Rick\u2019s story to the screen</span>'));
   /* NO BUTTON UNDER THE HEADLINE. The perks button came in with the lede and outlived it by
      one version; it is out now. Perks are still reachable twice on the first screen -- the
      progress card's corner, and the credit line above the ladder -- so nothing is lost. */
@@ -33080,3 +33080,14 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   }, true);
 })();
 </script>
+<style>
+/* v20.41 (Nirvan, Dec 18, picked A): one-line headline beside a small Rick photo, Add Your Name under it,
+   the two columns start together, and no empty gap before the $1M+ row */
+@media (min-width:900px){
+  #wat-dw#wat-dw.sk-full .skf-head{align-items:center !important;gap:20px !important;margin:4px 0 20px !important;min-height:0 !important;}
+  #wat-dw#wat-dw.sk-full .skf-head .sk-hero,#wat-dw#wat-dw.sk-full .skf-head .sk-hero img{width:76px !important;height:76px !important;flex:0 0 76px !important;}
+  #wat-dw#wat-dw.sk-full .skf-h1,#wat-dw#wat-dw.sk-full .skf-h1-d{font-size:34px !important;line-height:1.15 !important;white-space:nowrap !important;margin:0 !important;}
+  #wat-dw#wat-dw.sk-full .skf-find-head{margin-top:6px !important;}
+  #wat-dw#wat-dw.sk-full .skf-find-head,#wat-dw#wat-dw.sk-full .skf-find-note{font-size:16px !important;}
+}
+</style>
