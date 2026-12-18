@@ -235,6 +235,13 @@
 #wat-dw .skp .skr-ig{display:block;margin-top:10px;font-size:15px;}
 #wat-dw .skp .skr-ig a{color:#5b3fa8;font-weight:700;text-decoration:none;}
 #wat-dw .skp .skr-ig a:hover{text-decoration:underline;}
+
+/* v20.26: matched gifts wear the site's soft gold */
+#wat-dw .skp .skr-mt{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 10px;border-radius:999px;background:#fcf6e6;border:1px solid #f0e0b4;color:#7a5a12;font-size:13px;font-weight:600;font-style:normal;white-space:nowrap;}
+#wat-dw .skp .skr-mt svg{width:13px;height:13px;color:#a88327;}
+#wat-dw .skp .skr-mt a{color:#7a5a12 !important;font-weight:700;text-decoration:none;}
+#wat-dw .skp .skr-mt a:hover{text-decoration:underline;}
+@media (max-width:700px){ #wat-dw .skp .skr-mt{white-space:normal;margin:4px 0 0;} }
 </style>
 <script>
 (function () {
@@ -669,7 +676,7 @@
     chs.forEach(function (h) { inspired += h.amount || 0; });
     funds.forEach(function (h) { inspired += h.amount || 0; });
     evs.forEach(function (e) { inspired += e.ins; });
-    var gifts = (p._gifts || []).slice(), used = {};
+    var gifts = (p._gifts || []).slice(), used = {}, mbUsed = 0;
     var rows = [];
     /* each challenge claims ONE gift: a live pledge first, else the same-sized gift nearest its start */
     var claim = {};
@@ -690,7 +697,12 @@
       for (var k in D.EVENTS) { var e = D.EVENTS[k], dd = Math.abs(evWhenTs(e) - ts);
         if (dd < bd && e.guests.some(function (x) { return low(x[0]) === pid && x[1] === g.amount; })) { at = shortTitle(e.title); bd = dd; } }
       var via = g.via || (g.source === 'gofundme' ? 'GoFundMe' : g.source === 'networkforgood' ? 'Network for Good' : '');
-      rows.push({ k: 'gift', ts: ts, amt: g.amount || 0, at: at, via: via, time: g.time, pledge: g.pledgeLive && (g.amount || 0) < g.pledgeLive ? g.pledgeLive : 0 });
+      /* v20.26 (Nirvan): a matched gift says whose matching challenge doubled it, and links to them */
+      var mt = null, mb = p.matchedBy;
+      if (g._om > 0 && g._omBy && g._omBy.matcher) mt = { who: g._omBy.matcher, amt: g._omBy.pledge || g._omBy.amount || 0, by: g._om };
+      else if (mb && !mb.live && !mbUsed && mb.matcher && (mb.gift == null || mb.gift === (g.amount || 0))) { mt = { who: mb.matcher, amt: mb.amount || 0, by: g.amount || 0 }; mbUsed = 1; }
+      if (mt && low(mt.who) === pid) mt = null;
+      rows.push({ k: 'gift', ts: ts, amt: g.amount || 0, at: at, via: via, time: g.time, mt: mt, pledge: g.pledgeLive && (g.amount || 0) < g.pledgeLive ? g.pledgeLive : 0 });
     });
     chs.forEach(function (h, i) { if (!used[i]) rows.push({ k: 'ch', ts: tsOf(h.start), amt: h.pledge || 0, h: h }); });
     evs.forEach(function (e) { rows.push({ k: 'ev', ts: e.ts, amt: e.total, e: e }); });
@@ -730,7 +742,8 @@
   function rowHTML(M, r) {
     var d = r.time || ago(r.ts), ff = M.first;
     if (r.k === 'gift') {
-      var t = I.gift + 'Donated' + (r.at ? ' <em>at ' + (/^the /i.test(r.at) ? '' : 'the ') + esc(r.at) + '</em>' : '') + (r.via ? ' <em>through ' + esc(r.via) + '</em>' : '');
+      var t = I.gift + 'Donated' + (r.at ? ' <em>at ' + (/^the /i.test(r.at) ? '' : 'the ') + esc(r.at) + '</em>' : '') + (r.via ? ' <em>through ' + esc(r.via) + '</em>' : '') +
+        (r.mt ? ' <span class="skr-mt">' + I.ch + 'Matched by ' + who(r.mt.who) + '\u2019s ' + (r.mt.amt ? money(r.mt.amt) + ' ' : '') + 'matching challenge</span>' : '');
       return '<div class="skp-row" data-k="gift"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + t + '</span><span class="skp-d">' + esc(d) + '</span></div>';
     }
     if (r.k === 'ch') {
@@ -813,6 +826,13 @@
         ? esc(ff) + ' sponsored ' + (nS === 1 ? 'one of our fundraising salons, ' : nS + ' of our fundraising salons, ') + list(evNames) + ', helping raise <b>over ' + money(over) + '</b> for the film.'
         : esc(ff) + ' helped make ' + list(evNames) + ' possible, ' + (nS === 1 ? 'an evening that' : 'evenings that') + ' raised <b>over ' + money(over) + '</b> for the film.';
       if (M.spon.ig) lede += '<span class="skr-ig"><a href="https://www.instagram.com/' + esc(M.spon.ig) + '/" target="_blank" rel="noopener">Follow @' + esc(M.spon.ig) + ' on Instagram \u203a</a></span>';
+    }
+    /* v20.26 (Nirvan): say when someone's matching challenge doubled their gift */
+    var mts = M.rows.filter(function (r) { return r.k === 'gift' && r.mt; });
+    if (mts.length && given > 0) {
+      var mw = [], mtot = 0; mts.forEach(function (r) { mtot += r.mt.by || 0; if (mw.indexOf(r.mt.who) < 0) mw.push(r.mt.who); });
+      lede = lede.replace(/\.$/, '') + (/raising/.test(lede) ? '. ' + list(mw.map(who)) + '\u2019s matching challenge' + (mw.length > 1 ? 's' : '') + ' doubled ' : ', and ' + list(mw.map(who)) + '\u2019s matching challenge' + (mw.length > 1 ? 's' : '') + ' doubled ') +
+        (mtot >= given ? 'it.' : money(mtot) + ' of it.');
     }
     /* v20.18 (Nirvan, Dec 18): a gift that is a work of art tells its own story (David Choe's NFT of Rick) */
     var art = (p._gifts || []).filter(function (g) { return g.art; })[0];
