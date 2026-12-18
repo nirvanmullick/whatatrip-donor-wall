@@ -31845,7 +31845,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep)'), function (t) {
       var f = t.querySelector(':scope > .skf-pkfoot'), tog = t.querySelector(':scope > .dw-tier-head .dw-tier-toggle') || t.querySelector(':scope > .dw-tier-head');
       if (!f || !tog || tog.querySelector('.skp-seeperks')) return;
-      var s = document.createElement('span'); s.className = 'skp-seeperks'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.textContent = 'See perks \u203a';
+      var s = document.createElement('span'); s.className = 'skp-seeperks'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.innerHTML = '<span class="skp-sp-l">See perks \u203a</span><span class="skp-sp-s">Perks</span>';
       var ch = tog.querySelector('.dw-tier-chev'); if (ch) tog.insertBefore(s, ch); else tog.appendChild(s);
     });
     /* the level's Impact line counts "inspired" the same way the cards now do */
@@ -32259,16 +32259,20 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #wat-dw .skf-right .skf-slid-h > *{margin-left:auto;margin-right:auto;}
 /* the quote mark beside a name used Georgia: the page font instead */
 #wat-dw .skr-mk-q{font-family:"Source Sans Pro",sans-serif !important;}
-/* phone: a level header keeps its name and chevron on one line, with "See perks" under the name;
-   the producer levels' "Perks" is the same purple text link, not a pill */
+/* phone: a level header is one line like the producer rows -- amount, name, "Perks", chevron -- all centred on the line */
+#wat-dw .skp-seeperks .skp-sp-s{display:none;}
 @media (max-width:700px){
-  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head{align-items:flex-start !important;}
-  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-toggle{display:grid !important;grid-template-columns:70px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline;justify-items:start;padding-top:10px !important;padding-bottom:10px !important;}
-  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-amt{grid-column:1;}
-  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-credit{grid-column:2;}
-  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .skp-seeperks{grid-column:2;margin:0 !important;justify-self:start;}
-  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr{align-self:flex-start;padding-top:6px;}
-  #wat-dw .sk-eph .skf-perkpill{background:none !important;border:0 !important;box-shadow:none !important;padding:0 6px !important;color:rgb(91,79,160) !important;font:600 12px "Source Sans Pro",sans-serif !important;}
+  #wat-dw .skp-seeperks .skp-sp-l{display:none;}
+  #wat-dw .skp-seeperks .skp-sp-s{display:inline;}
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head{align-items:center !important;}
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-toggle{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;min-height:50px;padding:0 !important;gap:0 12px;}
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-credit{flex:1 1 auto;min-width:0;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.25;}
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .skp-seeperks{margin:0 0 0 auto !important;padding:0 4px !important;font-size:13px !important;}
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr{align-self:center !important;padding:0 !important;}
+  #wat-dw#wat-dw .dw-tier:has(> .dw-tier-head .dw-tier-toggle[aria-expanded="false"]) > .dw-tier-head .dw-sortwrap{display:none !important;}
+  /* the extra "$100K+ perks" pill under the names repeated the Perks link in the header (already gone on desktop since v20.13) */
+  #wat-dw .dw-tier:not(.sk-ep) > .skf-perkpill{display:none !important;}
+}
 }
 /* v20.19 (Nirvan): an anonymous gift is a person like everyone else in the list, just without a name */
 #wat-dw .skp .skp-chg li.skp-anon{background:#fff !important;font-style:normal !important;color:#6b6485;}
