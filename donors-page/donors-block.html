@@ -31369,8 +31369,16 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     if (pick.every(function (c, i) { return cs[i] === c; })) return;
     for (var i = pick.length - 1; i >= 0; i--) tr.insertBefore(pick[i], tr.firstChild);
   }
+  function tidyGoal(root) {   /* v20.22: "of the $700K rough cut goal" (was "of our $700k Rough Cut goal.") */
+    [].forEach.call(root.querySelectorAll('.skf-prog-l > span'), function (sp) {
+      var f = sp.firstChild, l = sp.lastChild;
+      if (f && f.nodeType === 3 && f.textContent !== 'of the ') f.textContent = 'of the ';
+      if (l && l.nodeType === 3 && l !== f && l.textContent !== ' rough cut goal') l.textContent = ' rough cut goal';
+      var gv = sp.querySelector('.skf-gv'); if (gv && /k$/.test(gv.textContent)) gv.textContent = gv.textContent.replace(/k$/, 'K');
+    });
+  }
   function foldPerks(root) {
-    orderPerks(root);
+    orderPerks(root); tidyGoal(root);
     var s = root.querySelector('.skf-right .skf-slid'); if (!s || !root.classList.contains('skr-wide')) return;
     var cs = [].slice.call(s.querySelectorAll('.skf-slid-c')), shown = 0, extra = 0;
     cs.forEach(function (c) { var x = !(c.querySelector('img') && shown < 4); if (!x) shown++; else extra++; if (c.classList.contains('skr-extra') !== x) c.classList.toggle('skr-extra', x); });
@@ -32306,6 +32314,17 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 /* v20.19 (Nirvan): an anonymous gift is a person like everyone else in the list, just without a name */
 #wat-dw .skp .skp-chg li.skp-anon{background:#fff !important;font-style:normal !important;color:#6b6485;}
 #wat-dw .skp .skp-chg li.skp-anon b{font-style:normal !important;}
+
+/* v20.22 (Nirvan, Dec 18): a cleaner goal card. The big "$392,569 raised" on top, then the bar, then one short line of what's left, then "See full budget" at the bottom right */
+#wat-dw#wat-dw#wat-dw .skf-prog{display:flex !important;flex-direction:column !important;gap:10px !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > *{grid-area:auto !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-togo{order:1 !important;display:block !important;margin:0 !important;font-size:17px !important;font-weight:600 !important;color:#6b6485 !important;line-height:1.1 !important;text-align:left !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-togo .skf-rv{display:inline !important;font-size:34px !important;font-weight:700 !important;color:#1f1b2e !important;margin-right:6px !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-track{order:2 !important;margin:0 !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-l{order:3 !important;display:flex !important;flex-wrap:wrap !important;align-items:baseline !important;gap:2px 4px !important;font-size:14px !important;color:#6b6485 !important;margin:0 !important;line-height:1.4 !important;text-align:left !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-l b{font-weight:700 !important;color:#3d3755 !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-l a.skf-pl-budget{flex-basis:100% !important;text-align:right !important;margin:4px 0 0 !important;}
+#wat-dw#wat-dw#wat-dw .skf-prog > .skf-prog-tip{order:4 !important;}
 </style>
 <script>
 (function () {
