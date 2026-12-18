@@ -678,7 +678,7 @@
   }
   function tsOf(x) { if (x == null) return 0; if (typeof x === 'number') return x; var t = Date.parse(x); return isNaN(t) ? 0 : t; }
   function evWhenTs(ev) { return tsOf(String(ev.when || '').replace(/^[A-Za-z]+,\s*/, '')); }
-  function shortTitle(t) { t = String(t || ''); if (/Darren Aronofsky/.test(t)) return 'Lightning Society Film Funders Salon'; if (/Aubrey Marcus/.test(t)) return 'Austin Film Funders Salon'; return t.replace(/\s+with\s+Rick Doblin.*$/i, '').replace(/^Film Preview & /, ''); }
+  function shortTitle(t) { t = String(t || ''); if (/Darren Aronofsky/.test(t)) return 'Lightning Society Film Funders Salon'; if (/Aubrey Marcus/.test(t)) return 'Austin Film Funders Salon'; if (/^Ojai Tea Time/.test(t)) return t; /* v20.44 (Nirvan): the event's name is "Ojai Tea Time with Rick Doblin" */ return t.replace(/\s+with\s+Rick Doblin.*$/i, '').replace(/^Film Preview & /, ''); }
   function onWall(name) { return !!document.querySelector('#wat-dw .dw-card[data-id="' + low(name).replace(/"/g, '') + '"], #wat-dw .dw-chip[data-id="' + low(name).replace(/"/g, '') + '"]'); }
   /* v20.32 (Nirvan): people with a page elsewhere on the site link there until everyone has a profile */
   var SITE_PAGES = { 'darren aronofsky': '/about' };
@@ -1151,7 +1151,7 @@
     var withs = (/Rick Doblin/.test(ev.title) ? ['Rick Doblin'] : []).concat(ev.hosts.filter(function (h) { return CREW[low(h)]; }));
     var EPp = evParts(ev), withM = EPp.match > 0;
     m.querySelector('.skp-mv').innerHTML = v;
-    m.querySelector('.skp-mi').innerHTML = '<h3>' + esc(shortTitle(ev.title)) + '</h3><div class="skp-sub">' + (/Rick Doblin/.test(ev.title) ? 'With Rick Doblin &middot; ' : '') + esc(ev.venue ? 'At ' + ev.venue + ', ' + ev.where : ev.where) + '</div><div class="skp-sub">' + esc(ev.when) + '</div>' +
+    m.querySelector('.skp-mi').innerHTML = '<h3>' + esc(shortTitle(ev.title)) + '</h3><div class="skp-sub">' + (/Rick Doblin/.test(ev.title) && !/Rick Doblin/.test(shortTitle(ev.title)) ? 'With Rick Doblin &middot; ' : '') + esc(ev.venue ? 'At ' + ev.venue + ', ' + ev.where : ev.where) + '</div><div class="skp-sub">' + esc(ev.when) + '</div>' +
       '<p><b>' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</b> ' + list(hosts.map(who)) + '</p>' +
       (withs.length ? '<p><b>With</b> ' + list(withs.map(esc)) + '</p>' : '') +
       '<div class="skp-big">' + money(D.total(ev)) + '</div><div class="skp-sub">raised. ' + EPp.n + (EPp.n === 1 ? ' person gave ' : ' people gave ') + money(EPp.given) + (withM ? ', and matching challenges added ' + money(EPp.match) : '') + '.</div>' +
