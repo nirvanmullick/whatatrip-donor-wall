@@ -20261,7 +20261,9 @@ window.dwResize = (function () {
       amt.dataset.sk = '1';
       var sh = shortAmount(txt(amt));
       amt.dataset.short = sh;
-      amt.dataset.longAmt = longAmount(txt(amt));
+      /* v20.27 (Nirvan): one amount style everywhere -- $100K+, $25K+, $5K+. Only an odd amount like $2,500+ keeps its long form */
+      var lvN = levelValue(txt(amt));
+      amt.dataset.longAmt = (lvN != null && lvN >= 1000 && lvN % 1000 === 0) ? sh : longAmount(txt(amt));
       amt.textContent = sh;
     }
     // "8 people" -> "8"; an unclaimed level's "4 of 4 available" -> "4/4"
@@ -31262,6 +31264,11 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 @media (max-width:700px){ #wat-dw .skp .skr-mt{white-space:normal;margin:4px 0 0;} }
 
 #wat-dw .skp .skr-for{color:#6b6485;font-weight:400;}
+
+/* v20.27 (Nirvan): an open profile gets room to breathe above and below, so it never sits on the name above it */
+#wat-dw#wat-dw .dw-card.is-open.skp-on{margin-top:26px !important;margin-bottom:34px !important;}
+#wat-dw#wat-dw .dw-card.is-open.skp-on + .dw-card{margin-top:6px !important;}
+@media (max-width:700px){ #wat-dw#wat-dw .dw-card.is-open.skp-on{margin-top:18px !important;margin-bottom:24px !important;} }
 </style>
 <script>
 (function () {
@@ -32673,11 +32680,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 
   function polish(root) {
     root = root || document.getElementById('wat-dw'); if (!root) return;
-    /* one amount style: $100K+, $25K+, $1M+ */
-    [].forEach.call(root.querySelectorAll('.dw-tier-amt'), function (a) {
-      var m = /^\$([\d,]+)\+$/.exec(a.textContent.trim()); if (!m) return; var n = +m[1].replace(/,/g, '');
-      if (n >= 1000 && (n % 1000 === 0)) { var s = short(n) + '+';   /* $2,500+ stays as it is */ if (a.textContent !== s) a.textContent = s; }
-    });
+    /* one amount style ($100K+, $25K+, $1M+) is set where the wall builds its headers, so nothing here rewrites them */
     /* "Guided Therapy w Rick" -> "with Rick" */
     [].forEach.call(document.querySelectorAll('.skf-slid-c, #skp-pk'), function (c) {
       var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
@@ -32700,7 +32703,9 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       var don = /(\$[\d,]+)\s*donated/.exec(txt), ins = /(\$[\d,]+)\s*inspired/.exec(txt), ppl = /(\d+)\s*(people|person|supporters?)/.exec(txt);
       if (!don) return;
       var n = ppl ? +ppl[1] : 0;
-      var h = (n === 1 ? 'One supporter gave ' : n ? 'Together, these ' + n + ' people gave ' : 'Together, they gave ') + '<b>' + don[1] + '</b>' +
+      var one = '';
+      if (n === 1) { var sec = bar.closest('.dw-tier'), nm = sec && sec.querySelector('.dw-card .dw-name'); one = nm ? nm.textContent.trim() : ''; if (one && !/&| and |^the /i.test(one) && one.split(' ').length > 1) one = one.split(' ')[0]; }
+      var h = (n === 1 ? (one ? one.replace(/[<>&]/g, '') + ' gave ' : 'One supporter gave ') : n ? 'Together, these ' + n + ' people gave ' : 'Together, they gave ') + '<b>' + don[1] + '</b>' +
         (ins ? ' and raised another <b>' + ins[1] + '</b> from others' : '') + '.';
       var sp = bar.querySelector(':scope > .skr-imp');
       if (!sp) { sp = document.createElement('span'); sp.className = 'skr-imp'; bar.insertBefore(sp, bar.firstChild); }
