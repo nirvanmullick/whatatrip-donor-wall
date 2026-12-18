@@ -31842,6 +31842,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   document.addEventListener('click', function (ev) {
     var s = ev.target.closest && ev.target.closest('#wat-dw .skp-seeperks'); if (!s) return;
     ev.preventDefault(); ev.stopPropagation();
+    if (window.dwPerksPop && window.dwPerksPop(s.closest('.dw-tier'))) return;   /* v20.16: perks open in a pop-up */
     var f = s.closest('.dw-tier').querySelector(':scope > .skf-pkfoot'); if (f) f.click();
   }, true);
   window.dwPaintProfiles = function (root) {
@@ -32006,5 +32007,103 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   window.addEventListener('scroll', soon, { passive: true });
   window.addEventListener('resize', soon);
   setInterval(fit, 1500);
+})();
+</script>
+<style>
+/* v20.16 (Nirvan, Dec 18): "See perks" opens a pop-up instead of pushing the names down */
+#skp-pk,#skp-pk *{font-family:"Source Sans Pro","Source Sans 3",-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif !important;box-sizing:border-box;}
+#skp-pk{position:fixed;inset:0;z-index:2147483000;background:rgba(28,20,52,.62);display:flex;align-items:center;justify-content:center;padding:24px;}
+#skp-pk[hidden]{display:none;}
+#skp-pk .pk-box{position:relative;background:#f7f5fc;border-radius:20px;width:100%;max-width:720px;max-height:90vh;overflow:auto;padding:30px 34px 26px;color:#2b2540;box-shadow:0 24px 60px rgba(20,10,50,.35);}
+#skp-pk .pk-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#ebe6f6;color:#4b3f86;font-size:20px;line-height:34px;text-align:center;cursor:pointer;padding:0;}
+#skp-pk .pk-x:hover{background:#ddd5f0;}
+#skp-pk .pk-amt{font-size:14px;font-weight:700;color:#6152a0;letter-spacing:.04em;margin:0 0 2px;}
+#skp-pk .pk-t{font-size:28px;font-weight:700;color:#241d3b;margin:0 0 6px;line-height:1.2;letter-spacing:0;text-transform:none;}
+#skp-pk .pk-sub{font-size:16px;color:#5a5373;margin:0 0 22px;}
+#skp-pk .pk-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:0 0 22px;}
+#skp-pk .pk-f{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(60,40,120,.08);}
+#skp-pk .pk-f-img{height:120px;background:#e9e3f7;overflow:hidden;}
+#skp-pk .pk-f-img img{width:100%;height:100%;object-fit:cover;display:block;}
+#skp-pk .pk-f-img .skf-slid-ico{display:block;width:100%;height:100%;}
+#skp-pk .pk-f-b{padding:10px 14px 14px;}
+#skp-pk .pk-f-b b{display:block;font-size:16px;color:#241d3b;margin-bottom:3px;}
+#skp-pk .pk-f-b span{display:block;font-size:14px;color:#5a5373;line-height:1.4;}
+#skp-pk .pk-lh{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6485;margin:0 0 10px;}
+#skp-pk .pk-l{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;}
+#skp-pk .pk-l li{background:#fff;border-radius:10px;padding:10px 14px;font-size:15px;color:#2b2540;line-height:1.35;list-style:none;}
+#skp-pk .pk-l li::before,#skp-pk .pk-l li::marker{content:none;display:none;}
+#skp-pk .pk-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #e6e1f2;padding-top:18px;}
+#skp-pk .pk-foot p{margin:0;font-size:15px;color:#3b3550;}
+#skp-pk .pk-btns{display:flex;gap:10px;}
+#skp-pk .pk-all{border:1px solid #cfc6e8;background:#fff;color:#4b3f86;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;}
+#skp-pk .pk-don{border:0;border-radius:999px;padding:10px 24px;background:linear-gradient(#e9c46a,#d4a72c);color:#3d2c00;font-weight:700;font-size:15px;cursor:pointer;}
+@media (max-width:640px){
+  #skp-pk{padding:10px;align-items:flex-end;}
+  #skp-pk .pk-box{padding:24px 18px 18px;max-height:92vh;border-radius:18px;}
+  #skp-pk .pk-t{font-size:23px;}
+  #skp-pk .pk-l{grid-template-columns:1fr;}
+  #skp-pk .pk-feat{grid-template-columns:1fr 1fr;gap:10px;}
+  #skp-pk .pk-f-img{height:90px;}
+  #skp-pk .pk-f-b span{display:none;}
+  #skp-pk .pk-foot{flex-direction:column;align-items:stretch;}
+  #skp-pk .pk-btns{justify-content:stretch;} #skp-pk .pk-btns button{flex:1;}
+}
+/* "See perks" now shows on phones too, since it no longer needs room beside the names */
+@media (max-width:760px){#wat-dw .dw-tier-head .skp-seeperks{display:inline-block !important;margin-left:auto;margin-right:6px;font-size:12px;padding:3px 8px;}}
+</style>
+<script>
+(function () {
+  function num(t) { var m = String(t || '').replace(/,/g, '').match(/\$?\s*([\d.]+)\s*([KkMm])?/); if (!m) return null; var v = parseFloat(m[1]); if (/k/i.test(m[2] || '')) v *= 1e3; if (/m/i.test(m[2] || '')) v *= 1e6; return v; }
+  function txt(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  var mod = null, lastFocus = null;
+  function close() { if (!mod) return; mod.hidden = true; document.documentElement.style.overflow = ''; try { lastFocus && lastFocus.focus(); } catch (e) {} }
+  function build() {
+    mod = document.createElement('div'); mod.id = 'skp-pk'; mod.hidden = true; mod.setAttribute('role', 'dialog'); mod.setAttribute('aria-modal', 'true');
+    mod.innerHTML = '<div class="pk-box"><button type="button" class="pk-x" aria-label="Close">&times;</button><div class="pk-in"></div></div>';
+    document.body.appendChild(mod);
+    mod.addEventListener('click', function (e) {
+      if (e.target === mod || e.target.closest('.pk-x')) { close(); return; }
+      if (e.target.closest('.pk-don')) { close(); var d = document.querySelector('#wat-dw a[data-plg-action="donate"]'); if (d) d.click(); else location.href = 'https://www.whatatrip.film/donate'; return; }
+      if (e.target.closest('.pk-all')) { close(); var a = document.querySelector('#wat-dw button.skf-perks'); if (a) a.click(); return; }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mod && !mod.hidden) close(); });
+  }
+  window.dwPerksPop = function (tier) {
+    if (!tier) return false;
+    var items = tier.querySelectorAll(':scope > .skf-lvlpk .skf-pk-l > li');
+    if (!items.length) return false;                     /* nothing to show: fall back to the old panel */
+    if (!mod) build();
+    var amtEl = tier.querySelector('.dw-tier-amt'), credEl = tier.querySelector('.dw-tier-credit');
+    var amt = txt(amtEl), cred = txt(credEl), lv = num(amt);
+    /* picture cards from the right-hand column that start at exactly this level */
+    var feat = '';
+    [].forEach.call(document.querySelectorAll('#wat-dw .skf-slid-c'), function (c) {
+      var t = c.querySelector('.skf-slid-t'); if (!t) return;
+      var price = t.querySelector('.skf-slid-tv') || t.lastElementChild, pv = num(txt(price) || txt(t).match(/\$[\d.,]+[KkMm]?\+?$/));
+      if (lv == null || pv !== lv) return;
+      var name = txt(t).replace(/\s*\$[\d.,]+[KkMm]?\+?\s*$/, ''), ico = c.querySelector('.skf-slid-ico'), sub = txt(c.querySelector('.skf-slid-s'));
+      var img = ico && ico.querySelector('img') ? ico.cloneNode(true) : null;
+      var wrap = document.createElement('div'); wrap.className = 'pk-f';
+      wrap.innerHTML = (img ? '<div class="pk-f-img"></div>' : '') + '<div class="pk-f-b"><b></b><span></span></div>';
+      if (img) { img.removeAttribute('id'); wrap.querySelector('.pk-f-img').appendChild(img); }
+      wrap.querySelector('b').textContent = name; wrap.querySelector('.pk-f-b span').textContent = sub;
+      if (!img) return;                                   /* only cards with a picture: the list below names the rest */
+      feat += wrap.outerHTML;
+    });
+    var ul = document.createElement('ul'); ul.className = 'pk-l';
+    [].forEach.call(items, function (li) { var n = document.createElement('li'); n.textContent = txt(li); ul.appendChild(n); });
+    var inn = mod.querySelector('.pk-in');
+    inn.innerHTML = '<div class="pk-amt"></div><h3 class="pk-t"></h3><p class="pk-sub">These are the perks for this level.</p>' +
+      (feat ? '<div class="pk-feat">' + feat + '</div>' : '') +
+      '<div class="pk-lh">Everything at this level</div>' + ul.outerHTML +
+      '<div class="pk-foot"><p>Give at this level to receive these perks.</p><div class="pk-btns"><button type="button" class="pk-all">See all Donor Perks</button><button type="button" class="pk-don">Donate</button></div></div>';
+    inn.querySelector('.pk-amt').textContent = amt.replace(/\s+/g, '') + ' level';
+    inn.querySelector('.pk-t').textContent = cred.replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/\B\w+/g, function (w) { return w.toLowerCase(); });
+    lastFocus = document.activeElement;
+    mod.hidden = false; document.documentElement.style.overflow = 'hidden';
+    try { mod.querySelector('.pk-x').focus({ preventScroll: true }); } catch (e) {}
+    mod.querySelector('.pk-box').scrollTop = 0;
+    return true;
+  };
 })();
 </script>
