@@ -685,7 +685,7 @@
     if (ev.photos) { var pk = ev.photos.split('|')[0], n = +ev.photos.split('|')[1];
       for (var i = 1; i <= n; i++) gal += '<img loading="lazy" alt="" src="' + D.IMG + pk + '-' + i + '-t.jpg" data-full="' + D.IMG + pk + '-' + i + '.jpg">'; }
     var right = '';
-    if (ev.reel) right = '<button type="button" class="skp-reel" data-skp-pop="' + esc(k) + '"><img loading="lazy" alt="" src="' + D.IMG + (REELPIC[k] || (ev.photos ? ev.photos.split('|')[0] + '-1' : '')) + '-t.jpg"><b class="skp-play">&#9654;</b><span>Watch the reel from the night</span></button>';
+    if (ev.reel) right = '<button type="button" class="skp-reel" data-skp-pop="' + esc(k) + '"><img loading="lazy" alt="" src="' + D.IMG + (REELPIC[k] || (ev.photos ? ev.photos.split('|')[0] + '-1' : '')) + '-t.jpg"><b class="skp-play">&#9654;</b><span>Watch the reel</span></button>';
     else if (ev.vimeo) right = '<button type="button" class="skp-reel vz" data-skp-pop="' + esc(k) + '"><b class="skp-play">&#9654;</b><span>Watch the recording</span></button>';
     var g = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
     var people = g.length + (ev.anon ? 1 : 0);
@@ -693,7 +693,6 @@
       (ev.anon ? '<li class="skp-anon"><span>Anonymous</span><b>' + money(ev.anon) + '</b></li>' : '');
     var media = (gal || right) ? '<div class="skp-evm' + (right && gal ? '' : ' solo') + '">' + (gal ? '<div class="skp-gal">' + gal + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div>' : '';
     return '<div class="skp-evc">' + media +
-      (DESC[k] ? '<p class="skp-evd">' + esc(DESC[k]) + '</p>' : '') +
       '<div class="skp-evw"><div><span class="skp-k">' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</span>' + list(hosts.map(who)) + '</div>' +
       (withs.length ? '<div><span class="skp-k">With</span>' + list(withs.map(esc)) + '</div>' : '') + '</div>' +
       (cells ? '<span class="skp-k">' + (people === 1 ? '1 person gave' : people + ' people gave') + '</span><ul class="skp-chg skp-evp">' + cells + '</ul>' : '') +
@@ -733,9 +732,9 @@
       var th = ev.photos ? '<img class="skp-ev-th" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : '<span class="skp-ev-th skp-zt">&#9654;</span>';
       var co = ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1 ? 'Co-hosted' : 'Hosted';
       var withM = ev.guests.some(function (x) { return x[2]; });
-      var lab = (M.evs.length > 1 ? 'Event ' + e.n + ' &middot; ' : '') + co + ' by ' + esc(ff);
+      var lab = M.evs.length > 1 ? 'Event ' + e.n : '';   /* v20.21 (Nirvan): least text that tells the story; hosts are named below */
       var head = '<button type="button" class="skp-ev-h" data-skp-open="1" aria-expanded="true">' + th +
-        '<span class="skp-ev-tt"><small>' + lab + '</small><b>' + esc(shortTitle(ev.title)) + '</b><em>' + esc(ev.when) + ' &middot; ' + esc(ev.venue ? ev.venue + ', ' + ev.where : ev.where) + '</em></span>' +
+        '<span class="skp-ev-tt">' + (lab ? '<small>' + lab + '</small>' : '') + '<b>' + esc(shortTitle(ev.title)) + '</b><em>' + esc(ev.when) + ' &middot; ' + esc(ev.venue ? ev.venue + ', ' + ev.where : ev.where) + '</em></span>' +
         '<span class="skp-ev-amt"><b>' + money(r.amt) + '</b><small>raised' + (withM ? ' with matches' : '') + '</small></span>' +
         '<span class="skp-ch-chev" aria-hidden="true">&#8250;</span></button>';
       return '<div class="skp-row skp-evrow open" data-k="ev" data-skp-ev="' + esc(e.key) + '">' + head + '<div class="skp-x">' + eventPanel(M, e) + '</div></div>';
