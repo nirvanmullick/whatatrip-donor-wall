@@ -758,6 +758,12 @@
     var lede = (given > 0 ? esc(ff) + ' has given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>' + (M.inspired > 0 ? ' and' : '') : esc(ff) + ' has') +
       (M.inspired > 0 ? ' inspired others to give <span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button>' + (parts.length ? ',' : '') + '</span>' : '') +
       (parts.length && M.inspired > 0 ? ' through ' + list(parts) : '') + '.';
+    /* v20.22 (Nirvan): someone who only hosted reads "Vicky has co-hosted 1 event, raising $56,510 from 15 people." */
+    var hostOnly = !given && !nCh && !M.funds.length && M.evs.length && !M.otherEv.length;
+    if (hostOnly) {
+      var hT = 0, hP = 0; M.evs.forEach(function (e) { hT += e.total; hP += e.ev.guests.length + (e.ev.anon ? 1 : 0); });
+      lede = esc(ff) + ' has ' + (coAll ? 'co-hosted ' : 'hosted ') + '<button type="button" class="skp-nb" data-skp-f="ev">' + M.evs.length + ' event' + (M.evs.length > 1 ? 's' : '') + '</button>, raising <b>' + money(hT) + '</b> from ' + hP + ' people.';
+    }
     /* v20.18 (Nirvan, Dec 18): a gift that is a work of art tells its own story (David Choe's NFT of Rick) */
     var art = (p._gifts || []).filter(function (g) { return g.art; })[0];
     if (art && !nCh && !nEv) {
@@ -789,7 +795,7 @@
       var fT = 0; M.funds.forEach(function (h) { fT += h.amount || 0; }); if (fT) bits.push('<b>' + money(fT) + '</b> through fundraising');
       notes += '<div class="skp-note" data-k="insnote">' + list(bits).replace(/^about/, 'About') + '.</div>';
     }
-    if (M.evs.length) {
+    if (M.evs.length && !hostOnly) {   /* a host-only lede already says this */
       var tot = 0, ppl = 0; M.evs.forEach(function (e) { tot += e.total; ppl += e.ev.guests.length; });
       notes += '<div class="skp-note" data-k="evnote">' + esc(ff) + ' has ' + (coAll ? 'co-hosted ' : 'hosted ') + (M.evs.length === 1 ? 'an event' : M.evs.length + ' events') + ', helping raise ' + (M.evs.length > 1 ? 'a combined ' : '') + '<b>' + money(tot) + '</b> from ' + ppl + ' people who gave.</div>';
     }
