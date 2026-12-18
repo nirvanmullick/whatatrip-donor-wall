@@ -31993,7 +31993,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     /* v20.26: a donated service (a venue, food, a volunteer) keeps the thank-you line the old card had */
     var svcH = (M.p.help || []).filter(function (h) { return h.kind === 'service' && h.note; })[0];
     if (svcH && !given && !nCh && !hostOnly && !(M.spon && SPONSORS[M.pid])) {
-      lede = esc(ff) + ' ' + esc(svcH.note.replace(/\s*\(with matches\)/i, '')) + '.';
+      var nt = svcH.note.replace(/\s*\(with matches\)/i, '');
+      /* v20.35: one event -> the real figure its section shows, not the rounded level figure */
+      if (M.evs.length === 1 && M.evs[0].total > 0) nt = nt.replace(/helped raise (over )?\$[\d,]+( for the film)?/, 'raised ' + money(M.evs[0].total));
+      lede = esc(ff) + ' ' + esc(nt) + '.';
       if (M.spon && M.spon.ig) lede += '<span class="skr-ig"><a href="https://www.instagram.com/' + esc(M.spon.ig) + '/" target="_blank" rel="noopener">Follow @' + esc(M.spon.ig) + ' on Instagram \u203a</a></span>';
     }
     else if (M.spon && !given && !nCh) {
