@@ -644,6 +644,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-cameron-price"
  },
  {
+  "slug": "candhi-moon",
+  "name": "Candhi Moon",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/candhi-moon",
+  "goes_to": "https://whatatrip.com/donors#donor-candhi-moon"
+ },
+ {
   "slug": "carla-detchon",
   "name": "Carla Detchon",
   "kind": "donor",
@@ -964,6 +971,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/ethan-colburn",
   "goes_to": "https://whatatrip.com/donors#donor-ethan-colburn"
+ },
+ {
+  "slug": "ethan-lipsitz",
+  "name": "Ethan Lipsitz",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/ethan-lipsitz",
+  "goes_to": "https://whatatrip.com/donors#donor-ethan-lipsitz"
  },
  {
   "slug": "ethan-nadelmann",
@@ -1391,6 +1405,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/lawrence-cormier",
   "goes_to": "https://whatatrip.com/donors#donor-lawrence-cormier"
+ },
+ {
+  "slug": "leah",
+  "name": "Leah",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/leah",
+  "goes_to": "https://whatatrip.com/donors#donor-leah"
  },
  {
   "slug": "lieberman-lynn-and-paul",
@@ -1923,6 +1944,13 @@
   "kind": "donor",
   "url": "https://credits.whatatrip.com/sabrina-hadeed",
   "goes_to": "https://whatatrip.com/donors#donor-sabrina-hadeed"
+ },
+ {
+  "slug": "sabrina-kay",
+  "name": "Sabrina Kay",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/sabrina-kay",
+  "goes_to": "https://whatatrip.com/donors#donor-sabrina-kay"
  },
  {
   "slug": "samir-shrestha",
