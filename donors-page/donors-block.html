@@ -32063,7 +32063,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       var fT = 0; M.funds.forEach(function (h) { fT += h.amount || 0; }); if (fT) bits.push('<b>' + money(fT) + '</b> through fundraising');
       notes += '<div class="skp-note" data-k="insnote">' + list(bits).replace(/^about/, 'About') + '.</div>';
     }
-    if (M.evs.length && M.spon && M.evs.length > 1) {   /* v20.36: only where nothing above says it already (Seatopia) */
+    if (false) {   /* v20.36: the summary above already gives the total; no second sentence */   /* v20.36: only where nothing above says it already (Seatopia) */
       var tot = 0; M.evs.forEach(function (e) { tot += e.total; }); var ppl = evPeople(M.evs, M.pid);
       notes += '<div class="skp-note" data-k="evnote">Together, these events raised <b>' + money(tot) + '</b> from ' + ppl + (ppl === 1 ? ' person' : ' people') + '.</div>';
     }
