@@ -32166,6 +32166,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 /* v20.17: profile media (a video, a reel, photos) always sits with the summary: beside it when there is one, in a strip under it when there are several */
 #wat-dw .skp .skp-lede-v .dw-media{margin:0 !important;flex:0 0 auto;align-self:center;align-items:center;gap:6px;}
 #wat-dw .skp .skp-lede-v .dw-media-frame{width:150px;}
+#wat-dw .skp .skp-mcap{margin-top:8px;font-size:15px;line-height:1.45;color:#5a5373;}
 #wat-dw .skp .skp-media .dw-media{margin:0;flex:0 0 auto;}
 #wat-dw .skp .skp-media .dw-media-frame{width:120px;}
 @media (max-width:700px){#wat-dw .skp .skp-lede-v .dw-media{align-self:center;} #wat-dw .skp .skp-lede-v .dw-media-frame{width:180px;}}
@@ -32182,6 +32183,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
         var lt = document.createElement('div'); lt.className = 'skp-lt';
         while (lede.firstChild) lt.appendChild(lede.firstChild);
         lede.classList.add('skp-lede-m', 'skp-lede-v'); lede.appendChild(m); lede.appendChild(lt);
+        /* say what the media is, from the gift it came with */
+        var id = (c.getAttribute('data-id') || '').toLowerCase(), pp = (window.dwPeople || []).filter(function (q) { return String(q.id || q.name || '').toLowerCase() === id; })[0];
+        var g = pp && (pp._gifts || []).filter(function (x) { return x.video; })[0];
+        if (g && g.via) { var cap = document.createElement('div'); cap.className = 'skp-mcap'; cap.textContent = g.via.replace(/^via\s+/i, ''); lt.appendChild(cap); }
       } else if (row) { row.appendChild(m); }
       else { var t = lede.querySelector('.skp-m'); row = document.createElement('div'); row.className = 'skp-media'; if (t) row.appendChild(t); row.appendChild(m); lede.classList.remove('skp-lede-m'); lede.parentNode.insertBefore(row, lede.nextSibling); }
     });
