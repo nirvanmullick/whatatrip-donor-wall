@@ -241,7 +241,7 @@
 
 #wat-imp .ttl{font-family:Anton,Impact,sans-serif!important}
 #wat-imp h1,#wat-imp h2,#wat-imp h3,#wat-imp h4{color:inherit}
-#wat-imp .sb{top:var(--wat-hh,60px)!important;z-index:40!important}
+#wat-imp .sb{top:calc(var(--wat-hh,60px) - 1px)!important;z-index:40!important;background:#1b1526!important;box-shadow:0 -2px 0 #1b1526}
 #wat-imp .seg{position:relative;display:flex;align-items:stretch;background:#2a2238;border:1px solid #3a3245;border-radius:999px;padding:4px;max-width:100%;min-width:0}
 #wat-imp .seg a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border-radius:999px;color:#cfc8e6;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none;transition:color .3s}
 #wat-imp .seg a:hover,#wat-imp .seg a.on{color:#fff}
@@ -761,6 +761,7 @@
     function pour(m) { var out = [], left = m; SIZES.forEach(function (z) { var f = Math.min(Math.max(left, 0), z); out.push(f); left -= z; }); out.push(Math.max(left, 0)); return out; }
     /* the marketing and distribution budget sets break-even (budget + $1.8M payback) and the slider's end */
     /* Nirvan (Dec 16): philanthropy goal $1.6M; above it, 5% of each extra dollar adds to marketing and 95% funds the impact campaign up front */
+    var RING_T = 1.2, PLAYED = -1; /* seconds for profit to run round the split ring */
     var LINK = true, GOAL = 1600000, EXTRA = 0, MKTX = 0, UPF = 0;
     function budget() {
       EXTRA = Math.max(0, DONATED - GOAL); MKTX = EXTRA * 0.05; UPF = EXTRA - MKTX;
@@ -819,10 +820,10 @@
       addEventListener('resize', function () { if (bdOn >= 0) bdShow(bdOn); }); })();
     function model() {
       IMPACT_CAP = DONATED * (1 + RET); PMAX = IMPACT_CAP / (SPLIT[2] * (1 - ADMIN)) || 1;
-      budget(); SIZES = [0, INVEST, DEFER]; BE = INVEST + DEFER; /* break-even $1.8M (Nirvan, Dec 17): the Marketing chamber stays, already full because the budget paid for it, and earnings pour past it */ CAPE = Math.round(BE + PMAX + 1e6); /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
+      budget(); SIZES = [0, INVEST, DEFER]; BE = INVEST + DEFER; /* break-even $1.8M (Nirvan, Dec 17): the Marketing chamber stays, already full because the budget paid for it, and earnings pour past it */ CAPE = Math.ceil((BE + PMAX + 1e6) / 1e5) * 1e5; /* the slider runs $1M past the point where donors are repaid +25%, so visitors see the impact share stop (Nirvan) */
       /* slider: $50K steps up to break-even, $100K steps after it, ending exactly at the cap */
       STEPS = []; var v;
-      for (v = 100000; v < BE; v += 50000) STEPS.push(v); /* earnings start at $100K, not $0 (Nirvan) */
+      for (v = 100000; v < BE; v += 100000) STEPS.push(v); /* $100K steps everywhere, so the figures never show two decimals (Nirvan, Dec 18) */ /* earnings start at $100K, not $0 (Nirvan) */
       STEPS.push(BE);
       for (v = Math.ceil(BE / 100000) * 100000; v < CAPE; v += 100000) if (v > BE) STEPS.push(v);
       STEPS.push(CAPE);
@@ -955,7 +956,7 @@
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
       /* profit card: the stack starts at $0 per section and grows upward with its pipes */
       var PJ = seal ? pour(st.e || 0)[3] : P, fsp = seal ? split(PJ) : run && st.e ? split(pour(st.e)[3]) : sp, /* sealed (slider): bands show the projected split right away; on Play they count up from $0 */ bands = [], yy = top0 + 48; ORD.forEach(function (n) { yy += bh(fsp[n]); }); var kS = UP ? Math.min(2.8, 640 / Math.max(1, maxS - 3 * MINH)) : 1; /* desktop: a tall tower (Nirvan's board) */ /* only the growing part is scaled, so even small sections keep room for their words */ if (UP) { var hM = [0, 1, 2].map(function (n) { return MINH + (bh(fsp[n]) - MINH) * kS; }), /* placed by its own size, so the tower always sits right beside the split */ cy0 = top0 - 8, eA = function (a) { return cy0 + (DR0 - 2) * Math.sin(a * Math.PI / 180); }; /* the tower's top sits just under Deferred pay; it only moves down if a section's middle would sit above the point its pipe leaves the split (never upward; Nirvan) */ var st0 = Math.max(D.y + D.h + 52, eA(-14) - hM[2] / 2, eA(58) + 14 - hM[2] - hM[1] / 2, eA(100) + 14 - hM[2] - hM[1] - hM[0] / 2); yy = st0 + hM[0] + hM[1] + hM[2]; } /* the stack stands low, its tallest top still below the split, so every pipe drops and then runs level straight into its own section (Nirvan) */ base = yy; ay = base - 5; H = UP ? base + 26 : base + 20; var LY = { 2: base + 28, 1: base + 42, 0: base + 56 }; /* the tallest tower still fits under Marketing costs */ svg.setAttribute('viewBox', '0 0 ' + VBW + ' ' + Math.round(H)); (function () { var ctr = root.querySelector('.fmctr'), ctl = root.querySelector('.fmctl'), side = root.querySelector('.fmside'), lv = root.querySelector('.fmlive'); if (!ctr || !ctl || !side || !lv || VID) return; if (UP) { if (ctr.parentNode !== side) side.insertBefore(ctr, side.firstChild); if (lv.parentNode !== fm) fm.appendChild(lv); lv.classList.add('fmfree'); var r = svg.getBoundingClientRect(), fr = fm.getBoundingClientRect(), k = r.width / VBW; if (!k) return; var tR = r.left - fr.left + (T.x + T.w) * k, sL = side.getBoundingClientRect().left - fr.left; lv.style.left = Math.max(tR + 24, (tR + sL) / 2 - lv.offsetWidth / 2).toFixed(1) + 'px'; /* centred in the white space between the tank and the slider (Nirvan) */ lv.style.top = (r.top - fr.top + (T.y + T.h / 2) * k).toFixed(1) + 'px'; var tr = ctr.querySelector('.fmtrack'); if (tr) { var dy = (r.top + (T.y + T.h / 2) * k) - (tr.getBoundingClientRect().top + tr.offsetHeight / 2); var mt = (parseFloat(ctr.style.marginTop) || 0) + dy; if (Math.abs(dy) > 1) ctr.style.marginTop = Math.max(0, mt).toFixed(1) + 'px'; } } else { if (ctr.parentNode !== ctl) ctl.appendChild(ctr); if (lv.parentNode !== ctr) ctr.appendChild(lv); lv.classList.remove('fmfree'); lv.style.left = lv.style.top = ''; ctr.style.marginTop = ''; } })(); /* desktop: the slider and Play sit just right of the earnings tank (Nirvan, Dec 17) */ (function () { var lv = fm.querySelector('.fmlive'); if (!lv || lv.closest('.fmctr') || lv.classList.contains('fmfree')) return; var r = svg.getBoundingClientRect(), fr = fm.getBoundingClientRect(), k = r.width / VBW; if (!k) return; lv.style.left = Math.max(r.left - fr.left + (T.x + T.w + 18) * k, r.left - fr.left + (T.x + T.w + VBW) / 2 * k - lv.offsetWidth / 2).toFixed(1) + 'px'; lv.style.top = (r.top - fr.top + (T.y + T.h / 2) * k).toFixed(1) + 'px'; })(); /* Play sits in the white space just right of the earnings tank (Nirvan) */ ORD.forEach(function (n) { var hh = MINH + (bh(fsp[n]) - MINH) * kS; bands.push({ n: n, top: yy - hh, h: hh }); yy -= hh; });
-      var capd = fsp[2] >= IMPACT_CAP - 500, iop = !capd ? 1 : seal ? 0 : S ? (S.off[2] < 0 ? 1 : Math.max(0, 1 - (S.t - S.off[2] - 0.3) / 0.5)) : run ? 1 : 0, rpd = capd && (seal || !run || sp[2] >= IMPACT_CAP - 500); /* once donors are repaid +25%, the impact pipe is taken away and the rest goes to the creative team and filmmaker equity */
+      var capd = fsp[2] >= IMPACT_CAP - 500, iop = 1, ivc = !capd ? 0 : seal ? 1 : S ? (S.off[2] < 0 ? 0 : Math.min(1, Math.max(0, (S.t - S.off[2]) / 0.5))) : run ? 0 : 1, /* once donors are repaid +25%, a valve turns and shuts the impact pipe; the pipe stays (Nirvan, Dec 18) */ rpd = capd && (seal || !run || sp[2] >= IMPACT_CAP - 500); /* once donors are repaid +25%, the impact pipe is taken away and the rest goes to the creative team and filmmaker equity */
       var top = top0, DR = DR0, DCX = TX, DCY = top - 8, /* centred on the pipe from Deferred pay */ SY = DCY; var IX = DCX - DR - 10, IY = DCY - 22; /* leaves from the middle of the impact slice, not the seam with filmmaker equity (Nirvan) */ /* impact pipe pokes out of the donut a little, then turns down beside the other two (Nirvan) */ CW = TX + 50 - CL;
       var ctop = UP ? yy - 48 : top; /* yy is the top of the stack */
       o += '<rect x="' + CL + '" y="' + ctop.toFixed(1) + '" width="' + (UP ? VBW - 4 - CL : CW) + '" height="' + (base + 16 - ctop).toFixed(1) + '" rx="10" fill="#f6f3fc"/>'; /* on desktop the card hugs the tower; the split pipes run outside it */
@@ -1019,6 +1020,7 @@
       /* three pipes, each leaving from its own slice of the donut: impact from the left (top-left slice) down into the top of its band;
          filmmaker equity from the lower-left slice and creative team from the lower-right (50%) side, each turning into its band */
       var SPO = ''; bands.forEach(function (g) { var my = g.top + g.h / 2, lx = g.n === 1 ? DCX - 14 : DCX + 14, d = g.n === 2 ? 'M' + DCX + ',' + IY + ' H' + (IX + 7) + ' Q' + IX + ',' + IY + ' ' + IX + ',' + (IY + 7) + ' V' + (my - 7) + ' Q' + IX + ',' + my + ' ' + (IX - 7) + ',' + my + ' H' + B1 : 'M' + lx + ',' + DCY + ' V' + (my - 7) + ' Q' + lx + ',' + my + ' ' + (lx - 7) + ',' + my + ' H' + B1; if (UP) { /* impact leaves the left side of the split, the other two leave its bottom; each takes a short drop and runs level into the middle of its own section: never upward (Nirvan) */ var r = 7, dy; if (g.n === 2) { var EY = DCY - 20, ex = DCX - Math.sqrt(DR * DR - 400) + 2, cx = IX; dy = my - EY; r = Math.min(7, Math.max(0, dy / 2)); d = dy < 1.5 ? 'M' + ex + ',' + my + ' H' + B1 : 'M' + ex + ',' + EY + ' H' + (cx + r) + ' Q' + cx + ',' + EY + ' ' + cx + ',' + (EY + r) + ' V' + (my - r) + ' Q' + cx + ',' + my + ' ' + (cx - r) + ',' + my + ' H' + B1; } else { var sx0 = g.n === 1 ? DCX - 14 : DCX + 14, sy0 = DCY + 35; d = 'M' + sx0 + ',' + sy0 + ' V' + (my - r) + ' Q' + sx0 + ',' + my + ' ' + (sx0 - r) + ',' + my + ' H' + B1; } var ang = (g.n === 2 ? -14 : g.n === 1 ? 58 : 100) * Math.PI / 180, ex2 = DCX + (DR - 2) * Math.cos(ang), ey2 = DCY + (DR - 2) * Math.sin(ang); dy = my - ey2; g.ix = DCX + (DR - 9) * Math.cos(ang); g.iy = DCY + (DR - 9) * Math.sin(ang); /* Nirvan's board: impact steps out of the right side just above centre, then curves down; filmmaker and creative drop from the bottom; all bend softly into the side of their own section */ if (g.n === 2) { var cx2 = ex2 + 11; r = Math.min(9, Math.max(0, dy / 2)); d = dy < 2 ? 'M' + ex2 + ',' + my + ' H' + B0 : 'M' + ex2.toFixed(1) + ',' + ey2.toFixed(1) + ' H' + (cx2 - r).toFixed(1) + ' Q' + cx2.toFixed(1) + ',' + ey2.toFixed(1) + ' ' + cx2.toFixed(1) + ',' + (ey2 + r).toFixed(1) + ' V' + (my - r) + ' Q' + cx2.toFixed(1) + ',' + my + ' ' + (cx2 + r).toFixed(1) + ',' + my + ' H' + B0; } else { r = Math.min(18, Math.max(0, dy / 2)); d = 'M' + ex2.toFixed(1) + ',' + ey2.toFixed(1) + ' V' + (my - r) + ' Q' + ex2.toFixed(1) + ',' + my + ' ' + (ex2 + r).toFixed(1) + ',' + my + ' H' + B0; } } g.lx = lx;
+        if (g.n === 2) { if (UP) { var vlen = my - ey2; g.vv = vlen > 26; g.vx = g.vv ? cx2 : (ex2 + B0) / 2; g.vy = g.vv ? (ey2 + Math.min(my, ey2 + 60)) / 2 : my; } else { var vlen2 = my - IY; g.vv = vlen2 > 26; g.vx = g.vv ? IX : (DCX + B1) / 2; g.vy = g.vv ? (IY + Math.min(my, IY + 60)) / 2 : my; } }
         var sd = S ? S.pt[S.PI[g.n]] : dd, f = S ? S.ph[S.PI[g.n]] : run ? (pipe[3] >= 1 && st.spp != null ? st.spp : 0) : (P > 0 && pipe[3] > 0 ? 1 : 0);
         var gop = g.n === 2 ? iop : 1; if (!gop) { g.wet = false; return; } if (gop < 1) o += '<g opacity="' + gop.toFixed(2) + '">';
         o += '<path d="' + d + '" fill="none" stroke="' + PE + '" stroke-width="10" stroke-linejoin="round"/>';
@@ -1032,9 +1034,13 @@
         return m + '</g>'; }
       /* the profit split: a small donut in the pie's colours; the stream goes in, and each share leaves from under its own slice */
       var DRM = DR - 9, CIRC = 2 * Math.PI * DRM, acc = 0;
-      (UP ? [2, 1, 0] : [0, 1, 2]).forEach(function (n) { var f = SPLIT[n], L = f * CIRC, av = 0, pw = 0; /* same order as the page's pie; muted until profit reaches it */
-        if (S && S.act[n] >= 0) { var on = S.t - S.act[n]; av = Math.min(1, on / 0.18); pw = on < 0.4 && !RM.matches ? 4 * Math.sin(Math.PI * on / 0.4) : 0; if (S.off[n] >= 0) av = Math.max(0, 1 - (S.t - S.off[n]) / 0.4); }
-        o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + DRM + '" fill="none" stroke="' + mixc(BCOL[n], '#e6e2f0', 0.62 * (1 - av)) + '" stroke-width="' + (18 + pw).toFixed(1) + '" stroke-dasharray="' + L.toFixed(2) + ' ' + (CIRC - L).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 ' + DCX + ' ' + DCY + ')"/>'; acc += L; });
+      /* profit pours in at the top of the ring and runs both ways round it at once, lighting each share as it reaches it (Nirvan, Dec 18); on the slider the whole ring lights once there is profit */
+      var RF = S ? (S.sz >= 0 ? Math.min(1, Math.max(0, (S.t - S.sz) / RING_T)) : 0) : (P > 0 || fsp[0] + fsp[1] + fsp[2] > 1 ? 1 : 0), RH = RF * CIRC / 2;
+      function arcS(a, b, col, w) { return '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + DRM + '" fill="none" stroke="' + col + '" stroke-width="' + w.toFixed(1) + '" stroke-dasharray="' + (b - a).toFixed(2) + ' ' + (CIRC - (b - a)).toFixed(2) + '" stroke-dashoffset="' + (-a).toFixed(2) + '" transform="rotate(-90 ' + DCX + ' ' + DCY + ')"/>'; }
+      var RSEG = []; (UP ? [2, 1, 0] : [0, 1, 2]).forEach(function (n) { var L = SPLIT[n] * CIRC; RSEG.push([n, acc, acc + L]); acc += L; });
+      RSEG.forEach(function (g) { o += arcS(g[1], g[2], mixc(BCOL[g[0]], '#e6e2f0', 0.62), 18); });
+      RSEG.forEach(function (g) { var n = g[0], pw = 0; if (S && S.act[n] >= 0 && !RM.matches) { var on = S.t - S.act[n]; pw = on < 0.4 ? 4 * Math.sin(Math.PI * on / 0.4) : 0; }
+        [[0, RH], [CIRC - RH, CIRC]].forEach(function (c) { var x = Math.max(g[1], c[0]), y = Math.min(g[2], c[1]); if (y - x > 0.05) o += arcS(x, y, BCOL[n], 18 + pw); }); });
       if (UP) o += SPO; o += '<circle cx="' + DCX + '" cy="' + DCY + '" r="' + (DR - 18) + '" fill="#fff"/>';
       o += tx(DCX, DCY - 2 * FK * NK, 'Profit', VID ? 13 : (UP ? 11 : 10) * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"') + tx(DCX, DCY + 10 * FK * NK, 'split', VID ? 13 : (UP ? 11 : 10) * NK, ' text-anchor="middle" fill="#3a3245" font-weight="700"');
       /* an unbroken stream pours from each pipe mouth into the liquid below while that chamber fills */
@@ -1063,6 +1069,8 @@
       C.forEach(function (c, j) { if (c.hid) return; o += fil(c.x + c.w, c.y + 12, 1, 1, (S ? S.ph[j + 1] - S.pt[j + 1] > 0.002 && S.pt[j + 1] < 0.02 : run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
         if (j < 2) { var nc = pipe[j + 1] >= 1 ? LQ : EM, ex = c.x + c.w + 22; o += fil(ex - 6, C[j + 1].y, -1, -1, nc) + fil(ex + 6, C[j + 1].y, 1, -1, nc); } });
       o += VALVE;
+      bands.forEach(function (g) { if (g.n !== 2 || g.vx == null || !capd) return; var a = (g.vv ? 90 : 0) + 90 * ivc; /* same valve as under the tank: lies along the pipe when open, turns across it to shut */
+        o += '<g transform="rotate(' + a.toFixed(1) + ' ' + g.vx.toFixed(1) + ' ' + g.vy.toFixed(1) + ')"><rect x="' + (g.vx - 8).toFixed(1) + '" y="' + (g.vy - 2.5).toFixed(1) + '" width="16" height="5" rx="2.5" fill="#6152a0"/></g><circle cx="' + g.vx.toFixed(1) + '" cy="' + g.vy.toFixed(1) + '" r="3" fill="#6152a0"/>'; });
       /* each share pours out of its pipe mouth as one unbroken spout: it arcs out over the lip, falls through the empty part of its
          section and glugs into the rising pool, like a hose pouring into a river (Nirvan) */
       if (S && !RM.matches) bands.forEach(function (g) { var k = S.PI[g.n], f = S.ph[k], a = S.pt[k], lf = g.lf || 0; if (!(f > 0.97 && a < 0.95 && lf < 1)) return; if (g.n === 2 && !iop) return;
@@ -1123,7 +1131,7 @@
     function valve(o) { ks[0].classList.toggle('open', o); }
     function play() {
       cancelAnimationFrame(raf); clearTimeout(refillT); valve(true);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shownE = E; var z = fullSt(E); z.f1 = 0; z.dr = 1; render(z); btn.innerHTML = '&#8635; Replay'; VEND = performance.now(); return; }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shownE = E; var z = fullSt(E); z.f1 = 0; z.dr = 1; render(z); btn.innerHTML = '&#8635; Replay'; PLAYED = E; VEND = performance.now(); return; }
       /* a small volume simulation: the earnings tank drains at a steady rate into the first chamber; a chamber that reaches its outlet
          spills into its pipe; liquid in a pipe always runs on down into the next chamber (it never vanishes); when the source stops,
          every chamber drains down to its outlet line and the pipes empty from the top, until everything has settled */
@@ -1133,7 +1141,7 @@
       var PV = pour(E), VOL = [E, E - PV[0], E - PV[0] - PV[1], PV[3], fin[2], fin[0], fin[1]];
       CAPS = CAPS.map(function (c, k) { return Math.min(c, VOL[k] * 0.6); }); CAPS[0] = 0; /* no Marketing chamber: the tank's pipe is pipe 1, straight into Producer investment */ /* a pipe never needs more than the liquid that will pass through it, so small profits still get through (Nirvan: $2.25M stalled) */
       var CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0, 0, 0], D = [0, 0, 0], BA = [0, 0, 0];
-      var Pc = 0, capHit = false, FRT = [0, 0, 0], ORDER = [2, 1, 0], /* impact, then filmmaker equity, then the creative team (Nirvan) */ PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
+      var Pc = 0, capHit = false, FRT = [0, 0, 0], ORDER = [2, 1, 0], /* impact, then filmmaker equity, then the creative team (Nirvan) */ PI = { 2: 4, 0: 5, 1: 6 }, BEAT = 0.22, THR = (function () { var t = {}, a = 0, up = VID || innerWidth > 600; (up ? [2, 1, 0] : [0, 1, 2]).forEach(function (n) { var e = a + SPLIT[n]; t[n] = Math.min(2 * e, 2 * (1 - a), 1); a = e; }); return t; })(), act = [-1, -1, -1], off = [-1, -1, -1], dstart = -1, lastIn = [-9, -9, -9], first = [-1, -1, -1], simT = 0;
       var tHz = -1, tEmp = -1, VO = 450, T0 = performance.now(), last = T0, EPS = Math.max(E, 1) * 1e-4;
       function pipeIn(k, q, dt) { /* liquid enters pipe k; once the pipe has filled it delivers out the bottom; when the inflow stops it empties from the top */
         if (!CAPS[k]) return q * dt;
@@ -1149,7 +1157,7 @@
         for (var j = 0; j < 3; j++) { var o = CAP[j] ? Math.min(ex[j], Qp * OM[j] * 1.25 * Math.max(0.3, Math.min(1, Math.sqrt(ex[j] / XS))) * dt) : ex[j]; /* no chamber under the tank: its drain pipe carries the flow straight on at the tank's pace, so nothing lingers in it (Nirvan) */ /* outflow grows with the head above the outlet, so a chamber passing liquid on rises above the dashed line (Nirvan) */ if (ex[j] - o < EPS * 0.2) o = ex[j]; ex[j] -= o; FRT[j] += (Math.min(1, o / dt / Qp) - FRT[j]) * Math.min(1, dt * 5); /* how hard it is spilling, eased */ var got = pipeIn(j + 1, o / dt, dt);
           if (j < 2) intoChamber(j + 1, got); else if (got > 0) { if (dstart < 0) dstart = simT; var s0 = split(Pc); Pc += got; var s1 = split(Pc); capHit = s1[2] >= IMPACT_CAP - 1; for (var n = 0; n < 3; n++) D[n] += s1[n] - s0[n]; } /* profit divides as it arrives, so the impact share stops at its cap */ }
         /* the donut lights up slice by slice on a beat, and each slice then pours into its own pipe in the same order */
-        ORDER.forEach(function (n, i) { if (dstart < 0 || simT < dstart + i * BEAT || !FR[n]) return; if (act[n] < 0) act[n] = simT;
+        ORDER.forEach(function (n, i) { if (dstart < 0 || simT < dstart + THR[n] * RING_T || !FR[n]) return; if (act[n] < 0) act[n] = simT;
           var r = Math.min(D[n], RATE[PI[n]] * dt); if (D[n] - r < EPS * 0.1) r = D[n]; D[n] -= r; BA[n] += pipeIn(PI[n], r / dt, dt);
           if (off[n] < 0 && n === 2 && capHit && D[2] < EPS && pv[PI[2]] < EPS * 0.2) off[n] = simT; /* impact is repaid in full: its slice goes quiet while the others keep flowing */
           if (off[n] < 0 && (!i || (off[ORDER[i - 1]] >= 0 && simT >= off[ORDER[i - 1]] + BEAT)) && !tank && pv[3] + ex[2] + ex[1] + ex[0] + pv[1] + pv[2] < EPS && D[n] < EPS && pv[PI[n]] < EPS * 0.2) off[n] = simT; });
@@ -1167,7 +1175,7 @@
         if (end) { st = fullSt(E); st.f1 = 0; st.dr = 1; st.vo = 0; }
         st.done = end; if (end && E > BE && !RM.matches) BURST = performance.now(); render(st); shownE = E;
         if (end && BURST) { var fs = st; (function cel(n2) { if (n2 - BURST < 2600) { render(fs); raf = requestAnimationFrame(cel); } else { BURST = 0; render(fs); } })(performance.now()); } /* the big burst of hearts waits for the final amount (Nirvan) */
-        if (end) { btn.innerHTML = '&#8635; Replay'; VEND = performance.now(); } /* the earnings tank stays drained: everything it held now sits in the chambers below (Nirvan) */
+        if (end) { btn.innerHTML = '&#8635; Replay'; PLAYED = E; VEND = performance.now(); } /* the earnings tank stays drained: everything it held now sits in the chambers below (Nirvan) */
         else raf = requestAnimationFrame(step);
       })(T0);
     }
@@ -1185,7 +1193,7 @@
       lastCheer = t; pop.textContent = t; pop.classList.add('on'); clearTimeout(popT); popT = setTimeout(function () { pop.classList.remove('on'); }, 3200);
     }
     var lastCheer = '';
-    function setE(v, fromSlider) { if (Math.abs(v - BE) < 25000) v = BE; var old = E; E = Math.min(CAPE, Math.max(STEPS[0], v)); if (!fromSlider) sl.value = nearest(E); if (E === old && shownE === E) return; glide(E); cheer(E); }
+    function setE(v, fromSlider) { if (Math.abs(v - BE) < 25000) v = BE; var old = E; E = Math.min(CAPE, Math.max(STEPS[0], v)); if (!fromSlider) sl.value = nearest(E); if (E !== PLAYED && /Replay/.test(btn.textContent)) btn.innerHTML = '&#9654; Play'; /* a new amount is a new model: Play, not Replay (Nirvan, Dec 18) */ if (E === old && shownE === E) return; glide(E); cheer(E); }
     sl.addEventListener('input', function () { setE(STEPS[+sl.value], true); });
     /* the big number is also a box you can type in: "8m", "750k", "$2,500,000" or just "6" (millions) */
     function parse(t) {
@@ -1243,7 +1251,7 @@
     (function () {
       var VW = 720, VH = 1280, K = VW / 540, HD = 104, DESERT = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@21e1c8284000f3258b59fb748ebe84bbee212c5a/impact-page/img/impact-hero-desert.webp';
       var vb = document.createElement('button'); vb.type = 'button'; vb.className = 'fmvid'; vb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share'; vb.setAttribute('aria-label', 'Share this as a video');
-      btn.insertAdjacentElement('afterend', vb); /* Share sits just below Play (Nirvan, Dec 17) */
+      vb.classList.add('fmcorner'); (card || fm).appendChild(vb); /* Share sits in the lower-left corner of the sample model (Nirvan, Dec 18) */
       (function () { var sl2 = root.querySelector('.fmsl'), tv = root.querySelector('.fmthv'), ee = root.querySelector('[data-rp=ee]'); if (!sl2 || !tv || !ee) return;
         function up() { var mn = +sl2.min || 0, mx = +sl2.max || 1, f = mx > mn ? (sl2.value - mn) / (mx - mn) : 0, w = sl2.offsetWidth; tv.textContent = ee.textContent; var hw = tv.offsetWidth / 2, x = 9 + (w - 18) * f; tv.style.left = Math.max(hw, Math.min(w - hw, x)).toFixed(1) + 'px'; var pp = root.querySelector('.fmtrack .fmpop'); if (pp) { var pw = pp.offsetWidth, pl = Math.max(0, Math.min(w - pw, x - pw / 2)); pp.style.left = pl.toFixed(1) + 'px'; pp.style.setProperty('--ax', (x - pl).toFixed(1) + 'px'); } }
         function up3() { var tr = sl2.parentNode, be = root.querySelector('.fmctr .fmbe'), bv = root.querySelector('[data-fm=be]'); if (!be || !bv || !tr) return; var w = sl2.offsetWidth, tl = tr.getBoundingClientRect().left, br = be.getBoundingClientRect(), bx = br.left + br.width / 2 - tl;
@@ -1253,7 +1261,7 @@
           var pr = pf.getBoundingClientRect(), hit = function (e) { if (!e) return false; var r = e.getBoundingClientRect(); return r.right > pr.left - 8 && r.left < pr.right + 8 && r.bottom > pr.top && r.top < pr.bottom; }; if (hit(root.querySelector('.fmctr .fmbx span')) || hit(tr.querySelector('.fmticks span:last-child'))) pf.style.visibility = 'hidden'; }
         var up0 = up; up = function () { up0(); up3(); }; /* $X above the break-even tick, "Profitable" under the stretch past it (Nirvan, Dec 17) */
         sl2.addEventListener('input', up); var ppo = root.querySelector('.fmpop'); if (ppo) new MutationObserver(up).observe(ppo, { childList: true, characterData: true, subtree: true }); new MutationObserver(up).observe(ee, { childList: true, characterData: true, subtree: true }); addEventListener('resize', up); up(); setTimeout(up, 300); })(); /* the amount rides above the slider's dot (Nirvan, Dec 17) */
-      var cs = document.createElement('style'); cs.textContent = '#wat-imp .fmvid{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:none;color:#6152a0;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}#wat-imp .fmvid:hover{text-decoration:underline}#wat-imp .fmvid:focus-visible{outline:2px solid #1b1526;outline-offset:3px}'
+      var cs = document.createElement('style'); cs.textContent = '#wat-imp .fmvid{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:none;color:#6152a0;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}#wat-imp .fmvid:hover{text-decoration:underline}#wat-imp div.fmcard{position:relative;padding-bottom:64px!important}#wat-imp .fmvid.fmcorner{position:absolute;left:12px;bottom:10px;z-index:3}#wat-imp .fmvid:focus-visible{outline:2px solid #1b1526;outline-offset:3px}'
         + '.wat-vm{position:fixed;inset:0;z-index:2147483000;background:rgba(18,14,26,.78);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Source Sans 3",sans-serif}.wat-vm[hidden]{display:none}'
         + '.wat-vm .vc{position:relative;background:#fff;border-radius:16px;padding:18px 18px 20px;max-width:440px;width:100%;max-height:calc(100vh - 32px);overflow:auto;text-align:center;color:#1b1526}'
         + '.wat-vm .vx{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:#3a3245;cursor:pointer}'
