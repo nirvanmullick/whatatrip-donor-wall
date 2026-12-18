@@ -961,7 +961,7 @@
   #wat-dw .skp .skp-lede-m .skp-m{width:100%;height:150px;}
   #wat-dw#wat-dw .dw-card.skp-on .dw-hist{margin-left:0 !important;}
   /* on a phone the open card uses the full width, and dates sit under the words so nothing is squeezed */
-  #wat-dw#wat-dw .dw-grid > .dw-card-list.is-open.skp-on{margin-left:-90px !important;padding-left:20px !important;padding-right:14px !important;width:auto !important;max-width:none !important;}
+  #wat-dw#wat-dw .dw-grid > .dw-card-list.is-open.skp-on{margin-left:var(--skp-ml,0px) !important;padding-left:20px !important;padding-right:14px !important;width:auto !important;max-width:none !important;}
   #wat-dw#wat-dw .dw-card.is-open.skp-on > .dw-card-head{width:calc(100% + 24px) !important;margin-right:-14px !important;padding-right:14px !important;}
   #wat-dw .skp .skp-row{grid-template-columns:72px minmax(0,1fr) !important;row-gap:2px;}
   #wat-dw .skp .skp-row > .skp-d{grid-column:2;}
@@ -977,6 +977,10 @@
       var h = c.querySelector(':scope > .dw-card-head'), sh = c.querySelector('.dw-share');
       if (h && sh && sh.parentNode !== h) { var ch = h.querySelector(':scope > .dw-rowchev'); h.insertBefore(sh, ch || null); }
       if (!c.classList.contains('is-open')) return;
+      if (window.innerWidth <= 700) {   /* phone: the open card starts at the level header's left edge */
+        var th = c.closest('.dw-tier'), hd = th && th.querySelector('.dw-tier-head'), g = c.parentElement;
+        if (hd && g) { var ml = Math.min(0, Math.round(hd.getBoundingClientRect().left - g.getBoundingClientRect().left)); if (c._ml !== ml) { c._ml = ml; c.style.setProperty('--skp-ml', ml + 'px'); } }
+      }
       var bar = c.querySelector('.skp .skp-bar'); if (!bar) return;
       var cr = c.getBoundingClientRect(), br = bar.getBoundingClientRect(); if (!br.width) return;
       var bl = Math.max(0, Math.round(br.left - (cr.left + 10))), brr = Math.max(0, Math.round(cr.right - br.right));
