@@ -16100,6 +16100,10 @@ window.dwResize = (function () {
        take and no exact date for it; "over $5,000" and the relative time are what we
        know. Put a real date in as `ts:` when we have one and the ordering follows. */
     { name:'Khaliya Khan', over:5000, kind:'event', time:'2 years ago' },
+    /* v20.31 (Nirvan, 2026-12-18): Harley Cross helped host the LA fundraising dinner with Rick, Jan 24 2019. Guests
+       pledged $27,750 (Will Nathan's $25,000 among them). Like Aubrey Marcus, the evening is Harley's credit; the event
+       itself is EVENTS['la dinner 2019']. */
+    { name:'Harley Cross', amount:27750, raised:27750, over:25000, kind:'event', ts:'2019-01-24T19:00:00' },
     // Alex Enchin's event is where the anonymous $25,000 came in (2019-10-15).
     { name:'Alex Enchin', amount:30000, kind:'event', ts:'2019-10-15T12:04:00' },
     // Jade co-hosted with Rachel; the event is dated to Rachel's $25,000 gift, which is
@@ -17978,7 +17982,7 @@ window.dwResize = (function () {
   /* v20.3: hosted evenings for the level event counts. The event-cards script (further down) builds
      window.DW_EVENT_HOSTS from EVENTS, but on a fast load the levels are counted before it runs, so this
      copy is used then. KEEP IN SYNC when an event or host is added to EVENTS. */
-  var EVENT_HOSTS_EARLY = {"vicky dulai":["the portal"],"rachel hamilton":["the portal"],"nirvan mullick":["the portal"],"dream mullick":["the portal"],"darren aronofsky":["the lightning society"],"jade netanya ullmann":["the lightning society"],"eva dillon":["the lightning society"],"reed finlay":["analise roland"],"annika west":["analise roland"],"mary dohrmann":["santa monica"],"dr. mike sinel":["santa monica"],"laura lochrane":["ojai potluck"],"sara yamtich":["ojai potluck"],"harley cross":["la dinner 2019"]};
+  var EVENT_HOSTS_EARLY = {"vicky dulai":["the portal"],"rachel hamilton":["the portal"],"nirvan mullick":["the portal"],"dream mullick":["the portal"],"darren aronofsky":["the lightning society"],"jade netanya ullmann":["the lightning society"],"eva dillon":["the lightning society"],"reed finlay":["analise roland"],"annika west":["analise roland"],"mary dohrmann":["santa monica"],"dr. mike sinel":["santa monica"],"laura lochrane":["ojai potluck"],"sara yamtich":["ojai potluck"]};
   var LEVEL_NAMES = {
     0:'Hitchhikers', 100:'Road Trippers', 250:'Mile Markers', 500:'MAPS Makers',
     1000:'Wayfinders', 2500:'Trailblazers',
@@ -30819,7 +30823,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   /* v20.1: evenings a host is NOT already counted for through HELPED_RAISE (kind:'event'), so the
      level's impact line counts every evening they hosted. Linked = host -> HELPED_RAISE entry. */
   (function () {
-    var LINKED = { 'virtual salon': ['rachel hamilton', 'jade netanya ullmann'], 'aubrey marcus': ['aubrey marcus'], 'analise roland': ['analise roland'] };
+    var LINKED = { 'virtual salon': ['rachel hamilton', 'jade netanya ullmann'], 'aubrey marcus': ['aubrey marcus'], 'analise roland': ['analise roland'], 'la dinner 2019': ['harley cross'] };
     var m = {};
     for (var k in EVENTS) EVENTS[k].hosts.forEach(function (h) {
       var hk = h.toLowerCase(); if (hk === k || (LINKED[k] || []).indexOf(hk) >= 0) return;
