@@ -1414,6 +1414,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-leah"
  },
  {
+  "slug": "leah-hanes",
+  "name": "Leah Hanes",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/leah-hanes",
+  "goes_to": "https://whatatrip.com/donors#donor-leah-hanes"
+ },
+ {
   "slug": "lieberman-lynn-and-paul",
   "name": "Lieberman Lynn And Paul",
   "kind": "donor",
