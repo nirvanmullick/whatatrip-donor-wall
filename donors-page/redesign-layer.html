@@ -710,12 +710,11 @@
       var h = r.h, sup = h.supporters || [], n = sup.length, matched = h.pledge ? Math.min(h.amount || 0, h.pledge) : 0;
       var running = h.live && (h.amount || 0) < (h.pledge || 0);
       var named = [], byN = {}, anonN = 0, anonT = 0;
-      sup.forEach(function (s) { var nm = String(s.name || '').trim(); if (!nm || s.anonymous || /^anonymous$/i.test(nm)) { anonN++; anonT += s.amount || 0; } else { var k0 = nm.toLowerCase(), t0 = s._t || tsOf(s.ts) || 0; if (byN[k0]) { byN[k0].amount += s.amount || 0; if (t0 && t0 < byN[k0].t) byN[k0].t = t0; } else { byN[k0] = { name: nm, amount: s.amount || 0, t: t0 || Infinity }; named.push(byN[k0]); } } });
-      n = named.length + anonN;   /* people, not gifts: one person giving twice counts once */
+      sup.forEach(function (s) { var nm = String(s.name || '').trim(); if (!nm || s.anonymous || /^anonymous$/i.test(nm)) { anonN++; anonT += s.amount || 0; named.push({ name: 'Anonymous', anon: true, amount: s.amount || 0, t: s._t || tsOf(s.ts) || Infinity }); } else { var k0 = nm.toLowerCase(), t0 = s._t || tsOf(s.ts) || 0; if (byN[k0]) { byN[k0].amount += s.amount || 0; if (t0 && t0 < byN[k0].t) byN[k0].t = t0; } else { byN[k0] = { name: nm, amount: s.amount || 0, t: t0 || Infinity }; named.push(byN[k0]); } } });
+      n = named.length;   /* people, not gifts: one person giving twice counts once */
       /* v20.19 (Nirvan): in the order the gifts came in, first to last; each name opens that person's profile */
       named.sort(function (a, b) { return a.t - b.t; });
-      var cells = named.map(function (g) { return '<li><span>' + who(g.name) + '</span><b>' + money(g.amount) + '</b></li>'; }).join('') +
-        (anonN ? '<li class="skp-anon"><span>Anonymous' + (anonN > 1 ? ' &middot; ' + anonN + ' gifts' : '') + '</span><b>' + money(anonT) + '</b></li>' : '');
+      var cells = named.map(function (g) { return g.anon ? '<li class="skp-anon"><span>Anonymous</span><b>' + money(g.amount) + '</b></li>' : '<li><span>' + who(g.name) + '</span><b>' + money(g.amount) + '</b></li>'; }).join('');
       var pct = h.pledge ? Math.min(100, Math.round(100 * (h.amount || 0) / h.pledge)) : 0;
       var head = '<button type="button" class="skp-ch-h" data-skp-open="1" aria-expanded="true">' +
         '<span class="skp-ch-ic">' + I.ch + '</span>' +
@@ -1254,6 +1253,9 @@
   #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr{align-self:flex-start;padding-top:6px;}
   #wat-dw .sk-eph .skf-perkpill{background:none !important;border:0 !important;box-shadow:none !important;padding:0 6px !important;color:rgb(91,79,160) !important;font:600 12px "Source Sans Pro",sans-serif !important;}
 }
+/* v20.19 (Nirvan): an anonymous gift is a person like everyone else in the list, just without a name */
+#wat-dw .skp .skp-chg li.skp-anon{background:#fff !important;font-style:normal !important;color:#6b6485;}
+#wat-dw .skp .skp-chg li.skp-anon b{font-style:normal !important;}
 </style>
 <script>
 (function () {
