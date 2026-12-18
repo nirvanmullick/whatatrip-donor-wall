@@ -33796,4 +33796,8 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .dw-card.is-open:not(.skp-on)::before{background:#dad4ec !important;box-shadow:none !important;outline:0 !important;border:0 !important;}
 #wat-dw .dw-card.is-open:not(.skp-on)::after{box-shadow:none !important;outline:0 !important;border:0 !important;background:none !important;}
 #wat-dw .dw-card.is-open:not(.skp-on) > .dw-card-head{background:transparent !important;box-shadow:none !important;}
+
+/* v20.47 (Nirvan): each level's amount sits right next to its name. The amounts are right-aligned in a narrow
+   column, so the + signs line up and the names start close to them, on every level row, open or pinned */
+#wat-dw#wat-dw .dw-tier-head .dw-tier-amt,#wat-dw#wat-dw .sk-eph .skf-hm > b{width:3.9em !important;min-width:3.9em !important;flex:0 0 3.9em !important;text-align:right !important;margin-right:.35em !important;}
 </style>
