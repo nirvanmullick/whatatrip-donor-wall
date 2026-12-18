@@ -249,6 +249,12 @@
 #wat-dw#wat-dw .dw-card.is-open.skp-on{margin-top:26px !important;margin-bottom:34px !important;}
 #wat-dw#wat-dw .dw-card.is-open.skp-on + .dw-card{margin-top:6px !important;}
 @media (max-width:700px){ #wat-dw#wat-dw .dw-card.is-open.skp-on{margin-top:18px !important;margin-bottom:24px !important;} }
+
+/* v20.28 (Nirvan): the hover highlight covers the whole row, from the face to the amount, icons included */
+@media(min-width:900px){
+  #wat-dw.sk-full .dw-card-list:not(.is-open):hover::before{width:calc(var(--sk-cw,100%) - var(--sk-pl,0px)) !important;}
+}
+#wat-dw .skf-cc-note{display:none !important;}
 </style>
 <script>
 (function () {
