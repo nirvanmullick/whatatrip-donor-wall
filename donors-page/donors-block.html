@@ -32036,6 +32036,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 #skp-pk .pk-lh{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6485;margin:0 0 10px;}
 #skp-pk .pk-l{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;}
 #skp-pk .pk-l li{background:#fff;border-radius:10px;padding:10px 14px;font-size:15px;color:#2b2540;line-height:1.35;list-style:none;}
+#skp-pk .pk-l li small{display:block;margin-top:3px;font-size:13px;color:#6b6485;line-height:1.35;}
 #skp-pk .pk-l li::before,#skp-pk .pk-l li::marker{content:none;display:none;}
 #skp-pk .pk-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #e6e1f2;padding-top:18px;}
 #skp-pk .pk-foot p{margin:0;font-size:15px;color:#3b3550;}
@@ -32098,7 +32099,13 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       feat += wrap.outerHTML;
     });
     var ul = document.createElement('ul'); ul.className = 'pk-l';
-    [].forEach.call(items, function (li) { var n = document.createElement('li'); n.textContent = txt(li); ul.appendChild(n); });
+    [].forEach.call(items, function (li) {
+      var c = li.cloneNode(true), info = c.querySelector('.skf-info'), note = info ? info.getAttribute('data-note') : '';
+      [].forEach.call(c.querySelectorAll('button'), function (b) { b.remove(); });
+      var n = document.createElement('li'); n.textContent = txt(c);
+      if (note) { var sm = document.createElement('small'); sm.textContent = note; n.appendChild(sm); }   /* the (i) note, written out */
+      ul.appendChild(n);
+    });
     var inn = mod.querySelector('.pk-in');
     inn.innerHTML = '<div class="pk-amt"></div><h3 class="pk-t"></h3><p class="pk-sub">These are the perks for this level.</p>' +
       (feat ? '<div class="pk-feat">' + feat + '</div>' : '') +
