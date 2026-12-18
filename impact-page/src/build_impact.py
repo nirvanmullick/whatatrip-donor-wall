@@ -962,7 +962,7 @@ js = r'''<script>
     }
     var pop = q('pop'), popT = 0;
     function cheer(v) {
-      var t = v >= CAPE ? 'Huge success! We did it.'
+      var t = v >= CAPE ? 'Huge success! Wow!!!'
         : v >= 9000000 ? 'Whoa, dreaming big! Let’s hope you’re right.'
         : v >= 6000000 ? 'Now we’re talking!'
         : v > BE ? 'Profit! Additional impact begins.'
