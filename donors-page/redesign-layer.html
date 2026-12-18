@@ -710,10 +710,11 @@
       var h = r.h, sup = h.supporters || [], n = sup.length, matched = h.pledge ? Math.min(h.amount || 0, h.pledge) : 0;
       var running = h.live && (h.amount || 0) < (h.pledge || 0);
       var named = [], byN = {}, anonN = 0, anonT = 0;
-      sup.forEach(function (s) { var nm = String(s.name || '').trim(); if (!nm || s.anonymous || /^anonymous$/i.test(nm)) { anonN++; anonT += s.amount || 0; } else { var k0 = nm.toLowerCase(); if (byN[k0]) byN[k0].amount += s.amount || 0; else { byN[k0] = { name: nm, amount: s.amount || 0 }; named.push(byN[k0]); } } });
+      sup.forEach(function (s) { var nm = String(s.name || '').trim(); if (!nm || s.anonymous || /^anonymous$/i.test(nm)) { anonN++; anonT += s.amount || 0; } else { var k0 = nm.toLowerCase(), t0 = s._t || tsOf(s.ts) || 0; if (byN[k0]) { byN[k0].amount += s.amount || 0; if (t0 && t0 < byN[k0].t) byN[k0].t = t0; } else { byN[k0] = { name: nm, amount: s.amount || 0, t: t0 || Infinity }; named.push(byN[k0]); } } });
       n = named.length + anonN;   /* people, not gifts: one person giving twice counts once */
-      named.sort(function (a, b) { return b.amount - a.amount; });
-      var cells = named.map(function (g) { return '<li><span>' + esc(g.name) + '</span><b>' + money(g.amount) + '</b></li>'; }).join('') +
+      /* v20.19 (Nirvan): in the order the gifts came in, first to last; each name opens that person's profile */
+      named.sort(function (a, b) { return a.t - b.t; });
+      var cells = named.map(function (g) { return '<li><span>' + who(g.name) + '</span><b>' + money(g.amount) + '</b></li>'; }).join('') +
         (anonN ? '<li class="skp-anon"><span>Anonymous' + (anonN > 1 ? ' &middot; ' + anonN + ' gifts' : '') + '</span><b>' + money(anonT) + '</b></li>' : '');
       var pct = h.pledge ? Math.min(100, Math.round(100 * (h.amount || 0) / h.pledge)) : 0;
       var head = '<button type="button" class="skp-ch-h" data-skp-open="1" aria-expanded="true">' +
@@ -722,7 +723,7 @@
         '<em>' + (n ? (running ? n + (n === 1 ? ' person has' : ' people have') + ' given ' + money(h.amount) + ' so far' : n + (n === 1 ? ' person' : ' people') + ' answered with ' + money(h.amount)) : 'Waiting for its first gift') + '</em></span>' +
         '<span class="skp-ch-d">' + esc(d) + '</span><span class="skp-ch-chev" aria-hidden="true">&#8250;</span></button>';
       var bar = h.pledge ? '<div class="skp-ch-bar"><i style="width:' + pct + '%"></i></div><div class="skp-ch-cap">' +
-        (pct >= 100 ? 'Fully matched: ' + esc(ff) + ' matched every dollar, ' + money(matched) + ' in all.' : esc(ff) + ' matches every dollar up to ' + money(h.pledge) + '. ' + money(matched) + ' matched so far.') + '</div>' : '';
+        (pct >= 100 ? 'Fully matched: ' + esc(ff) + ' matched every dollar, ' + money(matched) + ' in all.' : esc(ff) + ' matches every dollar up to ' + money(h.pledge) + '. ' + money(matched) + ' matched so far.') + ' Listed in the order they gave.</div>' : '';
       var body = '<div class="skp-x">' + bar + (cells ? '<ul class="skp-chg">' + cells + '</ul>' : '') + '</div>';
       return '<div class="skp-row skp-chrow open" data-k="ch">' + head + body + '</div>';
     }
@@ -1220,13 +1221,39 @@
 /* level list: the fade under a level header only while that level is open, so a folded list keeps every divider */
 #wat-dw .dw-tier:has(> .dw-tier-head .dw-tier-toggle[aria-expanded="false"]) > .dw-tier-head::after{display:none;}
 /* "See perks" sits in the same place on every level, gear or no gear */
-#wat-dw .dw-tier-head:not(:has(.dw-sortwrap)) .skp-seeperks{margin-right:34px;}
+#wat-dw .dw-tier-head:not(:has(.dw-sortwrap)) .skp-seeperks{margin-right:58px;}
 /* the producer levels' chevrons line up with the others */
 #wat-dw .sk-eph .skf-hr{justify-content:flex-end;}
-#wat-dw .sk-eph .skf-hr em{display:block;width:100%;text-align:right;padding-right:3px;}
+#wat-dw .sk-eph .skf-hr em{justify-content:flex-end !important;padding-right:0 !important;font-size:22px !important;color:rgb(58,52,80) !important;}
 /* no white focus box after a click; a soft purple ring only for keyboard users */
 #wat-dw .dw-tier-toggle:focus,#wat-dw .sk-eph:focus,#wat-dw .dw-card-head:focus{outline:none !important;box-shadow:none !important;}
 #wat-dw .dw-tier-toggle:focus-visible,#wat-dw .sk-eph:focus-visible,#wat-dw .dw-card-head:focus-visible{outline:2px solid rgba(97,82,160,.45) !important;outline-offset:2px;border-radius:8px;}
+#wat-dw .skp .skp-chg li a{color:#5b3fa8;font-weight:600;text-decoration:none;}
+#wat-dw .skp .skp-chg li a:hover{text-decoration:underline;}
+/* every list of names starts at the same left edge as the names in the photo lists, and so does its Impact line */
+@media (min-width:761px){
+  #wat-dw .dw-tier .dw-chips{margin-left:66px !important;margin-right:auto !important;justify-content:start !important;}
+  #wat-dw#wat-dw.sk-full .dw-tier:has(.dw-chips) > .dw-tier-body > .skf-lvlsum{text-align:left !important;}
+  #wat-dw#wat-dw.sk-full .dw-tier:has(.dw-chips) > .dw-tier-body > .skf-lvlsum .skf-lvlsum-in{margin-left:66px !important;margin-right:0 !important;max-width:calc(100% - 66px) !important;}
+}
+/* $5,000 names were a touch bigger than the $25,000 names above them */
+#wat-dw .dw-tier.sk-credit:not(.sk-av) .dw-card .dw-name{font-size:19.84px !important;}
+/* "Featured experiences" and its button sit centred over the cards */
+#wat-dw .skf-right .skf-slid-h{width:auto !important;margin-left:0 !important;margin-right:0 !important;justify-content:center !important;text-align:center;}
+#wat-dw .skf-right .skf-slid-h > *{margin-left:auto;margin-right:auto;}
+/* the quote mark beside a name used Georgia: the page font instead */
+#wat-dw .skr-mk-q{font-family:"Source Sans Pro",sans-serif !important;}
+/* phone: a level header keeps its name and chevron on one line, with "See perks" under the name;
+   the producer levels' "Perks" is the same purple text link, not a pill */
+@media (max-width:700px){
+  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head{align-items:flex-start !important;}
+  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-toggle{display:grid !important;grid-template-columns:70px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline;justify-items:start;padding-top:10px !important;padding-bottom:10px !important;}
+  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-amt{grid-column:1;}
+  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-credit{grid-column:2;}
+  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .skp-seeperks{grid-column:2;margin:0 !important;justify-self:start;}
+  #wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head > .skf-hr{align-self:flex-start;padding-top:6px;}
+  #wat-dw .sk-eph .skf-perkpill{background:none !important;border:0 !important;box-shadow:none !important;padding:0 6px !important;color:rgb(91,79,160) !important;font:600 12px "Source Sans Pro",sans-serif !important;}
+}
 </style>
 <script>
 (function () {
