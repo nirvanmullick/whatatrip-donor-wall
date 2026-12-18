@@ -950,7 +950,7 @@
             var lv = [0, 1, 2].map(function (j) { return SIZES[j] ? Math.min(1, b[j] / SIZES[j]) : 1; });
       /* after the pour, the connecting pipes drain down and every chamber settles just below its outlet; a chamber that will not fill never rises into its outlet */
       var dd = seal ? 1 : Math.min(1, Math.max(0, (dr - 0.15) / 0.85)), fin = pour(st.e || st.flow);
-      lv = lv.map(function (v, j) { var thr = 1 - 13 / C[j].h, will = fin[j] >= SIZES[j] - 1; if (!will) return Math.min(v, thr); return v - Math.max(0, v - thr) * dd; });
+      lv = lv.map(function (v, j) { var thr = 1 - 13 / C[j].h, will = fin[j] >= SIZES[j] - 1; if (!will) return v * thr; /* same scale as during Play, so a part-filled chamber never jumps when the animation ends (Nirvan, Dec 18) */ return v - Math.max(0, v - thr) * dd; });
       if (S) lv = [0, 1, 2].map(function (j) { var thr = 1 - 13 / C[j].h; return thr * (SIZES[j] ? Math.min(1, S.L[j] / SIZES[j]) : 1) + (S.L[j] >= SIZES[j] - 1 ? 13 / C[j].h * Math.min(1, S.ex[j] / S.xs) : 0); }); /* while it spills, the surface rises just enough to meet the layer running out along the bottom of the pipe */ /* level rises a little above the outlet while it spills, then drains back to the outlet line */
       var LN = { 2: 0, 1: 1, 0: 2, 3: 3 }; /* band -> lane */
       var o = '<defs>' + [0, 1, 2, 3].map(function (n) { return '<linearGradient id="fmg' + n + '" gradientUnits="userSpaceOnUse" x1="' + B1 + '" y1="0" x2="' + (LX[LN[n]] + 5) + '" y2="0"><stop offset="0" stop-color="' + BCOL[n] + '"/><stop offset="1" stop-color="' + LQ + '"/></linearGradient>'; }).join('') + '</defs>';
@@ -1062,7 +1062,7 @@
         if (S && wet && !RM.matches) { /* the liquid swells up out of the chamber and rolls over the lip into the pipe: one smooth surface, no hard edge (Nirvan) */
           var ox = c.x + c.w, sy = Math.min(c.y + c.h - c.h * lv[j], c.y + 13), t2 = now / 1000, hy = Math.min(sy, pt0) - 1.2 - 0.6 * Math.sin(t2 * 6 + j), x0 = ox - 30;
           o += '<path d="M' + x0 + ',' + (sy + 4).toFixed(1) + ' L' + x0 + ',' + sy.toFixed(1) + ' C' + (ox - 16) + ',' + sy.toFixed(1) + ' ' + (ox - 12) + ',' + hy.toFixed(1) + ' ' + (ox - 4) + ',' + hy.toFixed(1) + ' C' + (ox + 1) + ',' + hy.toFixed(1) + ' ' + (ox + 3) + ',' + pt0.toFixed(1) + ' ' + (ox + 8) + ',' + pt0.toFixed(1) + ' V' + (c.y + 12) + ' H' + (ox - 0.75) + ' V' + (sy + 4).toFixed(1) + ' Z" fill="' + LQ + '"/>'; }
-        if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
+        if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 && dd < 1 ? LQ : EM); }); /* the inlet joint stays pale once its pipe has drained (no dark 'clasp', Nirvan) */
       /* rounded joints: no hard square corner where a pipe meets a box or branches off the profit pipe */
       var tc = pipe[1] - d0 > 0 || st.f1 > 0.01 ? LQ : EM, cc = (pipe[1] >= 1 && d0 < 1) || lv[1] > 0.97 ? LQ : EM;
       o += fil(VX - 6, T.y + T.h, -1, 1, tc) + fil(VX + 6, T.y + T.h, 1, 1, tc) + fil(VX - 6, c0.y, -1, -1, cc) + fil(VX + 6, c0.y, 1, -1, cc);
