@@ -1185,7 +1185,7 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
     var mb = m.querySelector('[data-skp-more]'); if (mb) mb._sk = sk;
     m.hidden = false;
   }
-  /* v20.34: a service or venue credit (Wild Qi, Sara Yamtich, Alex Dolce) is a plain sentence plus a small
+  /* v20.34: a service or venue credit (Wild Qi, Sara Yamtich) is a plain sentence plus a small
      thumbnail for each event it supported; the thumbnail opens that event. No big decorative icon. */
   function roleOf(box, k) {
     var c = box.closest('.dw-chip'), id = low(c ? c.getAttribute('data-id') : ''), ev = window.DW_EV.EVENTS[k];

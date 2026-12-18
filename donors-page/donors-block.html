@@ -16181,9 +16181,8 @@ window.dwResize = (function () {
     { name:'Seatopia', over:500, credit:500, kind:'service', note:'donated fish and food for our fundraising events in Ojai and Santa Monica' }   /* v20.50 (Nirvan, Dec 18): $500 level, not $5,000 */,
     { name:'Bill Moses', over:25000, kind:'service', note:'donated his Ojai studio for Ojai Tea Time with Rick Doblin, an event that helped raise over $60,000' },
     { name:'Annika West', over:5000, kind:'service', note:'was the special guest and co-host of Ojai Tea Time with Rick Doblin, an event that helped raise over $60,000' },
-    { name:'Wild Qi', over:500, kind:'service', note:'lent cushions and back jacks to support Ojai Tea Time with Rick Doblin' },
-    { name:'Sara Yamtich', over:500, kind:'service', note:'co-organized the Ojai potluck at Laura Lochrane\u2019s home' },
-    { name:'Alex Dolce', over:500, kind:'service', note:'volunteered as a producer for our events, above all the Santa Monica salon' },
+    { name:'Wild Qi', over:500, credit:500, kind:'service', note:'lent cushions and back jacks to support Ojai Tea Time with Rick Doblin' },
+    { name:'Sara Yamtich', over:500, credit:1000, kind:'service', note:'co-organized the Ojai potluck at Laura Lochrane\u2019s home' },
     /* v20.18 (Nirvan, 2026-12-18): Vicky Dulai co-hosted The Portal salon (Oct 11 2026) with Rachel Hamilton. Special Thanks
        host credit and her own profile, so the Portal card can link to her. Never money: see kind:'service' above. */
     { name:'Vicky Dulai', over:5000, kind:'service', note:'co-hosted The Portal Film Funders Salon in Mill Valley, an evening that helped raise over $50,000' }
@@ -16664,9 +16663,11 @@ window.dwResize = (function () {
           }
         }        /* v20.50 (Nirvan, Dec 18: Seatopia's fish belong at the $500 level): a donated SERVICE under $5,000 marked credit:500 is credited
            at the $500 level. Only those -- an evening that took under $5,000 still earns no band. */
-        if (!h.band && h.kind === 'service' && h.credit === 500) {
-          h.band = SVC_BAND_500;
-          if (!p.band || SVC_BAND_500.tier > p.band.tier) p.band = SVC_BAND_500;
+        /* v20.52 (Nirvan, Dec 18): any service with credit:N sits at the $N level (Wild Qi $500, Sara Yamtich $1,000) */
+        if (!h.band && h.kind === 'service' && h.credit) {
+          var sb = h.credit === 500 ? SVC_BAND_500 : { min:h.credit, tier:h.credit, label:'worth over $' + (h.over || h.credit).toLocaleString('en-US'), plus:'$' + h.credit.toLocaleString('en-US') + '+' };
+          h.band = sb;
+          if (!p.band || sb.tier > p.band.tier) p.band = sb;
         }
       });
       // what this person is credited with IN MONEY: their gifts, plus challenge dollars
@@ -32996,7 +32997,7 @@ window.skrTap = function (el) { if (!el) return; try { el.dispatchEvent(new Poin
     var mb = m.querySelector('[data-skp-more]'); if (mb) mb._sk = sk;
     m.hidden = false;
   }
-  /* v20.34: a service or venue credit (Wild Qi, Sara Yamtich, Alex Dolce) is a plain sentence plus a small
+  /* v20.34: a service or venue credit (Wild Qi, Sara Yamtich) is a plain sentence plus a small
      thumbnail for each event it supported; the thumbnail opens that event. No big decorative icon. */
   function roleOf(box, k) {
     var c = box.closest('.dw-chip'), id = low(c ? c.getAttribute('data-id') : ''), ev = window.DW_EV.EVENTS[k];
