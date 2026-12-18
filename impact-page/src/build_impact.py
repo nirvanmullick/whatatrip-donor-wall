@@ -412,13 +412,13 @@ js = r'''<script>
   var pie = root.querySelector('.pie'), card = root.querySelector('.piecard');
   if (pie && card) {
     var SL = [
-      { a: 0, b: 180, c: '#8796ca', ink: '#1b1526', t: 'Creative team · 50%', d: 'Half of all profit goes to the creative team, as on any film, and helps compensate folks who spent 13+ years working on this without pay. The creative team includes Interconnected Media (the film’s directors and producers) and Protozoa Pictures (Darren Aronofsky’s production company).' },
-      { a: 180, b: 273.6, c: '#33697f', ink: '#fff', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 13+ years as their investment in the film. (53% of the budget.)' },
-      { a: 273.6, b: 360, c: '#6152a0', ink: '#fff', t: 'Philanthropic donor equity pool · 24%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (47% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
+      { a: 180, b: 360, c: '#8796ca', ink: '#1b1526', t: 'Creative team · 50%', d: 'Half of all profit goes to the creative team, as on any film, and helps compensate folks who spent 13+ years working on this without pay. The creative team includes Interconnected Media (the film’s directors and producers) and Protozoa Pictures (Darren Aronofsky’s production company).' },
+      { a: 86.4, b: 180, c: '#33697f', ink: '#fff', t: 'Filmmaker sweat equity pool · 26%', d: 'Set aside for the filmmaking team, who have put in cash, sweat equity and deferred pay over 13+ years as their investment in the film. (53% of the budget.)' },
+      { a: 0, b: 86.4, c: '#6152a0', ink: '#fff', t: 'Philanthropic donor equity pool · 24%', d: 'Raised as tax-deductible gifts, this pool earns equity in proportion to the share of the film it funds (47% of the budget). If the film makes a profit, that share funds our social impact campaign, with the potential for up to a 25% return above the original gifts.' }
     ];
     var slices = [].slice.call(pie.querySelectorAll('.psl'));
     var labs = [].slice.call(pie.querySelectorAll(':scope > span'));
-    var keys = [].slice.call(card.querySelectorAll('.pkey'));
+    var keys = [].slice.call(card.querySelectorAll('.pkey')).sort(function (x, y) { return (+x.dataset.i || 0) - (+y.dataset.i || 0); }); /* each key lights its own slice */
     var NS = 'http://www.w3.org/2000/svg';
     var conn = document.createElementNS(NS, 'svg'); conn.setAttribute('class', 'pconn'); conn.setAttribute('aria-hidden', 'true');
     var line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
@@ -428,11 +428,11 @@ js = r'''<script>
     labs.forEach(function (l) { l.dataset.t0 = l.style.transform || 'translate(-50%,-50%)'; });
     var mid = function (i) { return (SL[i].a + SL[i].b) / 2 * Math.PI / 180; };
     /* the financiers' half splits by who funded the production budget (Nirvan): the pie redraws when the budget sliders move */
-    root.addEventListener('wat-eq', function (ev) { var f = ev.detail.f, im = ev.detail.i, cut = 180 + 360 * f, P = function (d) { var r = d * Math.PI / 180; return (230 * Math.sin(r)).toFixed(2) + ' ' + (-230 * Math.cos(r)).toFixed(2); };
-      SL[1].b = cut; SL[2].a = cut; var pf = Math.round(f * 100), pi = Math.round(im * 100);
+    root.addEventListener('wat-eq', function (ev) { var f = ev.detail.f, im = ev.detail.i, cut = 180 - 360 * f, /* financiers' half on the right, like the profit tower and the cascade (Nirvan) */ P = function (d) { var r = d * Math.PI / 180; return (230 * Math.sin(r)).toFixed(2) + ' ' + (-230 * Math.cos(r)).toFixed(2); };
+      SL[1].a = cut; SL[2].b = cut; var pf = Math.round(f * 100), pi = Math.round(im * 100);
       SL[1].t = 'Filmmaker sweat equity pool · ' + pf + '%'; SL[2].t = 'Philanthropic donor equity pool · ' + pi + '%';
       SL[1].d = SL[1].d.replace(/\(\d+% of the budget\.\)/, '(' + Math.round(f * 200) + '% of the budget.)'); SL[2].d = SL[2].d.replace(/\(\d+% of the budget\)/, '(' + Math.round(im * 200) + '% of the budget)');
-      if (slices[1]) slices[1].setAttribute('d', 'M0 0 L0.0 230.0 A230 230 0 0 1 ' + P(cut) + ' Z'); if (slices[2]) slices[2].setAttribute('d', 'M0 0 L' + P(cut) + ' A230 230 0 0 1 -0.0 -230.0 Z');
+      if (slices[1]) slices[1].setAttribute('d', 'M0 0 L' + P(cut) + ' A230 230 0 0 1 0.0 230.0 Z'); if (slices[2]) slices[2].setAttribute('d', 'M0 0 L0.0 -230.0 A230 230 0 0 1 ' + P(cut) + ' Z');
       [1, 2].forEach(function (j) { var l = labs[j]; if (!l) return; var k = mid(j); l.style.left = (50 + 33 * Math.sin(k)).toFixed(1) + '%'; l.style.top = (50 - 33 * Math.cos(k)).toFixed(1) + '%'; });
       pie.setAttribute('aria-label', 'Film equity profit split: creative team 50%; financiers 50%, made up of filmmaker equity ' + pf + '% and philanthropy ' + pi + '%'); });
     var draw = function (i) {
@@ -443,7 +443,10 @@ js = r'''<script>
       var x0 = kr.left - cr.left - 6, y0 = kr.top - cr.top + 14;
       var ax = lr.right - cr.left + 6, ay = lr.top - cr.top + lr.height / 2;
       var bend = pr.right - cr.left + 24;
-      line.setAttribute('d', 'M' + x0 + ' ' + y0 + ' L' + bend + ' ' + y0 + ' L' + ax + ' ' + ay);
+      var pcx = pr.left - cr.left + pr.width / 2, pcy = pr.top - cr.top + pr.height / 2, rr = pr.width / 2 + 14 * pr.width / 480, km = mid(i), pd;
+      if (Math.sin(km) > 0) { if (km > Math.PI / 2) km = Math.max(Math.PI / 2, SL[i].a * Math.PI / 180 + 0.14); ax = pcx + rr * Math.sin(km); ay = pcy - rr * Math.cos(km); pd = ' L' + ax + ' ' + ay; } /* right-hand slices: straight to the slice's outer edge */
+      else { var ka = SL[i].b * Math.PI / 180 - 0.14, ty = pr.top - cr.top - 14; ax = pcx + rr * Math.sin(ka); ay = pcy - rr * Math.cos(ka); pd = ' L' + bend + ' ' + ty + ' L' + ax + ' ' + ty + ' L' + ax + ' ' + ay; } /* the left half: over the top, never across the pie */
+      line.setAttribute('d', 'M' + x0 + ' ' + y0 + ' L' + bend + ' ' + y0 + pd);
       line.setAttribute('stroke', SL[i].c === '#8796ca' ? '#5b6fae' : SL[i].c);
       dot.setAttribute('cx', ax); dot.setAttribute('cy', ay); dot.setAttribute('fill', SL[i].c === '#8796ca' ? '#5b6fae' : SL[i].c);
       conn.setAttribute('viewBox', '0 0 ' + cr.width + ' ' + cr.height);
