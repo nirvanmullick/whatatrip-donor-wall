@@ -776,7 +776,7 @@
       if (ev.vimeo) media += '<button type="button" class="skp-m skp-vt" data-skp-pop="' + esc(e.key) + '"><span class="skp-vt-in"><small>Zoom recording</small><b>' + esc(shortTitle(ev.title)) + '</b><em>' + esc(String(ev.when).replace(/^[A-Za-z]+,\s*/, '')) + '</em><i>&#9654; Watch</i></span></button>';
     });
     var tabs = [['all', 'All', '']];
-    if (M.nGift) tabs.push(['gift', 'Gifts Given', I.gift]);
+    if (M.nGift || nCh) tabs.push(['gift', 'Gifts Given', I.gift]);
     if (nCh) tabs.push(['ch', 'Matching Challenges', I.ch]);
     if (nEv) tabs.push(['ev', 'Events Hosted', I.ev]);
     if (M.inspired > 0) tabs.push(['ins', 'Gifts Inspired', I.ins]);
@@ -817,7 +817,7 @@
     [].forEach.call(sk.querySelectorAll('.skp-list > [data-k]'), function (r) {
       var k = r.getAttribute('data-k'), show;
       if (/note|cta/.test(k)) show = (k === f + 'note' || k === f + 'cta');
-      else show = f === 'all' || k === f || (f === 'ins' && (k === 'ch' || k === 'ev' || k === 'ins'));
+      else show = f === 'all' || k === f || (f === 'ins' && (k === 'ch' || k === 'ev' || k === 'ins')) || (f === 'gift' && k === 'ch');   /* v20.20 (Nirvan): a matching challenge is a gift too */
       r.hidden = !show;
     });
   }
