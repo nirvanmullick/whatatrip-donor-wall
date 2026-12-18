@@ -16683,6 +16683,7 @@ window.dwResize = (function () {
       if (!p.quote && p.comment) p.quote = p.comment;
     });
     /* v19.26: every credit's address and name, for the per-credit link-preview pages (build-credits.js) */
+    try { window.dwPeople = people; } catch (x) {}   /* v20.12: the profile card reads each person's record */
     try { window.dwCreditList = people.map(function(p){ return { slug: donorSlug(p.id), name: p.name || null, gave: (p.given || 0) > 0 }; }); } catch (x) {}
     return people;
   }
@@ -30689,7 +30690,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   /* v20.3: adding an event or host? Also update EVENT_HOSTS_EARLY (near DW_LEVEL_STATS). */
   var EVENTS = {
     'the portal': {
-      title: 'Film Funders Salon with Rick Doblin',
+      title: 'The Portal Film Funders Salon with Rick Doblin',
       when: 'Sunday, October 11, 2026', where: 'Mill Valley, CA',
       venue: 'The Portal', ig: 'theportal_house', reel: 'DfvE3uHyyGH', photos: 'portal|9',
       hosts: ['Vicky Dulai', 'Rachel Hamilton', 'Nirvan Mullick', 'Dream Mullick'],
@@ -30799,6 +30800,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     });
     try { window.DW_EVENT_HOSTS = m; } catch (e) {}
   })();
+  try { window.DW_EV = { EVENTS: EVENTS, MATCHERS: MATCHERS, IMG: IMG, total: function (ev) { return evTotal(ev); } }; } catch (e) {}   /* v20.12: read by the profile card */
   function slug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
@@ -31388,7 +31390,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     var root = document.getElementById('wat-dw');
     if (!root || !root.classList.contains('dw-ready')) return false;
     root.classList.add('skr');
-    placeRight(root); paintCards(root); paintEP(root); foldPerks(root);
+    placeRight(root); paintCards(root); paintEP(root); foldPerks(root); try { if (window.dwPaintProfiles) window.dwPaintProfiles(root); } catch (e) {}
     if (!root.classList.contains('skr-placed')) root.classList.add('skr-placed');
     if (!root._skrSized) { root._skrSized = 1; setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 300); }
     return true;
@@ -31442,5 +31444,423 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     mo.observe(r, { childList: true, subtree: true });
   })(0);
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(paint, 150); });
+})();
+</script>
+<style>
+/* v20.12 (Nirvan, Dec 18): the opened donor card tells one story -- a summary bubble, the full quote,
+   photos and video, then the giving history with tabs (All / Gifts / Matching challenges / Events / Inspired).
+   The older pieces it replaces stay in the page, hidden only while the new card is showing. */
+#wat-dw .dw-card.is-open.skp-on > .dw-hist > .skr-stats,
+#wat-dw .dw-card.is-open.skp-on > .dw-hist > .dw-hsec,
+#wat-dw .dw-card.is-open.skp-on > .dw-quote,
+#wat-dw .dw-card.is-open.skp-on > .sk-teaser{display:none !important;}
+#wat-dw .skp{display:none;}
+#wat-dw .dw-card.is-open.skp-on .skp{display:block;color:#2b2540;font-size:15px;line-height:1.5;text-align:left;margin:6px 0 10px;}
+#wat-dw .skp *{box-sizing:border-box;}
+#wat-dw .skp button{font-family:inherit;}
+#wat-dw .skp .skp-lede{margin:8px 0 26px;padding:20px 26px;background:#f4f1fb;border-radius:16px;text-align:center;font-size:18px;line-height:1.7;}
+#wat-dw .skp .skp-nb{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:#5b4fa0;cursor:pointer;white-space:nowrap;}
+#wat-dw .skp .skp-nb:hover{text-decoration:underline;}
+#wat-dw .skp .skp-q{margin:0 0 26px;font-size:16px;line-height:1.65;color:#4a4361;padding:2px 0 2px 18px;border-left:3px solid #e2dcf3;}
+#wat-dw .skp .skp-media{display:flex;gap:12px;margin:0 0 30px;overflow-x:auto;}
+#wat-dw .skp .skp-m{flex:0 0 auto;width:180px;height:112px;border-radius:10px;overflow:hidden;position:relative;background:#ddd;cursor:pointer;border:0;padding:0;}
+#wat-dw .skp .skp-m img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;}
+#wat-dw .skp .skp-m > span{position:absolute;left:0;right:0;bottom:0;padding:5px 8px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:left;}
+#wat-dw .skp .skp-m .skp-ig{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:rgba(43,22,80,.8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;}
+#wat-dw .skp .skp-m.skp-vt{background:linear-gradient(135deg,#efeafb,#ddd4f5);border:1px solid #d9d1f0;}
+#wat-dw .skp .skp-vt-in{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#2b2540;text-align:left;}
+#wat-dw .skp .skp-vt-in small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6b6485;}
+#wat-dw .skp .skp-vt-in b{font-size:15px;line-height:1.2;}
+#wat-dw .skp .skp-vt-in em{font-style:normal;font-size:12px;color:#5d5775;}
+#wat-dw .skp .skp-vt-in i{font-style:normal;margin-top:auto;align-self:flex-start;background:#5b4fa0;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;}
+#wat-dw .skp .skp-mh{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6b6485;}
+#wat-dw .skp .skp-bar{position:sticky;top:var(--skp-top,0px);z-index:5;background:#fff;margin:0 -4px;padding:0 4px;}
+#wat-dw .skp .skp-pin{display:none;align-items:center;gap:10px;padding:10px 0 4px;}
+#wat-dw .skp.skp-pinned .skp-pin{display:flex;}
+#wat-dw .skp .skp-pin img{width:30px;height:30px;border-radius:50%;object-fit:cover;}
+#wat-dw .skp .skp-pin b{font-size:15px;}
+#wat-dw .skp .skp-pin span{font-size:12.5px;color:#5b4fa0;font-weight:600;}
+#wat-dw .skp .skp-pin em{margin-left:auto;font-style:normal;font-size:13px;color:#4a4361;font-weight:600;white-space:nowrap;}
+#wat-dw .skp .skp-tabs{display:flex;gap:22px;border-bottom:1px solid #eee9f8;overflow-x:auto;scrollbar-width:none;}
+#wat-dw .skp .skp-tab{border:0;background:none;border-radius:0;padding:8px 0 10px;color:#6b6485;font-weight:600;font-size:14.5px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer;}
+#wat-dw .skp .skp-tab.on{color:#1f1b2e;border-bottom-color:#5b4fa0;}
+#wat-dw .skp .skp-tab svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:#5b4fa0;}
+#wat-dw .skp .skp-row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:15px 4px;border-bottom:1px solid #f4f1fa;}
+#wat-dw .skp .skp-row[hidden],#wat-dw .skp [hidden]{display:none !important;}
+#wat-dw .skp .skp-a{font-weight:700;font-variant-numeric:tabular-nums;color:#1f1b2e;}
+#wat-dw .skp .skp-t{color:#3b3550;}
+#wat-dw .skp .skp-t em{font-style:normal;color:#6b6485;}
+#wat-dw .skp .skp-t svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:#5b4fa0;}
+#wat-dw .skp .skp-d{font-size:12.5px;color:#8a83a3;white-space:nowrap;}
+#wat-dw .skp .skp-lk{border:0;background:none;padding:0;font:inherit;color:#5b3fa8;font-weight:600;cursor:pointer;text-align:left;border-bottom:1px dotted #5b3fa8;}
+#wat-dw .skp .skp-row[data-k=ev] > .skp-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;}
+#wat-dw .skp .skp-row[data-k=ev]{align-items:center;}
+#wat-dw .skp .skp-thumb{width:36px;height:36px;border-radius:8px;object-fit:cover;object-position:center 25%;vertical-align:middle;margin-right:8px;}
+#wat-dw .skp .skp-zt{display:inline-flex;width:36px;height:36px;border-radius:8px;background:#5b4fa0;color:#fff;align-items:center;justify-content:center;font-size:14px;vertical-align:middle;margin-right:8px;}
+#wat-dw .skp .skp-x{grid-column:1/-1;display:none;}
+#wat-dw .skp .skp-row.open .skp-x{display:block;}
+#wat-dw .skp .skp-ppl{list-style:none;margin:6px 0 0 106px;padding:6px 14px;max-height:260px;overflow-y:auto;background:#faf8fe;border-radius:12px;}
+#wat-dw .skp .skp-ppl li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f0ecf8;font-size:14px;}
+#wat-dw .skp .skp-ppl li:last-child{border:0;}
+#wat-dw .skp .skp-ppl li.skp-own{color:#5b4fa0;font-weight:600;}
+#wat-dw .skp .skp-evc{margin-top:8px;padding:16px;border-radius:14px;background:#f6f3fd;border:1px solid #ece6f7;}
+#wat-dw .skp .skp-evc h4{margin:0;font-size:16px;color:#1f1b2e;}
+#wat-dw .skp .skp-evc .skp-sub{font-size:13px;color:#6b6485;margin:2px 0 10px;}
+#wat-dw .skp .skp-gal{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;}
+#wat-dw .skp .skp-gal img{height:86px;border-radius:8px;flex:0 0 auto;cursor:zoom-in;}
+#wat-dw .skp .skp-evg{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;align-items:start;}
+#wat-dw .skp .skp-evg.solo{grid-template-columns:minmax(0,1fr);}
+#wat-dw .skp .skp-k{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6b6485;margin-top:10px;}
+#wat-dw .skp .skp-evc a{color:#5b3fa8;font-weight:600;text-decoration:none;}
+#wat-dw .skp .skp-big{font-size:22px;font-weight:700;color:#5b4fa0;}
+#wat-dw .skp .skp-evc .skp-ppl{margin:10px 0 0;background:#fff;border:1px solid #e6e0f3;}
+#wat-dw .skp .skp-reel{position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;cursor:pointer;background:#1b1526;border:0;padding:0;display:block;}
+#wat-dw .skp .skp-reel img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;}
+#wat-dw .skp .skp-reel.vz{aspect-ratio:16/10;background:linear-gradient(135deg,#efeafb,#ddd4f5);}
+#wat-dw .skp .skp-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(43,22,80,.8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;}
+#wat-dw .skp .skp-reel > span{position:absolute;left:0;right:0;bottom:0;padding:14px;color:#fff;font-size:13.5px;font-weight:600;background:linear-gradient(transparent,rgba(30,16,56,.85));text-align:left;}
+#wat-dw .skp .skp-reel.vz > span{color:#3b2670;background:none;}
+#wat-dw .skp .skp-note{display:block;margin:10px 0 14px;padding:14px 16px;font-size:15px;line-height:1.55;color:#4a4361;background:#faf8fe;border-radius:10px;}
+#wat-dw .skp .skp-note b{color:#5b4fa0;}
+#wat-dw .skp .skp-cta{display:block;text-align:center;padding:24px 4px 14px;}
+#wat-dw .skp .skp-cta p{margin:0 0 12px;font-size:15px;color:#3b3550;}
+#wat-dw .skp .skp-cta button{border:0;border-radius:999px;padding:11px 22px;background:linear-gradient(#e9c46a,#d4a72c);color:#3d2c00;font-weight:700;font-size:15px;cursor:pointer;}
+#skp-mod{position:fixed;inset:0;background:rgba(20,14,40,.72);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;}
+#skp-mod[hidden]{display:none;}
+#skp-mod .skp-mb{position:relative;background:#fff;border-radius:18px;display:grid;grid-template-columns:auto 320px;max-width:1000px;width:100%;max-height:92vh;overflow:hidden;font-family:inherit;color:#2b2540;}
+#skp-mod .skp-mv{background:#000;display:flex;align-items:center;justify-content:center;min-width:360px;}
+#skp-mod .skp-mv iframe{border:0;width:400px;height:min(711px,88vh);background:#000;display:block;}
+#skp-mod .skp-mv iframe.wide{width:min(640px,60vw);height:auto;aspect-ratio:16/9;}
+#skp-mod .skp-mi{padding:22px;overflow-y:auto;font-size:14.5px;line-height:1.45;}
+#skp-mod .skp-mi h3{margin:4px 0 2px;font-size:20px;}
+#skp-mod .skp-mi .skp-sub{font-size:13px;color:#6b6485;}
+#skp-mod .skp-mi p{margin:12px 0;}
+#skp-mod .skp-mi a{color:#5b3fa8;font-weight:600;text-decoration:none;}
+#skp-mod .skp-mi .skp-big{font-size:28px;font-weight:700;color:#5b4fa0;margin-top:6px;}
+#skp-mod .skp-more{margin-top:16px;border:0;border-radius:999px;padding:9px 16px;background:#5b4fa0;color:#fff;font-weight:600;font-size:14px;cursor:pointer;}
+#skp-mod .skp-mx{position:absolute;right:10px;top:8px;border:0;background:#f1eef9;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2;color:#2b2540;}
+@media (max-width:700px){
+  #wat-dw .skp .skp-lede{font-size:16px;padding:16px 16px;}
+  #wat-dw .skp .skp-row{grid-template-columns:76px minmax(0,1fr) auto;font-size:14px;}
+  #wat-dw .skp .skp-ppl{margin-left:0;}
+  #wat-dw .skp .skp-evg{grid-template-columns:minmax(0,1fr);}
+  #wat-dw .skp .skp-reel{max-width:300px;}
+  #wat-dw .skp .skp-pin em{display:none;}
+  #wat-dw .skp .skp-m{width:150px;height:96px;}
+  #skp-mod{padding:10px;}
+  #skp-mod .skp-mb{grid-template-columns:1fr;overflow-y:auto;}
+  #skp-mod .skp-mv{min-width:0;}
+  #skp-mod .skp-mv iframe{width:100%;height:70vh;}
+  #skp-mod .skp-mv iframe.wide{width:100%;height:auto;}
+}
+</style>
+<script>
+(function () {
+  /* v20.12: the opened donor card, rebuilt as one story (layout C from the Dec 18 mockup). */
+  var CREW = { 'nirvan mullick': 1, 'dream mullick': 1 };
+  var DESC = {
+    'the portal': 'An evening with Rick Doblin at The Portal in Mill Valley to share the film and invite guests to help fund it.',
+    'virtual salon': 'An online Funders Salon on Zoom: Rick Doblin and the filmmakers talked with guests about the film, and guests gave during the call.'
+  };
+  var REELPIC = { 'the portal': 'portal-2' };
+  var I = {
+    gift: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.2-4.6-9.6-9.1C.6 8.4 2.6 4.5 6.4 4.5c2.3 0 3.9 1.4 5.6 3.4 1.7-2 3.3-3.4 5.6-3.4 3.8 0 5.8 3.9 4 7.4C19.2 16.4 12 21 12 21z"/></svg>',
+    ch: '<svg viewBox="0 0 48 48"><g fill="currentColor"><path fill-rule="evenodd" d="M4 13h40v8.4H4Z M7.4 21.4h33.2V44H7.4Z"/><path fill="#fff" d="M22.1 13h3.8v31h-3.8Z"/><path d="M24 13c-4.1 0-9.4-1.1-9.4-5.3 0-2.8 2.1-4.1 4.2-4.1 3.8 0 5.2 5.7 5.2 9.4zm0 0c4.1 0 9.4-1.1 9.4-5.3 0-2.8-2.1-4.1-4.2-4.1-3.8 0-5.2 5.7-5.2 9.4z"/></g></svg>',
+    ev: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v4"/><circle cx="12" cy="13" r="8" fill="currentColor" fill-opacity=".15"/><path d="M4 13h16M5.5 9h13M5.5 17h13M12 5c-3 3-3 13 0 16M12 5c3 3 3 13 0 16"/></g><path fill="currentColor" d="M20.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>'
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { return '$' + Math.round(n || 0).toLocaleString('en-US'); }
+  function slug(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function low(s) { return String(s || '').trim().toLowerCase(); }
+  function firstName(n) { n = String(n || ''); if (/&| and |^the /i.test(n) || n.split(' ').length < 2) return n; return n.split(' ')[0]; }
+  function ago(ts) {
+    if (!ts) return '';
+    var d = (Date.now() - ts) / 864e5; if (d < 0) return 'coming up';
+    if (d < 1) return 'today'; if (d < 2) return 'yesterday'; if (d < 7) return Math.floor(d) + ' days ago';
+    if (d < 30) { var w = Math.floor(d / 7); return w + (w === 1 ? ' week ago' : ' weeks ago'); }
+    if (d < 365) { var m = Math.max(1, Math.floor(d / 30.4)); return m + (m === 1 ? ' month ago' : ' months ago'); }
+    var y = Math.floor(d / 365); return y + (y === 1 ? ' year ago' : ' years ago');
+  }
+  function tsOf(x) { if (x == null) return 0; if (typeof x === 'number') return x; var t = Date.parse(x); return isNaN(t) ? 0 : t; }
+  function evWhenTs(ev) { return tsOf(String(ev.when || '').replace(/^[A-Za-z]+,\s*/, '')); }
+  function shortTitle(t) { return String(t || '').replace(/\s+with\s+Rick Doblin.*$/i, '').replace(/^Film Preview & /, ''); }
+  function onWall(name) { return !!document.querySelector('#wat-dw .dw-card[data-id="' + low(name).replace(/"/g, '') + '"], #wat-dw .dw-chip[data-id="' + low(name).replace(/"/g, '') + '"]'); }
+  function who(name) { return onWall(name) ? '<a href="/donors#donor-' + slug(name) + '" data-evlink="1">' + esc(name) + '</a>' : esc(name); }
+  function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+  /* what a host inspired at one evening: everything the room gave, less the host's own gift (and its
+     match), less gifts the host's own challenge already counts (and the host's match on them) */
+  function evInspired(ev, pid) {
+    var D = window.DW_EV, code = null;
+    for (var c in D.MATCHERS) if (low(D.MATCHERS[c]) === pid) code = c;
+    var t = D.total(ev);
+    ev.guests.forEach(function (g) {
+      var m = g[2] ? (g[3] || g[1]) : 0;
+      if (low(g[0]) === pid) t -= g[1] + m;
+      else if (code && g[2] === code) t -= g[1] + m;
+    });
+    if (code && ev.anon && ev.anonBy === code) t -= ev.anon * 2;
+    return Math.max(0, t);
+  }
+
+  function model(p) {
+    var D = window.DW_EV; if (!D) return null;
+    var pid = low(p.id || p.name), name = p.name || p.id;
+    var helps = p.help || [];
+    var chs = helps.filter(function (h) { return h.kind === 'challenge' && low(h.matcher) === pid && ((h.amount || 0) > 0 || h.live); });
+    var funds = helps.filter(function (h) { return h.kind === 'fundraiser' && (h.amount || 0) > 0; });
+    var evs = [];
+    for (var k in D.EVENTS) { var ev = D.EVENTS[k]; if (ev.hosts.some(function (h) { return low(h) === pid; })) evs.push({ key: k, ev: ev, ts: evWhenTs(ev), total: D.total(ev), ins: evInspired(ev, pid) }); }
+    var hostSets = evs.map(function (e) { return e.ev.hosts.map(low).sort().join('|'); });
+    var otherEv = helps.filter(function (h) {
+      if (h.kind !== 'event') return false;
+      var hs = (h.hosts || [name]).map(low).sort().join('|');
+      return hostSets.indexOf(hs) < 0 && !evs.length;
+    });
+    var inspired = 0;
+    chs.forEach(function (h) { inspired += h.amount || 0; });
+    funds.forEach(function (h) { inspired += h.amount || 0; });
+    evs.forEach(function (e) { inspired += e.ins; });
+    var gifts = (p._gifts || []).slice(), used = {};
+    var rows = [];
+    /* each challenge claims ONE gift: a live pledge first, else the same-sized gift nearest its start */
+    var claim = {};
+    chs.forEach(function (h, i) {
+      var best = -1, bd = Infinity, st = tsOf(h.start);
+      gifts.forEach(function (g, j) {
+        if (claim[j] != null || (g.pledgeLive || g.amount || 0) !== h.pledge) return;
+        var d = g.pledgeLive ? -1 : (st ? Math.abs((g._ts || tsOf(g.ts)) - st) : 0);
+        if (d < bd) { bd = d; best = j; }
+      });
+      if (best >= 0) { claim[best] = i; used[i] = 1; }
+    });
+    gifts.forEach(function (g, j) {
+      var amt = g.pledgeLive || g.amount || 0, ts = g._ts || tsOf(g.ts);
+      var ch = claim[j] != null ? chs[claim[j]] : null;
+      if (ch) { rows.push({ k: 'ch', ts: ts || tsOf(ch.start), amt: amt, h: ch, time: g.time }); return; }
+      var at = '', bd = 60 * 864e5;   /* the evening it was given at: same amount, within two months */
+      for (var k in D.EVENTS) { var e = D.EVENTS[k], dd = Math.abs(evWhenTs(e) - ts);
+        if (dd < bd && e.guests.some(function (x) { return low(x[0]) === pid && x[1] === g.amount; })) { at = shortTitle(e.title); bd = dd; } }
+      var via = g.via || (g.source === 'gofundme' ? 'GoFundMe' : g.source === 'networkforgood' ? 'Network for Good' : '');
+      rows.push({ k: 'gift', ts: ts, amt: g.amount || 0, at: at, via: via, time: g.time, pledge: g.pledgeLive && (g.amount || 0) < g.pledgeLive ? g.pledgeLive : 0 });
+    });
+    chs.forEach(function (h, i) { if (!used[i]) rows.push({ k: 'ch', ts: tsOf(h.start), amt: h.pledge || 0, h: h }); });
+    evs.forEach(function (e) { rows.push({ k: 'ev', ts: e.ts, amt: e.total, e: e }); });
+    funds.forEach(function (h) { rows.push({ k: 'fund', ts: h._ts || tsOf(h.ts), amt: h.amount, h: h }); });
+    otherEv.forEach(function (h) { rows.push({ k: 'ev2', ts: h._ts || 0, amt: h.over || (h.band && h.band.min) || 0, h: h }); });
+    rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || b.amt - a.amt; });
+    return { p: p, pid: pid, name: name, first: firstName(name), chs: chs, funds: funds, evs: evs, otherEv: otherEv, inspired: inspired, rows: rows,
+      nGift: rows.filter(function (r) { return r.k === 'gift'; }).length };
+  }
+
+  function pplList(items, extra) {
+    return '<ul class="skp-ppl">' + items.map(function (s) {
+      return '<li><span>' + esc(s.name) + '</span><b>' + money(s.amount) + '</b></li>'; }).join('') + (extra || '') + '</ul>';
+  }
+  function eventPanel(M, e) {
+    var D = window.DW_EV, ev = e.ev, k = e.key;
+    var hosts = ev.hosts.filter(function (h) { return !CREW[low(h)]; });
+    var withs = (/Rick Doblin/.test(ev.title) ? ['Rick Doblin'] : []).concat(ev.hosts.filter(function (h) { return CREW[low(h)]; }));
+    var gal = '';
+    if (ev.photos) { var pk = ev.photos.split('|')[0], n = +ev.photos.split('|')[1];
+      for (var i = 1; i <= n; i++) gal += '<img loading="lazy" alt="" src="' + D.IMG + pk + '-' + i + '-t.jpg" data-full="' + D.IMG + pk + '-' + i + '.jpg">'; }
+    var g = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
+    var people = g.length;
+    var right = '';
+    if (ev.reel) right = '<button type="button" class="skp-reel" data-skp-pop="' + esc(k) + '"><img loading="lazy" alt="" src="' + D.IMG + (REELPIC[k] || (ev.photos ? ev.photos.split('|')[0] + '-1' : '')) + '-t.jpg"><b class="skp-play">&#9654;</b><span>Watch the reel from the night</span></button>';
+    else if (ev.vimeo) right = '<button type="button" class="skp-reel vz" data-skp-pop="' + esc(k) + '"><b class="skp-play">&#9654;</b><span>Watch the recording</span></button>';
+    return '<div class="skp-evc"><h4>' + esc(ev.title) + '</h4><div class="skp-sub">' + esc(ev.when) + ' &middot; ' + esc(ev.venue ? ev.venue + ', ' + ev.where : ev.where) + '</div>' +
+      (gal ? '<div class="skp-gal">' + gal + '</div>' : '') +
+      '<div class="skp-evg' + (right ? '' : ' solo') + '"><div>' +
+      (DESC[k] ? '<div>' + esc(DESC[k]) + '</div>' : '') +
+      '<span class="skp-k">' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</span>' + list(hosts.map(who)) +
+      (withs.length ? '<span class="skp-k">With</span>' + list(withs.map(esc)) : '') +
+      '<span class="skp-k">Raised</span><span class="skp-big">' + money(e.total) + '</span>' + (ev.guests.some(function (x) { return x[2]; }) ? ' with matches' : '') +
+      (people ? ' &middot; <button type="button" class="skp-lk" data-skp-ppl="1">' + people + (people === 1 ? ' person' : ' people') + ' gave &rsaquo;</button>' +
+        '<div hidden>' + pplList(g.map(function (x) { return { name: x[0], amount: x[1] }; }), ev.anon ? '<li><span>Anonymous gifts</span><b>' + money(ev.anon) + '</b></li>' : '') + '</div>' : '') +
+      '</div>' + (right ? '<div>' + right + '</div>' : '') + '</div></div>';
+  }
+  function rowHTML(M, r) {
+    var d = r.time || ago(r.ts), ff = M.first;
+    if (r.k === 'gift') {
+      var t = I.gift + 'Donated' + (r.at ? ' <em>at ' + (/^the /i.test(r.at) ? '' : 'the ') + esc(r.at) + '</em>' : '') + (r.via ? ' <em>via ' + esc(r.via) + '</em>' : '');
+      return '<div class="skp-row" data-k="gift"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + t + '</span><span class="skp-d">' + esc(d) + '</span></div>';
+    }
+    if (r.k === 'ch') {
+      var h = r.h, n = (h.supporters || []).length, matched = h.pledge ? Math.min(h.amount || 0, h.pledge) : 0;
+      var running = h.live && (h.amount || 0) < (h.pledge || 0);
+      var verb = running ? 'Matching challenge running' : 'Matching challenge made';
+      var lk = n ? ' &middot; <button type="button" class="skp-lk" data-skp-open="1">' + (running ? n + (n === 1 ? ' person has' : ' people have') + ' given ' + money(h.amount) + ' so far' : 'inspired ' + n + (n === 1 ? ' person' : ' people') + ' to give ' + money(h.amount)) + ' &rsaquo;</button>' : '';
+      var x = n ? '<div class="skp-x">' + pplList(h.supporters.map(function (s) { return { name: s.name, amount: s.amount }; }),
+        matched ? '<li class="skp-own"><span>+ Matched dollar for dollar by ' + esc(ff) + '</span><b>' + money(matched) + '</b></li>' : '') + '</div>' : '';
+      return '<div class="skp-row" data-k="ch"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + I.ch + verb + lk + '</span><span class="skp-d">' + esc(d) + '</span>' + x + '</div>';
+    }
+    if (r.k === 'ev') {
+      var e = r.e, ev = e.ev, D = window.DW_EV;
+      var th = ev.photos ? '<img class="skp-thumb" loading="lazy" alt="" src="' + D.IMG + ev.photos.split('|')[0] + '-1-t.jpg">' : '<span class="skp-zt">&#9654;</span>';
+      var co = ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1 ? 'Co-hosted' : 'Hosted';
+      var withM = ev.guests.some(function (x) { return x[2]; });
+      return '<div class="skp-row" data-k="ev" data-skp-ev="' + esc(e.key) + '"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + th +
+        '<button type="button" class="skp-lk" data-skp-open="1">' + co + ' ' + (/^the /i.test(shortTitle(ev.title)) ? '' : 'the ') + esc(shortTitle(ev.title)) + ' &rsaquo;</button> <em>raised' + (withM ? ' with matches' : '') + '</em></span><span class="skp-d">' + esc(ago(r.ts)) + '</span>' +
+        '<div class="skp-x">' + eventPanel(M, e) + '</div></div>';
+    }
+    if (r.k === 'fund') {
+      return '<div class="skp-row" data-k="ins"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">Raised through a fundraiser' + (r.h.note ? ' <em>' + esc(r.h.note) + '</em>' : '') + '</span><span class="skp-d">' + esc(r.h.time || ago(r.ts)) + '</span></div>';
+    }
+    var hh = r.h;
+    return '<div class="skp-row" data-k="ev"><span class="skp-a">' + (r.amt ? money(r.amt) + '+' : '') + '</span><span class="skp-t">' + I.ev + 'Hosted a fundraising event' + (hh.note ? ' <em>at ' + esc(hh.note) + '</em>' : '') + '</span><span class="skp-d">' + esc(hh.time || ago(r.ts)) + '</span></div>';
+  }
+  function build(card, p) {
+    var M = model(p); if (!M) return null;
+    var ff = M.first, nCh = M.chs.length, nEv = M.evs.length + M.otherEv.length;
+    var coAll = M.evs.length && M.evs.every(function (e) { return e.ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1; });
+    var given = p.given || 0;
+    var parts = [];
+    if (nCh) parts.push('<button type="button" class="skp-nb" data-skp-f="ch">' + nCh + ' matching challenge' + (nCh > 1 ? 's' : '') + '</button>');
+    if (nEv) parts.push('<button type="button" class="skp-nb" data-skp-f="ev">' + nEv + ' ' + (coAll ? 'co-hosted ' : 'hosted ') + 'event' + (nEv > 1 ? 's' : '') + '</button>');
+    if (M.funds.length) parts.push(M.funds.length + ' fundraiser' + (M.funds.length > 1 ? 's' : ''));
+    var lede = esc(ff) + ' has given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>' +
+      (M.inspired > 0 ? ' and inspired others to give <button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button>' : '') +
+      (parts.length && M.inspired > 0 ? ',<br>through ' + list(parts) : '') + '.';
+    var qel = card.querySelector('.dw-quote .dw-qtext');
+    var q = qel ? qel.textContent.replace(/\s+/g, ' ').trim() : '';
+    var D = window.DW_EV, media = '';
+    M.evs.forEach(function (e) {
+      var ev = e.ev;
+      if (ev.photos) media += '<button type="button" class="skp-m" data-skp-go="' + esc(e.key) + '"><img loading="lazy" alt="" src="' + D.IMG + ev.photos.split('|')[0] + '-1-t.jpg"><span>' + esc(shortTitle(ev.title)) + '</span></button>';
+      if (ev.reel) media += '<button type="button" class="skp-m" data-skp-pop="' + esc(e.key) + '"><img loading="lazy" alt="" src="' + D.IMG + (REELPIC[e.key] || ev.photos.split('|')[0] + '-1') + '-t.jpg"><b class="skp-ig">&#9654;</b><span>' + esc(ev.venue || 'The') + '\u2019s reel</span></button>';
+      if (ev.vimeo) media += '<button type="button" class="skp-m skp-vt" data-skp-pop="' + esc(e.key) + '"><span class="skp-vt-in"><small>Zoom recording</small><b>' + esc(shortTitle(ev.title)) + '</b><em>' + esc(String(ev.when).replace(/^[A-Za-z]+,\s*/, '')) + '</em><i>&#9654; Watch</i></span></button>';
+    });
+    var tabs = [['all', 'All', '']];
+    if (M.nGift) tabs.push(['gift', 'Gifts', I.gift]);
+    if (nCh) tabs.push(['ch', 'Matching challenges', I.ch]);
+    if (nEv) tabs.push(['ev', 'Events', I.ev]);
+    if (M.inspired > 0) tabs.push(['ins', 'Inspired', '']);
+    var notes = '';
+    if (M.inspired > 0) {
+      var bits = [];
+      var chTot = 0, chN = 0; M.chs.forEach(function (h) { chTot += h.amount || 0; chN += (h.supporters || []).length; });
+      if (nCh) bits.push('<b>' + money(chTot) + '</b> from ' + chN + ' people who gave to ' + esc(ff) + '\u2019s ' + (nCh > 1 ? (nCh === 2 ? 'two' : nCh) + ' matching challenges' : 'matching challenge'));
+      var evIns = 0; M.evs.forEach(function (e) { evIns += e.ins; });
+      if (evIns > 0) bits.push('about <b>' + money(Math.round(evIns / 1000) * 1000) + '</b> more at the ' + (M.evs.length > 1 ? (M.evs.length === 2 ? 'two' : M.evs.length) + ' events' : 'event') + ' ' + esc(ff) + ' ' + (coAll ? 'co-hosted' : 'hosted'));
+      var fT = 0; M.funds.forEach(function (h) { fT += h.amount || 0; }); if (fT) bits.push('<b>' + money(fT) + '</b> through fundraising');
+      notes += '<div class="skp-note" data-k="insnote">On top of giving ' + money(given) + ', ' + esc(ff) + ' has inspired over <b>' + money(Math.floor(M.inspired / 1000) * 1000) + '</b> in support for this film: ' + list(bits) + '.</div>';
+    }
+    if (M.evs.length) {
+      var tot = 0, ppl = 0; M.evs.forEach(function (e) { tot += e.total; ppl += e.ev.guests.length; });
+      notes += '<div class="skp-note" data-k="evnote">' + esc(ff) + ' has ' + (coAll ? 'co-hosted ' : 'hosted ') + (M.evs.length === 1 ? 'an event' : M.evs.length + ' events') + ', helping raise ' + (M.evs.length > 1 ? 'a combined ' : '') + '<b>' + money(tot) + '</b> from ' + ppl + ' people who gave. Tap an event to see photos, video and who was there.</div>';
+    }
+    var donate = '<div class="skp-cta" data-k="giftcta"><p>Join ' + esc(ff) + ' by donating $5 or more to support this film.</p><button type="button" data-skp-donate="1">Donate</button></div>';
+    var chcta = '<div class="skp-cta" data-k="chcta"><p>Join ' + esc(ff) + ' and launch a matching challenge of $25,000 or more.</p><button type="button" data-wat-pop="match">Start a Matching Challenge</button></div>';
+    var evcta = '<div class="skp-cta" data-k="evcta"><p>Join ' + esc(ff) + ' and host an event.</p><button type="button" data-wat-pop="host">Host an event</button></div>';
+    var photo = p.photo ? '<img alt="" src="' + esc(p.photo) + '">' : '';
+    var html = '<div class="skp" data-skp="' + esc(M.pid) + '">' +
+      '<div class="skp-lede">' + lede + '</div>' +
+      (q ? '<div class="skp-q">' + esc(q) + '</div>' : '') +
+      (media ? '<div class="skp-media">' + media + '</div>' : '') +
+      '<div class="skp-mh">Giving history</div>' +
+      '<div class="skp-bar"><div class="skp-pin">' + photo + '<b>' + esc(M.name) + '</b><em>' + money(given) + ' given' + (M.inspired > 0 ? ' &middot; ' + money(M.inspired) + ' inspired' : '') + '</em></div>' +
+      (tabs.length > 2 ? '<div class="skp-tabs">' : '<div class="skp-tabs" hidden>') + tabs.map(function (t, i) { return '<button type="button" class="skp-tab' + (i ? '' : ' on') + '" data-skp-f="' + t[0] + '">' + t[2] + t[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="skp-list">' + notes + M.rows.map(function (r) { return rowHTML(M, r); }).join('') + donate + chcta + evcta + '</div></div>';
+    return { html: html, M: M };
+  }
+  function filter(sk, f) {
+    [].forEach.call(sk.querySelectorAll('.skp-tab'), function (t) { t.classList.toggle('on', t.getAttribute('data-skp-f') === f); });
+    [].forEach.call(sk.querySelectorAll('.skp-list > [data-k]'), function (r) {
+      var k = r.getAttribute('data-k'), show;
+      if (/note|cta/.test(k)) show = (k === f + 'note' || k === f + 'cta');
+      else show = f === 'all' || k === f || (f === 'ins' && (k === 'ch' || k === 'ev' || k === 'ins'));
+      r.hidden = !show;
+    });
+  }
+  window.dwPaintProfiles = function (root) {
+    var P = window.dwPeople; if (!P || !window.DW_EV) return;
+    var byId = {}; P.forEach(function (p) { byId[low(p.id)] = p; });
+    [].forEach.call(root.querySelectorAll('.dw-card[data-id]'), function (c) {
+      var hist = c.querySelector(':scope > .dw-hist'); if (!hist) return;
+      var p = byId[low(c.getAttribute('data-id'))]; if (!p) return;
+      if (hist.querySelector(':scope > .skp')) { if (!c.classList.contains('skp-on')) c.classList.add('skp-on'); return; }
+      var b; try { b = build(c, p); } catch (e) { return; } if (!b) return;
+      hist.insertAdjacentHTML('afterbegin', b.html);
+      var skn = hist.querySelector('.skp'); filter(skn, 'all');
+      if (skn.querySelector('.skp-tabs[hidden]')) { var gc = skn.querySelector('[data-k=giftcta]'); if (gc) gc.hidden = false; }   /* just gifts: no tabs, and the Donate invitation shows under them */
+      c.classList.add('skp-on');
+    });
+  };
+  function modal() {
+    var m = document.getElementById('skp-mod');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'skp-mod'; m.hidden = true;
+      m.innerHTML = '<div class="skp-mb"><button type="button" class="skp-mx" aria-label="Close">&times;</button><div class="skp-mv"></div><div class="skp-mi"></div></div>';
+      document.body.appendChild(m);
+      m.addEventListener('click', function (ev) {
+        if (ev.target === m || ev.target.closest('.skp-mx')) { close(); return; }
+        var mo = ev.target.closest('[data-skp-more]');
+        if (mo) { close(); openEvent(mo._sk, mo.getAttribute('data-skp-more')); }
+      });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !m.hidden) close(); });
+    }
+    function close() { m.hidden = true; m.querySelector('.skp-mv').innerHTML = ''; }
+    return m;
+  }
+  function openEvent(sk, key) {
+    if (!sk) return;
+    filter(sk, 'all');
+    var r = sk.querySelector('.skp-row[data-skp-ev="' + key + '"]'); if (!r) return;
+    r.classList.add('open');
+    try { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { r.scrollIntoView(); }
+  }
+  function pop(sk, key) {
+    var D = window.DW_EV, ev = D.EVENTS[key]; if (!ev) return;
+    var m = modal();
+    var v = ev.reel ? '<iframe src="https://www.instagram.com/reel/' + esc(ev.reel) + '/embed/" allowfullscreen scrolling="no" allow="autoplay; encrypted-media"></iframe>'
+      : '<iframe class="wide" src="https://player.vimeo.com/video/' + esc(ev.vimeo) + '?autoplay=1" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>';
+    var hosts = ev.hosts.filter(function (h) { return !CREW[low(h)]; });
+    var withs = (/Rick Doblin/.test(ev.title) ? ['Rick Doblin'] : []).concat(ev.hosts.filter(function (h) { return CREW[low(h)]; }));
+    var withM = ev.guests.some(function (x) { return x[2]; });
+    m.querySelector('.skp-mv').innerHTML = v;
+    m.querySelector('.skp-mi').innerHTML = '<h3>' + esc(shortTitle(ev.title)) + '</h3><div class="skp-sub">' + (/Rick Doblin/.test(ev.title) ? 'With Rick Doblin &middot; ' : '') + esc(ev.venue ? 'At ' + ev.venue + ', ' + ev.where : ev.where) + '</div><div class="skp-sub">' + esc(ev.when) + '</div>' +
+      '<p><b>' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</b> ' + list(hosts.map(who)) + '</p>' +
+      (withs.length ? '<p><b>With</b> ' + list(withs.map(esc)) + '</p>' : '') +
+      '<div class="skp-big">' + money(D.total(ev)) + '</div><div class="skp-sub">raised' + (withM ? ' with matches' : '') + ', from ' + ev.guests.length + ' people who gave' + (ev.anon ? ', plus anonymous gifts' : '') + '</div>' +
+      (sk ? '<button type="button" class="skp-more" data-skp-more="' + esc(key) + '">See more about this event &rsaquo;</button>' : '');
+    var mb = m.querySelector('[data-skp-more]'); if (mb) mb._sk = sk;
+    m.hidden = false;
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t.closest) return;
+    var sk = t.closest('#wat-dw .skp'); if (!sk) return;
+    var x;
+    if ((x = t.closest('[data-skp-pop]'))) { ev.preventDefault(); ev.stopPropagation(); pop(sk, x.getAttribute('data-skp-pop')); return; }
+    if ((x = t.closest('[data-skp-go]'))) { ev.preventDefault(); ev.stopPropagation(); openEvent(sk, x.getAttribute('data-skp-go')); return; }
+    if ((x = t.closest('[data-skp-f]'))) {
+      ev.preventDefault(); ev.stopPropagation(); filter(sk, x.getAttribute('data-skp-f'));
+      if (x.classList.contains('skp-nb')) { var bar = sk.querySelector('.skp-mh'); try { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+      return;
+    }
+    if ((x = t.closest('[data-skp-ppl]'))) { ev.preventDefault(); ev.stopPropagation(); var d = x.nextElementSibling; if (d) d.hidden = !d.hidden; return; }
+    if ((x = t.closest('[data-skp-open]'))) { ev.preventDefault(); ev.stopPropagation(); x.closest('.skp-row').classList.toggle('open'); return; }
+    if ((x = t.closest('[data-skp-donate]'))) {
+      ev.preventDefault(); ev.stopPropagation();
+      var d2 = document.querySelector('#wat-dw a[data-plg-action="donate"]');
+      if (d2) d2.click(); else location.href = 'https://www.whatatrip.film/donate';
+      return;
+    }
+    if (t.closest('.skp-gal img')) { ev.stopPropagation(); var im = t.closest('img'); window.open(im.getAttribute('data-full'), '_blank'); return; }
+    if (t.closest('a,[data-wat-pop]')) return;   /* links and the site's own pop-ups work as they do everywhere */
+    ev.stopPropagation();   /* a click inside the story never closes the card */
+  }, true);
+  var st; window.addEventListener('scroll', function () {
+    if (st) return; st = requestAnimationFrame(function () {
+      st = 0;
+      [].forEach.call(document.querySelectorAll('#wat-dw .dw-card.is-open .skp'), function (sk) {
+        var th = sk.closest('section') && sk.closest('section').querySelector('.dw-tier-head'), off = 0;
+        if (th) { var cs = getComputedStyle(th); if (cs.position === 'sticky') off = (parseFloat(cs.top) || 0) + th.offsetHeight; }
+        if (sk._off !== off) { sk._off = off; sk.style.setProperty('--skp-top', off + 'px'); }
+        var lede = sk.querySelector('.skp-mh'), on = lede.getBoundingClientRect().top < off && sk.getBoundingClientRect().bottom > 160;
+        if (sk.classList.contains('skp-pinned') !== on) sk.classList.toggle('skp-pinned', on);
+      });
+    });
+  }, { passive: true });
 })();
 </script>
