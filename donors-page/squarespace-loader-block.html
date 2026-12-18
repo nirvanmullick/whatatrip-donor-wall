@@ -1,4 +1,4 @@
-<!-- WHAT A TRIP - /donors (donor wall) LOADER v5 (11/13/2026).
+<!-- WHAT A TRIP - /donors (donor wall) LOADER v6 (12/18/2026; v6: starts the portrait and the page font at once, and takes whichever CDN answers first for the code). v5 (11/13/2026).
      Paste this ENTIRE small block into the ONE Code Block on /donors (replacing the earlier loader).
      The real code lives on GitHub: nirvanmullick/whatatrip-donor-wall -> donors-page/donors-block.html
      Shows the wall's own pale background and a quiet "Loading the donor wall..." until the wall is ready. -->
@@ -6,8 +6,11 @@
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://pledgeling-res.cloudinary.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&amp;display=swap">
 <div id="wat-donors-mount" class="wat-ld-wait">
-  <div class="watld"><div class="watld-dw"><div class="watld-dw-mid" role="status" aria-label="Loading the donor wall"><div class="watld-rk"><i class="watld-ring"></i><img alt="" width="124" height="124" src="https://pledgeling-res.cloudinary.com/image/upload/c_thumb,g_face,z_0.7,f_auto,h_440,w_440,q_80/v1/prod-media/images/fundraiser_landing_pages/Gi3SsICSnaakROU6zCbf_1WHAT_A_TRIP_Deck_5_25_2026.001.jpeg"></div><div class="watld-tx"><div class="watld-big">Loading<span class="watld-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="watld-sub"><span>our community</span> <span>of <b class="watld-n">282</b></span> <span>supporters</span></div></div></div></div></div>
+  <div class="watld"><div class="watld-dw"><div class="watld-dw-mid" role="status" aria-label="Loading the donor wall"><div class="watld-rk"><i class="watld-ring"></i><img alt="" width="124" height="124" fetchpriority="high" src="https://pledgeling-res.cloudinary.com/image/upload/c_thumb,g_face,z_0.7,f_auto,h_440,w_440,q_80/v1/prod-media/images/fundraiser_landing_pages/Gi3SsICSnaakROU6zCbf_1WHAT_A_TRIP_Deck_5_25_2026.001.jpeg"></div><div class="watld-tx"><div class="watld-big">Loading<span class="watld-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="watld-sub"><span>our community</span> <span>of <b class="watld-n">282</b></span> <span>supporters</span></div></div></div></div></div>
 </div>
 <style>
   #wat-donors-mount.wat-ld-wait { min-height: 600px; }
@@ -91,7 +94,13 @@
     ci = (ci + 1) % caps.length; capEl.style.opacity = '0'; setTimeout(function () { capEl.textContent = caps[ci]; capEl.style.opacity = '1'; }, 230); }, 1700);
   function get(u, opt) { return fetch(u, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
   function ok(v) { return /^[0-9a-f]{7,40}$/.test(v || ''); }
-  function file(v) { return get('https://cdn.jsdelivr.net/gh/' + REPO + '@' + v + '/' + FILE).catch(function () { return get('https://raw.githubusercontent.com/' + REPO + '/' + v + '/' + FILE); }); }
+  function file(v) { /* v6: ask jsDelivr and GitHub at the same time and use whichever answers first (a brand-new version can take jsDelivr ~1s to fetch) */
+    /* the slower copy is cancelled once one arrives, so a phone does not download the wall twice */
+    var ca = window.AbortController ? new AbortController() : null, cb = window.AbortController ? new AbortController() : null;
+    var a = get('https://cdn.jsdelivr.net/gh/' + REPO + '@' + v + '/' + FILE, ca ? { signal: ca.signal } : undefined),
+        b = get('https://raw.githubusercontent.com/' + REPO + '/' + v + '/' + FILE, cb ? { signal: cb.signal } : undefined);
+    return new Promise(function (res, rej) { var n = 0; function no() { if (++n === 2) rej(new Error('file')); }
+      a.then(function (s) { if (cb) cb.abort(); res(s); }, no); b.then(function (s) { if (ca) ca.abort(); res(s); }, no); }); }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   var known = null; try { known = localStorage.getItem(KEY); } catch (e) {}
   if (!ok(known)) known = null;
