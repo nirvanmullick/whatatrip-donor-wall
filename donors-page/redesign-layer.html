@@ -971,7 +971,7 @@
       if (d2) d2.click(); else location.href = 'https://www.whatatrip.film/donate';
       return;
     }
-    if (t.closest('.skp-gal img')) { ev.stopPropagation(); var im = t.closest('img'); window.open(im.getAttribute('data-full'), '_blank'); return; }
+    if (t.closest('.skp-gal img')) { ev.stopPropagation(); var im = t.closest('img'); if (!(window.skpGallery && window.skpGallery(im.getAttribute('data-full')))) window.open(im.getAttribute('data-full'), '_blank'); return; }
     if (t.closest('a,[data-wat-pop]')) return;   /* links and the site's own pop-ups work as they do everywhere */
     ev.stopPropagation();   /* a click inside the story never closes the card */
   }, true);
@@ -1331,5 +1331,128 @@
   }
   document.addEventListener('click', function () { setTimeout(placeMedia, 80); setTimeout(placeMedia, 500); }, true);
   setInterval(placeMedia, 1500);
+})();
+</script>
+<style>
+/* v20.23 (Nirvan, Dec 18): event photo gallery. Says which event the photos are from, "3 of 12",
+   arrows (keys and swipe too), a strip of thumbnails, a close button, and a link straight to a photo */
+#skp-gx,#skp-gx *{font-family:"Source Sans Pro","Source Sans 3",-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif !important;box-sizing:border-box;}
+#skp-gx{position:fixed;inset:0;z-index:2147483001;background:rgba(20,14,40,.94);display:flex;flex-direction:column;color:#fff;}
+#skp-gx[hidden]{display:none;}
+#skp-gx .gx-top{display:flex;align-items:center;gap:12px;padding:14px 18px;}
+#skp-gx .gx-t{flex:1 1 auto;min-width:0;}
+#skp-gx .gx-t b{display:block;font-size:17px;font-weight:700;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#skp-gx .gx-t span{font-size:13.5px;color:#c9c1e6;}
+#skp-gx .gx-btn{flex:0 0 auto;height:38px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;}
+#skp-gx .gx-btn:hover{background:rgba(255,255,255,.1);}
+#skp-gx .gx-x{width:38px;padding:0;font-size:24px;line-height:1;}
+#skp-gx .gx-main{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:0 64px;touch-action:pan-y;}
+#skp-gx .gx-main img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none;}
+#skp-gx .gx-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;}
+#skp-gx .gx-nav:hover{background:rgba(255,255,255,.28);}
+#skp-gx .gx-p{left:10px;} #skp-gx .gx-n{right:10px;}
+#skp-gx .gx-strip{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 18px;justify-content:safe center;scrollbar-width:thin;}
+#skp-gx .gx-strip button{flex:0 0 auto;width:72px;height:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;opacity:.6;}
+#skp-gx .gx-strip button.on{border-color:#b9a9f0;opacity:1;}
+#skp-gx .gx-strip img{width:100%;height:100%;object-fit:cover;display:block;}
+@media (max-width:700px){
+  #skp-gx .gx-main{padding:0 8px;}
+  #skp-gx .gx-nav{width:38px;height:38px;font-size:26px;background:rgba(20,14,40,.5);}
+  #skp-gx .gx-p{left:4px;} #skp-gx .gx-n{right:4px;}
+  #skp-gx .gx-btn.gx-share{padding:0 12px;font-size:13.5px;}
+  #skp-gx .gx-strip button{width:56px;height:44px;}
+}
+</style>
+<script>
+(function () {
+  var ov, cur = null, prevHash = '';
+  function low(s) { return String(s || '').toLowerCase(); }
+  function slugOf(k) { return low(k).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function evByPk(pk) {
+    var D = window.DW_EV; if (!D) return null;
+    for (var k in D.EVENTS) { var e = D.EVENTS[k]; if (e.photos && e.photos.split('|')[0] === pk) return { key: k, ev: e }; }
+    return null;
+  }
+  function evBySlug(s) { var D = window.DW_EV; if (!D) return null; for (var k in D.EVENTS) if (slugOf(k) === s && D.EVENTS[k].photos) return { key: k, ev: D.EVENTS[k] }; return null; }
+  function title(ev) { return String(ev.title || '').replace(/\s+with Rick Doblin$/i, ''); }
+  function build() {
+    ov = document.createElement('div'); ov.id = 'skp-gx'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="gx-top"><div class="gx-t"><b></b><span></span></div>' +
+      '<button type="button" class="gx-btn gx-share">Copy link</button>' +
+      '<button type="button" class="gx-btn gx-x" aria-label="Close">&times;</button></div>' +
+      '<div class="gx-main"><button type="button" class="gx-nav gx-p" aria-label="Previous photo">&#8249;</button><img alt=""><button type="button" class="gx-nav gx-n" aria-label="Next photo">&#8250;</button></div>' +
+      '<div class="gx-strip"></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = e.target, b;
+      if (t.closest('.gx-p')) return go(cur.i - 1);
+      if (t.closest('.gx-n')) return go(cur.i + 1);
+      if (t.closest('.gx-x') || t === ov || t.classList.contains('gx-main')) return close();
+      if ((b = t.closest('.gx-strip button'))) return go(+b.getAttribute('data-i'));
+      if ((b = t.closest('.gx-share'))) {
+        var url = location.origin + location.pathname + '#' + hashOf();
+        var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
+        if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ title: 'Photos from ' + title(cur.ev), url: url }).catch(function () {}); }
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+        else prompt('Copy this link:', url);
+      }
+    });
+    var x0 = null;
+    ov.querySelector('.gx-main').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    ov.querySelector('.gx-main').addEventListener('touchend', function (e) {
+      if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(cur.i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (!cur || ov.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur.i - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur.i + 1); }
+    }, true);
+  }
+  function hashOf() { return 'photo-' + slugOf(cur.key) + '-' + (cur.i + 1); }
+  function src(i, thumb) { return window.DW_EV.IMG + cur.pk + '-' + (i + 1) + (thumb ? '-t' : '') + '.jpg'; }
+  function go(i) {
+    cur.i = (i + cur.n) % cur.n;
+    ov.querySelector('.gx-main img').src = src(cur.i);
+    ov.querySelector('.gx-t span').textContent = (cur.i + 1) + ' of ' + cur.n;
+    [].forEach.call(ov.querySelectorAll('.gx-strip button'), function (b, j) { b.classList.toggle('on', j === cur.i); if (j === cur.i) try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} });
+    try { history.replaceState(null, '', '#' + hashOf()); } catch (e) {}
+    var pre = new Image(); pre.src = src((cur.i + 1) % cur.n);
+  }
+  function open(hit, i) {
+    if (!hit) return false; if (!ov) build();
+    var p = hit.ev.photos.split('|');
+    if (!cur || ov.hidden) prevHash = /^#photo-/.test(location.hash) ? '' : location.hash;
+    cur = { key: hit.key, ev: hit.ev, pk: p[0], n: +p[1], i: 0 };
+    ov.querySelector('.gx-t b').textContent = 'Photos from ' + title(hit.ev);
+    var s = ''; for (var j = 0; j < cur.n; j++) s += '<button type="button" data-i="' + j + '" aria-label="Photo ' + (j + 1) + '"><img loading="lazy" alt="" src="' + src(j, true) + '"></button>';
+    ov.querySelector('.gx-strip').innerHTML = s;
+    ov.hidden = false; document.documentElement.style.overflow = 'hidden';
+    go(Math.max(0, Math.min(cur.n - 1, i || 0)));
+    return true;
+  }
+  function close() {
+    ov.hidden = true; document.documentElement.style.overflow = ''; cur = null;
+    try { history.replaceState(null, '', location.pathname + location.search + (prevHash || '')); } catch (e) {}
+  }
+  function fromUrl(u) { var m = /\/([a-z0-9-]+?)-(\d+)\.jpg/i.exec(String(u || '')); return m ? { pk: m[1], i: +m[2] - 1 } : null; }
+  window.skpGallery = function (u) { var f = fromUrl(u); return f ? open(evByPk(f.pk), f.i) : false; };
+  /* any event photo on the page opens here: profile galleries and the older event cards */
+  window.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('#wat-dw .skp-gal img, .dw-evc-ph');
+    if (!t) return;
+    var f = fromUrl(t.getAttribute('data-full')); if (!f || !evByPk(f.pk)) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    open(evByPk(f.pk), f.i);
+  }, true);
+  /* a shared link, /donors#photo-the-portal-3, opens that photo once the wall has loaded */
+  function fromHash() {
+    var m = /^#photo-(.+)-(\d+)$/.exec(location.hash); if (!m) return true;
+    if (!window.DW_EV) return false;
+    open(evBySlug(m[1]), +m[2] - 1); return true;
+  }
+  var tries = 0; (function wait() { if (!fromHash() && tries++ < 60) setTimeout(wait, 500); })();
 })();
 </script>
