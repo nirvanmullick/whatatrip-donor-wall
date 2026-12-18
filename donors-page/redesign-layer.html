@@ -1209,6 +1209,24 @@
   #wat-dw .skp .skp-evm .skp-gal{grid-template-columns:repeat(3,minmax(0,1fr));}
   #wat-dw .skp .skp-evm .skp-reel{min-height:0;aspect-ratio:9/16;max-width:220px;}
 }
+/* v20.19 (Nirvan, Dec 18): one look everywhere. Every button uses the site's own two buttons:
+   the purple Donate (filled) and More Ways to Help (outline), both 12px corners. No gold, no pills. */
+#wat-dw .skp .skp-cta button,#skp-pk .pk-don{background:#6152a0 !important;color:#fff !important;border:1px solid #6152a0 !important;border-radius:12px !important;
+  height:38px;padding:0 18px !important;font:700 15px/1 "Source Sans Pro",sans-serif !important;letter-spacing:.02em;cursor:pointer;}
+#wat-dw .skp .skp-cta button:hover,#skp-pk .pk-don:hover{background:#514390 !important;border-color:#514390 !important;}
+#wat-dw .skp .skp-cta[data-k="chcta"] button,#wat-dw .skp .skp-cta[data-k="evcta"] button,#skp-pk .pk-all{background:transparent !important;color:#1b1526 !important;
+  border:1px solid rgba(27,21,38,.26) !important;border-radius:12px !important;height:38px;padding:0 16px !important;font:700 14px/1 "Source Sans Pro",sans-serif !important;cursor:pointer;}
+#wat-dw .skp .skp-cta[data-k="chcta"] button:hover,#wat-dw .skp .skp-cta[data-k="evcta"] button:hover,#skp-pk .pk-all:hover{background:rgba(97,82,160,.08) !important;}
+/* level list: the fade under a level header only while that level is open, so a folded list keeps every divider */
+#wat-dw .dw-tier:has(> .dw-tier-head .dw-tier-toggle[aria-expanded="false"]) > .dw-tier-head::after{display:none;}
+/* "See perks" sits in the same place on every level, gear or no gear */
+#wat-dw .dw-tier-head:not(:has(.dw-sortwrap)) .skp-seeperks{margin-right:34px;}
+/* the producer levels' chevrons line up with the others */
+#wat-dw .sk-eph .skf-hr{justify-content:flex-end;}
+#wat-dw .sk-eph .skf-hr em{display:block;width:100%;text-align:right;padding-right:3px;}
+/* no white focus box after a click; a soft purple ring only for keyboard users */
+#wat-dw .dw-tier-toggle:focus,#wat-dw .sk-eph:focus,#wat-dw .dw-card-head:focus{outline:none !important;box-shadow:none !important;}
+#wat-dw .dw-tier-toggle:focus-visible,#wat-dw .sk-eph:focus-visible,#wat-dw .dw-card-head:focus-visible{outline:2px solid rgba(97,82,160,.45) !important;outline-offset:2px;border-radius:8px;}
 </style>
 <script>
 (function () {
