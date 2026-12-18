@@ -242,6 +242,8 @@
 #wat-dw .skp .skr-mt a{color:#7a5a12 !important;font-weight:700;text-decoration:none;}
 #wat-dw .skp .skr-mt a:hover{text-decoration:underline;}
 @media (max-width:700px){ #wat-dw .skp .skr-mt{white-space:normal;margin:4px 0 0;} }
+
+#wat-dw .skp .skr-for{color:#6b6485;font-weight:400;}
 </style>
 <script>
 (function () {
@@ -735,7 +737,8 @@
     var media = (gal || right) ? '<div class="skp-evm' + (right && gal ? '' : ' solo') + '">' + (gal ? '<div class="skp-gal">' + gal + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div>' : '';
     return '<div class="skp-evc">' + media +
       '<div class="skp-evw"><div><span class="skp-k">' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</span>' + list(hosts.map(who)) + '</div>' +
-      (withs.length ? '<div><span class="skp-k">With</span>' + list(withs.map(esc)) + '</div>' : '') + '</div>' +
+      (withs.length ? '<div><span class="skp-k">With</span>' + list(withs.map(esc)) + '</div>' : '') +
+      (ev.thanks && ev.thanks.length ? '<div><span class="skp-k">Thanks to</span>' + list(ev.thanks.map(function (t) { return who(t[0]) + ' <span class="skr-for">(' + esc(t[1]) + ')</span>'; })) + '</div>' : '') + '</div>' +
       (cells ? '<span class="skp-k">' + (people === 1 ? '1 person gave' : people + ' people gave') + '</span><ul class="skp-chg skp-evp">' + cells + '</ul>' : '') +
       '</div>';
   }
@@ -815,7 +818,13 @@
     var hostOnly = !given && !nCh && !M.funds.length && M.evs.length && !M.otherEv.length;
     if (hostOnly) {
     }
-    if (M.spon && !given && !nCh) {
+    /* v20.26: a donated service (a venue, food, a volunteer) keeps the thank-you line the old card had */
+    var svcH = (M.p.help || []).filter(function (h) { return h.kind === 'service' && h.note; })[0];
+    if (svcH && !given && !nCh && !hostOnly && !(M.spon && SPONSORS[M.pid])) {
+      lede = esc(ff) + ' ' + esc(svcH.note.replace(/\s*\(with matches\)/i, '')) + '.';
+      if (M.spon && M.spon.ig) lede += '<span class="skr-ig"><a href="https://www.instagram.com/' + esc(M.spon.ig) + '/" target="_blank" rel="noopener">Follow @' + esc(M.spon.ig) + ' on Instagram \u203a</a></span>';
+    }
+    else if (M.spon && !given && !nCh) {
       var sT = 0; M.evs.forEach(function (e) { sT += e.total; });
       var evNames = M.evs.slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }).map(function (e) {
         var t = shortTitle(e.ev.title), city = String(e.ev.where || '').split(',')[0];
