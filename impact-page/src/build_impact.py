@@ -744,8 +744,8 @@ js = r'''<script>
       var sr = 7, st0 = yy;
       o += '<clipPath id="fmcs"><path d="M' + (B0 + sr) + ',' + st0 + ' H' + (B1 - sr) + ' Q' + B1 + ',' + st0 + ' ' + B1 + ',' + (st0 + sr) + ' V' + (base - sr) + ' Q' + B1 + ',' + base + ' ' + (B1 - sr) + ',' + base + ' H' + (B0 + sr) + ' Q' + B0 + ',' + base + ' ' + B0 + ',' + (base - sr) + ' V' + (st0 + sr) + ' Q' + B0 + ',' + st0 + ' ' + (B0 + sr) + ',' + st0 + ' Z"/></clipPath>';
       /* the bands are layers of one liquid: each fills from its pipe; once full, the line between it and the layer above ripples and settles */
-      o += '<g clip-path="url(#fmcs)">' + bands.slice().reverse().map(function (g, k) { var lf = fsp[g.n] > 0 ? (seal ? 1 : Math.min(1, sp[g.n] / fsp[g.n])) : 0, /* slider: profit sections show their colour at the projected size; Play clears them and they refill */ sy = g.top + g.h * (1 - lf), ex = k ? 5 : 0, yb = g.top + g.h, wv = 0;
-        if (lf >= 1 && run) { if (!FULLT[g.n]) FULLT[g.n] = now; var a = now - FULLT[g.n]; if (a < 750) wv = 0.9 * Math.pow(1 - a / 750, 2); } else FULLT[g.n] = 0;
+      o += '<g clip-path="url(#fmcs)">' + bands.slice().reverse().map(function (g, k) { var lf = fsp[g.n] > 0 ? (seal ? 1 : Math.min(1, sp[g.n] / fsp[g.n])) : 0, /* slider: profit sections show their colour at the projected size; Play clears them and they refill */ sy = g.top + g.h * (1 - lf), ex = 0, yb = g.top + g.h, wv = 0; /* each section is its own solid box: its floor never moves and a full one stays still (Nirvan) */
+        
         g.lf = lf;
         return '<clipPath id="fmcb' + g.n + '"><rect x="' + B0 + '" y="' + (g.top - ex).toFixed(1) + '" width="' + BW + '" height="' + (g.h + ex).toFixed(1) + '"/></clipPath>' + rc(B0, g.top, BW, g.h, mixc(BCOL[g.n], '#ffffff', 0.62)) + (lf > 0 ? '<g clip-path="url(#fmcb' + g.n + ')">' + (lf < 1 && run ? liq(B0, BW, yb, sy, UP ? B0 : B1, 1, BCOL[g.n]) : wv ? liq(B0, BW, yb, sy, UP ? B0 : B1, wv, BCOL[g.n]) : rc(B0, sy, BW, yb - sy, BCOL[g.n])) + '</g>' : ''); }).join('') + '</g>';
       /* each share's liquid visibly pours in: it leaves its pipe at the side of the section, curls down the inside wall and lands in the rising pool (Nirvan) */
@@ -840,7 +840,7 @@ js = r'''<script>
       if (S && !RM.matches) bands.forEach(function (g) { var k = S.PI[g.n], f = S.ph[k], a = S.pt[k], lf = g.lf || 0; if (!(f > 0.97 && a < 0.95 && lf < 1)) return; if (g.n === 2 && !iop) return;
         var my = g.top + g.h / 2, yb = g.top + g.h, sy = g.top + g.h * (1 - lf), t = now / 1000, c = BCOL[g.n], W0 = UP ? B0 : B1, dir = UP ? 1 : -1, X = function (dx) { return (W0 + dir * dx).toFixed(1); },
           gl = 0.5 + 0.5 * Math.sin(t * 9 + g.n * 2), sx = 13 + 1.2 * Math.sin(t * 4 + g.n), top = my - 5, bot = my + 5;
-        o += '<g clip-path="url(#fmcs)">';
+        o += '<g clip-path="url(#fmcb' + g.n + ')">'; /* stays inside its own section, so no boundary between sections ever moves */
         if (sy > my + 8) { var n = Math.max(3, Math.round((sy - my) / 3.5)), Lp = [], Rp = [];
           for (var i = 0; i <= n; i++) { var yy = my + 7 + (sy - my - 7) * i / n, fl = Math.max(0, (yy - (sy - 10)) / 10), w = 3.6 + 0.9 * gl * Math.sin(yy / 5 - t * 11) + 0.5 * Math.sin(yy / 7 - t * 7) + 7 * fl * fl, wb = 0.8 * Math.sin(yy / 9 - t * 5);
             Lp.unshift(X(sx + wb - w) + ',' + yy.toFixed(1)); Rp.push(X(sx + wb + w) + ',' + yy.toFixed(1)); }
