@@ -1483,7 +1483,7 @@
 /* the site's menu stays at the top; the wall's own bar scrolls away with the page */
 body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,116,170) !important;z-index:1000 !important;}
 #wat-dw .dw-pin{position:relative !important;top:auto !important;}
-#wat-dw .dw-tb-title{visibility:hidden;}
+#wat-dw .dw-tb-title{display:none !important;}
 #wat-dw#wat-dw .dw-tier-head{top:var(--header-height,58px) !important;}
 #wat-dw#wat-dw .skf-right{top:calc(var(--header-height,58px) + 14px) !important;}
 /* Impact: one friendly sentence */
@@ -1641,5 +1641,12 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   window.skrPolish = polish;
   var n = 0; (function tick() { polish(); if (n++ < 12) setTimeout(tick, 1200); })();
   document.addEventListener('click', function () { setTimeout(polish, 120); }, true);
+  /* the wall repaints itself now and then: polish again right after, so the friendlier version always wins */
+  var mt = null;
+  (function watch() {
+    var root = document.getElementById('wat-dw'); if (!root || !window.MutationObserver) return setTimeout(watch, 800);
+    new MutationObserver(function () { if (mt) return; mt = setTimeout(function () { mt = null; polish(root); }, 150); })
+      .observe(root, { childList: true, subtree: true, characterData: true });
+  })();
 })();
 </script>
