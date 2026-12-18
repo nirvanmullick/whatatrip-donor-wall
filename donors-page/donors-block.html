@@ -15418,7 +15418,9 @@ window.dwResize = (function () {
       'daniel mcmurtrie': 'Daniel & Kerry McMurtrie',
       // Nirvan 2026-12-17 (tapped): one card per person, not two
       'tom aarts':       'Thomas Aarts',
-      'paul lieberman':  'Lynn & Paul Lieberman'
+      'paul lieberman':  'Lynn & Paul Lieberman',
+      // Nirvan 2026-12-18: Anthony and Tony Greenberg are one person, shown as Tony
+      'anthony greenberg': 'Tony Greenberg'
     },
     // Render these people as "Anonymous" no matter what the feed says.
     anonymize: [],
@@ -16146,7 +16148,7 @@ window.dwResize = (function () {
     /* v19.14 (Nirvan, 2026-12-17): Insider Expeditions hosted the Amazon Wonder Summit (Nov 2026), which "raised
        over $75k" for the film -> a donated-services credit at the $25,000 "Made Possible By" level. Like the venues,
        it is never money: the gifts made on the trip are already counted under each guest. */
-    { name:'Insider Expeditions', over:25000, kind:'service', note:'co-hosted the Amazon Wonder Summit, which helped raise $109,000 for the film (with matches)' },
+    { name:'Insider Expeditions', over:25000, kind:'service', note:'co-hosted the Amazon Wonder Summit, which helped raise $84,000 for the film (with matches)' },
     /* v19.16 (Nirvan, 2026-12-17): more donated services -- "I just want to start sharing different ways that people are
        helping". Never money (see kind:'service' above). Seatopia: fish and food for the Ojai Tea Time and the Santa
        Monica salon. Bill Moses: his Ojai studio for Ojai Tea Time. Annika West: special guest + co-host of Ojai Tea Time.
@@ -30757,7 +30759,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       when: 'November 2026', where: 'Amazon River expedition',
       venue: 'Insider Expeditions', ig: 'insiderexpeditions', reel: '', photos: '',
       hosts: ['Insider Expeditions'],
-      guests: [['Rachel Hamilton', 25000, ''], ['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'], ['Ray Rivera & Mary Dohrmann', 5000, 'r'],
+      /* v20.37 (Nirvan, Dec 18): Rachel's $25,000 here was not a separate gift: it doubled her matching challenge from
+         $25,000 to $50,000. That money shows up as the matches on gifts, so it is not counted again as given here. */
+      grew: ['Rachel Hamilton', 25000, 50000],
+      guests: [['Dr. Ioana Bina & James Ehrhart', 25000, 'r'], ['Alexa Albert', 5000, 'k'], ['Theresa Daniello', 5000, 'k'], ['Ray Rivera & Mary Dohrmann', 5000, 'r'],
                ['Nathen Willard', 500, 'k'], ['Don Wirtshafter', 500, 'k'], ['Allen Hardison', 500, 'k'], ['Aine Corrigan', 500, 'r']],
       anon: 0
     },
@@ -30783,7 +30788,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       venue: 'Dr. Mike Sinel\u2019s home', ig: '', reel: '', photos: 'santa-monica|3', home: 'mary dohrmann', fold: true,
       hosts: ['Mary Dohrmann', 'Dr. Mike Sinel'],
       thanks: [['Dr. Mike Sinel', 'his beach home as the venue'], ['Seatopia', 'fish for the appetizers']],
-      guests: [['Anthony Greenberg', 500, 'o'], ['Vincent Nance', 250, 'o'], ['Thomas Aarts', 200, 'o'], ['David Segall', 8, 'o']],
+      guests: [['Tony Greenberg', 500, 'o'], ['Vincent Nance', 250, 'o'], ['Thomas Aarts', 200, 'o'], ['David Segall', 8, 'o']],
       anon: 750, anonBy: 'o'
     },
     /* Ojai potluck, Thu Oct 1 2026, at Laura Lochrane's home; organized with her friend Sara Yamtich. Rick joined by Zoom.
@@ -31871,6 +31876,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     for (var k4 in D.EVENTS) { var e4 = D.EVENTS[k4];
       if (attUsed[k4] || e4.hosts.some(function (h) { return low(h) === pid; })) continue;
       var pl4 = e4.pledge && low(e4.pledge[0]) === pid ? e4.pledge[1] : 0;
+      var gr4 = e4.grew && low(e4.grew[0]) === pid ? e4.grew : null;
+      if (gr4) { attUsed[k4] = 1; rows.push({ k: 'att', ts: evWhenTs(e4), amt: 0, at: shortTitle(e4.title), atKey: k4, gr: gr4 }); continue; }
       if (pl4 || e4.guests.some(function (x) { return low(x[0]) === pid; })) { attUsed[k4] = 1; rows.push({ k: 'att', ts: evWhenTs(e4), amt: 0, at: shortTitle(e4.title), atKey: k4, pl: pl4 }); }
     }
     evs.forEach(function (e) { rows.push({ k: 'ev', ts: e.ts, amt: e.total, e: e }); });
@@ -31904,6 +31911,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       (ev.anon ? '<li class="skp-anon"><span>Anonymous</span><b>' + money(ev.anon) + '</b></li>' : '');
     var sum = '<p class="skp-evsum">' + (people === 1 ? '1 person gave ' : people + ' people gave ') + '<b>' + money(EP.given) + '</b>' +
       (EP.match ? ', and matching challenges added <b>' + money(EP.match) + '</b>, for <b>' + money(EP.total) + '</b> raised.' : '.') +
+      (ev.grew ? ' ' + who(ev.grew[0]) + ' doubled a matching challenge here, from ' + money(ev.grew[1]) + ' to ' + money(ev.grew[2]) + '.' : '') +
       (ev.pledge ? ' ' + who(ev.pledge[0]) + ' pledged ' + money(ev.pledge[1]) + ' here, which became their matching challenge.' : '') + '</p>';
     var media = (gal || right) ? '<div class="skp-evm' + (right && gal ? '' : ' solo') + '">' + (gal ? '<div class="skp-gal">' + gal + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div>' : '';
     return '<div class="skp-evc">' + media +
@@ -31920,7 +31928,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     if (r.k === 'att') {
       var ln = '<button type="button" class="skp-evl" data-skp-pop="' + esc(r.atKey) + '">' + esc(r.at) + '</button>';
       return '<div class="skp-row" data-k="gift" data-at="1"><span class="skp-a"></span><span class="skp-t">' + I.ev +
-        (r.pl ? 'Pledged ' + money(r.pl) + ' at ' + ln + ', which became ' + (isPl(M.name) ? 'their' : 'a') + ' matching challenge' : 'Gave at ' + (/^the /i.test(r.at) ? '' : 'the ') + ln) +
+        (r.gr ? 'Doubled a matching challenge, from ' + money(r.gr[1]) + ' to ' + money(r.gr[2]) + ', at ' + (/^the /i.test(r.at) ? '' : 'the ') + ln :
+         r.pl ? 'Pledged ' + money(r.pl) + ' at ' + ln + ', which became ' + (isPl(M.name) ? 'their' : 'a') + ' matching challenge' : 'Gave at ' + (/^the /i.test(r.at) ? '' : 'the ') + ln) +
         '</span><span class="skp-d">' + esc(D_when(r.atKey)) + '</span></div>';
     }
     if (r.k === 'gift') {
@@ -31947,6 +31956,10 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
         '<span class="skp-ch-d">' + esc(d) + '</span><span class="skp-ch-chev" aria-hidden="true">&#8250;</span></button>';
       var bar = h.pledge ? '<div class="skp-ch-bar"><i style="width:' + pct + '%"></i></div><div class="skp-ch-cap">' +
         (pct >= 100 ? esc(ff) + ' matched every dollar, ' + money(matched) + ' in all.' : esc(ff) + ' will match every dollar up to ' + money(h.pledge) + '. ' + money(matched) + ' matched so far.') + '</div>' : '';
+      /* v20.37 (Nirvan): Rachel's $50,000 challenge started at $25,000; she doubled it at the Amazon Wonder Summit */
+      var D7 = window.DW_EV;
+      for (var k7 in D7.EVENTS) { var g7 = D7.EVENTS[k7].grew;
+        if (g7 && low(g7[0]) === M.pid && g7[2] === (h.pledge || 0)) bar += '<div class="skp-ch-cap">Started at ' + money(g7[1]) + ' and doubled to ' + money(g7[2]) + ' at the <button type="button" class="skp-evl" data-skp-pop="' + esc(k7) + '">' + esc(shortTitle(D7.EVENTS[k7].title)) + '</button>.</div>'; }
       var body = '<div class="skp-x">' + bar + (cells ? '<ul class="skp-chg">' + cells + '</ul>' : '') + '</div>';
       return '<div class="skp-row skp-chrow open" data-k="ch">' + head + body + '</div>';
     }
@@ -32219,7 +32232,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       var ks = [];
       for (var k in D.EVENTS) { var ev = D.EVENTS[k];
         var hit = ev.hosts.some(function (h) { return low(h) === id; }) || ev.guests.some(function (g) { return low(g[0]) === id; }) ||
-          (ev.pledge && low(ev.pledge[0]) === id) || (ev.thanks || []).some(function (t) { return low(t[0]) === id; }) || (ev.venue && low(venueName(ev)) === id);
+          (ev.pledge && low(ev.pledge[0]) === id) || (ev.grew && low(ev.grew[0]) === id) || (ev.thanks || []).some(function (t) { return low(t[0]) === id; }) || (ev.venue && low(venueName(ev)) === id);
         if (hit) ks.push(k); }
       if (!ks.length) return;
       var b = document.createElement('span'); b.className = 'dw-svc-evs'; b.setAttribute('data-evs', ks.join('|'));
@@ -32421,6 +32434,8 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   #skp-pk .pk-foot{flex-direction:column;align-items:stretch;}
   #skp-pk .pk-btns{justify-content:stretch;} #skp-pk .pk-btns button{flex:1;}
 }
+#skp-pk a.pk-contact{display:inline-block;background:#6152a0;color:#fff !important;border-radius:12px;padding:11px 22px;font-weight:700;text-decoration:none;}
+#skp-pk a.pk-contact:hover{background:#544690;}
 /* "See perks" now shows on phones too, since it no longer needs room beside the names */
 @media (max-width:760px){#wat-dw .dw-tier-head .skp-seeperks{display:inline-block !important;margin-left:auto;margin-right:6px;font-size:12px;padding:3px 8px;}}
 </style>
@@ -32436,11 +32451,60 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     document.body.appendChild(mod);
     mod.addEventListener('click', function (e) {
       if (e.target === mod || e.target.closest('.pk-x')) { close(); return; }
+      if (e.target.closest('.pk-contact')) { close(); return; }
       if (e.target.closest('.pk-don')) { close(); var d = document.querySelector('#wat-dw a[data-plg-action="donate"]'); if (d) d.click(); else location.href = 'https://www.whatatrip.film/donate'; return; }
       if (e.target.closest('.pk-all')) { close(); var a = document.querySelector('#wat-dw button.skf-perks'); if (a) a.click(); return; }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mod && !mod.hidden) close(); });
   }
+  /* v20.37 (Nirvan, Dec 18): the $1M, $500K and $250K rows open a clear perks pop-up instead of expanding in place.
+     Picture cards first, then every perk grouped under Your credit / Time with Rick / Inside the film, then Contact us. */
+  function clean(t) { return String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu, '').replace(/\bw\/? Rick\b/g, 'with Rick').replace(/\s+/g, ' ').trim(); }
+  window.skrCleanPerk = clean;
+  function group(t) {
+    if (/story|WhatsApp|Updates|Features|Advisory|Behind|rough cut|screening/i.test(t)) return 2;
+    if (/credit|Presented|logo|IMDb|Name on|Photo|title|Thanks/i.test(t)) return 0;
+    return 1;
+  }
+  window.dwEpPop = function (row) {
+    if (!row) return false;
+    var items = row.querySelectorAll('.sk-epb li'); if (!items.length) return false;
+    if (!mod) build();
+    var hm = row.querySelector('.sk-eph .skf-hm'), amt = txt(hm && hm.querySelector('b')), cred = txt(hm && hm.querySelector('span:not(.skf-ep-tease)'));
+    var feat = '';
+    [].forEach.call(row.querySelectorAll('.skr-eppics figure'), function (f) { var im = f.querySelector('img'); if (!im) return;
+      feat += '<div class="pk-f"><div class="pk-f-img"><img alt="" src="' + im.getAttribute('src') + '"></div><div class="pk-f-b"><b></b></div></div>'; });
+    var G = [[], [], []], names = ['Your credit', 'Time with Rick', 'Inside the film'];
+    [].forEach.call(items, function (li) {
+      var c = li.cloneNode(true), sub = c.querySelector('.sk-pk-sub'), note = sub ? clean(sub.textContent) : '';
+      if (sub) sub.remove(); [].forEach.call(c.querySelectorAll('button'), function (b) { b.remove(); });
+      var t = clean(c.textContent); if (!t) return; G[group(t)].push([t, note]);
+    });
+    var lists = '';
+    G.forEach(function (g, i) { if (!g.length) return;
+      lists += '<div class="pk-lh">' + names[i] + '</div><ul class="pk-l">' + g.map(function (x) { return '<li></li>'; }).join('') + '</ul>'; });
+    var say = clean(txt(row.querySelector('.skf-lvlsum-say'))).replace(/^Impact:\s*/i, '').split(/(?<=\.)\s/)[0];
+    var inn = mod.querySelector('.pk-in');
+    inn.innerHTML = '<div class="pk-amt"></div><h3 class="pk-t"></h3>' + (say ? '<p class="pk-sub"></p>' : '') +
+      (feat ? '<div class="pk-feat">' + feat + '</div>' : '') + lists +
+      '<div class="pk-foot"><p>Interested in this level? We\u2019d love to talk.</p><div class="pk-btns"><a class="pk-don pk-contact" href="/contact">Contact us</a></div></div>';
+    inn.querySelector('.pk-amt').textContent = amt.replace(/\s+/g, '') + ' level';
+    inn.querySelector('.pk-t').textContent = cred;
+    if (say) inn.querySelector('.pk-sub').textContent = say;
+    var caps = row.querySelectorAll('.skr-eppics figure figcaption'), fb = inn.querySelectorAll('.pk-f-b b');
+    [].forEach.call(fb, function (b, i) { b.textContent = clean(caps[i] ? caps[i].textContent : ''); });
+    var lis = inn.querySelectorAll('.pk-l li'), all = [].concat(G[0], G[1], G[2]);
+    [].forEach.call(lis, function (li, i) { li.textContent = all[i][0]; if (all[i][1]) { var sm = document.createElement('small'); sm.textContent = all[i][1]; li.appendChild(sm); } });
+    lastFocus = document.activeElement;
+    mod.hidden = false; document.documentElement.style.overflow = 'hidden';
+    try { mod.querySelector('.pk-x').focus({ preventScroll: true }); } catch (e) {}
+    mod.querySelector('.pk-box').scrollTop = 0;
+    return true;
+  };
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest && e.target.closest('#wat-dw .sk-eprow > .sk-eph'); if (!h) return;
+    if (window.dwEpPop(h.closest('.sk-eprow'))) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   window.dwPerksPop = function (tier) {
     if (!tier) return false;
     var items = tier.querySelectorAll(':scope > .skf-lvlpk .skf-pk-l > li');
@@ -32467,7 +32531,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
     [].forEach.call(items, function (li) {
       var c = li.cloneNode(true), info = c.querySelector('.skf-info'), note = info ? info.getAttribute('data-note') : '';
       [].forEach.call(c.querySelectorAll('button'), function (b) { b.remove(); });
-      var n = document.createElement('li'); n.textContent = txt(c);
+      var n = document.createElement('li'); n.textContent = clean(txt(c));
       if (note) { var sm = document.createElement('small'); sm.textContent = note; n.appendChild(sm); }   /* the (i) note, written out */
       ul.appendChild(n);
     });
@@ -32923,9 +32987,11 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     root = root || document.getElementById('wat-dw'); if (!root) return;
     /* one amount style ($100K+, $25K+, $1M+) is set where the wall builds its headers, so nothing here rewrites them */
     /* "Guided Therapy w Rick" -> "with Rick" */
-    [].forEach.call(document.querySelectorAll('.skf-slid-c, #skp-pk'), function (c) {
+    /* v20.37 (Nirvan): no emojis after perks, and "with Rick" everywhere perks are listed */
+    var EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D]/gu;
+    [].forEach.call(document.querySelectorAll('.skf-slid-c, #skp-pk, #wat-dw .skf-pk-l, #wat-dw .sk-epb, #wat-dw .skf-lvlpk, #wat-dw .skf-ep-tease, .skf-perks-panel, [class*="perk"] li'), function (c) {
       var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
-      while ((n = w.nextNode())) if (/\bw Rick\b/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\bw Rick\b/g, 'with Rick');
+      while ((n = w.nextNode())) { var v = n.nodeValue, v2 = v.replace(/\bw Rick\b/g, 'with Rick').replace(EMO, ''); if (v2 !== v) n.nodeValue = v2.replace(/\s+$/, v2 === v2.trim() ? '' : ' '); }
     });
     /* the amount to the right of each name */
     [].forEach.call(root.querySelectorAll('.dw-card.dw-card-list'), function (c) {
