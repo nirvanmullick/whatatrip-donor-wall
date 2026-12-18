@@ -723,6 +723,7 @@
          adds up several gifts. Only the person's own guest record counts (the CRM event rule), never a date alone. */
       if (!atKey) { bd = 60 * 864e5; for (var k2 in D.EVENTS) { var e2 = D.EVENTS[k2], d2 = ts - evWhenTs(e2);
         if (d2 > -2 * 864e5 && d2 < bd && !attUsed[k2] && e2.guests.some(function (x) { return low(x[0]) === pid; })) { at = shortTitle(e2.title); atKey = k2; bd = d2; } } }
+      if (atKey && D.EVENTS[atKey].hosts.some(function (h) { return low(h) === pid; })) atKey = '';   /* their own evening is under Events Hosted */
       if (atKey) attUsed[atKey] = 1;
       var via = g.via || (g.source === 'gofundme' ? 'GoFundMe' : g.source === 'networkforgood' ? 'Network for Good' : '');
       /* v20.26 (Nirvan): a matched gift says whose matching challenge doubled it, and links to them */
@@ -834,7 +835,9 @@
     var acts = [];
     if (given > 0) acts.push('given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>');
     if (nCh) acts.push('started <button type="button" class="skp-nb" data-skp-f="ch">' + nCh + ' matching challenge' + (nCh > 1 ? 's' : '') + '</button>');
-    if (nEv) acts.push((coAll ? 'co-hosted ' : 'hosted ') + '<button type="button" class="skp-nb" data-skp-f="ev">' + nEv + ' event' + (nEv > 1 ? 's' : '') + '</button>');
+    var oT = 0; M.otherEv.forEach(function (h) { oT += h.amount || h.over || 0; });
+    var priv = !M.evs.length && M.otherEv.length;   /* v20.29 (Nirvan): an evening we have no name for is "a private fundraising event" */
+    if (nEv) acts.push((coAll ? 'co-hosted ' : 'hosted ') + '<button type="button" class="skp-nb" data-skp-f="ev">' + (priv ? (nEv === 1 ? 'a private fundraising event' : nEv + ' private fundraising events') : nEv + ' event' + (nEv > 1 ? 's' : '')) + '</button>');
     if (M.funds.length) acts.push('run ' + M.funds.length + ' fundraiser' + (M.funds.length > 1 ? 's' : ''));
     var nChP = 0; M.chs.forEach(function (h) { var seen = {}; (h.supporters || []).forEach(function (x) { var nm = String(x.name || '').trim().toLowerCase(); if (!nm || x.anonymous || nm === 'anonymous') nChP++; else if (!seen[nm]) { seen[nm] = 1; nChP++; } }); });
     var nEvP = 0; M.evs.forEach(function (e) { nEvP += e.ev.guests.length + (e.ev.anon ? 1 : 0); });
@@ -846,13 +849,7 @@
     if (hostOnly) {
     }
     /* v20.29 (Nirvan): someone who hosted evenings we only know by what they raised (Khaliya) */
-    var hostOnly2 = !given && !nCh && !M.funds.length && !M.evs.length && M.otherEv.length && !M.spon;
-    if (hostOnly2) {
-      var oT = 0; M.otherEv.forEach(function (h) { oT += h.amount || h.over || 0; });
-      var nO = M.otherEv.length;
-      lede = esc(ff) + V + 'hosted <button type="button" class="skp-nb" data-skp-f="ev">' + (nO === 1 ? 'a private fundraising event' : nO + ' private fundraising events') + '</button>' +
-        (oT > 0 ? ', raising <b>over ' + money(Math.floor(oT / 1000) * 1000) + '</b> for the film.' : '.');
-    }
+    if (priv && !M.spon && !(M.inspired > 0) && oT > 0) lede = lede.replace(/\.$/, '') + ', raising <b>over ' + money(Math.floor(oT / 1000) * 1000) + '</b> for the film.';
     /* v20.26: a donated service (a venue, food, a volunteer) keeps the thank-you line the old card had */
     var svcH = (M.p.help || []).filter(function (h) { return h.kind === 'service' && h.note; })[0];
     if (svcH && !given && !nCh && !hostOnly && !(M.spon && SPONSORS[M.pid])) {
