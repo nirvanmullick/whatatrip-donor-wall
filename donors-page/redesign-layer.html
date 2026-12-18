@@ -667,6 +667,7 @@
     evs.forEach(function (e) { rows.push({ k: 'ev', ts: e.ts, amt: e.total, e: e }); });
     funds.forEach(function (h) { rows.push({ k: 'fund', ts: h._ts || tsOf(h.ts), amt: h.amount, h: h }); });
     otherEv.forEach(function (h) { rows.push({ k: 'ev2', ts: h._ts || 0, amt: h.over || (h.band && h.band.min) || 0, h: h }); });
+    evs.slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }).forEach(function (e, i) { e.n = i + 1; });
     rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) || b.amt - a.amt; });
     return { p: p, pid: pid, name: name, first: firstName(name), chs: chs, funds: funds, evs: evs, otherEv: otherEv, inspired: inspired, rows: rows,
       nGift: rows.filter(function (r) { return r.k === 'gift'; }).length };
@@ -683,21 +684,20 @@
     var gal = '';
     if (ev.photos) { var pk = ev.photos.split('|')[0], n = +ev.photos.split('|')[1];
       for (var i = 1; i <= n; i++) gal += '<img loading="lazy" alt="" src="' + D.IMG + pk + '-' + i + '-t.jpg" data-full="' + D.IMG + pk + '-' + i + '.jpg">'; }
-    var g = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
-    var people = g.length;
     var right = '';
     if (ev.reel) right = '<button type="button" class="skp-reel" data-skp-pop="' + esc(k) + '"><img loading="lazy" alt="" src="' + D.IMG + (REELPIC[k] || (ev.photos ? ev.photos.split('|')[0] + '-1' : '')) + '-t.jpg"><b class="skp-play">&#9654;</b><span>Watch the reel from the night</span></button>';
     else if (ev.vimeo) right = '<button type="button" class="skp-reel vz" data-skp-pop="' + esc(k) + '"><b class="skp-play">&#9654;</b><span>Watch the recording</span></button>';
-    return '<div class="skp-evc"><h4>' + esc(ev.title) + '</h4><div class="skp-sub">' + esc(ev.when) + ' &middot; ' + esc(ev.venue ? ev.venue + ', ' + ev.where : ev.where) + '</div>' +
-      (gal ? '<div class="skp-gal">' + gal + '</div>' : '') +
-      '<div class="skp-evg' + (right ? '' : ' solo') + '"><div>' +
-      (DESC[k] ? '<div>' + esc(DESC[k]) + '</div>' : '') +
-      '<span class="skp-k">' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</span>' + list(hosts.map(who)) +
-      (withs.length ? '<span class="skp-k">With</span>' + list(withs.map(esc)) : '') +
-      '<span class="skp-k">Raised</span><span class="skp-big">' + money(e.total) + '</span>' + (ev.guests.some(function (x) { return x[2]; }) ? ' with matches' : '') +
-      (people ? ' &middot; <button type="button" class="skp-lk" data-skp-ppl="1">' + people + (people === 1 ? ' person' : ' people') + ' gave &rsaquo;</button>' +
-        '<div hidden>' + pplList(g.map(function (x) { return { name: x[0], amount: x[1] }; }), ev.anon ? '<li><span>Anonymous gifts</span><b>' + money(ev.anon) + '</b></li>' : '') + '</div>' : '') +
-      '</div>' + (right ? '<div>' + right + '</div>' : '') + '</div></div>';
+    var g = ev.guests.slice().sort(function (a, b) { return b[1] - a[1]; });
+    var people = g.length + (ev.anon ? 1 : 0);
+    var cells = g.map(function (x) { return '<li><span>' + who(x[0]) + '</span><b>' + money(x[1]) + '</b></li>'; }).join('') +
+      (ev.anon ? '<li class="skp-anon"><span>Anonymous</span><b>' + money(ev.anon) + '</b></li>' : '');
+    var media = (gal || right) ? '<div class="skp-evm' + (right && gal ? '' : ' solo') + '">' + (gal ? '<div class="skp-gal">' + gal + '</div>' : '') + (right ? '<div>' + right + '</div>' : '') + '</div>' : '';
+    return '<div class="skp-evc">' + media +
+      (DESC[k] ? '<p class="skp-evd">' + esc(DESC[k]) + '</p>' : '') +
+      '<div class="skp-evw"><div><span class="skp-k">' + (hosts.length > 1 ? 'Co-hosted by' : 'Hosted by') + '</span>' + list(hosts.map(who)) + '</div>' +
+      (withs.length ? '<div><span class="skp-k">With</span>' + list(withs.map(esc)) + '</div>' : '') + '</div>' +
+      (cells ? '<span class="skp-k">' + (people === 1 ? '1 person gave' : people + ' people gave') + '</span><ul class="skp-chg skp-evp">' + cells + '</ul>' : '') +
+      '</div>';
   }
   function rowHTML(M, r) {
     var d = r.time || ago(r.ts), ff = M.first;
@@ -727,13 +727,18 @@
       return '<div class="skp-row skp-chrow open" data-k="ch">' + head + body + '</div>';
     }
     if (r.k === 'ev') {
+      /* v20.18 (Nirvan, Dec 18): each hosted event is its own numbered section, open from the start:
+         name, date and amount up top, then photos and video, then who hosted and who gave */
       var e = r.e, ev = e.ev, D = window.DW_EV;
-      var th = ev.photos ? '<img class="skp-thumb" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : '<span class="skp-zt">&#9654;</span>';
+      var th = ev.photos ? '<img class="skp-ev-th" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : '<span class="skp-ev-th skp-zt">&#9654;</span>';
       var co = ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1 ? 'Co-hosted' : 'Hosted';
       var withM = ev.guests.some(function (x) { return x[2]; });
-      return '<div class="skp-row" data-k="ev" data-skp-ev="' + esc(e.key) + '"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">' + th +
-        '<button type="button" class="skp-lk" data-skp-open="1">' + co + ' ' + (/^the /i.test(shortTitle(ev.title)) ? '' : 'the ') + esc(shortTitle(ev.title)) + ' &rsaquo;</button> <em>raised' + (withM ? ' with matches' : '') + '</em></span><span class="skp-d">' + esc(ago(r.ts)) + '</span>' +
-        '<div class="skp-x">' + eventPanel(M, e) + '</div></div>';
+      var lab = (M.evs.length > 1 ? 'Event ' + e.n + ' &middot; ' : '') + co + ' by ' + esc(ff);
+      var head = '<button type="button" class="skp-ev-h" data-skp-open="1" aria-expanded="true">' + th +
+        '<span class="skp-ev-tt"><small>' + lab + '</small><b>' + esc(shortTitle(ev.title)) + '</b><em>' + esc(ev.when) + ' &middot; ' + esc(ev.venue ? ev.venue + ', ' + ev.where : ev.where) + '</em></span>' +
+        '<span class="skp-ev-amt"><b>' + money(r.amt) + '</b><small>raised' + (withM ? ' with matches' : '') + '</small></span>' +
+        '<span class="skp-ch-chev" aria-hidden="true">&#8250;</span></button>';
+      return '<div class="skp-row skp-evrow open" data-k="ev" data-skp-ev="' + esc(e.key) + '">' + head + '<div class="skp-x">' + eventPanel(M, e) + '</div></div>';
     }
     if (r.k === 'fund') {
       return '<div class="skp-row" data-k="ins"><span class="skp-a">' + money(r.amt) + '</span><span class="skp-t">Raised through a fundraiser' + (r.h.note ? ' <em>' + esc(r.h.note) + '</em>' : '') + '</span><span class="skp-d">' + esc(r.h.time || ago(r.ts)) + '</span></div>';
@@ -750,9 +755,17 @@
     if (nCh) parts.push('<button type="button" class="skp-nb" data-skp-f="ch">' + nCh + ' matching challenge' + (nCh > 1 ? 's' : '') + '</button>');
     if (nEv) parts.push('<button type="button" class="skp-nb" data-skp-f="ev">' + nEv + ' ' + (coAll ? 'co-hosted ' : 'hosted ') + 'event' + (nEv > 1 ? 's' : '') + '</button>');
     if (M.funds.length) parts.push(M.funds.length + ' fundraiser' + (M.funds.length > 1 ? 's' : ''));
-    var lede = esc(ff) + ' has given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>' +
-      (M.inspired > 0 ? ' and inspired others to give <span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button>' + (parts.length ? ',' : '') + '</span>' : '') +
+    /* v20.18: someone who gave no money (a host, a volunteer) is not told they gave $0 */
+    var lede = (given > 0 ? esc(ff) + ' has given <button type="button" class="skp-nb" data-skp-f="gift">' + money(given) + '</button>' + (M.inspired > 0 ? ' and' : '') : esc(ff) + ' has') +
+      (M.inspired > 0 ? ' inspired others to give <span style="white-space:nowrap"><button type="button" class="skp-nb" data-skp-f="ins">' + money(M.inspired) + '</button>' + (parts.length ? ',' : '') + '</span>' : '') +
       (parts.length && M.inspired > 0 ? ' through ' + list(parts) : '') + '.';
+    /* v20.18 (Nirvan, Dec 18): a gift that is a work of art tells its own story (David Choe's NFT of Rick) */
+    var art = (p._gifts || []).filter(function (g) { return g.art; })[0];
+    if (art && !nCh && !nEv) {
+      var rnd = Math.floor((art.amount || 0) / 1000) * 1000;
+      lede = esc(ff) + ' created an NFT portrait of Rick Doblin, <em>\u201cFist Hugger,\u201d</em> and sold it at the MAPS benefit auction at Christie\u2019s. ' +
+        'All of it went to What a Trip, raising <button type="button" class="skp-nb" data-skp-f="gift">over ' + money(rnd) + '</button> for the film.';
+    }
     var qel = card.querySelector('.dw-quote .dw-qtext');
     var q = qel ? qel.textContent.replace(/\s+/g, ' ').trim() : '';
     var D = window.DW_EV, media = '';
@@ -779,7 +792,7 @@
     }
     if (M.evs.length) {
       var tot = 0, ppl = 0; M.evs.forEach(function (e) { tot += e.total; ppl += e.ev.guests.length; });
-      notes += '<div class="skp-note" data-k="evnote">' + esc(ff) + ' has ' + (coAll ? 'co-hosted ' : 'hosted ') + (M.evs.length === 1 ? 'an event' : M.evs.length + ' events') + ', helping raise ' + (M.evs.length > 1 ? 'a combined ' : '') + '<b>' + money(tot) + '</b> from ' + ppl + ' people who gave. Tap an event to see photos, video and who was there.</div>';
+      notes += '<div class="skp-note" data-k="evnote">' + esc(ff) + ' has ' + (coAll ? 'co-hosted ' : 'hosted ') + (M.evs.length === 1 ? 'an event' : M.evs.length + ' events') + ', helping raise ' + (M.evs.length > 1 ? 'a combined ' : '') + '<b>' + money(tot) + '</b> from ' + ppl + ' people who gave.</div>';
     }
     var donate = '<div class="skp-cta" data-k="giftcta"><p>Join ' + esc(ff) + ' by donating $5 or more to support this film.</p><button type="button" data-skp-donate="1">Donate</button></div>';
     var chcta = '<div class="skp-cta" data-k="chcta"><p>Join ' + esc(ff) + ' and launch a matching challenge of $25,000 or more.</p><button type="button" data-wat-pop="match">Start a Matching Challenge</button></div>';
@@ -1121,27 +1134,27 @@
 </script>
 <style>
 /* v20.17 (Nirvan, Dec 18): matching challenges as open, tinted sections in the giving history */
-#wat-dw .skp .skp-row.skp-chrow{display:block;background:#efe9fb;border:1px solid #e0d6f5;border-radius:14px;padding:0;margin:12px 0;overflow:hidden;}
+#wat-dw .skp .skp-row.skp-chrow{display:block;background:#fcf6e6;border:1px solid #f0e0b4;border-radius:14px;padding:0;margin:12px 0;overflow:hidden;}
 #wat-dw .skp .skp-ch-h{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:14px 18px;font:inherit;text-align:left;cursor:pointer;color:#2b2540;}
-#wat-dw .skp .skp-ch-h:hover{background:#e9e1f9;}
-#wat-dw .skp .skp-ch-ic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;}
+#wat-dw .skp .skp-ch-h:hover{background:#f9efd6;}
+#wat-dw .skp .skp-ch-ic{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #f0d58c;display:flex;align-items:center;justify-content:center;}
 #wat-dw .skp .skp-ch-ic svg,#wat-dw .skp .skp-ch-ic img{margin:0 !important;}
 #wat-dw .skp .skp-ch-tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
 #wat-dw .skp .skp-ch-tt b{font-size:16px;color:#241d3b;}
-#wat-dw .skp .skp-ch-tt em{font-style:normal;font-size:14.5px;color:#5b3fa8;font-weight:600;}
+#wat-dw .skp .skp-ch-tt em{font-style:normal;font-size:14.5px;color:#8a6410;font-weight:600;}
 #wat-dw .skp .skp-ch-d{flex:0 0 auto;font-size:12.5px;color:#8a83a3;white-space:nowrap;}
-#wat-dw .skp .skp-ch-chev{flex:0 0 auto;font-size:22px;line-height:1;color:#6152a0;transform:rotate(90deg);transition:transform .2s ease;}
+#wat-dw .skp .skp-ch-chev{flex:0 0 auto;font-size:22px;line-height:1;color:#a88327;transform:rotate(90deg);transition:transform .2s ease;}
 #wat-dw .skp .skp-row.skp-chrow:not(.open) .skp-ch-chev{transform:rotate(0deg);}
 #wat-dw .skp .skp-row.skp-chrow .skp-x{padding:0 18px 16px;}
-#wat-dw .skp .skp-ch-bar{height:6px;border-radius:99px;background:#ddd3f2;overflow:hidden;margin:2px 0 6px;}
-#wat-dw .skp .skp-ch-bar i{display:block;height:100%;background:linear-gradient(90deg,#8d76d6,#6152a0);border-radius:99px;}
-#wat-dw .skp .skp-ch-cap{font-size:13.5px;color:#5a5373;margin:0 0 12px;}
+#wat-dw .skp .skp-ch-bar{height:6px;border-radius:99px;background:#f1e4bf;overflow:hidden;margin:2px 0 6px;}
+#wat-dw .skp .skp-ch-bar i{display:block;height:100%;background:linear-gradient(90deg,#e6c25a,#c4952a);border-radius:99px;}
+#wat-dw .skp .skp-ch-cap{font-size:13.5px;color:#6e5a2c;margin:0 0 12px;}
 #wat-dw .skp .skp-chg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;}
 #wat-dw .skp .skp-chg li{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:8px;padding:7px 10px;font-size:14px;color:#2b2540;list-style:none;}
 #wat-dw .skp .skp-chg li::before,#wat-dw .skp .skp-chg li::marker{content:none;display:none;}
 #wat-dw .skp .skp-chg li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#wat-dw .skp .skp-chg li b{font-weight:700;color:#3d3268;white-space:nowrap;}
-#wat-dw .skp .skp-chg li.skp-anon{background:#f7f4fd;color:#6b6485;font-style:italic;}
+#wat-dw .skp .skp-chg li b{font-weight:700;color:#7a5a12;white-space:nowrap;}
+#wat-dw .skp .skp-chg li.skp-anon{background:#fdf9ef;color:#6b6485;font-style:italic;}
 @media (max-width:900px){#wat-dw .skp .skp-chg{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:560px){
   #wat-dw .skp .skp-chg{grid-template-columns:1fr;}
@@ -1156,6 +1169,46 @@
 #wat-dw .skp .skp-media .dw-media{margin:0;flex:0 0 auto;}
 #wat-dw .skp .skp-media .dw-media-frame{width:120px;}
 @media (max-width:700px){#wat-dw .skp .skp-lede-v .dw-media{align-self:center;} #wat-dw .skp .skp-lede-v .dw-media-frame{width:180px;}}
+/* v20.18 (Nirvan, Dec 18): hosted events as numbered, open sections */
+#wat-dw .skp .skp-row.skp-evrow{display:block;background:#f5f1fd;border:1px solid #e3daf6;border-radius:16px;padding:0;margin:16px 0;overflow:hidden;}
+#wat-dw .skp .skp-ev-h{display:flex;align-items:center;gap:16px;width:100%;border:0;background:#ede6fb;padding:14px 18px;font:inherit;text-align:left;cursor:pointer;color:#2b2540;border-bottom:1px solid #e3daf6;}
+#wat-dw .skp .skp-ev-h:hover{background:#e7defa;}
+#wat-dw .skp .skp-row.skp-evrow:not(.open) .skp-ev-h{border-bottom:0;}
+#wat-dw .skp .skp-row.skp-evrow:not(.open) .skp-ch-chev{transform:rotate(0deg);}
+#wat-dw .skp .skp-ev-th{flex:0 0 auto;width:58px;height:58px;border-radius:12px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#6152a0;color:#fff;font-size:18px;}
+#wat-dw .skp .skp-ev-tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+#wat-dw .skp .skp-ev-tt small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6a55b8;}
+#wat-dw .skp .skp-ev-tt b{font-size:17px;color:#1f1b2e;line-height:1.25;}
+#wat-dw .skp .skp-ev-tt em{font-style:normal;font-size:13.5px;color:#6b6485;}
+#wat-dw .skp .skp-ev-amt{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;}
+#wat-dw .skp .skp-ev-amt b{font-size:22px;font-weight:700;color:#4b3699;line-height:1.1;}
+#wat-dw .skp .skp-ev-amt small{font-size:12.5px;color:#6b6485;}
+#wat-dw .skp .skp-row.skp-evrow .skp-x{padding:16px 18px 18px;}
+#wat-dw .skp .skp-row.skp-evrow .skp-evc{margin:0;padding:0;background:none;border:0;}
+#wat-dw .skp .skp-evm{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:start;margin-bottom:12px;}
+#wat-dw .skp .skp-evm.solo{grid-template-columns:minmax(0,1fr);}
+#wat-dw .skp .skp-evm .skp-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;margin:0;}
+#wat-dw .skp .skp-evm .skp-gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;}
+#wat-dw .skp .skp-evm .skp-reel{aspect-ratio:auto;height:100%;min-height:240px;}
+#wat-dw .skp .skp-evd{margin:0 0 12px;font-size:15px;line-height:1.5;color:#3d3755;}
+#wat-dw .skp .skp-evw{display:flex;flex-wrap:wrap;gap:6px 40px;margin-bottom:10px;}
+#wat-dw .skp .skp-evc .skp-k{display:block;margin:8px 0 4px;}
+#wat-dw .skp .skp-chg.skp-evp{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));}
+#wat-dw .skp .skp-chg.skp-evp li b{color:#4b3699;}
+#wat-dw .skp .skp-ev-h .skp-ch-chev{color:#6152a0;}
+#wat-dw .skp .skp-evm.solo .skp-reel.vz{max-width:380px;min-height:0;aspect-ratio:16/9;}
+#wat-dw .skp .skp-chg.skp-evp li a{color:#5b3fa8;font-weight:600;text-decoration:none;}
+#wat-dw .skp .skp-chg.skp-evp li.skp-anon{background:#f7f4fd;}
+@media (max-width:560px){
+  #wat-dw .skp .skp-ev-h{flex-wrap:wrap;padding:12px;gap:10px;}
+  #wat-dw .skp .skp-ev-th{width:48px;height:48px;}
+  #wat-dw .skp .skp-ev-tt{flex:1 1 calc(100% - 90px);}
+  #wat-dw .skp .skp-ev-amt{order:5;flex-direction:row;align-items:baseline;gap:6px;padding-left:58px;}
+  #wat-dw .skp .skp-row.skp-evrow .skp-x{padding:12px;}
+  #wat-dw .skp .skp-evm{grid-template-columns:minmax(0,1fr);}
+  #wat-dw .skp .skp-evm .skp-gal{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #wat-dw .skp .skp-evm .skp-reel{min-height:0;aspect-ratio:9/16;max-width:220px;}
+}
 </style>
 <script>
 (function () {
@@ -1172,7 +1225,7 @@
         /* say what the media is, from the gift it came with */
         var id = (c.getAttribute('data-id') || '').toLowerCase(), pp = (window.dwPeople || []).filter(function (q) { return String(q.id || q.name || '').toLowerCase() === id; })[0];
         var g = pp && (pp._gifts || []).filter(function (x) { return x.video; })[0];
-        if (g && g.via) { var cap = document.createElement('div'); cap.className = 'skp-mcap'; cap.textContent = g.via.replace(/^via\s+/i, ''); lt.appendChild(cap); }
+        if (g && g.via && !g.art) { var cap = document.createElement('div'); cap.className = 'skp-mcap'; cap.textContent = g.via.replace(/^via\s+/i, ''); lt.appendChild(cap); }
       } else if (row) { row.appendChild(m); }
       else { var t = lede.querySelector('.skp-m'); row = document.createElement('div'); row.className = 'skp-media'; if (t) row.appendChild(t); row.appendChild(m); lede.classList.remove('skp-lede-m'); lede.parentNode.insertBefore(row, lede.nextSibling); }
     });
