@@ -264,7 +264,7 @@ body = body.replace('<div style="width:21%;background:#6152a0', '<div data-imp="
 body = body.replace('<div style="width:22%;background:#9a8fd0', '<div data-imp="rough" style="width:22%;background:#9a8fd0')
 body = body.replace('<div style="width:57%;background:#d9d3ec', '<div data-imp="final" style="width:57%;background:#d9d3ec')
 body = re.sub(r'<p style="margin:6px 0 0;font-size:14px;color:#4a4160">About \$342K raised \(sample figure\).*?</p>',
-              '<p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">$700K for the rough cut &#183; $900K for the final cut.</p>', body)
+              '<p data-imp="note" style="margin:6px 0 0;font-size:14px;color:#4a4160">These are projections. If we raise less through donations, or the budget changes, the profit split may change.</p>', body)
 assert 'sample figure' not in body and '#top"' not in body, 'leftover placeholder'
 assert '/_blob/' not in body + css
 
@@ -749,16 +749,6 @@ js = r'''<script>
         g.lf = lf;
         return '<clipPath id="fmcb' + g.n + '"><rect x="' + B0 + '" y="' + (g.top - ex).toFixed(1) + '" width="' + BW + '" height="' + (g.h + ex).toFixed(1) + '"/></clipPath>' + rc(B0, g.top, BW, g.h, mixc(BCOL[g.n], '#ffffff', 0.62)) + (lf > 0 ? '<g clip-path="url(#fmcb' + g.n + ')">' + (lf < 1 && run ? liq(B0, BW, yb, sy, UP ? B0 : B1, 1, BCOL[g.n]) : wv ? liq(B0, BW, yb, sy, UP ? B0 : B1, wv, BCOL[g.n]) : rc(B0, sy, BW, yb - sy, BCOL[g.n])) + '</g>' : ''); }).join('') + '</g>';
       /* each share's liquid visibly pours in: it leaves its pipe at the side of the section, curls down the inside wall and lands in the rising pool (Nirvan) */
-      if (S && !RM.matches) bands.forEach(function (g) { var k = S.PI[g.n], f = S.ph[k], a = S.pt[k], lf = g.lf || 0; if (!(f > 0.97 && a < 0.95 && lf < 1)) return;
-        var my = g.top + g.h / 2, yb = g.top + g.h, sy = g.top + g.h * (1 - lf), t = now / 1000, sx = B1 - 11, c = BCOL[g.n];
-        o += '<g clip-path="url(#fmcs)">' + (UP ? '<g transform="matrix(-1 0 0 1 ' + (B0 + B1) + ' 0)">' : '');
-        if (sy > my + 9) { var n = Math.max(3, Math.round((sy - my) / 4)), Lp = [], Rp = [];
-          for (var i = 0; i <= n; i++) { var yy = my + 6 + (sy - my - 6) * i / n, fl = Math.max(0, (yy - (sy - 9)) / 9), w = 4.4 + 0.6 * Math.sin(yy / 6 - t * 7) + 6 * fl * fl, wb = 0.7 * Math.sin(yy / 9 - t * 5);
-            Lp.unshift((sx + wb - w).toFixed(1) + ',' + yy.toFixed(1)); Rp.push((sx + wb + w).toFixed(1) + ',' + yy.toFixed(1)); }
-          o += '<path d="M' + (B1 + 1) + ',' + (my - 5) + ' Q' + (sx + 4.4) + ',' + (my - 5) + ' ' + (sx + 4.4) + ',' + (my + 6) + ' L' + Rp.join(' L') + ' L' + Lp.join(' L') + ' L' + (sx - 4.4) + ',' + (my + 6) + ' Q' + (sx - 3) + ',' + (my + 5) + ' ' + (B1 + 1) + ',' + (my + 5) + ' Z" fill="' + c + '"/>';
-          o += '<ellipse cx="' + sx + '" cy="' + (sy + 1).toFixed(1) + '" rx="' + (10 + 1.4 * Math.sin(t * 6)).toFixed(1) + '" ry="' + (3 + 0.8 * Math.sin(t * 8 + 1)).toFixed(1) + '" fill="' + c + '"/>'; }
-        else o += '<ellipse cx="' + (B1 - 5) + '" cy="' + my + '" rx="' + (8 + 1.4 * Math.sin(t * 6)).toFixed(1) + '" ry="' + (5 + 0.8 * Math.sin(t * 8)).toFixed(1) + '" fill="' + c + '"/>'; /* below the surface: the inflow just swells where it enters */
-        o += (UP ? '</g>' : '') + '</g>'; });
       bands.forEach(function (g) { var my = g.top + g.h / 2, nm = BNM[g.n];
         o += tx(B0 + BW / 2 + (VID ? 36 : UP ? 30 : 24), my + 5 * NK * FK, money(seal ? fsp[g.n] : sp[g.n]), VID ? 21 : (UP ? 17 : 14) * NK, ' font-weight="700" fill="' + (g.lf < 0.5 ? '#3a3245' : '#fff') + '" text-anchor="end" style="font-variant-numeric:tabular-nums"');
         /* one line, pinned beside the band's amount so it stays put while the bands fill */
@@ -770,7 +760,7 @@ js = r'''<script>
       o += '<clipPath id="fmct"><path d="' + tp + '"/></clipPath><path d="' + tp + '" fill="#f6f3fc" stroke="' + WL + '"/><g clip-path="url(#fmct)">' + rc(T.x, T.y + T.h - T.h * Math.min(1, st.f1), T.w, T.h * Math.min(1, st.f1), LQ) + '</g><path d="' + tp + '" fill="none" stroke="' + WL + '"/>';
       /* the drain valve under the tank: closed (flat) until Play turns it open (upright) */
       var vo = run ? (st.vo == null ? 1 : st.vo) : 0, vy = T.y + T.h + 9, va = 90 * vo;
-      o += '<g transform="rotate(' + va.toFixed(1) + ' ' + VX + ' ' + vy + ')"><rect x="' + (VX - 11) + '" y="' + (vy - 2.5) + '" width="22" height="5" rx="2.5" fill="#6152a0"/></g><circle cx="' + VX + '" cy="' + vy + '" r="3" fill="#6152a0"/>';
+      var VALVE = '<g transform="rotate(' + va.toFixed(1) + ' ' + VX + ' ' + vy + ')"><rect x="' + (VX - 8) + '" y="' + (vy - 2.5) + '" width="16" height="5" rx="2.5" fill="#6152a0"/></g><circle cx="' + VX + '" cy="' + vy + '" r="3" fill="#6152a0"/>'; /* drawn after the pipe joints so nothing clips its top (Nirvan) */
       /* while a full chamber pours out, its surface dips a little toward the outlet; when the outflow stops it eases flat */
       var sk = [0, 1, 2].map(function (j) { var act = run && lv[j] >= 1 && pipe[j + 1] > 0 && (j < 2 ? lv[j + 1] < 1 : !!st.e && P < pour(st.e)[3] - 1);
         if (act) { OUTS[j] = now; return -0.8; } var a = now - OUTS[j]; if (!run && !st.dr) OUTS[j] = 0; return OUTS[j] && a < 750 ? -0.8 * Math.pow(1 - a / 750, 2) : 0; });
@@ -832,12 +822,32 @@ js = r'''<script>
       for (i = 2; i < 3; i++) if (run && pipe[i] >= 1 && lv[i] < 1) stream(C[i - 1].x + CWD + 22, C[i], i); }
       /* seamless joints: no wall line where a pipe meets its chamber */
       o += rc(VX - 6, T.y + T.h - 2, 12, 4, pipe[1] - d0 > 0 || st.f1 > 0.01 ? LQ : EM) + rc(VX - 6, c0.y - 2, 12, 4, (pipe[1] >= 1 && d0 < 1) || lv[1] > 0.97 ? LQ : EM);
-      C.forEach(function (c, j) { if (c.hid) return; var ly = Math.max(c.y - 0.75, c.y + c.h - c.h * lv[j]), wet = run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97; o += rc(c.x + c.w - 2, c.y - 0.75, 4, 12.75, EM) + (wet ? rc(c.x + c.w - 2, ly, 4, c.y + 12 - ly, LQ) : ''); if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
+      C.forEach(function (c, j) { if (c.hid) return; var ly = Math.max(c.y - 0.75, c.y + c.h - c.h * lv[j]), wet = run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97;
+        if (S) { var pw = 4 + 8 * S.fr[j], pt0 = c.y + 12 - pw; wet = S.ph[j + 1] - S.pt[j + 1] > 0.002 && S.pt[j + 1] < 0.02; ly = pt0; }
+        o += rc(c.x + c.w - 2, c.y - 0.75, 4, 12.75, EM) + (wet ? rc(c.x + c.w - 2, ly, 4, c.y + 12 - ly, LQ) : '');
+        if (S && wet && !RM.matches) { /* the liquid swells up out of the chamber and rolls over the lip into the pipe: one smooth surface, no hard edge (Nirvan) */
+          var ox = c.x + c.w, sy = Math.min(c.y + c.h - c.h * lv[j], c.y + 13), t2 = now / 1000, hy = Math.min(sy, pt0) - 1.2 - 0.6 * Math.sin(t2 * 6 + j), x0 = ox - 30;
+          o += '<path d="M' + x0 + ',' + (sy + 4).toFixed(1) + ' L' + x0 + ',' + sy.toFixed(1) + ' C' + (ox - 16) + ',' + sy.toFixed(1) + ' ' + (ox - 12) + ',' + hy.toFixed(1) + ' ' + (ox - 4) + ',' + hy.toFixed(1) + ' C' + (ox + 1) + ',' + hy.toFixed(1) + ' ' + (ox + 3) + ',' + pt0.toFixed(1) + ' ' + (ox + 8) + ',' + pt0.toFixed(1) + ' V' + (c.y + 12) + ' H' + (ox - 0.75) + ' V' + (sy + 4).toFixed(1) + ' Z" fill="' + LQ + '"/>'; }
+        if (j < 2) o += rc(c.x + c.w + 16, C[j + 1].y - 2, 12, 4, pipe[j + 1] >= 1 ? LQ : EM); });
       /* rounded joints: no hard square corner where a pipe meets a box or branches off the profit pipe */
       var tc = pipe[1] - d0 > 0 || st.f1 > 0.01 ? LQ : EM, cc = (pipe[1] >= 1 && d0 < 1) || lv[1] > 0.97 ? LQ : EM;
       o += fil(VX - 6, T.y + T.h, -1, 1, tc) + fil(VX + 6, T.y + T.h, 1, 1, tc) + fil(VX - 6, c0.y, -1, -1, cc) + fil(VX + 6, c0.y, 1, -1, cc);
-      C.forEach(function (c, j) { if (c.hid) return; o += fil(c.x + c.w, c.y + 12, 1, 1, (run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
+      C.forEach(function (c, j) { if (c.hid) return; o += fil(c.x + c.w, c.y + 12, 1, 1, (S ? S.ph[j + 1] - S.pt[j + 1] > 0.002 && S.pt[j + 1] < 0.02 : run ? pv[j] > 0 : pipe[j + 1] > 0 || lv[j] > 0.97) ? LQ : EM);
         if (j < 2) { var nc = pipe[j + 1] >= 1 ? LQ : EM, ex = c.x + c.w + 22; o += fil(ex - 6, C[j + 1].y, -1, -1, nc) + fil(ex + 6, C[j + 1].y, 1, -1, nc); } });
+      o += VALVE;
+      /* each share pours out of its pipe mouth as one unbroken spout: it arcs out over the lip, falls through the empty part of its
+         section and glugs into the rising pool, like a hose pouring into a river (Nirvan) */
+      if (S && !RM.matches) bands.forEach(function (g) { var k = S.PI[g.n], f = S.ph[k], a = S.pt[k], lf = g.lf || 0; if (!(f > 0.97 && a < 0.95 && lf < 1)) return; if (g.n === 2 && !iop) return;
+        var my = g.top + g.h / 2, yb = g.top + g.h, sy = g.top + g.h * (1 - lf), t = now / 1000, c = BCOL[g.n], W0 = UP ? B0 : B1, dir = UP ? 1 : -1, X = function (dx) { return (W0 + dir * dx).toFixed(1); },
+          gl = 0.5 + 0.5 * Math.sin(t * 9 + g.n * 2), sx = 13 + 1.2 * Math.sin(t * 4 + g.n), top = my - 5, bot = my + 5;
+        o += '<g clip-path="url(#fmcs)">';
+        if (sy > my + 8) { var n = Math.max(3, Math.round((sy - my) / 3.5)), Lp = [], Rp = [];
+          for (var i = 0; i <= n; i++) { var yy = my + 7 + (sy - my - 7) * i / n, fl = Math.max(0, (yy - (sy - 10)) / 10), w = 3.6 + 0.9 * gl * Math.sin(yy / 5 - t * 11) + 0.5 * Math.sin(yy / 7 - t * 7) + 7 * fl * fl, wb = 0.8 * Math.sin(yy / 9 - t * 5);
+            Lp.unshift(X(sx + wb - w) + ',' + yy.toFixed(1)); Rp.push(X(sx + wb + w) + ',' + yy.toFixed(1)); }
+          o += '<path d="M' + X(-2) + ',' + top + ' C' + X(sx * 0.7) + ',' + top + ' ' + X(sx + 4.2) + ',' + (my - 2) + ' ' + X(sx + 4.2) + ',' + (my + 7) + ' L' + Rp.join(' L') + ' L' + Lp.join(' L') + ' L' + X(sx - 4.2) + ',' + (my + 7) + ' C' + X(sx - 4.4) + ',' + (my + 5) + ' ' + X(sx * 0.4) + ',' + bot + ' ' + X(-2) + ',' + bot + ' Z" fill="' + c + '"/>';
+          o += '<ellipse cx="' + X(sx) + '" cy="' + (sy + 1).toFixed(1) + '" rx="' + (10 + 2 * gl + 1.2 * Math.sin(t * 6)).toFixed(1) + '" ry="' + (2.6 + 1.2 * gl).toFixed(1) + '" fill="' + c + '"/>'; }
+        else o += '<path d="M' + X(-2) + ',' + top + ' C' + X(10) + ',' + top + ' ' + X(14) + ',' + Math.min(sy, my) + ' ' + X(22 + 3 * gl) + ',' + (sy + 0.5).toFixed(1) + ' L' + X(-2) + ',' + Math.max(bot, sy + 2).toFixed(1) + ' Z" fill="' + c + '"/>'; /* surface at the mouth: the inflow just rolls out over it */
+        o += '</g>'; });
       bands.forEach(function (g) { var my = g.n === 3 ? ay : g.top + g.h / 2, bc = g.wet ? BCOL[g.n] : EM; if (g.n === 2 && !iop) return;
         o += UP ? fil(B0, my - 5, -1, -1, bc) + fil(B0, my + 5, -1, 1, bc) : fil(B1, my - 5, 1, -1, bc) + fil(B1, my + 5, 1, 1, bc); }); /* every pipe joins its band from the side */
       /* words on top */
@@ -891,7 +901,7 @@ js = r'''<script>
          every chamber drains down to its outlet line and the pipes empty from the top, until everything has settled */
       var fin = split(pour(E)[3]), ftot = fin[0] + fin[1] + fin[2], FR = [0, 1, 2].map(function (n) { return ftot ? fin[n] / ftot : 0; });
       var Qp = Math.max(Math.max(E - SIZES[0], 0), 6e5) / 4.2, QT = Math.max(E / 1.6, Qp), PC = Qp * 0.4, XS = Qp * 0.5; /* the tank empties fast; the overflows then run on at a steady pace */
-      var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], SD = 0.55, RATE = [QT, Qp, Qp * 1.8, Qp, Qp * SD * Math.max(FR[2], SPLIT[2]), Qp * SD * FR[0], Qp * SD * FR[1]], OM = [1, 1.8, 1]; /* Nirvan: Deferred pay fills faster (producer investment spills 1.8x harder into it); the split pours out into the profit sections more slowly */
+      var CAPS = [QT * 0.4, PC, PC, PC, PC * FR[2], PC * FR[0], PC * FR[1]], SD = 1.5, RATE = [QT, Qp, Qp * 1.8, Qp, Qp * SD * Math.max(FR[2], SPLIT[2]), Qp * SD * FR[0], Qp * SD * FR[1]], OM = [1, 1.8, 1]; /* Nirvan: Deferred pay fills faster (producer investment spills 1.8x harder into it); the split pours out into the profit sections more slowly */
       var PV = pour(E), VOL = [E, E - PV[0], E - PV[0] - PV[1], PV[3], fin[2], fin[0], fin[1]];
       CAPS = CAPS.map(function (c, k) { return Math.min(c, VOL[k] * 0.6); }); CAPS[0] = 0; /* no Marketing chamber: the tank's pipe is pipe 1, straight into Producer investment */ /* a pipe never needs more than the liquid that will pass through it, so small profits still get through (Nirvan: $2.25M stalled) */
       var CAP = SIZES.slice(), tank = E, L = [0, 0, 0], ex = [0, 0, 0], pv = [0, 0, 0, 0, 0, 0, 0], del = [0, 0, 0, 0, 0, 0, 0], D = [0, 0, 0], BA = [0, 0, 0];
@@ -1156,7 +1166,7 @@ js = r'''<script>
   }
   function show(p) {
     if (typeof p !== 'number' || !isFinite(p) || p < 0) return;
-    lastP = p; if (ALL > 0) return showAll();
+    lastP = p; /* Dec 18 (Nirvan): still to raise = $1.6M minus what the rough-cut campaign has raised, not the all-time total */
     var given = BASE + p + MM;
     var raised = given + Math.max(0, Math.min(given - POOL.startRaised, POOL.cap));
     var all = ROUGH + FINAL, r = Math.min(raised, all);
@@ -1165,14 +1175,10 @@ js = r'''<script>
     if (q('raised')) { q('raised').style.width = (r / all * 100).toFixed(1) + '%'; q('raised').textContent = k(raised); q('raised').title = k(raised) + ' raised'; }
     if (q('rough')) { q('rough').style.width = (roughLeft / all * 100).toFixed(1) + '%'; q('rough').style.display = roughLeft ? 'flex' : 'none'; q('rough').textContent = k(roughLeft); q('rough').title = k(roughLeft) + ' to finish the rough cut'; }
     if (q('final')) { q('final').style.width = (finalLeft / all * 100).toFixed(1) + '%'; q('final').textContent = k(finalLeft); }
-    if (q('note')) q('note').innerHTML = k(raised) + ' raised so far &#183; ' + (roughLeft ? k(roughLeft) + ' to finish the $700K rough cut &#183; ' : 'Rough cut funded &#183; ') + '$900K for the final cut.';
   }
   try { var c = JSON.parse(localStorage.getItem('wat-c:pledge') || 'null'); if (c && typeof c.v === 'number') show(c.v); } catch (e) {}
   fetch(PROXY + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (d) { if (d && typeof d.raised === 'number') show(d.raised); }).catch(function () {});
-  fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/master-donors.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
-    .then(function (d) { var t = 0, n = 0; ((d && d.gifts) || []).forEach(function (g) { var a = +g.amount || 0; if (a > 0) { t += a; n++; } }); if (t > 0) { ALL = t; NG = n; showAll(); } }).catch(function () {});
   fetch('https://raw.githubusercontent.com/nirvanmullick/whatatrip-donor-wall/main/manual.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) {
