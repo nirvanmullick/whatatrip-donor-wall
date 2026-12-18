@@ -31360,7 +31360,17 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   }
 
   /* v20.11 (Nirvan, Dec 18): show the first 4 perks with pictures; the rest open with one button (nothing removed) */
+  /* v20.22 (Nirvan): the most interesting perks first: guided therapy with Rick, a stay in Arcturus, the $5K film credit, then your name on the wall */
+  var PERK_ORDER = [/^guided therapy/i, /^stay in arcturus/i, /^get a film credit/i, /^add your name/i];
+  function orderPerks(root) {
+    var c0 = root.querySelector('.skf-slid .skf-slid-c'); if (!c0) return; var tr = c0.parentNode;
+    var cs = [].slice.call(tr.children).filter(function (c) { return c.classList.contains('skf-slid-c'); });
+    var pick = PERK_ORDER.map(function (re) { return cs.filter(function (c) { return re.test(c.textContent.replace(/\s+/g, ' ').trim()); })[0]; }).filter(Boolean);
+    if (pick.every(function (c, i) { return cs[i] === c; })) return;
+    for (var i = pick.length - 1; i >= 0; i--) tr.insertBefore(pick[i], tr.firstChild);
+  }
   function foldPerks(root) {
+    orderPerks(root);
     var s = root.querySelector('.skf-right .skf-slid'); if (!s || !root.classList.contains('skr-wide')) return;
     var cs = [].slice.call(s.querySelectorAll('.skf-slid-c')), shown = 0, extra = 0;
     cs.forEach(function (c) { var x = !(c.querySelector('img') && shown < 4); if (!x) shown++; else extra++; if (c.classList.contains('skr-extra') !== x) c.classList.toggle('skr-extra', x); });
