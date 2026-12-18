@@ -33039,3 +33039,39 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   })();
 })();
 </script>
+<style>
+/* v20.38 (Nirvan, Dec 18): hover flows into open. The open profile is the same deeper lavender as the hover highlight
+   (#6152a0 at 13% over the page = #dad4ec); lighter tints inside mark its sections; gold challenges stay gold.
+   Opening grows the card and fills the content in step by step; closing folds it back. */
+#wat-dw.dw-skin .dw-card-list.is-open.skp-on,#wat-dw .dw-card.dw-card-list.is-open.skp-on{background:#dad4ec !important;box-shadow:none !important;transition:background-color .25s ease;}
+#wat-dw .dw-card.is-open.skp-on > .dw-card-head{background:#dad4ec !important;box-shadow:24px 0 0 #dad4ec,-24px 0 0 #dad4ec !important;}
+#wat-dw .dw-card.is-open.skp-on .skp .skp-bar{background:#dad4ec !important;box-shadow:calc(-1 * var(--skp-bl,24px)) 0 0 #dad4ec, var(--skp-br,24px) 0 0 #dad4ec !important;}
+#wat-dw .skp .skp-lede{background:#ece8f7 !important;}
+#wat-dw .skp .skp-row:not(.skp-chrow){border-color:rgba(97,82,160,.14) !important;}
+#wat-dw .skp .skp-row.skp-evrow,#wat-dw .skp .skp-evc{background:#f3f0fa;}
+#wat-dw .skp .skp-tab:not(.on){color:#4f4775;}
+@keyframes skr-grow{from{clip-path:inset(0 0 100% 0 round 16px);}to{clip-path:inset(0 0 0 0 round 0);}}
+@keyframes skr-fill{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+#wat-dw .dw-card.is-open.skp-on .skp{animation:skr-grow .42s cubic-bezier(.2,.75,.2,1) both;}
+#wat-dw .dw-card.is-open.skp-on .skp > *{animation:skr-fill .38s ease both;}
+#wat-dw .dw-card.is-open.skp-on .skp > *:nth-child(2){animation-delay:.07s;}
+#wat-dw .dw-card.is-open.skp-on .skp > *:nth-child(3){animation-delay:.14s;}
+#wat-dw .dw-card.is-open.skp-on .skp > *:nth-child(4){animation-delay:.21s;}
+#wat-dw .dw-card.is-open.skp-on .skp > *:nth-child(n+5){animation-delay:.28s;}
+#wat-dw .dw-card.skr-folding .skp{transition:clip-path .24s ease,opacity .24s ease;clip-path:inset(0 0 100% 0);opacity:0;}
+#wat-dw .dw-card.skr-folding{transition:background-color .24s ease;background:transparent !important;}
+@media (prefers-reduced-motion:reduce){#wat-dw .dw-card.is-open.skp-on .skp,#wat-dw .dw-card.is-open.skp-on .skp > *{animation:none !important;}#wat-dw .dw-card.skr-folding .skp{transition:none;}}
+</style>
+<script>
+(function () {
+  /* closing folds the content away first, then the card shuts as before */
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest && e.target.closest('#wat-dw .dw-card.is-open.skp-on > .dw-card-head'); if (!h || h._skrGo) return;
+    if (e.target.closest('a,[data-wat-pop],.skr-link,.dw-share,button:not(.dw-card-head)') && e.target.closest('a,button') !== h) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = h.parentNode; e.preventDefault(); e.stopPropagation();
+    c.classList.add('skr-folding');
+    setTimeout(function () { h._skrGo = 1; h.click(); h._skrGo = 0; c.classList.remove('skr-folding'); }, 240);
+  }, true);
+})();
+</script>
