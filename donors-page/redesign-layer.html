@@ -267,6 +267,9 @@
 
 /* v20.30: a gift split across two matching challenges shows both, one under the other */
 #wat-dw .skp .skp-row[data-k="gift"] .skp-t{flex-wrap:wrap;row-gap:6px;}
+
+/* v20.31: an evening with no photos or video shows the event icon, not a play button */
+#wat-dw .skp .skp-ev-th.skp-zi svg{width:22px;height:22px;color:#5b4fa0;}
 </style>
 <script>
 (function () {
@@ -830,7 +833,7 @@
       /* v20.18 (Nirvan, Dec 18): each hosted event is its own numbered section, open from the start:
          name, date and amount up top, then photos and video, then who hosted and who gave */
       var e = r.e, ev = e.ev, D = window.DW_EV;
-      var th = ev.photos ? '<img class="skp-ev-th" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : '<span class="skp-ev-th skp-zt">&#9654;</span>';
+      var th = ev.photos ? '<img class="skp-ev-th" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : (ev.vimeo || ev.reel ? '<span class="skp-ev-th skp-zt">&#9654;</span>' : '<span class="skp-ev-th skp-zt skp-zi">' + I.ev + '</span>');
       var co = ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1 ? 'Co-hosted' : 'Hosted';
       var withM = ev.guests.some(function (x) { return x[2]; });
       var lab = M.evs.length > 1 ? 'Event ' + e.n : '';   /* v20.21 (Nirvan): least text that tells the story; hosts are named below */

@@ -17978,7 +17978,7 @@ window.dwResize = (function () {
   /* v20.3: hosted evenings for the level event counts. The event-cards script (further down) builds
      window.DW_EVENT_HOSTS from EVENTS, but on a fast load the levels are counted before it runs, so this
      copy is used then. KEEP IN SYNC when an event or host is added to EVENTS. */
-  var EVENT_HOSTS_EARLY = {"vicky dulai":["the portal"],"rachel hamilton":["the portal"],"nirvan mullick":["the portal"],"dream mullick":["the portal"],"darren aronofsky":["the lightning society"],"jade netanya ullmann":["the lightning society"],"eva dillon":["the lightning society"],"reed finlay":["analise roland"],"annika west":["analise roland"],"mary dohrmann":["santa monica"],"dr. mike sinel":["santa monica"],"laura lochrane":["ojai potluck"],"sara yamtich":["ojai potluck"]};
+  var EVENT_HOSTS_EARLY = {"vicky dulai":["the portal"],"rachel hamilton":["the portal"],"nirvan mullick":["the portal"],"dream mullick":["the portal"],"darren aronofsky":["the lightning society"],"jade netanya ullmann":["the lightning society"],"eva dillon":["the lightning society"],"reed finlay":["analise roland"],"annika west":["analise roland"],"mary dohrmann":["santa monica"],"dr. mike sinel":["santa monica"],"laura lochrane":["ojai potluck"],"sara yamtich":["ojai potluck"],"harley cross":["la dinner 2019"]};
   var LEVEL_NAMES = {
     0:'Hitchhikers', 100:'Road Trippers', 250:'Mile Markers', 500:'MAPS Makers',
     1000:'Wayfinders', 2500:'Trailblazers',
@@ -30693,6 +30693,29 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   var IMG = 'https://cdn.jsdelivr.net/gh/nirvanmullick/whatatrip-donor-wall@4684577ed99d00aeb08704ddd6e6bb2b0ce7821b/donors-page/events/';
   /* v20.3: adding an event or host? Also update EVENT_HOSTS_EARLY (near DW_LEVEL_STATS). */
   var EVENTS = {
+    /* v20.31 (Nirvan, 2026-12-18): the LA fundraising dinner with Rick, Thu Jan 24 2019, that Harley Cross helped host.
+       Givers = pledges in Dream's Jan 28-29 2019 thank-you notes (Gmail "Big Thank You for your support of our Documentary
+       on Rick Doblin"). Scott Vineberg left off (no gift). David Choe came but gave later, so he is not listed. No CRM group. */
+    'la dinner 2019': {
+      title: 'LA Fundraising Dinner with Rick Doblin',
+      when: 'January 24, 2019', where: 'Los Angeles, CA',
+      venue: '', ig: '', reel: '', photos: '',
+      hosts: ['Harley Cross'],
+      guests: [['Will Nathan', 25000, ''], ['Sabrina Kay', 1000, ''], ['Tony Greenberg', 500, ''], ['Alex Enchin', 500, ''],
+               ['Ethan Lipsitz', 500, ''], ['Candhi Moon', 150, ''], ['Leah', 100, '']],
+      anon: 0
+    },
+    /* v20.31 (Nirvan, 2026-12-18): Alex Enchin's fundraising dinner in Toronto, Wed Sep 25 2019, Rick on Skype.
+       Nirvan confirmed the anonymous $25,000 and Ronnen Harary's $5,000 came from it. Keyed by the host's name, like
+       'analise roland', so his HELPED_RAISE evening is not counted twice. */
+    'alex enchin': {
+      title: 'Toronto Fundraising Dinner with Rick Doblin',
+      when: 'September 25, 2019', where: 'Toronto, Canada',
+      venue: '', ig: '', reel: '', photos: '',
+      hosts: ['Alex Enchin'],
+      guests: [['Ronnen Harary', 5000, '']],
+      anon: 25000
+    },
     'the portal': {
       title: 'The Portal Film Funders Salon with Rick Doblin',
       when: 'October 11, 2026', where: 'Mill Valley, CA',
@@ -31284,6 +31307,9 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
 
 /* v20.30: a gift split across two matching challenges shows both, one under the other */
 #wat-dw .skp .skp-row[data-k="gift"] .skp-t{flex-wrap:wrap;row-gap:6px;}
+
+/* v20.31: an evening with no photos or video shows the event icon, not a play button */
+#wat-dw .skp .skp-ev-th.skp-zi svg{width:22px;height:22px;color:#5b4fa0;}
 </style>
 <script>
 (function () {
@@ -31847,7 +31873,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       /* v20.18 (Nirvan, Dec 18): each hosted event is its own numbered section, open from the start:
          name, date and amount up top, then photos and video, then who hosted and who gave */
       var e = r.e, ev = e.ev, D = window.DW_EV;
-      var th = ev.photos ? '<img class="skp-ev-th" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : '<span class="skp-ev-th skp-zt">&#9654;</span>';
+      var th = ev.photos ? '<img class="skp-ev-th" loading="lazy" alt="" src="' + D.IMG + cover(e.key, ev) + '-t.jpg">' : (ev.vimeo || ev.reel ? '<span class="skp-ev-th skp-zt">&#9654;</span>' : '<span class="skp-ev-th skp-zt skp-zi">' + I.ev + '</span>');
       var co = ev.hosts.filter(function (h) { return !CREW[low(h)]; }).length > 1 ? 'Co-hosted' : 'Hosted';
       var withM = ev.guests.some(function (x) { return x[2]; });
       var lab = M.evs.length > 1 ? 'Event ' + e.n : '';   /* v20.21 (Nirvan): least text that tells the story; hosts are named below */
