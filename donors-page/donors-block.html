@@ -32377,6 +32377,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
   #skp-gx .gx-nav{width:38px;height:38px;font-size:26px;background:rgba(20,14,40,.5);}
   #skp-gx .gx-p{left:4px;} #skp-gx .gx-n{right:4px;}
   #skp-gx .gx-btn.gx-share{padding:0 12px;font-size:13.5px;}
+  #skp-gx .gx-t b{white-space:normal;font-size:15px;}
   #skp-gx .gx-strip button{width:56px;height:44px;}
 }
 </style>
@@ -32400,6 +32401,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       '<div class="gx-main"><button type="button" class="gx-nav gx-p" aria-label="Previous photo">&#8249;</button><img alt=""><button type="button" class="gx-nav gx-n" aria-label="Next photo">&#8250;</button></div>' +
       '<div class="gx-strip"></div>';
     document.body.appendChild(ov);
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) ov.querySelector('.gx-share').textContent = 'Share';
     ov.addEventListener('click', function (e) {
       e.stopPropagation();
       var t = e.target, b;
@@ -32409,7 +32411,7 @@ if (window.WAT_DW_READY) window.WAT_DW_READY('top');
       if ((b = t.closest('.gx-strip button'))) return go(+b.getAttribute('data-i'));
       if ((b = t.closest('.gx-share'))) {
         var url = location.origin + location.pathname + '#' + hashOf();
-        var done = function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
+        var done = function () { var was = b.textContent; b.textContent = 'Link copied'; setTimeout(function () { b.textContent = was; }, 1800); };
         if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ title: 'Photos from ' + title(cur.ev), url: url }).catch(function () {}); }
         else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
         else prompt('Copy this link:', url);
