@@ -2142,6 +2142,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-tom-aarts"
  },
  {
+  "slug": "tony-greenberg",
+  "name": "Tony Greenberg",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/tony-greenberg",
+  "goes_to": "https://whatatrip.com/donors#donor-tony-greenberg"
+ },
+ {
   "slug": "trevor-christiansen",
   "name": "Trevor Christiansen",
   "kind": "donor",
