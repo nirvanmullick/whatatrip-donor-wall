@@ -1240,7 +1240,15 @@
     if ((x = t.closest('[data-skp-go]'))) { ev.preventDefault(); ev.stopPropagation(); openEvent(sk, x.getAttribute('data-skp-go')); return; }
     if ((x = t.closest('[data-skp-f]'))) {
       ev.preventDefault(); ev.stopPropagation(); filter(sk, x.getAttribute('data-skp-f'));
-      if (x.classList.contains('skp-nb')) { var bar = sk.querySelector('.skp-mh'); try { bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+      /* v20.42 (Nirvan): land so the first matching section's title shows just below everything pinned
+         (site menu, level header, the profile's name and its tabs) */
+      if (x.classList.contains('skp-nb')) {
+        var first = [].filter.call(sk.querySelectorAll('.skp-list > .skp-row'), function (r) { return r.offsetParent !== null; })[0] || sk.querySelector('.skp-mh');
+        var cd8 = sk.closest('.dw-card'), pin = parseFloat(cd8 && cd8.style.getPropertyValue('--skp-top')) || 0;
+        var hd8 = cd8 && cd8.querySelector(':scope > .dw-card-head'), sb8 = sk.querySelector('.skp-bar');
+        var cover = Math.max(pin, (parseFloat((document.getElementById('wat-dw') || document.body).style.getPropertyValue('--skr-hh')) || 58) + 50) + (hd8 ? hd8.offsetHeight : 0) + (sb8 ? sb8.offsetHeight : 0) + 16;
+        try { window.scrollTo({ top: first.getBoundingClientRect().top + window.pageYOffset - cover, behavior: 'smooth' }); } catch (e) { first.scrollIntoView(); }
+      }
       return;
     }
     if ((x = t.closest('[data-skp-ppl]'))) { ev.preventDefault(); ev.stopPropagation(); var d = x.nextElementSibling; if (d) d.hidden = !d.hidden; return; }
