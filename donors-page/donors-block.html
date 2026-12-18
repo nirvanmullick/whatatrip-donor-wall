@@ -159,7 +159,11 @@ function watDwIntroTop(w, from, src) {
   if (!watDwMotion(w)) return;
   var q = function (s) { return w.querySelector(s); };
   var img = q('.skf-head img'), h1 = q('.skf-head .skf-h1'), T = 0;
-  /* 1 -- the portrait: already in place; glide only if it is not */
+  /* 1 -- the portrait: already in place; glide only if it is not.
+     v20.50 (Nirvan, Dec 18: Rick's circle "moves over to the right and then pops back"): while the new layout is
+     still placing itself the wall is hidden and the loading portrait stays put, so there is nothing to glide to --
+     the glide flew to the OLD header's spot, visibly, and the new header then appeared back where it started. */
+  if (!w.classList.contains('skr-placed')) img = null;
   if (img && from) {
     var to = img.getBoundingClientRect();
     var off = Math.abs(from.left - to.left) + Math.abs(from.top - to.top) + Math.abs(from.width - to.width);
