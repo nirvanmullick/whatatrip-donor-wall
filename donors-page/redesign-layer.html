@@ -2135,7 +2135,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .skr-pk-l{margin:0;padding:0 0 0 20px;columns:2;column-gap:34px;font-size:15px;line-height:1.4;color:#2b2540;}
 #wat-dw .skr-pk-l li{break-inside:avoid;margin:0 0 6px;padding:0;list-style:disc;}
 #wat-dw .skr-pk-l li::marker{color:#8a7fc0;}
-#wat-dw .skr-pk-l li small{display:block;font-size:13px;color:#6b6485;line-height:1.35;margin-top:1px;}
+#wat-dw .skr-pk-l li small{display:block;font-weight:400;font-size:13px;color:#6b6485;line-height:1.35;margin-top:1px;}
 #wat-dw .skr-pk-say{margin:10px 0 0;font-size:14.5px;color:#3b3550;line-height:1.45;}
 #wat-dw .skr-pk-say a{color:#4b3f86;font-weight:600;}
 #wat-dw .skr-pk-top{margin:0 0 10px;font-size:15.5px;color:#2b2540;}
@@ -2145,9 +2145,21 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .skr-pkb-h{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6b6485;margin:0 0 10px;}
 #wat-dw .skr-pkb-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.3,.7,.2,1),opacity .3s ease;}
 #wat-dw .skr-pkb-more > div{overflow:hidden;min-height:0;}
-#wat-dw .skr-pkb.is-all .skr-pkb-more{grid-template-rows:1fr;opacity:1;}
+#wat-dw .skr-pkb.is-all .skr-pkb-more,#wat-dw .skr-pk-box.is-all .skr-pkb-more{grid-template-rows:1fr;opacity:1;}
 #wat-dw .skr-pkb-tog{display:inline-block;margin:4px 0 0;font-size:13.5px;font-weight:600;color:#5b4fa0;cursor:pointer;padding:3px 8px;margin-left:-8px;border-radius:8px;}
 #wat-dw .skr-pkb-tog:hover{background:rgba(96,78,160,.10);}
+/* v20.56: the first view is names only, beside the pictures; the full list replaces it when opened */
+#wat-dw .skr-pkb-top{display:flex;gap:24px;align-items:flex-start;}
+#wat-dw#wat-dw .skr-pkb-top > .skr-pkb-short{flex:0 1 440px;min-width:220px;columns:1;margin-top:2px;}
+#wat-dw#wat-dw .skr-pkb-top > .skr-pkb-pics{flex:0 0 240px;width:240px;max-width:none;}
+#wat-dw#wat-dw .skr-pkb-top > .skr-pkb-pics figure{flex:0 0 240px;}
+#wat-dw#wat-dw .skr-pkb-top > .skr-pkb-pics img{height:135px;}
+#wat-dw .skr-pkb.is-all .skr-pkb-top,#wat-dw .skr-pk-box.is-all .skr-pkb-top{display:none;}
+#wat-dw .skr-pkl{color:#5b4fa0;font-weight:600;cursor:pointer;}
+#wat-dw .skr-pkl:hover{text-decoration:underline;text-underline-offset:3px;}
+#wat-dw#wat-dw .skr-pk .skr-pkb-pics{margin:0;}
+#wat-dw .skr-pkb-pics figure{cursor:pointer;}
+@media (max-width:700px){#wat-dw .skr-pkb-top{display:block;}#wat-dw#wat-dw .skr-pkb .skr-pkb-pics,#wat-dw#wat-dw#wat-dw .skr-pk .skr-pkb-pics{margin-top:12px;}#wat-dw#wat-dw .skr-pkb-pics figure{flex-basis:60%;}#wat-dw#wat-dw .skr-pkb-pics img{height:110px;}}
 @media (max-width:700px){#wat-dw .skr-pkb{margin:14px 0 4px;padding:14px 16px 10px;}}
 #wat-dw .skr-pk .skr-eppics{display:flex !important;gap:10px;margin:12px 0 0;}
 #wat-dw .skr-pk .skr-eppics figure{flex:0 1 180px;margin:0;}
@@ -2191,7 +2203,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 @media (max-width:700px){#skp-mod .skp-mthumbs img{width:30%;height:64px;}}
 /* v20.54: teal community links darkened for readability */
 #wat-dw .dw-matchlink,#wat-dw .dw-hostinfo,#wat-dw .skf-comm-more.skf-comm-cred{color:#3a7390 !important;}
-#wat-dw .skr-pkb .skr-pkb-pics{display:flex !important;gap:10px;margin:14px 0 0;max-width:none;}
+#wat-dw .skr-pkb .skr-pkb-pics,#wat-dw .skr-pk-box .skr-pkb-pics{display:flex !important;gap:10px;margin:0;max-width:none;flex:0 0 auto;}
 #wat-dw .skr-pkb .skr-pkb-pics figure{flex:0 1 180px;margin:0;cursor:pointer;}
 #wat-dw .skr-pkb .skr-pkb-pics img{width:100%;height:96px;object-fit:cover;border-radius:10px;display:block;}
 #wat-dw .skr-pkb .skr-pkb-pics figcaption{font-size:12.5px;color:#5a5373;margin-top:4px;line-height:1.3;}
@@ -2221,11 +2233,37 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     '$500K+': 'Donors of $500,000 or more receive an <b>Executive Producer</b> credit in the film\u2019s title sequence, along with optional additional perks that could include:',
     '$250K+': 'Donors of $250,000 or more receive a <b>Co-Executive Producer</b> credit in the film\u2019s title sequence, along with optional additional perks that could include:'
   };
-  var TAX = 'Some perks are limited and subject to availability. Donations are tax deductible minus the fair market value of any perks received.';
+  /* v20.56 (Nirvan, Dec 19: "Get rid of the part that says some perks are limited and subject to availability") */
+  var TAX = 'Donations are tax deductible minus the fair market value of any perks received.';
+  /* v20.56 (Nirvan, Dec 19): perk names only, no descriptions on the first view; a perk that has its own pop-up is a link to it */
+  function pkName(x) { var pc = window.skfPerkPic && window.skfPerkPic(x[0]);
+    return pc ? '<span class="skr-pkl" role="button" tabindex="0" data-pi="' + pc.i + '">' + esc(x[0]) + ' \u203a</span>' : esc(x[0]); }
+  /* v20.56 (Nirvan, Dec 19): every level's perks the same calm way -- a few of the bigger perks by name (the ones this
+     level adds), each a link to its pop-up where it has one; ONE picture per level (it stands in for that perk's name);
+     "Read more about all the perks" swaps in the full list with the details. */
+  function lowerSet(tiers) { var b = {}; tiers.forEach(function (u) { itemsOf(u.querySelectorAll(':scope > .skf-lvlpk .skf-pk-l > li')).forEach(function (x) { b[x[0].toLowerCase()] = 1; }); }); return b; }
+  function pickPic(it, prefer) {
+    var best = null;
+    it.forEach(function (x) { if (/donor wall/i.test(x[0])) return; var pc = window.skfPerkPic(x[0]); if (!pc) return;
+      var rank = prefer && prefer.test(x[0]) ? 0 : /credit/i.test(x[0]) ? 2 : 1;
+      if (!best || rank < best.rank) best = { x: x, pc: pc, rank: rank }; });
+    return best;
+  }
+  function perksBody(it, below, pic) {
+    var rest = it.filter(function (x) { return !pic || x !== pic.x; });
+    /* the top three are written best-first, so their first few lead; a level with names leads with what it adds */
+    var short = rest.filter(function (x) { return !below || !below[x[0].toLowerCase()]; }).slice(0, 4);
+    rest.forEach(function (x) { if (short.length < 3 && short.indexOf(x) < 0) short.push(x); });
+    var full = function (x) { return '<li>' + pkName(x) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; };
+    return '<div class="skr-pkb-top"><ul class="skr-pk-l skr-pkb-short">' + short.map(function (x) { return '<li>' + pkName(x) + '</li>'; }).join('') + '</ul>' +
+      (pic ? '<div class="skr-eppics skr-pkb-pics"><figure data-pi="' + pic.pc.i + '"><img loading="lazy" alt="" src="' + esc(pic.pc.u) + '"><figcaption>' + esc(pic.x[0]) + ' \u203a</figcaption></figure></div>' : '') + '</div>' +
+      '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.map(full).join('') + '</ul></div></div><span class="skr-pkb-tog" role="button" tabindex="0">Read more about all the perks</span>';
+  }
   function panel(items, intro) {
     var d = document.createElement('div'); d.className = 'skr-pk';
-    d.innerHTML = '<div class="skr-pk-in"><div class="skr-pk-box"><p class="skr-pk-say skr-pk-top"></p><p class="skr-pk-intro">' + intro + '</p><ul class="skr-pk-l">' +
-      items.map(function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; }).join('') + '</ul><p class="skr-pk-tax">' + TAX + '</p></div></div>';
+    d.innerHTML = '<div class="skr-pk-in"><div class="skr-pk-box"><p class="skr-pk-say skr-pk-top"></p><p class="skr-pk-intro">' + intro + '</p>' +
+      perksBody(items, null, pickPic(items, /therap|guided/i)) + '<p class="skr-pk-tax">' + TAX + '</p></div></div>';
+    d.querySelector('.skr-pk-box').classList.add('skr-pkb-like');
     return d;
   }
   function seeBtn() { var s = document.createElement('span'); s.className = 'skp-seeperks'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.innerHTML = '<span class="skp-sp-l">See all perks \u203a</span><span class="skp-sp-s">Perks</span>'; return s; }
@@ -2238,23 +2276,19 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       var bd = t.querySelector(':scope > .dw-tier-body'); if (!bd) return;
       var have = t.querySelector('.skr-pkb'), ls = t.querySelector('.skf-lvlsum.skf-lvlsum-own');
       if (have) { if (ls && have.previousElementSibling !== ls) ls.after(have); return; }
-      var lis = t.querySelectorAll(':scope > .skf-lvlpk .skf-pk-l > li'); if (!lis.length) return;
-      var it = itemsOf(lis), FEW = 4;
-      var li = function (x) { return '<li>' + esc(x[0]) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; };
+      var lis = t.querySelectorAll(':scope > .skf-lvlpk .skf-pk-l > li'); if (!lis.length || !window.skfPerkPic) return;
+      /* v20.56 (Nirvan, Dec 19: "way too busy"): a few of the bigger perks by name only (the ones this level adds),
+         each a link to its pop-up where it has one; a perk with a pop-up picture (the week in Arcturus) shows as that
+         picture instead of also being listed; no picture of the film credit; "Read more about all the perks" opens the
+         full list with the details. */
+      var it = itemsOf(lis), tiers = [].slice.call(root.querySelectorAll('.dw-tier:not(.sk-ep)'));
+      var below = lowerSet(tiers.slice(tiers.indexOf(t) + 1));
       var amt = (t.querySelector('.dw-tier-amt') || {}).textContent || '', cr = (t.querySelector('.dw-tier-credit') || {}).textContent || '';
       var d = document.createElement('div'); d.className = 'skr-pkb';
-      d.innerHTML = '<div class="skr-pkb-h"></div><ul class="skr-pk-l">' + it.slice(0, FEW).map(li).join('') + '</ul>' +
-        (it.length > FEW ? '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.slice(FEW).map(li).join('') + '</ul></div></div><span class="skr-pkb-tog" role="button" tabindex="0">See all ' + it.length + ' perks</span>' : '') + '<p class="skr-pk-tax">' + TAX + '</p>';
-      d._it = it;
+      d.innerHTML = '<div class="skr-pkb-h"></div>' + perksBody(it, below, pickPic(it, /arcturus|therap|guided/i)) + '<p class="skr-pk-tax">' + TAX + '</p>';
+      d._it = it; d._pics = 1;
       d.querySelector('.skr-pkb-h').textContent = amt.replace(/\s+/g, '') + ' ' + cr.replace(/\s+/g, ' ').trim() + ' perks';
       d._n = it.length; if (ls) ls.after(d); else bd.appendChild(d);
-    });
-    /* v20.54 (Nirvan): a perk that has its own pop-up (the week in Arcturus, the film credit) shows its picture; tap opens it */
-    if (window.skfPerkPic) [].forEach.call(root.querySelectorAll('.skr-pkb'), function (d) {
-      if (d._pics || !d._it) return; d._pics = 1;
-      var seen = {}, figs = [];
-      d._it.forEach(function (x) { if (/donor wall/i.test(x[0])) return; var pc = window.skfPerkPic(x[0]); if (pc && !seen[pc.i]) { seen[pc.i] = 1; figs.push('<figure data-pi="' + pc.i + '"><img loading="lazy" alt="" src="' + esc(pc.u) + '"><figcaption>' + esc(x[0]) + '</figcaption></figure>'); } });
-      if (figs.length) { var fs = document.createElement('div'); fs.className = 'skr-eppics skr-pkb-pics'; fs.innerHTML = figs.join(''); d.insertBefore(fs, d.querySelector('.skr-pk-tax')); }
     });
     [].forEach.call(root.querySelectorAll('.dw-tier.sk-ep .sk-eprow'), function (row) {
       var h = row.querySelector(':scope > .sk-eph'); if (!h) return;
@@ -2264,14 +2298,13 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
       var pics = row.querySelector(':scope > .skr-eppics'), say = row.querySelector('.skf-lvlsum-say');
       var have = row.querySelector(':scope > .skr-pk');
       if (!have) {
-        var lis = row.querySelectorAll('.sk-epb li'); if (!lis.length) return;
+        var lis = row.querySelectorAll('.sk-epb li'); if (!lis.length || !window.skfPerkPic) return;
         var amt = ((hm && hm.querySelector('b')) || {}).textContent || '';
         have = panel(itemsOf(lis), CREDIT[amt.replace(/\s+/g, '')] || '');
         h.parentNode.insertBefore(have, h.nextSibling);
       }
       /* the pictures and the funding line can arrive after the panel was built */
       var tax = have.querySelector('.skr-pk-tax'), top = have.querySelector('.skr-pk-top');
-      if (pics && !have.querySelector('.skr-eppics')) tax.parentNode.insertBefore(pics.cloneNode(true), tax);
       if (say && top.innerHTML !== say.innerHTML) top.innerHTML = say.innerHTML;
     });
   }
@@ -2284,7 +2317,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     var h = row.querySelector(':scope > .sk-eph'); if (h) h.setAttribute('aria-expanded', row.classList.contains('skr-pkon') ? 'true' : 'false');
     return true;
   };
-  function showAll(d, on) { d.classList.toggle('is-all', on); var g = d.querySelector('.skr-pkb-tog'); if (g) g.textContent = on ? 'Show fewer' : 'See all ' + d._n + ' perks'; }
+  function showAll(d, on) { d.classList.toggle('is-all', on); var g = d.querySelector('.skr-pkb-tog'); if (g) g.textContent = on ? 'Show fewer' : 'Read more about all the perks'; }
   window.dwPerksPop = function (tier) {
     if (!tier) return false; if (tier.classList.contains('sk-ep')) return true; paintPk();
     var d = tier.querySelector(':scope > .dw-tier-body > .skr-pkb'); if (!d) return false;
@@ -2293,8 +2326,16 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     return true;
   };
   document.addEventListener('click', function (ev) {
+    var k = ev.target.closest && ev.target.closest('#wat-dw .skr-pkl[data-pi]'); if (!k) return;
+    ev.preventDefault(); ev.stopPropagation(); if (window.skfOpenPerkI) window.skfOpenPerkI(+k.getAttribute('data-pi'));
+  }, true);
+  document.addEventListener('keydown', function (ev) {
+    var k = ev.target.closest && ev.target.closest('#wat-dw .skr-pkl[data-pi], #wat-dw .skr-pkb-tog'); if (!k || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+    ev.preventDefault(); k.click();
+  }, true);
+  document.addEventListener('click', function (ev) {
     var g = ev.target.closest && ev.target.closest('#wat-dw .skr-pkb-tog'); if (!g) return;
-    ev.stopPropagation(); var d = g.closest('.skr-pkb'); showAll(d, !d.classList.contains('is-all'));
+    ev.stopPropagation(); var d = g.closest('.skr-pkb, .skr-pk-box'); showAll(d, !d.classList.contains('is-all'));
   }, true);
   document.addEventListener('click', function (ev) {
     var t = ev.target;
