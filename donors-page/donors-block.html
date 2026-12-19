@@ -34015,6 +34015,12 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw .skr-pkl:hover{text-decoration:underline;text-underline-offset:3px;}
 #wat-dw#wat-dw .skr-pk .skr-pkb-pics{margin:0;}
 #wat-dw .skr-pkb-pics figure{cursor:pointer;}
+/* v20.57: the site's own button shapes -- outlined (as "More Ways to Help") and solid purple (as Donate), 12px corners */
+#wat-dw .skr-pkb-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;}
+#wat-dw#wat-dw .skr-pkb-btn{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:9px 18px;border-radius:12px;font:600 14.5px/1.2 "Source Sans Pro","Source Sans 3",-apple-system,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:transparent;color:#2b2540;border:1px solid rgba(97,82,160,.35);box-shadow:none;}
+#wat-dw#wat-dw .skr-pkb-btn:hover{background:rgba(97,82,160,.10);text-decoration:none;}
+#wat-dw#wat-dw .skr-pkb-btn-solid{background:#6152a0;color:#fff;border-color:#6152a0;}
+#wat-dw#wat-dw .skr-pkb-btn-solid:hover{background:#54468f;color:#fff;}
 @media (max-width:700px){#wat-dw .skr-pkb-top{display:block;}#wat-dw#wat-dw .skr-pkb .skr-pkb-pics,#wat-dw#wat-dw#wat-dw .skr-pk .skr-pkb-pics{margin-top:12px;}#wat-dw#wat-dw .skr-pkb-pics figure{flex-basis:60%;}#wat-dw#wat-dw .skr-pkb-pics img{height:110px;}}
 @media (max-width:700px){#wat-dw .skr-pkb{margin:14px 0 4px;padding:14px 16px 10px;}}
 #wat-dw .skr-pk .skr-eppics{display:flex !important;gap:10px;margin:12px 0 0;}
@@ -34108,12 +34114,16 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   function perksBody(it, below, pic) {
     var rest = it.filter(function (x) { return !pic || x !== pic.x; });
     /* the top three are written best-first, so their first few lead; a level with names leads with what it adds */
-    var short = rest.filter(function (x) { return !below || !below[x[0].toLowerCase()]; }).slice(0, 4);
-    rest.forEach(function (x) { if (short.length < 3 && short.indexOf(x) < 0) short.push(x); });
+    /* v20.57 (Nirvan, Dec 19): beside a picture, enough names to stand as tall as it (six); without one, four */
+    var FEW = pic ? 6 : 4;
+    var short = rest.filter(function (x) { return !below || !below[x[0].toLowerCase()]; }).slice(0, FEW);
+    rest.forEach(function (x) { if (short.length < FEW && short.indexOf(x) < 0) short.push(x); });
+    /* nothing more to see (every perk already named, none with details): no View All Perks */
+    var more = it.length > short.length + (pic ? 1 : 0) || it.some(function (x) { return !!x[1]; });
     var full = function (x) { return '<li>' + pkName(x) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; };
     return '<div class="skr-pkb-top"><ul class="skr-pk-l skr-pkb-short">' + short.map(function (x) { return '<li>' + pkName(x) + '</li>'; }).join('') + '</ul>' +
       (pic ? '<div class="skr-eppics skr-pkb-pics"><figure data-pi="' + pic.pc.i + '"><img loading="lazy" alt="" src="' + esc(pic.pc.u) + '"><figcaption>' + esc(pic.x[0]) + ' \u203a</figcaption></figure></div>' : '') + '</div>' +
-      '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.map(full).join('') + '</ul></div></div><span class="skr-pkb-tog" role="button" tabindex="0">Read more about all the perks</span>';
+      '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.map(full).join('') + '</ul></div></div><div class="skr-pkb-btns">' + (more ? '<button type="button" class="skr-pkb-tog skr-pkb-btn">View All Perks</button>' : '') + '<a class="skr-pkb-btn skr-pkb-btn-solid" href="/contact">Contact Us</a></div>';
   }
   function panel(items, intro) {
     var d = document.createElement('div'); d.className = 'skr-pk';
@@ -34173,7 +34183,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     var h = row.querySelector(':scope > .sk-eph'); if (h) h.setAttribute('aria-expanded', row.classList.contains('skr-pkon') ? 'true' : 'false');
     return true;
   };
-  function showAll(d, on) { d.classList.toggle('is-all', on); var g = d.querySelector('.skr-pkb-tog'); if (g) g.textContent = on ? 'Show fewer' : 'Read more about all the perks'; }
+  function showAll(d, on) { d.classList.toggle('is-all', on); var g = d.querySelector('.skr-pkb-tog'); if (g) g.textContent = on ? 'Show Fewer' : 'View All Perks'; }
   window.dwPerksPop = function (tier) {
     if (!tier) return false; if (tier.classList.contains('sk-ep')) return true; paintPk();
     var d = tier.querySelector(':scope > .dw-tier-body > .skr-pkb'); if (!d) return false;
