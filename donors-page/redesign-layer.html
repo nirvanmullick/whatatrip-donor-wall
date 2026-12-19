@@ -2165,6 +2165,20 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 #wat-dw#wat-dw .skr-pkb-btn:hover{background:rgba(97,82,160,.10);text-decoration:none;}
 #wat-dw#wat-dw .skr-pkb-btn-solid{background:#6152a0;color:#fff;border-color:#6152a0;}
 #wat-dw#wat-dw .skr-pkb-btn-solid:hover{background:#54468f;color:#fff;}
+@media (min-width:701px){#wat-dw#wat-dw .skr-pkb-onlym{display:none;}}
+/* v20.58 (Nirvan, Dec 19, phone): three perk names, then View All Perks */
+@media (max-width:700px){#wat-dw#wat-dw .skr-pkb-short > li:nth-child(n+4){display:none;}}
+@media (max-width:760px){
+  /* no settings gear on phones */
+  #wat-dw#wat-dw .dw-tier-head .dw-sortwrap{display:none !important;}
+  /* only the site menu and the level header stay pinned -- the wall's own title bar scrolls away, so it no longer sits
+     over the level header and cuts it off */
+  #wat-dw#wat-dw.dw-skin .dw-pin,#wat-dw#wat-dw .dw-pin{position:relative !important;top:auto !important;}
+  /* the pinned level header's band reaches both edges of the screen, so names scrolling under it never show beside it */
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head{box-shadow:-40px 0 0 0 #ece7f7,40px 0 0 0 #ece7f7,0 1px 0 rgba(27,21,38,.17) !important;}
+  /* an open profile takes the whole width of the screen */
+  #wat-dw#wat-dw .dw-tier:not(.sk-ep) .dw-grid > .dw-card.is-open{margin-left:-14px !important;margin-right:-14px !important;width:auto !important;max-width:none !important;border-radius:0 !important;}
+}
 @media (max-width:700px){#wat-dw .skr-pkb-top{display:block;}#wat-dw#wat-dw .skr-pkb .skr-pkb-pics,#wat-dw#wat-dw#wat-dw .skr-pk .skr-pkb-pics{margin-top:12px;}#wat-dw#wat-dw .skr-pkb-pics figure{flex-basis:60%;}#wat-dw#wat-dw .skr-pkb-pics img{height:110px;}}
 @media (max-width:700px){#wat-dw .skr-pkb{margin:14px 0 4px;padding:14px 16px 10px;}}
 #wat-dw .skr-pk .skr-eppics{display:flex !important;gap:10px;margin:12px 0 0;}
@@ -2264,10 +2278,12 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
     rest.forEach(function (x) { if (short.length < FEW && short.indexOf(x) < 0) short.push(x); });
     /* nothing more to see (every perk already named, none with details): no View All Perks */
     var more = it.length > short.length + (pic ? 1 : 0) || it.some(function (x) { return !!x[1]; });
+    /* v20.58 (Nirvan, Dec 19): a phone shows only the first three names, so it always offers View All Perks */
+    var moreM = !more && short.length > 3;
     var full = function (x) { return '<li>' + pkName(x) + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</li>'; };
     return '<div class="skr-pkb-top"><ul class="skr-pk-l skr-pkb-short">' + short.map(function (x) { return '<li>' + pkName(x) + '</li>'; }).join('') + '</ul>' +
       (pic ? '<div class="skr-eppics skr-pkb-pics"><figure data-pi="' + pic.pc.i + '"><img loading="lazy" alt="" src="' + esc(pic.pc.u) + '"><figcaption>' + esc(pic.x[0]) + ' \u203a</figcaption></figure></div>' : '') + '</div>' +
-      '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.map(full).join('') + '</ul></div></div><div class="skr-pkb-btns">' + (more ? '<button type="button" class="skr-pkb-tog skr-pkb-btn">View All Perks</button>' : '') + '<a class="skr-pkb-btn skr-pkb-btn-solid" href="/contact">Contact Us</a></div>';
+      '<div class="skr-pkb-more"><div><ul class="skr-pk-l">' + it.map(full).join('') + '</ul></div></div><div class="skr-pkb-btns">' + (more || moreM ? '<button type="button" class="skr-pkb-tog skr-pkb-btn' + (more ? '' : ' skr-pkb-onlym') + '">View All Perks</button>' : '') + '<a class="skr-pkb-btn skr-pkb-btn-solid" href="/contact">Contact Us</a></div>';
   }
   function panel(items, intro) {
     var d = document.createElement('div'); d.className = 'skr-pk';
@@ -2388,9 +2404,28 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
 /* v20.54 (Nirvan, Dec 18): each level's names start where its title starts ("Special Thanks"). Measured once per width. */
 (function () {
   var key = '';
+  /* v20.58 (Nirvan, Dec 19, phone): "names and profile pictures ... further over to the left. Leave a little bit of a gap
+     so that the pictures aren't all the way against the screen, but you don't need to indent them". Every open level's
+     names start 14px from the screen's edge and run to 14px from the other. */
+  var EDGE = 14;
+  function alignPhone(root, k) {
+    [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep)'), function (t) {
+      if (t.dataset.open !== '1') return;
+      var g = t.querySelector(':scope > .dw-tier-body > .dw-grid, :scope > .dw-tier-body > .dw-chips'); if (!g || g._alK === k) return;
+      if (g.style.paddingLeft) g.style.paddingLeft = '';
+      var L = Infinity;
+      [].forEach.call(g.querySelectorAll(':scope > * .dw-av, :scope > * .dw-lname, :scope > .dw-chip'), function (n) { if (n.getClientRects().length) L = Math.min(L, n.getBoundingClientRect().left); });
+      if (L === Infinity) return;
+      var gr = g.getBoundingClientRect(), ml = parseFloat(g.style.marginLeft) || 0, mr = parseFloat(g.style.marginRight) || 0;
+      ml -= Math.round(L - EDGE); mr -= Math.round(innerWidth - EDGE - gr.right);
+      g.style.marginLeft = ml + 'px'; g.style.marginRight = mr + 'px'; g._alK = k;
+    });
+  }
   function align() {
     var root = document.getElementById('wat-dw'); if (!root || !root.classList.contains('skr-placed')) return;
     var k = innerWidth + '|' + (document.fonts ? document.fonts.status : '');
+    if (innerWidth <= 760) { alignPhone(root, k); return; }
+    [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep) > .dw-tier-body > .dw-grid, .dw-tier:not(.sk-ep) > .dw-tier-body > .dw-chips'), function (g) { if (g.style.marginLeft) { g.style.marginLeft = ''; g.style.marginRight = ''; g._alK = ''; } });
     var tiers = root.querySelectorAll('.dw-tier:not(.sk-ep)'); if (!tiers.length) return;
     var reads = [];
     [].forEach.call(tiers, function (t) {
