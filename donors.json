@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T23:45:16.675Z",
+  "updated": "2026-12-19T08:42:19.233Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -24,7 +24,7 @@
       "name": "Marsha Rosenbaum",
       "anonymous": false,
       "amount": 2500,
-      "time": "4 days ago",
+      "time": "5 days ago",
       "matched": true
     },
     {
@@ -42,7 +42,7 @@
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "1 week ago",
+      "time": "2 weeks ago",
       "matched": true
     },
     {
@@ -936,7 +936,7 @@
       "name": "Laura Lochraine",
       "anonymous": false,
       "amount": 3000,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": false
     },
     {
