@@ -2176,6 +2176,23 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   #wat-dw#wat-dw.dw-skin .dw-pin,#wat-dw#wat-dw .dw-pin{position:relative !important;top:auto !important;}
   /* the pinned level header's band reaches both edges of the screen, so names scrolling under it never show beside it */
   #wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head{box-shadow:-40px 0 0 0 #ece7f7,40px 0 0 0 #ece7f7,0 1px 0 rgba(27,21,38,.17) !important;}
+  /* v20.58 (Nirvan, Dec 19): each level's name on ONE line ("Made Possible By", "Special Thanks", "Contributing Producer"),
+     and the amount moved over to the left to make room for it */
+  #wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head,#wat-dw#wat-dw#wat-dw .dw-tier.sk-ep .sk-eprow > .sk-eph{margin-left:-20px !important;margin-right:-20px !important;width:auto !important;position:sticky;padding-bottom:26px !important;}
+  /* the line between levels runs the header's full width, from the amount to the chevron */
+  #wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep),#wat-dw#wat-dw#wat-dw .sk-eprow{border-top-color:transparent !important;}
+  #wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head,#wat-dw#wat-dw#wat-dw .sk-eprow > .sk-eph{border-top:1px solid rgba(27,21,38,.46) !important;}
+  #wat-dw#wat-dw#wat-dw .dw-tier.sk-ep .sk-eprow > .sk-eph{position:relative;width:calc(100% + 40px) !important;max-width:none !important;}
+  #wat-dw#wat-dw#wat-dw#wat-dw .sk-eph .skf-hm > b{margin-right:10px !important;}
+  #wat-dw#wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-credit,#wat-dw#wat-dw#wat-dw#wat-dw .sk-eph .skf-hm > span:not(.skr-hc){letter-spacing:.05em !important;}
+  /* "Perks" steps down under the amount, so the name has the whole line */
+  #wat-dw#wat-dw#wat-dw .dw-tier-head .skp-seeperks,#wat-dw#wat-dw#wat-dw .sk-eph .skp-seeperks{position:absolute !important;left:6px !important;bottom:5px !important;right:auto !important;top:auto !important;margin:0 !important;transform:none !important;}
+  #wat-dw#wat-dw .dw-tier-head,#wat-dw#wat-dw .dw-tier-head > *,#wat-dw#wat-dw .dw-tier-head .dw-tier-toggle,#wat-dw#wat-dw .sk-eph,#wat-dw#wat-dw .sk-eph > *{min-width:0 !important;}
+  /* the name keeps its own width so the wall's phone fitting can see when it is too long, and steps its size down */
+  #wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-credit{flex:0 0 auto !important;overflow:visible !important;text-overflow:clip !important;}
+  #wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head,#wat-dw#wat-dw#wat-dw .sk-eprow > .sk-eph{overflow:clip !important;}
+  #wat-dw#wat-dw#wat-dw .dw-tier-head .dw-tier-amt,#wat-dw#wat-dw#wat-dw .sk-eph .skf-hm > b{width:4em !important;min-width:4em !important;flex:0 0 4em !important;text-align:left !important;margin-right:6px !important;}
+  #wat-dw#wat-dw#wat-dw .dw-tier:not(.sk-ep) > .dw-tier-head .dw-tier-credit,#wat-dw#wat-dw#wat-dw .sk-eph .skf-hm > span:not(.skr-hc){white-space:nowrap !important;}
   /* an open profile takes the whole width of the screen */
   #wat-dw#wat-dw .dw-tier:not(.sk-ep) .dw-grid > .dw-card.is-open{margin-left:-14px !important;margin-right:-14px !important;width:auto !important;max-width:none !important;border-radius:0 !important;}
 }
@@ -2424,7 +2441,7 @@ body #header{position:fixed !important;top:0;left:0;right:0;background:rgb(111,1
   function align() {
     var root = document.getElementById('wat-dw'); if (!root || !root.classList.contains('skr-placed')) return;
     var k = innerWidth + '|' + (document.fonts ? document.fonts.status : '');
-    if (innerWidth <= 760) { alignPhone(root, k); return; }
+    if (innerWidth <= 760) { alignPhone(root, k); if (window.dwFitPhoneHeads && root._fitK !== k) { root._fitK = k; window.dwFitPhoneHeads(); } return; }
     [].forEach.call(root.querySelectorAll('.dw-tier:not(.sk-ep) > .dw-tier-body > .dw-grid, .dw-tier:not(.sk-ep) > .dw-tier-body > .dw-chips'), function (g) { if (g.style.marginLeft) { g.style.marginLeft = ''; g.style.marginRight = ''; g._alK = ''; } });
     var tiers = root.querySelectorAll('.dw-tier:not(.sk-ep)'); if (!tiers.length) return;
     var reads = [];
