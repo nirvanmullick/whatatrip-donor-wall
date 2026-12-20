@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T20:11:04.615Z",
+  "updated": "2026-12-20T23:42:22.213Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -78,7 +78,7 @@
       "name": "Dr. Ioana Bina & James Ehrhart",
       "anonymous": false,
       "amount": 25000,
-      "time": "4 weeks ago",
+      "time": "1 month ago",
       "matched": false
     },
     {
@@ -908,7 +908,7 @@
       "name": "Mary Dohrmann",
       "anonymous": false,
       "amount": 500,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "comment": "This is Ray and Mary- thrilled to help this film!",
       "matched": true
     },
