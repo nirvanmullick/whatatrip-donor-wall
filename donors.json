@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T15:50:10.977Z",
+  "updated": "2026-12-22T21:08:07.327Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -861,7 +861,7 @@
       "name": "Mary Dohrmann",
       "anonymous": false,
       "amount": 50,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "comment": "the last bit to make the goal!",
       "matched": true
     },
@@ -871,7 +871,7 @@
       "name": "Eva Dillon",
       "anonymous": false,
       "amount": 5000,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": true
     },
     {
@@ -880,7 +880,7 @@
       "name": "Thomas Waltcher",
       "anonymous": false,
       "amount": 250,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": true
     },
     {
