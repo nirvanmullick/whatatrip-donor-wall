@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T08:05:55.844Z",
+  "updated": "2026-12-22T15:50:10.977Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "George McCulloch",
       "anonymous": false,
       "amount": 5000,
-      "time": "5 days ago",
+      "time": "6 days ago",
       "matched": true
     },
     {
@@ -809,7 +809,7 @@
       "name": "Hari Mohanan",
       "anonymous": false,
       "amount": 10,
-      "time": "3 months ago",
+      "time": "4 months ago",
       "matched": false
     },
     {
