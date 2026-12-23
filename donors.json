@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T21:08:07.327Z",
+  "updated": "2026-12-23T01:29:10.016Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -844,7 +844,7 @@
       "name": "Tiffany Rochelle",
       "anonymous": false,
       "amount": 500,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": true
     },
     {
@@ -852,7 +852,7 @@
       "ts": "2026-08-07T17:32:29.002-07:00",
       "anonymous": true,
       "amount": 250,
-      "time": "4 months ago",
+      "time": "5 months ago",
       "matched": true
     },
     {
