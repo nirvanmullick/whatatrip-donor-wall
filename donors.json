@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:20:15.113Z",
+  "updated": "2026-12-26T22:10:08.201Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -132,7 +132,7 @@
       "name": "Alexa Albert",
       "anonymous": false,
       "amount": 5000,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
