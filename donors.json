@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:16:11.677Z",
+  "updated": "2026-12-26T13:28:22.604Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -33,7 +33,7 @@
       "name": "Thomas Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "2 weeks ago",
+      "time": "3 weeks ago",
       "matched": true
     },
     {
