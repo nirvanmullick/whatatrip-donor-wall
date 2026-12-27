@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T22:10:08.201Z",
+  "updated": "2026-12-27T01:41:51.245Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -599,7 +599,7 @@
       "name": "Douglas Frey",
       "anonymous": false,
       "amount": 100,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
