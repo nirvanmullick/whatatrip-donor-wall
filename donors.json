@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T11:12:35.342Z",
+  "updated": "2026-12-28T20:07:38.562Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -114,7 +114,7 @@
       "name": "David Roth",
       "anonymous": false,
       "amount": 15000,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
