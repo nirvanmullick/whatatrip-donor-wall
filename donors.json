@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T02:59:19.681Z",
+  "updated": "2026-12-28T11:12:35.342Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -60,7 +60,7 @@
       "name": "Aine Corrigan",
       "anonymous": false,
       "amount": 500,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
@@ -530,7 +530,7 @@
       "name": "RACHEL DRATCH",
       "anonymous": false,
       "amount": 5000,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
