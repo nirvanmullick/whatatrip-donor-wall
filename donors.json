@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T23:19:54.921Z",
+  "updated": "2026-12-28T02:59:19.681Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -538,7 +538,7 @@
       "ts": "2026-10-12T15:05:38.207-07:00",
       "anonymous": true,
       "amount": 50,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
