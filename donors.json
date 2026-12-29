@@ -1,14 +1,23 @@
 {
-  "updated": "2026-12-29T17:22:07.146Z",
-  "count": 106,
+  "updated": "2026-12-29T20:14:19.865Z",
+  "count": 107,
   "source": "pledge-json-v2",
   "totals": {
-    "raised": 160709,
-    "raised_with_matching": 275204,
+    "raised": 165709,
+    "raised_with_matching": 280204,
     "goal": 500000,
-    "donors": 106
+    "donors": 107
   },
   "donors": [
+    {
+      "id": 35057705,
+      "ts": "2026-12-29T09:36:34.615-08:00",
+      "name": "Craig Clemens and Sarah Anne Stewart",
+      "anonymous": false,
+      "amount": 5000,
+      "time": "3 hours ago",
+      "matched": false
+    },
     {
       "id": 34882046,
       "ts": "2026-12-16T19:15:45.802-08:00",
@@ -466,7 +475,7 @@
       "name": "Kayla Soibelman",
       "anonymous": false,
       "amount": 111,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {

@@ -791,6 +791,13 @@
   "goes_to": "https://whatatrip.com/donors#donor-courtney-barnes"
  },
  {
+  "slug": "craig-clemens-and-sarah-anne-stewart",
+  "name": "Craig Clemens and Sarah Anne Stewart",
+  "kind": "donor",
+  "url": "https://credits.whatatrip.com/craig-clemens-and-sarah-anne-stewart",
+  "goes_to": "https://whatatrip.com/donors#donor-craig-clemens-and-sarah-anne-stewart"
+ },
+ {
   "slug": "daisy-pommer",
   "name": "Daisy Pommer",
   "kind": "donor",

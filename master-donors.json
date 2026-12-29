@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-18T16:45:07.427Z",
- "count": 333,
+ "updated": "2026-12-29T20:14:19.917Z",
+ "count": 334,
  "gifts": [
+  {
+   "date": "2026-12-29T09:36:34.615-08:00",
+   "name": "Craig Clemens and Sarah Anne Stewart",
+   "name_on_record": "Craig Clemens and Sarah Anne Stewart",
+   "amount": 5000,
+   "source": "pledge",
+   "anonymous": false,
+   "matched": false,
+   "pledge_id": 35057705,
+   "via": "",
+   "comment": "",
+   "added_by": "automatic (Pledge)"
+  },
   {
    "date": "2026-12-16T19:15:45.802-08:00",
    "name": "George McCulloch",
