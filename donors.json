@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T20:07:38.562Z",
+  "updated": "2026-12-29T03:58:57.802Z",
   "count": 106,
   "source": "pledge-json-v2",
   "totals": {
@@ -51,7 +51,7 @@
       "name": "Tom Aarts",
       "anonymous": false,
       "amount": 1000,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
@@ -484,7 +484,7 @@
       "name": "Sarah Gordon",
       "anonymous": false,
       "amount": 111,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
@@ -493,7 +493,7 @@
       "name": "Jonelle Toothman",
       "anonymous": false,
       "amount": 1000,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
@@ -502,7 +502,7 @@
       "name": "Courtney Barnes",
       "anonymous": false,
       "amount": 111,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
@@ -511,7 +511,7 @@
       "name": "Jonelle Toothman",
       "anonymous": false,
       "amount": 500,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
@@ -520,7 +520,7 @@
       "name": "LauraLe Wunsch",
       "anonymous": false,
       "amount": 100,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "comment": "Thanks for sharing at the Portal! I'd love to be on the WhatsApp Group. All the best, and see you again soon! \nLL  / LauraLe(e) <3",
       "matched": true
     },
