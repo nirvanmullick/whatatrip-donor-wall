@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T01:23:59.374Z",
+  "updated": "2026-12-30T08:34:22.947Z",
   "count": 107,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Craig Clemens and Sarah Anne Stewart",
       "anonymous": false,
       "amount": 5000,
-      "time": "8 hours ago",
+      "time": "15 hours ago",
       "matched": false
     },
     {
@@ -114,7 +114,7 @@
       "name": "Zhana Vrangalova",
       "anonymous": false,
       "amount": 100,
-      "time": "1 month ago",
+      "time": "2 months ago",
       "matched": true
     },
     {
