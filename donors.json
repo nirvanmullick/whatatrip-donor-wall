@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T17:18:06.389Z",
+  "updated": "2026-12-31T23:44:54.136Z",
   "count": 107,
   "source": "pledge-json-v2",
   "totals": {
@@ -332,7 +332,7 @@
       "name": "Jennifer Benetato",
       "anonymous": false,
       "amount": 108,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
