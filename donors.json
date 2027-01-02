@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T01:43:51.164Z",
+  "updated": "2027-01-02T08:35:21.114Z",
   "count": 107,
   "source": "pledge-json-v2",
   "totals": {
@@ -15,7 +15,7 @@
       "name": "Craig Clemens and Sarah Anne Stewart",
       "anonymous": false,
       "amount": 5000,
-      "time": "3 days ago",
+      "time": "4 days ago",
       "matched": false
     },
     {
@@ -51,7 +51,7 @@
       "name": "Dana Ullerich",
       "anonymous": false,
       "amount": 5000,
-      "time": "3 weeks ago",
+      "time": "4 weeks ago",
       "matched": true
     },
     {
@@ -305,7 +305,7 @@
       "name": "Linda Goldstein",
       "anonymous": false,
       "amount": 2500,
-      "time": "2 months ago",
+      "time": "3 months ago",
       "matched": true
     },
     {
